@@ -1,0 +1,2362 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppTextEn extends AppText {
+  AppTextEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get fajr => 'Fajr';
+
+  @override
+  String done(String name) {
+    return '$name, done';
+  }
+
+  @override
+  String get morningRoutine => 'Morning routine';
+
+  @override
+  String get dhuhr => 'Dhuhr';
+
+  @override
+  String get water => 'Water';
+
+  @override
+  String markAsDone(String name) {
+    return '$name, mark as done';
+  }
+
+  @override
+  String ofGlasses(int count, int target) {
+    String _temp0 = intl.Intl.pluralLogic(
+      target,
+      locale: localeName,
+      other: '$count of $target glasses',
+      one: '$count of $target glass',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get meals => 'Meals';
+
+  @override
+  String ofMeals(Object v0, Object v1) {
+    return '$v0 of $v1 meals';
+  }
+
+  @override
+  String get asr => 'Asr';
+
+  @override
+  String get study => 'Study';
+
+  @override
+  String get start => 'Start';
+
+  @override
+  String get sun => 'Sun';
+
+  @override
+  String get mon => 'Mon';
+
+  @override
+  String get tue => 'Tue';
+
+  @override
+  String get wed => 'Wed';
+
+  @override
+  String get thu => 'Thu';
+
+  @override
+  String get fri => 'Fri';
+
+  @override
+  String get sat => 'Sat';
+
+  @override
+  String get friday => 'Friday';
+
+  @override
+  String get january => 'January';
+
+  @override
+  String get saturday => 'Saturday';
+
+  @override
+  String get sunday => 'Sunday';
+
+  @override
+  String get monday => 'Monday';
+
+  @override
+  String get tuesday => 'Tuesday';
+
+  @override
+  String get wednesday => 'Wednesday';
+
+  @override
+  String get thursday => 'Thursday';
+
+  @override
+  String get jan => 'Jan';
+
+  @override
+  String get feb => 'Feb';
+
+  @override
+  String get february => 'February';
+
+  @override
+  String get mar => 'Mar';
+
+  @override
+  String get march => 'March';
+
+  @override
+  String get apr => 'Apr';
+
+  @override
+  String get april => 'April';
+
+  @override
+  String get may => 'May';
+
+  @override
+  String get jun => 'Jun';
+
+  @override
+  String get june => 'June';
+
+  @override
+  String get jul => 'Jul';
+
+  @override
+  String get july => 'July';
+
+  @override
+  String get aug => 'Aug';
+
+  @override
+  String get august => 'August';
+
+  @override
+  String get sep => 'Sep';
+
+  @override
+  String get september => 'September';
+
+  @override
+  String get oct => 'Oct';
+
+  @override
+  String get october => 'October';
+
+  @override
+  String get nov => 'Nov';
+
+  @override
+  String get november => 'November';
+
+  @override
+  String get dec => 'Dec';
+
+  @override
+  String get december => 'December';
+
+  @override
+  String get done2 => 'Done';
+
+  @override
+  String get stillOpen => 'Still open';
+
+  @override
+  String get missed => 'Missed';
+
+  @override
+  String get excused => 'Excused';
+
+  @override
+  String get illDoIt => 'I\'ll do it';
+
+  @override
+  String get once => 'once';
+
+  @override
+  String get everyDay => 'every day';
+
+  @override
+  String get noReminder => 'no reminder';
+
+  @override
+  String get keepYourDayHelpSomeoneKeepTheirs =>
+      'Keep your day. Help someone keep theirs.';
+
+  @override
+  String get dawn => 'Dawn';
+
+  @override
+  String get notifications => 'Notifications';
+
+  @override
+  String get aSimpleDailyListForPrayersMeals =>
+      'A simple daily list for prayers, meals, study and everything that repeats. It works without internet.';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get english => 'English';
+
+  @override
+  String get iHaveAnInvite => 'I have an invite';
+
+  @override
+  String get restoreABackup => 'Restore a backup';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get addARoutine => 'Add a routine';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get calendar => 'Calendar';
+
+  @override
+  String get people => 'People';
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get moreLanguagesWillComeLaterTellUs =>
+      'More languages will come later. Tell us which one you need.';
+
+  @override
+  String get datesAndTime => 'Dates and time';
+
+  @override
+  String get timeZone => 'Time zone';
+
+  @override
+  String get weekStartsOn => 'Week starts on';
+
+  @override
+  String get timeFormat => 'Time format';
+
+  @override
+  String get myDayEndsAt => 'My day ends at';
+
+  @override
+  String get forPeopleWhoSleepLate => 'For people who sleep late';
+
+  @override
+  String get midnight => 'Midnight';
+
+  @override
+  String get whenYouTravelYourRoutinesFollowYour =>
+      'When you travel, your routines follow your new local time. Your past days stay as they were.';
+
+  @override
+  String get languageAndRegion => 'Language and region';
+
+  @override
+  String get everydayCare => 'Everyday care';
+
+  @override
+  String get brushBathWaterMeals => 'Brush, bath, water, meals';
+
+  @override
+  String get moveAndRest => 'Move and rest';
+
+  @override
+  String get walkExerciseStretchSleep => 'Walk, exercise, stretch, sleep';
+
+  @override
+  String get focusTimeRevisionReading => 'Focus time, revision, reading';
+
+  @override
+  String get muslimPrayer => 'Muslim prayer';
+
+  @override
+  String get fivePrayersQuranFasting => 'Five prayers, Quran, fasting';
+
+  @override
+  String get prayerAndReflection => 'Prayer and reflection';
+
+  @override
+  String get yourOwnFaithOrQuietTime => 'Your own faith or quiet time';
+
+  @override
+  String get forAChild => 'For a child';
+
+  @override
+  String get pictureStepsOnYourPhone => 'Picture steps on your phone';
+
+  @override
+  String get forAParent => 'For a parent';
+
+  @override
+  String get walkWaterMedicineACall => 'Walk, water, medicine, a call';
+
+  @override
+  String get continueLabel => 'Continue';
+
+  @override
+  String get whatDoYouWantToKeepUp => 'What do you want to keep up?';
+
+  @override
+  String get pickOneOrTwoYouCanAdd =>
+      'Pick one or two. You can add more later.';
+
+  @override
+  String get inviteCode => 'Invite code';
+
+  @override
+  String get orPointYourPhoneCameraAtThe =>
+      'Or point your phone camera at the QR code.';
+
+  @override
+  String get youWillSeeEverythingBeforeYouAccept =>
+      'You will see everything before you accept.';
+
+  @override
+  String get signInAndRestore => 'Sign in and restore';
+
+  @override
+  String get getYourSyncedRoutinesBack => 'Get your synced routines back';
+
+  @override
+  String get openABackupFile => 'Open a backup file';
+
+  @override
+  String get savedEarlierFromSettings => 'Saved earlier from Settings';
+
+  @override
+  String get aBackupFileNeedsThePasswordYou =>
+      'A backup file needs the password you chose when you saved it.';
+
+  @override
+  String get restore => 'Restore';
+
+  @override
+  String get continueWithGoogle => 'Continue with Google';
+
+  @override
+  String get orUseYourEmail => 'Or use your email';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get youngerChildrenUseAProfileOnA =>
+      'Younger children use a profile on a parent’s phone';
+
+  @override
+  String get byContinuingYouAgreeToTheTerms =>
+      'By continuing you agree to the Terms and Privacy Policy.';
+
+  @override
+  String get createAccount => 'Create account';
+
+  @override
+  String get iForgotMyPassword => 'I forgot my password';
+
+  @override
+  String get signIn => 'Sign in';
+
+  @override
+  String get neededOnlyForBackupAndSharing =>
+      'Needed only for backup and sharing';
+
+  @override
+  String get chooseABackupFileOnYourPhone =>
+      'Choose a backup file on your phone';
+
+  @override
+  String get city => 'City';
+
+  @override
+  String get useMyApproximateLocation => 'Use my approximate location';
+
+  @override
+  String get calculationMethod => 'Calculation method';
+
+  @override
+  String get ummAlQura => 'Umm al-Qura';
+
+  @override
+  String get karachi => 'Karachi';
+
+  @override
+  String get muslimWorldLeague => 'Muslim World League';
+
+  @override
+  String get egypt => 'Egypt';
+
+  @override
+  String get standard => 'Standard';
+
+  @override
+  String get hanafi => 'Hanafi';
+
+  @override
+  String get maghrib => 'Maghrib';
+
+  @override
+  String get isha => 'Isha';
+
+  @override
+  String get compareWithYourMosqueYouCanAdjust =>
+      'Compare with your mosque. You can adjust each time by a few minutes.';
+
+  @override
+  String get theseLookRight => 'These look right';
+
+  @override
+  String get prayerTimes => 'Prayer times';
+
+  @override
+  String get calculatedOnYourPhone => 'Calculated on your phone';
+
+  @override
+  String get daytwineNow => 'Daytwine, now';
+
+  @override
+  String get asrHasStarted => 'Asr has started';
+
+  @override
+  String get later => 'Later';
+
+  @override
+  String get remindersComeFromYourOwnPhoneEven =>
+      'Reminders come from your own phone, even with no internet. You choose which routines get one.';
+
+  @override
+  String get eveningFinishYourDay => 'Evening: finish your day';
+
+  @override
+  String get allowReminders => 'Allow reminders';
+
+  @override
+  String get notNow => 'Not now';
+
+  @override
+  String get wouldRemindersHelp => 'Would reminders help?';
+
+  @override
+  String ofDone(int done, int total) {
+    return '$done of $total done';
+  }
+
+  @override
+  String get day => 'Day';
+
+  @override
+  String get previewAnotherTimeOfDay => 'Preview another time of day';
+
+  @override
+  String get tapToReadAndReply => 'Tap to read and reply';
+
+  @override
+  String get finishMyDay => 'Finish my day';
+
+  @override
+  String get name => 'Name';
+
+  @override
+  String get thisIsTheNamePeopleYouShare =>
+      'This is the name people you share with will see.';
+
+  @override
+  String get signedInWithGoogle => 'Signed in with Google';
+
+  @override
+  String get homeCity => 'Home city';
+
+  @override
+  String get followsThisPhone => 'Follows this phone';
+
+  @override
+  String get signOut => 'Sign out';
+
+  @override
+  String get yourDataStaysOnThisPhone => 'Your data stays on this phone';
+
+  @override
+  String get deleteAccount => 'Delete account';
+
+  @override
+  String get removesYourAccountAndSyncedData =>
+      'Removes your account and synced data';
+
+  @override
+  String get profile => 'Profile';
+
+  @override
+  String get weSentAResetLinkToYour => 'We sent a reset link to your email';
+
+  @override
+  String get dusk => 'Dusk';
+
+  @override
+  String get newLabel => 'New';
+
+  @override
+  String get aRoseAndAShortLine => 'A rose and a short line';
+
+  @override
+  String get earlier => 'Earlier';
+
+  @override
+  String get yesterday => 'Yesterday';
+
+  @override
+  String get yourWeekIsReady => 'Your week is ready';
+
+  @override
+  String get seeHowItWent => 'See how it went';
+
+  @override
+  String get finished => 'Finished';
+
+  @override
+  String get youAreLookingAtAPastDay =>
+      'You are looking at a past day. Tap a circle to correct it: done, missed or excused.';
+
+  @override
+  String get backToToday => 'Back to today';
+
+  @override
+  String get markAsNotDone => 'Mark as not done';
+
+  @override
+  String get doneAtAnotherTime => 'Done at another time';
+
+  @override
+  String get chooseTheTime => 'Choose the time';
+
+  @override
+  String get excuseIt => 'Excuse it';
+
+  @override
+  String get itWillNotCountAsMissed => 'It will not count as missed';
+
+  @override
+  String get detailsAndHistory => 'Details and history';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get brushTeeth => 'Brush teeth';
+
+  @override
+  String stepOf(Object v0, Object v1) {
+    return 'Step $v0 of $v1';
+  }
+
+  @override
+  String get skipThisStep => 'Skip this step';
+
+  @override
+  String get doneNow => 'Done now';
+
+  @override
+  String get theTimerKeepsCountingIfYouLeave =>
+      'The timer keeps counting if you leave the app.';
+
+  @override
+  String get finishAndSave => 'Finish and save';
+
+  @override
+  String get walk => 'Walk';
+
+  @override
+  String get itWasRaining => 'It was raining';
+
+  @override
+  String get kneeFeelsBetterToday => 'Knee feels better today.';
+
+  @override
+  String get putAStampOnIt => 'Put a stamp on it';
+
+  @override
+  String get love => 'Love';
+
+  @override
+  String get clap => 'Clap';
+
+  @override
+  String get prayer => 'Prayer';
+
+  @override
+  String get smile => 'Smile';
+
+  @override
+  String get strong => 'Strong';
+
+  @override
+  String get rose => 'Rose';
+
+  @override
+  String get oneShortLineOptional => 'One short line (optional)';
+
+  @override
+  String get soGladToHearIt => 'So glad to hear it!';
+
+  @override
+  String get wellDone => 'Well done';
+
+  @override
+  String get proudOfYou => 'Proud of you';
+
+  @override
+  String get restWell => 'Rest well';
+
+  @override
+  String get thinkingOfYou => 'Thinking of you';
+
+  @override
+  String get sendMyReply => 'Send my reply';
+
+  @override
+  String get report => 'Report';
+
+  @override
+  String get didItAlreadyTapDoneIfNot =>
+      'Did it already? Tap Done. If not, a reason is optional.';
+
+  @override
+  String get addAFewWordsOptional => 'Add a few words (optional)';
+
+  @override
+  String get busy => 'Busy';
+
+  @override
+  String get unwell => 'Unwell';
+
+  @override
+  String get travelling => 'Travelling';
+
+  @override
+  String get forgot => 'Forgot';
+
+  @override
+  String get resting => 'Resting';
+
+  @override
+  String get other => 'Other';
+
+  @override
+  String get howWasToday => 'How was today?';
+
+  @override
+  String get hardDay => 'Hard day';
+
+  @override
+  String get notGreat => 'Not great';
+
+  @override
+  String get okay => 'Okay';
+
+  @override
+  String get good => 'Good';
+
+  @override
+  String get great => 'Great';
+
+  @override
+  String get aShortNote => 'A short note';
+
+  @override
+  String get oneLineAboutYourDay => 'One line about your day';
+
+  @override
+  String get sendTo => 'Send to';
+
+  @override
+  String get whatTheyWillSee => 'What they will see';
+
+  @override
+  String get doneMissedReasonsMoodAndNote =>
+      'Done, missed, reasons, mood and note';
+
+  @override
+  String get sendByItselfEveryDay => 'Send by itself every day';
+
+  @override
+  String get off => 'Off';
+
+  @override
+  String get previewAndSend => 'Preview and send';
+
+  @override
+  String get saveOnlyForMe => 'Save only for me';
+
+  @override
+  String get finishYourDay => 'Finish your day';
+
+  @override
+  String you(Object v0) {
+    return 'You: $v0';
+  }
+
+  @override
+  String get youSoGladToHearIt => 'You: So glad to hear it!';
+
+  @override
+  String get changeMyReply => 'Change my reply';
+
+  @override
+  String get backToPeople => 'Back to People';
+
+  @override
+  String get myDay => 'My day';
+
+  @override
+  String get aGoodDayISleptBetterToo => 'A good day. I slept better too.';
+
+  @override
+  String get changeMyUpdate => 'Change my update';
+
+  @override
+  String get takeItBack => 'Take it back';
+
+  @override
+  String get everyEveningItHelpedMyBackA =>
+      'Every evening. \"It helped my back a lot!\"';
+
+  @override
+  String get time => 'Time';
+
+  @override
+  String get whoSeesIt => 'Who sees it';
+
+  @override
+  String get addToMyDay => 'Add to my day';
+
+  @override
+  String get changeItFirst => 'Change it first';
+
+  @override
+  String get notForMe => 'Not for me';
+
+  @override
+  String get getDressed => 'Get dressed';
+
+  @override
+  String get confirmAll => 'Confirm all';
+
+  @override
+  String get confirmSteps => 'Confirm steps';
+
+  @override
+  String get dayByDay => 'Day by day';
+
+  @override
+  String get mostSteady => 'Most steady';
+
+  @override
+  String get worthALook => 'Worth a look';
+
+  @override
+  String get bestDay => 'Best day';
+
+  @override
+  String get oneSmallThingForNextWeek => 'One small thing for next week';
+
+  @override
+  String get alarmForSundayFajr => 'Alarm for Sunday Fajr';
+
+  @override
+  String get nothingIAmFine => 'Nothing, I am fine';
+
+  @override
+  String get shareAsAPicture => 'Share as a picture';
+
+  @override
+  String get yourWeek => 'Your week';
+
+  @override
+  String get guestsCameOver => 'Guests came over';
+
+  @override
+  String get pause => 'Pause';
+
+  @override
+  String get all => 'All';
+
+  @override
+  String get care => 'Care';
+
+  @override
+  String get family => 'Family';
+
+  @override
+  String get forASeason => 'For a season';
+
+  @override
+  String get ramadan => 'Ramadan';
+
+  @override
+  String get fastingTaraweehQuran => 'Fasting, Taraweeh, Quran';
+
+  @override
+  String get examWeeks => 'Exam weeks';
+
+  @override
+  String get revisionBlocksSleepBreaks => 'Revision blocks, sleep, breaks';
+
+  @override
+  String get readyRoutines => 'Ready routines';
+
+  @override
+  String get addOneWithATap => 'Add one with a tap';
+
+  @override
+  String get morningAndNight => 'Morning and night';
+
+  @override
+  String get bath => 'Bath';
+
+  @override
+  String get everyDay2 => 'Every day';
+
+  @override
+  String get drinkWater => 'Drink water';
+
+  @override
+  String get tidyUp => 'Tidy up';
+
+  @override
+  String get youCanChangeEveryTargetAndTime =>
+      'You can change every target and time later.';
+
+  @override
+  String get stretch => 'Stretch';
+
+  @override
+  String get everyNight => 'Every night';
+
+  @override
+  String get revision => 'Revision';
+
+  @override
+  String get read => 'Read';
+
+  @override
+  String get suhoorEnds => 'suhoor ends';
+
+  @override
+  String get iftar => 'iftar';
+
+  @override
+  String get fasts => 'fasts';
+
+  @override
+  String get todaysFast => 'Today\'s fast';
+
+  @override
+  String get logAtSunset => 'Log at sunset';
+
+  @override
+  String get taraweeh => 'Taraweeh';
+
+  @override
+  String get afterIsha => 'After Isha';
+
+  @override
+  String get quran => 'Quran';
+
+  @override
+  String get pauseFastsAndPrayers => 'Pause fasts and prayers';
+
+  @override
+  String get privateNeverShownToAnyone => 'Private. Never shown to anyone.';
+
+  @override
+  String get startDate => 'Start date';
+
+  @override
+  String get followYourLocalMoonSighting => 'Follow your local moon sighting';
+
+  @override
+  String get addedToYourDay => 'Added to your day';
+
+  @override
+  String get daysDone => 'days done';
+
+  @override
+  String get dayStreak => 'day streak';
+
+  @override
+  String get bestStreak => 'best streak';
+
+  @override
+  String get week => 'Week';
+
+  @override
+  String get month => 'Month';
+
+  @override
+  String get year => 'Year';
+
+  @override
+  String get usualTime => 'Usual time';
+
+  @override
+  String get goal => 'Goal';
+
+  @override
+  String get travelIllnessOrABreak => 'Travel, illness or a break';
+
+  @override
+  String get shareWithSomeone => 'Share with someone';
+
+  @override
+  String get theySeeOnlyThisRoutine => 'They see only this routine';
+
+  @override
+  String get archive => 'Archive';
+
+  @override
+  String get keepsAllHistory => 'Keeps all history';
+
+  @override
+  String get toCome => 'To come';
+
+  @override
+  String get goalsAddUpByThemselvesFromWhat =>
+      'Goals add up by themselves from what you log.';
+
+  @override
+  String get newGoal => 'New goal';
+
+  @override
+  String get goals => 'Goals';
+
+  @override
+  String get pausedDaysAreNeutralTheyNeverCount =>
+      'Paused days are neutral. They never count as missed.';
+
+  @override
+  String get travel => 'Travel';
+
+  @override
+  String get illness => 'Illness';
+
+  @override
+  String get aBreak => 'A break';
+
+  @override
+  String get untilIReturn => 'Until I return';
+
+  @override
+  String get someoneWithAPhone => 'Someone with a phone';
+
+  @override
+  String get theyAcceptYourInviteAndStayIn =>
+      'They accept your invite and stay in control';
+
+  @override
+  String get aChildOnThisPhone => 'A child on this phone';
+
+  @override
+  String get noAccountNeeded => 'No account needed';
+
+  @override
+  String get theirName => 'Their name';
+
+  @override
+  String get theyAreMy => 'They are my';
+
+  @override
+  String get parent => 'Parent';
+
+  @override
+  String get partner => 'Partner';
+
+  @override
+  String get brotherOrSister => 'Brother or sister';
+
+  @override
+  String get friend => 'Friend';
+
+  @override
+  String get relative => 'Relative';
+
+  @override
+  String get whoDoesTheRoutines => 'Who does the routines?';
+
+  @override
+  String get forThem => 'For them';
+
+  @override
+  String get bothOfUs => 'Both of us';
+
+  @override
+  String get theyDoTheRoutinesYouSeeHow =>
+      'They do the routines. You see how it goes.';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get whoIsItFor => 'Who is it for?';
+
+  @override
+  String get archivedYourHistoryIsKept => 'Archived. Your history is kept.';
+
+  @override
+  String get howDoYouTrackIt => 'How do you track it?';
+
+  @override
+  String get tick => 'Tick';
+
+  @override
+  String get count => 'Count';
+
+  @override
+  String get timer => 'Timer';
+
+  @override
+  String get clockTime => 'Clock time';
+
+  @override
+  String get steps => 'Steps';
+
+  @override
+  String get doneOrNotDone => 'Done or not done.';
+
+  @override
+  String get colour => 'Colour';
+
+  @override
+  String get more => 'More';
+
+  @override
+  String get startAndEndDates => 'Start and end dates';
+
+  @override
+  String get startsTodayNoEnd => 'Starts today, no end';
+
+  @override
+  String get followsMeWhenITravel => 'Follows me when I travel';
+
+  @override
+  String get quickAmounts => 'Quick amounts';
+
+  @override
+  String get changesStartTodayPastDaysKeepTheir =>
+      'Changes start today. Past days keep their old target.';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get editRoutine => 'Edit routine';
+
+  @override
+  String get aShortListDoneInOrder => 'A short list done in order.';
+
+  @override
+  String get aQuickAnswerLikeHowYouFeel => 'A quick answer, like how you feel.';
+
+  @override
+  String get onWeekdays => 'on weekdays';
+
+  @override
+  String get chooseADate => 'Choose a date';
+
+  @override
+  String get followMeWhenITravel => 'Follow me when I travel';
+
+  @override
+  String get goodForCallsHome => 'Good for calls home';
+
+  @override
+  String get saved => 'Saved';
+
+  @override
+  String get whatIsIt => 'What is it?';
+
+  @override
+  String get paySchoolFees => 'Pay school fees';
+
+  @override
+  String get oneTime => 'One time';
+
+  @override
+  String get everyYear => 'Every year';
+
+  @override
+  String get date => 'Date';
+
+  @override
+  String get anyTime => 'Any time';
+
+  @override
+  String get noneYet => 'None yet';
+
+  @override
+  String get reminder => 'Reminder';
+
+  @override
+  String get oneDayBefore => 'One day before';
+
+  @override
+  String get taskOrDate => 'Task or date';
+
+  @override
+  String get youPressSendYourself => 'You press Send yourself';
+
+  @override
+  String get showMeFirst => 'Show me first';
+
+  @override
+  String get aReminderLetsYouCheckItBefore =>
+      'A reminder lets you check it before it goes';
+
+  @override
+  String get include => 'Include';
+
+  @override
+  String get whatIFinished => 'What I finished';
+
+  @override
+  String get whatIMissed => 'What I missed';
+
+  @override
+  String get myReasons => 'My reasons';
+
+  @override
+  String get moodAndNote => 'Mood and note';
+
+  @override
+  String get prayers => 'Prayers';
+
+  @override
+  String get offUnlessYouChooseIt => 'Off unless you choose it';
+
+  @override
+  String get previewAnUpdate => 'Preview an update';
+
+  @override
+  String get dailyUpdates => 'Daily updates';
+
+  @override
+  String get whatYouSendAboutYourDay => 'What you send about your day';
+
+  @override
+  String get prayersAreNotIncludedYouCanChange =>
+      'Prayers are not included. You can change that in Daily updates.';
+
+  @override
+  String get yourUpdate => 'Your update';
+
+  @override
+  String get yourDayIsSaved => 'Your day is saved';
+
+  @override
+  String get bedtime => 'Bedtime';
+
+  @override
+  String get yourPhoneSendsItIfThePhone =>
+      'Your phone sends it. If the phone is off or offline, it goes when it connects again.';
+
+  @override
+  String get opensYourPhonesShareMenu => 'Opens your phone’s share menu';
+
+  @override
+  String get insights => 'Insights';
+
+  @override
+  String get tapASquareToChangeItDone =>
+      'Tap a square to change it: done, missed or excused.';
+
+  @override
+  String get missed2 => 'missed';
+
+  @override
+  String get done3 => 'done';
+
+  @override
+  String get toCome2 => 'to come';
+
+  @override
+  String get fillInSeveralDays => 'Fill in several days';
+
+  @override
+  String get darkerDaysAreFullerDaysTapA =>
+      'Darker days are fuller days. Tap a month to open it.';
+
+  @override
+  String get vsLastMonth => 'vs last month';
+
+  @override
+  String get fullDays => 'full days';
+
+  @override
+  String get whichDaysGoBest => 'Which days go best?';
+
+  @override
+  String get whatWeNoticed => 'What we noticed';
+
+  @override
+  String get fajrSlipsOnSundays => 'Fajr slips on Sundays';
+
+  @override
+  String get waterIsImproving => 'Water is improving';
+
+  @override
+  String get milestones => 'Milestones';
+
+  @override
+  String get weekRecap => 'Week recap';
+
+  @override
+  String get makeUpPrayers => 'Make-up prayers';
+
+  @override
+  String get pauseForTravelOrIllness => 'Pause for travel or illness';
+
+  @override
+  String get excused2 => 'excused';
+
+  @override
+  String get thisWeek => 'This week';
+
+  @override
+  String get lastWeek => 'Last week';
+
+  @override
+  String get theseEntriesAreMarkedAddedLaterWith =>
+      'These entries are marked \"Added later\" with today’s time.';
+
+  @override
+  String get tapSquaresToChangeThem => 'Tap squares to change them';
+
+  @override
+  String get stillToCome => 'Still to come';
+
+  @override
+  String done4(Object v0, Object v1) {
+    return '$v0: $v1% done';
+  }
+
+  @override
+  String get firstFullDay => 'First full day';
+
+  @override
+  String get backAgain => 'Back again';
+
+  @override
+  String get returnedAfterAWeekAway => 'Returned after a week away';
+
+  @override
+  String get anyDayWithAtLeastOneRoutine =>
+      'Any day with at least one routine counts';
+
+  @override
+  String get theyStayYoursEvenAfterABreak =>
+      'They stay yours, even after a break';
+
+  @override
+  String get iWantToReach => 'I want to reach';
+
+  @override
+  String get thisMonth => 'This month';
+
+  @override
+  String get thisYear => 'This year';
+
+  @override
+  String get savedMarkedAsAddedLater => 'Saved. Marked as added later.';
+
+  @override
+  String left(Object v0) {
+    return '$v0 left';
+  }
+
+  @override
+  String get logOne => 'Log one';
+
+  @override
+  String get oneADay => 'One a day';
+
+  @override
+  String get aPaceYouChoseChangeItAny =>
+      'A pace you chose. Change it any time.';
+
+  @override
+  String get setStartingNumbers => 'Set starting numbers';
+
+  @override
+  String get anEstimateIsFine => 'An estimate is fine';
+
+  @override
+  String get makingUpAPrayerNeverChangesThe =>
+      'Making up a prayer never changes the original day. For rulings, ask someone you trust.';
+
+  @override
+  String get atYourOwnPace => 'At your own pace';
+
+  @override
+  String get moonSightingDiffersByPlaceCorrectThe =>
+      'Moon sighting differs by place. Correct the date if needed.';
+
+  @override
+  String get hijriDate => 'Hijri date';
+
+  @override
+  String get peopleIHelp => 'People I help';
+
+  @override
+  String get justNow => 'Just now';
+
+  @override
+  String get here => 'Here';
+
+  @override
+  String get peopleWhoCareForMe => 'People who care for me';
+
+  @override
+  String get getsMyDailyUpdate => 'Gets my daily update';
+
+  @override
+  String get weReadTogether => 'We read together';
+
+  @override
+  String get makeAPlanForSomeone => 'Make a plan for someone';
+
+  @override
+  String get everyoneUnderTheirOwnSky => 'Everyone under their own sky';
+
+  @override
+  String get enterACode => 'Enter a code';
+
+  @override
+  String get you2 => 'You';
+
+  @override
+  String get updates => 'Updates';
+
+  @override
+  String get breakfast => 'Breakfast';
+
+  @override
+  String get medicine => 'Medicine';
+
+  @override
+  String get dinner => 'Dinner';
+
+  @override
+  String get sendAKindWord => 'Send a kind word';
+
+  @override
+  String get suggestARoutine => 'Suggest a routine';
+
+  @override
+  String get planSettings => 'Plan settings';
+
+  @override
+  String get today2 => 'today';
+
+  @override
+  String get daysThisWeek => 'days this week';
+
+  @override
+  String get toConfirm => 'to confirm';
+
+  @override
+  String get startChildMode => 'Start child mode';
+
+  @override
+  String get bigPicturesNothingElseToTap => 'Big pictures, nothing else to tap';
+
+  @override
+  String get editSteps => 'Edit steps';
+
+  @override
+  String get morningBedtime => 'Morning, bedtime';
+
+  @override
+  String get addAnotherParent => 'Add another parent';
+
+  @override
+  String get theyUseTheirOwnPhone => 'They use their own phone';
+
+  @override
+  String get onThisPhone => 'On this phone';
+
+  @override
+  String get sees => 'Sees';
+
+  @override
+  String get dailyUpdateOnly => 'Daily update only';
+
+  @override
+  String get since => 'Since';
+
+  @override
+  String get changeWhatSheSees => 'Change what she sees';
+
+  @override
+  String get pauseSharing => 'Pause sharing';
+
+  @override
+  String get nothingNewIsSent => 'Nothing new is sent';
+
+  @override
+  String get sheLosesAccessAtOnceWhenOnline =>
+      'She loses access at once when online';
+
+  @override
+  String get safety => 'Safety';
+
+  @override
+  String get reportOrBlockSomeone => 'Report or block someone';
+
+  @override
+  String get weNeverTellThem => 'We never tell them';
+
+  @override
+  String get noOneCanBeAddedHereWithout =>
+      'No one can be added here without you.';
+
+  @override
+  String get whoCanSeeMyDay => 'Who can see my day';
+
+  @override
+  String get fromOthers => 'From others';
+
+  @override
+  String get fromMe => 'From me';
+
+  @override
+  String get examWentWell => 'Exam went well!';
+
+  @override
+  String get youSoProudOfYou => 'You: So proud of you!';
+
+  @override
+  String get oneUpdateADayAndOneReply =>
+      'One update a day and one reply each. This is not a chat.';
+
+  @override
+  String get walksAreMissedMostlyOnRainyDays =>
+      'Walks are missed mostly on rainy days, from his notes.';
+
+  @override
+  String get seeAllUpdates => 'See all updates';
+
+  @override
+  String get aGentleReminder => 'A gentle reminder';
+
+  @override
+  String get routine => 'Routine';
+
+  @override
+  String get fruit => 'Fruit';
+
+  @override
+  String get callAFriend => 'Call a friend';
+
+  @override
+  String get whyOptional => 'Why? (optional)';
+
+  @override
+  String get itMayHelpYourKnee => 'It may help your knee';
+
+  @override
+  String get sendSuggestion => 'Send suggestion';
+
+  @override
+  String get routines => 'Routines';
+
+  @override
+  String get suggestAnother => 'Suggest another';
+
+  @override
+  String get tellMeWhenHisUpdateArrives => 'Tell me when his update arrives';
+
+  @override
+  String get myEveningSummary => 'My evening summary';
+
+  @override
+  String get inviteAnotherHelper => 'Invite another helper';
+
+  @override
+  String get leaveThisPlan => 'Leave this plan';
+
+  @override
+  String get accessEndsWhenBothPhonesAreOnline =>
+      'Access ends when both phones are online. No reason is shown to the other person.';
+
+  @override
+  String get yesEndIt => 'Yes, end it';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get areYouSure => 'Are you sure?';
+
+  @override
+  String get nameOrNickname => 'Name or nickname';
+
+  @override
+  String get pictureSteps => 'Picture steps';
+
+  @override
+  String get morning => 'Morning';
+
+  @override
+  String get wakeUpBrushDressBreakfast => 'Wake up, brush, dress, breakfast';
+
+  @override
+  String get tidyBathTeethStory => 'Tidy, bath, teeth, story';
+
+  @override
+  String get afterSchool => 'After school';
+
+  @override
+  String get snackHomeworkPlay => 'Snack, homework, play';
+
+  @override
+  String get iConfirmFinishedSteps => 'I confirm finished steps';
+
+  @override
+  String get offMeansTheyCountAtOnce => 'Off means they count at once';
+
+  @override
+  String get noAccountEmailOrBirthDateIs =>
+      'No account, email or birth date is needed.';
+
+  @override
+  String get addAChild => 'Add a child';
+
+  @override
+  String get staysOnYourPhone => 'Stays on your phone';
+
+  @override
+  String get youBothDoThemAndSeeEach =>
+      'You both do them and see each other. This feels fairer and often lasts longer.';
+
+  @override
+  String whatWouldHelp(Object v0) {
+    return 'What would help $v0?';
+  }
+
+  @override
+  String get howAreYouToday => 'How are you today?';
+
+  @override
+  String get readTogether => 'Read together';
+
+  @override
+  String get callHome => 'Call home';
+
+  @override
+  String get writeMyOwn => 'Write my own';
+
+  @override
+  String get startSmallThreeOrFourRoutinesAre =>
+      'Start small. Three or four routines are easier to accept.';
+
+  @override
+  String get waterThePlants => 'Water the plants';
+
+  @override
+  String get addToThePlan => 'Add to the plan';
+
+  @override
+  String get writeYourOwn => 'Write your own';
+
+  @override
+  String get timesAreInTheirLocalTime => 'Times are in their local time';
+
+  @override
+  String get youWillSee => 'You will see';
+
+  @override
+  String get whatIsDoneAndWhen => 'What is done, and when';
+
+  @override
+  String get reasonsTheyChooseToShare => 'Reasons they choose to share';
+
+  @override
+  String get theirDailyUpdate => 'Their daily update';
+
+  @override
+  String get youWillNeverSee => 'You will never see';
+
+  @override
+  String get theirOtherRoutinesAndPrayers => 'Their other routines and prayers';
+
+  @override
+  String get locationMessagesOrPhoneUse => 'Location, messages or phone use';
+
+  @override
+  String get makeTheInvite => 'Make the invite';
+
+  @override
+  String get timesAndSharing => 'Times and sharing';
+
+  @override
+  String get inTheirLocalTime => 'In their local time';
+
+  @override
+  String get noon => 'Noon';
+
+  @override
+  String get afternoon => 'Afternoon';
+
+  @override
+  String get evening => 'Evening';
+
+  @override
+  String invite(Object v0) {
+    return 'Invite $v0';
+  }
+
+  @override
+  String get inviteQrCode => 'Invite QR code';
+
+  @override
+  String get addAShortMessage => 'Add a short message';
+
+  @override
+  String get iMadeThisForYouTryIt => 'I made this for you. Try it with me?';
+
+  @override
+  String get sendTheLink => 'Send the link';
+
+  @override
+  String get copyTheLink => 'Copy the link';
+
+  @override
+  String get linkCopied => 'Link copied';
+
+  @override
+  String planFor(Object v0) {
+    return 'Plan for $v0';
+  }
+
+  @override
+  String get nothingIsTrackedUntilTheyAccept =>
+      'Nothing is tracked until they accept.';
+
+  @override
+  String get suggested => 'Suggested';
+
+  @override
+  String get showTheInviteAgain => 'Show the invite again';
+
+  @override
+  String get changeThePlan => 'Change the plan';
+
+  @override
+  String get beforeTheyAccept => 'Before they accept';
+
+  @override
+  String get cancelTheInvite => 'Cancel the invite';
+
+  @override
+  String get theLinkStopsWorking => 'The link stops working';
+
+  @override
+  String get waitingForAnAnswer => 'Waiting for an answer';
+
+  @override
+  String get inviteCancelled => 'Invite cancelled';
+
+  @override
+  String get chooseWhatYouWant => 'Choose what you want';
+
+  @override
+  String get theseRoutinesAndTheirTimes => 'These routines and their times';
+
+  @override
+  String get yourDailyUpdateIfYouSendIt => 'Your daily update, if you send it';
+
+  @override
+  String get anythingElseInYourApp => 'Anything else in your app';
+
+  @override
+  String get yourLocationOrYourPhoneUse => 'Your location or your phone use';
+
+  @override
+  String get youCanPauseOrLeaveAtAny => 'You can pause or leave at any time.';
+
+  @override
+  String get acceptThese => 'Accept these';
+
+  @override
+  String get noThanks => 'No thanks';
+
+  @override
+  String get busyAtWork => 'Busy at work.';
+
+  @override
+  String get whatIsWrong => 'What is wrong?';
+
+  @override
+  String get unkindOrThreateningWords => 'Unkind or threatening words';
+
+  @override
+  String get pressureToShareOrLogThings => 'Pressure to share or log things';
+
+  @override
+  String get iDoNotKnowThisPerson => 'I do not know this person';
+
+  @override
+  String get somethingElse => 'Something else';
+
+  @override
+  String get tellUsMoreOptional => 'Tell us more (optional)';
+
+  @override
+  String get onlyOurSupportSeesThis => 'Only our support sees this';
+
+  @override
+  String get ifYouAreInDangerContactLocal =>
+      'If you are in danger, contact local emergency services or someone you trust.';
+
+  @override
+  String get blockAndReport => 'Block and report';
+
+  @override
+  String get onlyBlock => 'Only block';
+
+  @override
+  String get reportOrBlock => 'Report or block';
+
+  @override
+  String get updateRemoved => 'Update removed';
+
+  @override
+  String get sharingPaused => 'Sharing paused';
+
+  @override
+  String get blockedTheyCanNoLongerSeeYour =>
+      'Blocked. They can no longer see your day.';
+
+  @override
+  String get holdForAGrownUp => 'Hold for a grown-up';
+
+  @override
+  String get confirmed => 'Confirmed';
+
+  @override
+  String get app => 'App';
+
+  @override
+  String get appearance => 'Appearance';
+
+  @override
+  String get themeColourTextSize => 'Theme, colour, text size';
+
+  @override
+  String get light => 'Light';
+
+  @override
+  String get languageDatesTimeZone => 'Language, dates, time zone';
+
+  @override
+  String get reminders => 'Reminders';
+
+  @override
+  String get soundQuietHoursCheck => 'Sound, quiet hours, check';
+
+  @override
+  String get prayerAndHijri => 'Prayer and Hijri';
+
+  @override
+  String get timesMethodRamadan => 'Times, method, Ramadan';
+
+  @override
+  String get sharingAndPrivacy => 'Sharing and privacy';
+
+  @override
+  String get sendYourDayByHandOrBy => 'Send your day, by hand or by itself';
+
+  @override
+  String get privacyAndSecurity => 'Privacy and security';
+
+  @override
+  String get appLockHiddenReminders => 'App lock, hidden reminders';
+
+  @override
+  String get dataAndBackup => 'Data and backup';
+
+  @override
+  String get exportRestoreDelete => 'Export, restore, delete';
+
+  @override
+  String get helpAndLegal => 'Help and legal';
+
+  @override
+  String get helpAndSupport => 'Help and support';
+
+  @override
+  String get questionsContactUs => 'Questions, contact us';
+
+  @override
+  String get aboutDaytwine => 'About Daytwine';
+
+  @override
+  String get versionWhatIsNew => 'Version, what is new';
+
+  @override
+  String get privacyPolicy => 'Privacy Policy';
+
+  @override
+  String get termsOfUse => 'Terms of Use';
+
+  @override
+  String get theme => 'Theme';
+
+  @override
+  String get dark => 'Dark';
+
+  @override
+  String get sameAsPhone => 'Same as phone';
+
+  @override
+  String get petrol => 'Petrol';
+
+  @override
+  String get indigo => 'Indigo';
+
+  @override
+  String get forest => 'Forest';
+
+  @override
+  String get textSize => 'Text size';
+
+  @override
+  String get normal => 'Normal';
+
+  @override
+  String get large => 'Large';
+
+  @override
+  String get lessMotion => 'Less motion';
+
+  @override
+  String get stopsMovingPictures => 'Stops moving pictures';
+
+  @override
+  String get preview => 'Preview';
+
+  @override
+  String get reminderCheck => 'Reminder check';
+
+  @override
+  String get sound => 'Sound';
+
+  @override
+  String get vibration => 'Vibration';
+
+  @override
+  String get groupRemindersTogether => 'Group reminders together';
+
+  @override
+  String get quietHours => 'Quiet hours';
+
+  @override
+  String get quietAtNight => 'Quiet at night';
+
+  @override
+  String get whatTheyLookLike => 'What they look like';
+
+  @override
+  String get cityAndMethod => 'City and method';
+
+  @override
+  String get adjustMinutes => 'Adjust minutes';
+
+  @override
+  String get noChanges => 'No changes';
+
+  @override
+  String get showHijriDate => 'Show Hijri date';
+
+  @override
+  String get jumuahOnFridays => 'Jumu\'ah on Fridays';
+
+  @override
+  String get inPlaceOfDhuhr => 'In place of Dhuhr';
+
+  @override
+  String get askAboutCongregation => 'Ask about congregation';
+
+  @override
+  String get aSmallExtraStep => 'A small extra step';
+
+  @override
+  String get ramadanMode => 'Ramadan mode';
+
+  @override
+  String get asksYouBeforeItStarts => 'Asks you before it starts';
+
+  @override
+  String get pausePrayersAndFasts => 'Pause prayers and fasts';
+
+  @override
+  String get privateToYou => 'Private to you';
+
+  @override
+  String get youCanTurnTheWholePrayerPart =>
+      'You can turn the whole prayer part off in Ready routines.';
+
+  @override
+  String get appLock => 'App lock';
+
+  @override
+  String get fingerprintFaceOrPin => 'Fingerprint, face or PIN';
+
+  @override
+  String get hideWordsInReminders => 'Hide words in reminders';
+
+  @override
+  String get showsOnlyYouHaveAReminder => 'Shows only \"You have a reminder\"';
+
+  @override
+  String get shareUsageStatistics => 'Share usage statistics';
+
+  @override
+  String get countsOnlyNeverNamesOrNotes =>
+      'Counts only. Never names or notes.';
+
+  @override
+  String get daytwineNeverAsksForYourLocationIn =>
+      'Daytwine never asks for your location in the background, contacts, camera or messages.';
+
+  @override
+  String get syncAndBackup => 'Sync and backup';
+
+  @override
+  String get syncNow => 'Sync now';
+
+  @override
+  String get everythingIsUpToDate => 'Everything is up to date';
+
+  @override
+  String get yourCopy => 'Your copy';
+
+  @override
+  String get exportAsATable => 'Export as a table';
+
+  @override
+  String get csvOpensInExcelOrSheets => 'CSV, opens in Excel or Sheets';
+
+  @override
+  String get saveABackupFile => 'Save a backup file';
+
+  @override
+  String get protectedWithAPassword => 'Protected with a password';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get clearThisPhone => 'Clear this phone';
+
+  @override
+  String get syncedDataStaysInYourAccount =>
+      'Synced data stays in your account';
+
+  @override
+  String get commonQuestions => 'Common questions';
+
+  @override
+  String get whyDidAReminderComeLate => 'Why did a reminder come late?';
+
+  @override
+  String get doesItWorkWithoutInternet => 'Does it work without internet?';
+
+  @override
+  String get canSomeoneSeeMyPrayers => 'Can someone see my prayers?';
+
+  @override
+  String get howDoIFixAPastDay => 'How do I fix a past day?';
+
+  @override
+  String get whatHappensIfIChangePhones => 'What happens if I change phones?';
+
+  @override
+  String get contact => 'Contact';
+
+  @override
+  String get writeToUs => 'Write to us';
+
+  @override
+  String get weAnswerByEmail => 'We answer by email';
+
+  @override
+  String get suggestAFeatureOrLanguage => 'Suggest a feature or language';
+
+  @override
+  String get version => 'Version';
+
+  @override
+  String get whatIsNew => 'What is new';
+
+  @override
+  String get website => 'Website';
+
+  @override
+  String get rateTheApp => 'Rate the app';
+
+  @override
+  String get legal => 'Legal';
+
+  @override
+  String get healthNotice => 'Health notice';
+
+  @override
+  String get openSourceLicences => 'Open-source licences';
+
+  @override
+  String get legalPagesAreShownInEnglishUntil =>
+      'Legal pages are shown in English until the Urdu text is checked by a professional.';
+
+  @override
+  String get on => 'On';
+
+  @override
+  String get signedOutYouCanKeepUsingThe =>
+      'Signed out. You can keep using the app.';
+
+  @override
+  String get thisCannotBeUndone => 'This cannot be undone';
+
+  @override
+  String get yourAccountAndProfile => 'Your account and profile';
+
+  @override
+  String get deleted => 'Deleted';
+
+  @override
+  String get yourRoutinesAndHistory => 'Your routines and history';
+
+  @override
+  String get updatesAndRepliesYouSent => 'Updates and replies you sent';
+
+  @override
+  String get peopleYouHelp => 'People you help';
+
+  @override
+  String get theyKeepTheirOwnHistory => 'They keep their own history';
+
+  @override
+  String get kept => 'Kept';
+
+  @override
+  String get exportMyDataFirst => 'Export my data first';
+
+  @override
+  String get wantABreakInsteadYouCanPause =>
+      'Want a break instead? You can pause everything or sign out.';
+
+  @override
+  String get keepMyAccount => 'Keep my account';
+
+  @override
+  String get notificationsAllowed => 'Notifications allowed';
+
+  @override
+  String get exactTimeAllowed => 'Exact time allowed';
+
+  @override
+  String get batteryLimits => 'Battery limits';
+
+  @override
+  String get somePhonesStopRemindersToSaveBattery =>
+      'Some phones stop reminders to save battery';
+
+  @override
+  String get onXiaomiOppoAndHuaweiPhonesAlso =>
+      'On Xiaomi, Oppo and Huawei phones, also allow \"Autostart\" for Daytwine.';
+
+  @override
+  String get sendATestReminder => 'Send a test reminder';
+
+  @override
+  String get upToDate => 'Up to date';
+
+  @override
+  String get exportSavedToYourPhone => 'Export saved to your phone';
+
+  @override
+  String get withoutThisPasswordNobodyCanOpenThe =>
+      'Without this password, nobody can open the file. We cannot reset it.';
+
+  @override
+  String get saveTheFile => 'Save the file';
+
+  @override
+  String get saveABackup => 'Save a backup';
+
+  @override
+  String get yourAccountAndSyncedDataStaySafe =>
+      'Your account and synced data stay safe. Anything not yet synced is lost.';
+
+  @override
+  String get clearThisPhone2 => 'Clear this phone?';
+
+  @override
+  String get typeDelete => 'Type DELETE';
+
+  @override
+  String get youMayBeAskedToSignIn => 'You may be asked to sign in once more.';
+
+  @override
+  String get deleteMyAccount => 'Delete my account';
+
+  @override
+  String get confirmItIsYou => 'Confirm it is you';
+
+  @override
+  String get yourAccountIsDeleted => 'Your account is deleted';
+
+  @override
+  String get syncedDataIsRemovedFromOurServers =>
+      'Synced data is removed from our servers. Copies in system backups can take longer to disappear. The app on this phone is now empty.';
+
+  @override
+  String get startAgain => 'Start again';
+
+  @override
+  String get somePhonesStopAppsToSaveBattery =>
+      'Some phones stop apps to save battery. Open Reminders, then Reminder check, and follow the steps for your phone.';
+
+  @override
+  String get yesLoggingRemindersAndHistoryWorkOffline =>
+      'Yes. Logging, reminders and history work offline. Updates to other people go out when you connect.';
+
+  @override
+  String get noUnlessYouAddThemToA =>
+      'No, unless you add them to a plan or turn them on in Daily updates.';
+
+  @override
+  String get openCalendarChooseWeekAndTapThe =>
+      'Open Calendar, choose Week, and tap the square.';
+
+  @override
+  String get signInOnTheNewPhoneOr =>
+      'Sign in on the new phone, or restore a backup file.';
+
+  @override
+  String get problem => 'Problem';
+
+  @override
+  String get question => 'Question';
+
+  @override
+  String get idea => 'Idea';
+
+  @override
+  String get whatHappened => 'What happened?';
+
+  @override
+  String get tellUsInAFewWords => 'Tell us in a few words';
+
+  @override
+  String get addPhoneDetails => 'Add phone details';
+
+  @override
+  String get phoneModelAndAppVersionOnly => 'Phone model and app version only';
+
+  @override
+  String get doNotSendPasswordsOrPrivateNotes =>
+      'Do not send passwords or private notes.';
+
+  @override
+  String get send => 'Send';
+
+  @override
+  String get opensYourEmailApp => 'Opens your email app';
+
+  @override
+  String get sendYourDayAndGetAStamp => 'Send your day and get a stamp back';
+
+  @override
+  String get plansForPeopleYouLove => 'Plans for people you love';
+
+  @override
+  String get theyAcceptTheyStayInControl => 'They accept, they stay in control';
+
+  @override
+  String get worksOffline => 'Works offline';
+
+  @override
+  String get everythingImportantWithoutInternet =>
+      'Everything important, without internet';
+
+  @override
+  String get opensInYourBrowser => 'Opens in your browser';
+
+  @override
+  String get opensGooglePlay => 'Opens Google Play';
+
+  @override
+  String get notAMedicalDevice => 'Not a medical device';
+
+  @override
+  String get daytwineDoesNotDiagnoseTreatCureOr =>
+      'Daytwine does not diagnose, treat, cure or prevent any condition. Medicine reminders are plain reminders. They do not check doses or interactions.';
+
+  @override
+  String get alwaysFollowYourDoctorOrPharmacistIn =>
+      'Always follow your doctor or pharmacist. In an emergency, contact local emergency services.';
+
+  @override
+  String get readexProFont => 'Readex Pro font';
+
+  @override
+  String get silOpenFontLicense => 'SIL Open Font License';
+
+  @override
+  String get cityList => 'City list';
+
+  @override
+  String get dailyUpdateArrives => 'Daily update arrives';
+
+  @override
+  String get open => 'Open';
+
+  @override
+  String get beforeYourUpdateGoes => 'Before your update goes';
+
+  @override
+  String get tapToCheckItFirst => 'Tap to check it first';
+
+  @override
+  String get check => 'Check';
+
+  @override
+  String get sendNow => 'Send now';
+
+  @override
+  String get homeScreenWidget => 'Home screen widget';
+
+  @override
+  String get walkAfterDinner => 'Walk after dinner';
+
+  @override
+  String get sevenPacks => 'Seven packs';
+
+  @override
+  String get somethingWithADueDate => 'Something with a due date';
+
+  @override
+  String get moreSettings => 'More settings';
+
+  @override
+  String get typeColourDates => 'Type, colour, dates';
+
+  @override
+  String get planForSomeoneElse => 'Plan for someone else';
+
+  @override
+  String get whatWouldYouLikeToKeepUp => 'What would you like to keep up?';
+
+  @override
+  String get anyTimeToday => 'Any time today';
+
+  @override
+  String get timeSaved => 'Time saved';
+
+  @override
+  String get aReasonIsOnlyForYouUnless =>
+      'A reason is only for you, unless you add it to your daily update.';
+
+  @override
+  String get aFewWordsOptional => 'A few words (optional)';
+
+  @override
+  String get whyNotToday => 'Why not today?';
+
+  @override
+  String get excusedYourStreakIsSafe => 'Excused. Your streak is safe.';
+
+  @override
+  String get everyRoutineIsFinishedWouldYouLike =>
+      'Every routine is finished. Would you like to tell someone?';
+
+  @override
+  String get allDoneToday => 'All done today';
+
+  @override
+  String get pausedComeBackWhenYouAreReady =>
+      'Paused. Come back when you are ready.';
+
+  @override
+  String get goalSaved => 'Goal saved';
+
+  @override
+  String get addedToThePlan => 'Added to the plan';
+
+  @override
+  String get ended => 'Ended';
+
+  @override
+  String get backupSavedToYourPhone => 'Backup saved to your phone';
+
+  @override
+  String get thisPhoneIsCleared => 'This phone is cleared';
+
+  @override
+  String get min => 'min';
+
+  @override
+  String ofDays(Object v0, Object v1) {
+    return '$v0 of $v1 days';
+  }
+
+  @override
+  String ofHours(Object v0, Object v1) {
+    return '$v0 of $v1 hours';
+  }
+
+  @override
+  String ofPages(Object v0, Object v1) {
+    return '$v0 of $v1 pages';
+  }
+
+  @override
+  String get aRingMarksADayWhenEverything =>
+      'A ring marks a day when everything was done.';
+
+  @override
+  String done5(Object v0) {
+    return '$v0 done';
+  }
+
+  @override
+  String get prayersAreIncludedBecauseYouChoseIt =>
+      'Prayers are included, because you chose it.';
+}

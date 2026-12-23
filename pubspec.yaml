@@ -1,0 +1,36 @@
+name: daytwine
+description: Shared daily routines. Keep your own day, and help someone keep theirs.
+publish_to: none
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.4
+
+# Exact versions on purpose. Packages for later phases are added when first used.
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: 3.5.0
+  go_router: 18.2.1
+  intl: any # Flutter decides the version.
+  material_ui: 1.14.0
+  meta: any # Flutter decides the version.
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  very_good_analysis: 11.1.0
+
+flutter:
+  uses-material-design: true
+  generate: true
+  assets:
+    - assets/fonts/ReadexPro-OFL.txt
+    - assets/fonts/NotoSansArabic-OFL.txt
+  fonts:
+    - family: ReadexPro
+      fonts:
+        - asset: assets/fonts/ReadexPro.ttf
+    - family: NotoSansArabic
+      fonts:
+        - asset: assets/fonts/NotoSansArabic.ttf

@@ -24,3 +24,16 @@ Shared daily routines: keep your own day, and help someone keep theirs. Offline-
 Run the rule checks: `cd firebase`, `npm install`, `npm test`. Needs Node.js and Java 21. They use a demo project, so nothing touches a real one.
 
 The prototype loads its font from Google Fonts. Without internet it falls back to a system font.
+
+## Build and check the app
+
+Needs Flutter 3.50.4 and Android SDK platform 37.
+
+```
+flutter pub get
+dart format .
+flutter analyze
+flutter test
+```
+
+`flutter test --update-goldens` renews the test images. Make them on Windows, and look at each one before you commit it.

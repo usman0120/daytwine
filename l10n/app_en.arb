@@ -1,33 +1,33 @@
 {
   "@@locale": "en",
   "fajr": "Fajr",
-  "done": "{v0}, done",
+  "done": "{name}, done",
   "@done": {
     "placeholders": {
-      "v0": {
-        "type": "Object"
+      "name": {
+        "type": "String"
       }
     }
   },
   "morningRoutine": "Morning routine",
   "dhuhr": "Dhuhr",
   "water": "Water",
-  "markAsDone": "{v0}, mark as done",
+  "markAsDone": "{name}, mark as done",
   "@markAsDone": {
     "placeholders": {
-      "v0": {
-        "type": "Object"
+      "name": {
+        "type": "String"
       }
     }
   },
-  "ofGlasses": "{v0} of {v1} glasses",
+  "ofGlasses": "{target, plural, one{{count} of {target} glass} other{{count} of {target} glasses}}",
   "@ofGlasses": {
     "placeholders": {
-      "v0": {
-        "type": "Object"
+      "count": {
+        "type": "int"
       },
-      "v1": {
-        "type": "Object"
+      "target": {
+        "type": "int"
       }
     }
   },
@@ -176,14 +176,14 @@
   "allowReminders": "Allow reminders",
   "notNow": "Not now",
   "wouldRemindersHelp": "Would reminders help?",
-  "ofDone": "{v0} of {v1} done",
+  "ofDone": "{done} of {total} done",
   "@ofDone": {
     "placeholders": {
-      "v0": {
-        "type": "Object"
+      "done": {
+        "type": "int"
       },
-      "v1": {
-        "type": "Object"
+      "total": {
+        "type": "int"
       }
     }
   },

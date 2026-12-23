@@ -1,0 +1,2359 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Urdu (`ur`).
+class AppTextUr extends AppText {
+  AppTextUr([String locale = 'ur']) : super(locale);
+
+  @override
+  String get fajr => 'فجر';
+
+  @override
+  String done(String name) {
+    return '$name، مکمل';
+  }
+
+  @override
+  String get morningRoutine => 'صبح کا معمول';
+
+  @override
+  String get dhuhr => 'ظہر';
+
+  @override
+  String get water => 'پانی';
+
+  @override
+  String markAsDone(String name) {
+    return '$name، مکمل کا نشان لگائیں';
+  }
+
+  @override
+  String ofGlasses(int count, int target) {
+    String _temp0 = intl.Intl.pluralLogic(
+      target,
+      locale: localeName,
+      other: '$target میں سے $count گلاس',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get meals => 'کھانا';
+
+  @override
+  String ofMeals(Object v0, Object v1) {
+    return '$v1 میں سے $v0 کھانے';
+  }
+
+  @override
+  String get asr => 'عصر';
+
+  @override
+  String get study => 'پڑھائی';
+
+  @override
+  String get start => 'شروع';
+
+  @override
+  String get sun => 'اتوار';
+
+  @override
+  String get mon => 'پیر';
+
+  @override
+  String get tue => 'منگل';
+
+  @override
+  String get wed => 'بدھ';
+
+  @override
+  String get thu => 'جمعرات';
+
+  @override
+  String get fri => 'جمعہ';
+
+  @override
+  String get sat => 'ہفتہ';
+
+  @override
+  String get friday => 'جمعہ';
+
+  @override
+  String get january => 'جنوری';
+
+  @override
+  String get saturday => 'ہفتہ';
+
+  @override
+  String get sunday => 'اتوار';
+
+  @override
+  String get monday => 'پیر';
+
+  @override
+  String get tuesday => 'منگل';
+
+  @override
+  String get wednesday => 'بدھ';
+
+  @override
+  String get thursday => 'جمعرات';
+
+  @override
+  String get jan => 'جنوری';
+
+  @override
+  String get feb => 'فروری';
+
+  @override
+  String get february => 'فروری';
+
+  @override
+  String get mar => 'مارچ';
+
+  @override
+  String get march => 'مارچ';
+
+  @override
+  String get apr => 'اپریل';
+
+  @override
+  String get april => 'اپریل';
+
+  @override
+  String get may => 'مئی';
+
+  @override
+  String get jun => 'جون';
+
+  @override
+  String get june => 'جون';
+
+  @override
+  String get jul => 'جولائی';
+
+  @override
+  String get july => 'جولائی';
+
+  @override
+  String get aug => 'اگست';
+
+  @override
+  String get august => 'اگست';
+
+  @override
+  String get sep => 'ستمبر';
+
+  @override
+  String get september => 'ستمبر';
+
+  @override
+  String get oct => 'اکتوبر';
+
+  @override
+  String get october => 'اکتوبر';
+
+  @override
+  String get nov => 'نومبر';
+
+  @override
+  String get november => 'نومبر';
+
+  @override
+  String get dec => 'دسمبر';
+
+  @override
+  String get december => 'دسمبر';
+
+  @override
+  String get done2 => 'مکمل';
+
+  @override
+  String get stillOpen => 'ابھی باقی';
+
+  @override
+  String get missed => 'رہ گیا';
+
+  @override
+  String get excused => 'عذر';
+
+  @override
+  String get illDoIt => 'میں یہ کروں گا';
+
+  @override
+  String get once => 'ایک بار';
+
+  @override
+  String get everyDay => 'ہر روز';
+
+  @override
+  String get noReminder => 'بغیر یاد دہانی';
+
+  @override
+  String get keepYourDayHelpSomeoneKeepTheirs =>
+      'اپنا دن سنبھالیں۔ کسی اپنے کا دن سنبھالنے میں مدد کریں۔';
+
+  @override
+  String get dawn => 'سحر';
+
+  @override
+  String get notifications => 'اطلاعات';
+
+  @override
+  String get aSimpleDailyListForPrayersMeals =>
+      'نماز، کھانے، پڑھائی اور روز دہرائے جانے والے ہر کام کی سادہ فہرست۔ انٹرنیٹ کے بغیر بھی چلتی ہے۔';
+
+  @override
+  String get language => 'زبان';
+
+  @override
+  String get english => 'انگریزی';
+
+  @override
+  String get iHaveAnInvite => 'میرے پاس دعوت ہے';
+
+  @override
+  String get restoreABackup => 'بیک اپ واپس لائیں';
+
+  @override
+  String get back => 'واپس';
+
+  @override
+  String get addARoutine => 'نیا معمول شامل کریں';
+
+  @override
+  String get today => 'آج';
+
+  @override
+  String get calendar => 'کیلنڈر';
+
+  @override
+  String get people => 'لوگ';
+
+  @override
+  String get settings => 'ترتیبات';
+
+  @override
+  String get close => 'بند کریں';
+
+  @override
+  String get ok => 'ٹھیک ہے';
+
+  @override
+  String get moreLanguagesWillComeLaterTellUs =>
+      'مزید زبانیں بعد میں آئیں گی۔ ہمیں بتائیں آپ کو کون سی چاہیے۔';
+
+  @override
+  String get datesAndTime => 'تاریخ اور وقت';
+
+  @override
+  String get timeZone => 'ٹائم زون';
+
+  @override
+  String get weekStartsOn => 'ہفتے کا پہلا دن';
+
+  @override
+  String get timeFormat => 'وقت کا انداز';
+
+  @override
+  String get myDayEndsAt => 'میرا دن ختم ہوتا ہے';
+
+  @override
+  String get forPeopleWhoSleepLate => 'دیر سے سونے والوں کے لیے';
+
+  @override
+  String get midnight => 'آدھی رات';
+
+  @override
+  String get whenYouTravelYourRoutinesFollowYour =>
+      'سفر میں آپ کے معمولات نئے مقامی وقت پر چلتے ہیں۔ پچھلے دن ویسے ہی رہتے ہیں۔';
+
+  @override
+  String get languageAndRegion => 'زبان اور علاقہ';
+
+  @override
+  String get everydayCare => 'روزمرہ کی دیکھ بھال';
+
+  @override
+  String get brushBathWaterMeals => 'دانت، غسل، پانی، کھانا';
+
+  @override
+  String get moveAndRest => 'حرکت اور آرام';
+
+  @override
+  String get walkExerciseStretchSleep => 'چہل قدمی، ورزش، اسٹریچ، نیند';
+
+  @override
+  String get focusTimeRevisionReading => 'یکسوئی، دہرائی، مطالعہ';
+
+  @override
+  String get muslimPrayer => 'مسلم نماز';
+
+  @override
+  String get fivePrayersQuranFasting => 'پانچ نمازیں، قرآن، روزے';
+
+  @override
+  String get prayerAndReflection => 'عبادت اور غور و فکر';
+
+  @override
+  String get yourOwnFaithOrQuietTime => 'آپ کا اپنا عقیدہ یا خاموش وقت';
+
+  @override
+  String get forAChild => 'بچے کے لیے';
+
+  @override
+  String get pictureStepsOnYourPhone => 'آپ کے فون پر تصویری قدم';
+
+  @override
+  String get forAParent => 'والدین کے لیے';
+
+  @override
+  String get walkWaterMedicineACall => 'چہل قدمی، پانی، دوا، فون';
+
+  @override
+  String get continueLabel => 'آگے بڑھیں';
+
+  @override
+  String get whatDoYouWantToKeepUp => 'آپ کیا باقاعدگی سے کرنا چاہتے ہیں؟';
+
+  @override
+  String get pickOneOrTwoYouCanAdd =>
+      'ایک یا دو چنیں۔ بعد میں اور شامل کر سکتے ہیں۔';
+
+  @override
+  String get inviteCode => 'دعوت کا کوڈ';
+
+  @override
+  String get orPointYourPhoneCameraAtThe => 'یا فون کا کیمرا QR کوڈ پر کریں۔';
+
+  @override
+  String get youWillSeeEverythingBeforeYouAccept =>
+      'قبول کرنے سے پہلے آپ سب کچھ دیکھ لیں گے۔';
+
+  @override
+  String get signInAndRestore => 'سائن اِن کر کے واپس لائیں';
+
+  @override
+  String get getYourSyncedRoutinesBack => 'اپنے محفوظ معمولات واپس پائیں';
+
+  @override
+  String get openABackupFile => 'بیک اپ فائل کھولیں';
+
+  @override
+  String get savedEarlierFromSettings => 'جو پہلے ترتیبات سے محفوظ کی تھی';
+
+  @override
+  String get aBackupFileNeedsThePasswordYou =>
+      'بیک اپ فائل کے لیے وہی پاس ورڈ چاہیے جو محفوظ کرتے وقت رکھا تھا۔';
+
+  @override
+  String get restore => 'واپس لائیں';
+
+  @override
+  String get continueWithGoogle => 'گوگل کے ساتھ جاری رکھیں';
+
+  @override
+  String get orUseYourEmail => 'یا اپنا ای میل استعمال کریں';
+
+  @override
+  String get email => 'ای میل';
+
+  @override
+  String get password => 'پاس ورڈ';
+
+  @override
+  String get youngerChildrenUseAProfileOnA =>
+      'چھوٹے بچے والدین کے فون پر پروفائل استعمال کرتے ہیں';
+
+  @override
+  String get byContinuingYouAgreeToTheTerms =>
+      'آگے بڑھنے سے آپ شرائط اور رازداری کی پالیسی سے اتفاق کرتے ہیں۔';
+
+  @override
+  String get createAccount => 'اکاؤنٹ بنائیں';
+
+  @override
+  String get iForgotMyPassword => 'پاس ورڈ بھول گئے';
+
+  @override
+  String get signIn => 'سائن اِن';
+
+  @override
+  String get neededOnlyForBackupAndSharing =>
+      'صرف بیک اپ اور شیئر کرنے کے لیے ضروری';
+
+  @override
+  String get chooseABackupFileOnYourPhone => 'اپنے فون سے بیک اپ فائل چنیں';
+
+  @override
+  String get city => 'شہر';
+
+  @override
+  String get useMyApproximateLocation => 'میرا تقریبی مقام استعمال کریں';
+
+  @override
+  String get calculationMethod => 'حساب کا طریقہ';
+
+  @override
+  String get ummAlQura => 'ام القریٰ';
+
+  @override
+  String get karachi => 'کراچی';
+
+  @override
+  String get muslimWorldLeague => 'مسلم ورلڈ لیگ';
+
+  @override
+  String get egypt => 'مصر';
+
+  @override
+  String get standard => 'معیاری';
+
+  @override
+  String get hanafi => 'حنفی';
+
+  @override
+  String get maghrib => 'مغرب';
+
+  @override
+  String get isha => 'عشاء';
+
+  @override
+  String get compareWithYourMosqueYouCanAdjust =>
+      'اپنی مسجد کے وقت سے ملائیں۔ ہر وقت میں چند منٹ کا فرق کر سکتے ہیں۔';
+
+  @override
+  String get theseLookRight => 'یہ درست ہیں';
+
+  @override
+  String get prayerTimes => 'نماز کے اوقات';
+
+  @override
+  String get calculatedOnYourPhone => 'آپ کے فون پر حساب کیے گئے';
+
+  @override
+  String get daytwineNow => 'Daytwine، ابھی';
+
+  @override
+  String get asrHasStarted => 'عصر کا وقت شروع ہو گیا';
+
+  @override
+  String get later => 'بعد میں';
+
+  @override
+  String get remindersComeFromYourOwnPhoneEven =>
+      'یاد دہانیاں آپ کے اپنے فون سے آتی ہیں، انٹرنیٹ کے بغیر بھی۔ آپ چنتے ہیں کس معمول کے لیے۔';
+
+  @override
+  String get eveningFinishYourDay => 'شام: اپنا دن مکمل کریں';
+
+  @override
+  String get allowReminders => 'یاد دہانیوں کی اجازت دیں';
+
+  @override
+  String get notNow => 'ابھی نہیں';
+
+  @override
+  String get wouldRemindersHelp => 'کیا یاد دہانی مددگار ہو گی؟';
+
+  @override
+  String ofDone(int done, int total) {
+    return '$total میں سے $done مکمل';
+  }
+
+  @override
+  String get day => 'دن';
+
+  @override
+  String get previewAnotherTimeOfDay => 'دن کا دوسرا وقت دیکھیں';
+
+  @override
+  String get tapToReadAndReply => 'پڑھنے اور جواب دینے کے لیے دبائیں';
+
+  @override
+  String get finishMyDay => 'میرا دن مکمل کریں';
+
+  @override
+  String get name => 'نام';
+
+  @override
+  String get thisIsTheNamePeopleYouShare =>
+      'جن سے آپ شیئر کرتے ہیں وہ یہ نام دیکھیں گے۔';
+
+  @override
+  String get signedInWithGoogle => 'گوگل سے سائن اِن';
+
+  @override
+  String get homeCity => 'گھر کا شہر';
+
+  @override
+  String get followsThisPhone => 'اس فون کے مطابق';
+
+  @override
+  String get signOut => 'سائن آؤٹ';
+
+  @override
+  String get yourDataStaysOnThisPhone => 'آپ کا ڈیٹا اسی فون پر رہتا ہے';
+
+  @override
+  String get deleteAccount => 'اکاؤنٹ حذف کریں';
+
+  @override
+  String get removesYourAccountAndSyncedData =>
+      'آپ کا اکاؤنٹ اور محفوظ ڈیٹا ہٹا دیتا ہے';
+
+  @override
+  String get profile => 'پروفائل';
+
+  @override
+  String get weSentAResetLinkToYour => 'ہم نے آپ کے ای میل پر لنک بھیج دیا';
+
+  @override
+  String get dusk => 'شام';
+
+  @override
+  String get newLabel => 'نیا';
+
+  @override
+  String get aRoseAndAShortLine => 'ایک گلاب اور ایک مختصر سطر';
+
+  @override
+  String get earlier => 'پہلے';
+
+  @override
+  String get yesterday => 'کل';
+
+  @override
+  String get yourWeekIsReady => 'آپ کا ہفتہ تیار ہے';
+
+  @override
+  String get seeHowItWent => 'دیکھیں کیسا رہا';
+
+  @override
+  String get finished => 'مکمل ہوا';
+
+  @override
+  String get youAreLookingAtAPastDay =>
+      'آپ ایک پچھلا دن دیکھ رہے ہیں۔ درست کرنے کے لیے دائرہ دبائیں: مکمل، رہ گیا یا عذر۔';
+
+  @override
+  String get backToToday => 'آج پر واپس';
+
+  @override
+  String get markAsNotDone => 'نامکمل کریں';
+
+  @override
+  String get doneAtAnotherTime => 'کسی اور وقت کیا';
+
+  @override
+  String get chooseTheTime => 'وقت چنیں';
+
+  @override
+  String get excuseIt => 'عذر لکھیں';
+
+  @override
+  String get itWillNotCountAsMissed => 'یہ رہ جانے میں شمار نہیں ہو گا';
+
+  @override
+  String get detailsAndHistory => 'تفصیل اور تاریخ';
+
+  @override
+  String get edit => 'تبدیل کریں';
+
+  @override
+  String get brushTeeth => 'دانت صاف کرنا';
+
+  @override
+  String stepOf(Object v0, Object v1) {
+    return 'قدم $v0 از $v1';
+  }
+
+  @override
+  String get skipThisStep => 'یہ قدم چھوڑیں';
+
+  @override
+  String get doneNow => 'ابھی کر لیا';
+
+  @override
+  String get theTimerKeepsCountingIfYouLeave =>
+      'ایپ بند کرنے پر بھی ٹائمر چلتا رہتا ہے۔';
+
+  @override
+  String get finishAndSave => 'ختم کر کے محفوظ کریں';
+
+  @override
+  String get walk => 'چہل قدمی';
+
+  @override
+  String get itWasRaining => 'بارش ہو رہی تھی';
+
+  @override
+  String get kneeFeelsBetterToday => 'آج گھٹنے کا درد کم ہے۔';
+
+  @override
+  String get putAStampOnIt => 'اس پر مہر لگائیں';
+
+  @override
+  String get love => 'محبت';
+
+  @override
+  String get clap => 'تالی';
+
+  @override
+  String get prayer => 'دعا';
+
+  @override
+  String get smile => 'مسکراہٹ';
+
+  @override
+  String get strong => 'ہمت';
+
+  @override
+  String get rose => 'گلاب';
+
+  @override
+  String get oneShortLineOptional => 'ایک مختصر سطر (اختیاری)';
+
+  @override
+  String get soGladToHearIt => 'سن کر بہت خوشی ہوئی!';
+
+  @override
+  String get wellDone => 'بہت خوب';
+
+  @override
+  String get proudOfYou => 'آپ پر فخر ہے';
+
+  @override
+  String get restWell => 'آرام کریں';
+
+  @override
+  String get thinkingOfYou => 'آپ کی یاد آ رہی ہے';
+
+  @override
+  String get sendMyReply => 'جواب بھیجیں';
+
+  @override
+  String get report => 'رپورٹ';
+
+  @override
+  String get didItAlreadyTapDoneIfNot =>
+      'پہلے ہی کر لیا؟ مکمل دبائیں۔ ورنہ وجہ لکھنا اختیاری ہے۔';
+
+  @override
+  String get addAFewWordsOptional => 'چند الفاظ لکھیں (اختیاری)';
+
+  @override
+  String get busy => 'مصروف';
+
+  @override
+  String get unwell => 'طبیعت خراب';
+
+  @override
+  String get travelling => 'سفر';
+
+  @override
+  String get forgot => 'بھول گیا';
+
+  @override
+  String get resting => 'آرام';
+
+  @override
+  String get other => 'کچھ اور';
+
+  @override
+  String get howWasToday => 'آج کا دن کیسا رہا؟';
+
+  @override
+  String get hardDay => 'مشکل دن';
+
+  @override
+  String get notGreat => 'زیادہ اچھا نہیں';
+
+  @override
+  String get okay => 'ٹھیک';
+
+  @override
+  String get good => 'اچھا';
+
+  @override
+  String get great => 'بہترین';
+
+  @override
+  String get aShortNote => 'مختصر نوٹ';
+
+  @override
+  String get oneLineAboutYourDay => 'اپنے دن کے بارے میں ایک سطر';
+
+  @override
+  String get sendTo => 'بھیجیں';
+
+  @override
+  String get whatTheyWillSee => 'وہ کیا دیکھیں گے';
+
+  @override
+  String get doneMissedReasonsMoodAndNote =>
+      'مکمل، رہ گئے، وجوہات، موڈ اور نوٹ';
+
+  @override
+  String get sendByItselfEveryDay => 'ہر روز خود بھیجے';
+
+  @override
+  String get off => 'بند';
+
+  @override
+  String get previewAndSend => 'دیکھ کر بھیجیں';
+
+  @override
+  String get saveOnlyForMe => 'صرف میرے لیے محفوظ کریں';
+
+  @override
+  String get finishYourDay => 'اپنا دن مکمل کریں';
+
+  @override
+  String you(Object v0) {
+    return 'آپ: $v0';
+  }
+
+  @override
+  String get youSoGladToHearIt => 'آپ: سن کر بہت خوشی ہوئی!';
+
+  @override
+  String get changeMyReply => 'میرا جواب بدلیں';
+
+  @override
+  String get backToPeople => 'لوگوں پر واپس';
+
+  @override
+  String get myDay => 'میرا دن';
+
+  @override
+  String get aGoodDayISleptBetterToo => 'اچھا دن تھا۔ نیند بھی بہتر آئی۔';
+
+  @override
+  String get changeMyUpdate => 'میری اپ ڈیٹ بدلیں';
+
+  @override
+  String get takeItBack => 'واپس لے لیں';
+
+  @override
+  String get everyEveningItHelpedMyBackA =>
+      'ہر شام۔ \"اس سے میری کمر کو بہت آرام ملا!\"';
+
+  @override
+  String get time => 'وقت';
+
+  @override
+  String get whoSeesIt => 'کون دیکھتا ہے';
+
+  @override
+  String get addToMyDay => 'میرے دن میں شامل کریں';
+
+  @override
+  String get changeItFirst => 'پہلے بدلیں';
+
+  @override
+  String get notForMe => 'میرے لیے نہیں';
+
+  @override
+  String get getDressed => 'کپڑے پہننا';
+
+  @override
+  String get confirmAll => 'سب کی تصدیق کریں';
+
+  @override
+  String get confirmSteps => 'قدموں کی تصدیق';
+
+  @override
+  String get dayByDay => 'روز بہ روز';
+
+  @override
+  String get mostSteady => 'سب سے باقاعدہ';
+
+  @override
+  String get worthALook => 'توجہ کے قابل';
+
+  @override
+  String get bestDay => 'بہترین دن';
+
+  @override
+  String get oneSmallThingForNextWeek => 'اگلے ہفتے کے لیے ایک چھوٹی بات';
+
+  @override
+  String get alarmForSundayFajr => 'اتوار کی فجر کا الارم';
+
+  @override
+  String get nothingIAmFine => 'کچھ نہیں، سب ٹھیک ہے';
+
+  @override
+  String get shareAsAPicture => 'تصویر کے طور پر شیئر کریں';
+
+  @override
+  String get yourWeek => 'آپ کا ہفتہ';
+
+  @override
+  String get guestsCameOver => 'مہمان آ گئے تھے';
+
+  @override
+  String get pause => 'وقفہ';
+
+  @override
+  String get all => 'سب';
+
+  @override
+  String get care => 'دیکھ بھال';
+
+  @override
+  String get family => 'خاندان';
+
+  @override
+  String get forASeason => 'کچھ عرصے کے لیے';
+
+  @override
+  String get ramadan => 'رمضان';
+
+  @override
+  String get fastingTaraweehQuran => 'روزہ، تراویح، قرآن';
+
+  @override
+  String get examWeeks => 'امتحان کے ہفتے';
+
+  @override
+  String get revisionBlocksSleepBreaks => 'دہرائی، نیند، وقفے';
+
+  @override
+  String get readyRoutines => 'تیار معمولات';
+
+  @override
+  String get addOneWithATap => 'ایک بار دبا کر شامل کریں';
+
+  @override
+  String get morningAndNight => 'صبح اور رات';
+
+  @override
+  String get bath => 'غسل';
+
+  @override
+  String get everyDay2 => 'ہر روز';
+
+  @override
+  String get drinkWater => 'پانی پینا';
+
+  @override
+  String get tidyUp => 'صفائی';
+
+  @override
+  String get youCanChangeEveryTargetAndTime =>
+      'ہر ہدف اور وقت بعد میں بدلا جا سکتا ہے۔';
+
+  @override
+  String get stretch => 'اسٹریچ';
+
+  @override
+  String get everyNight => 'ہر رات';
+
+  @override
+  String get revision => 'دہرائی';
+
+  @override
+  String get read => 'مطالعہ';
+
+  @override
+  String get suhoorEnds => 'سحری ختم';
+
+  @override
+  String get iftar => 'افطار';
+
+  @override
+  String get fasts => 'روزے';
+
+  @override
+  String get todaysFast => 'آج کا روزہ';
+
+  @override
+  String get logAtSunset => 'غروب پر درج کریں';
+
+  @override
+  String get taraweeh => 'تراویح';
+
+  @override
+  String get afterIsha => 'عشاء کے بعد';
+
+  @override
+  String get quran => 'قرآن';
+
+  @override
+  String get pauseFastsAndPrayers => 'روزے اور نماز میں وقفہ';
+
+  @override
+  String get privateNeverShownToAnyone => 'ذاتی۔ کسی کو نہیں دکھایا جاتا۔';
+
+  @override
+  String get startDate => 'آغاز کی تاریخ';
+
+  @override
+  String get followYourLocalMoonSighting => 'اپنے علاقے کی رویتِ ہلال کے مطابق';
+
+  @override
+  String get addedToYourDay => 'آپ کے دن میں شامل ہو گیا';
+
+  @override
+  String get daysDone => 'دن مکمل';
+
+  @override
+  String get dayStreak => 'دن مسلسل';
+
+  @override
+  String get bestStreak => 'بہترین تسلسل';
+
+  @override
+  String get week => 'ہفتہ';
+
+  @override
+  String get month => 'مہینہ';
+
+  @override
+  String get year => 'سال';
+
+  @override
+  String get usualTime => 'عام وقت';
+
+  @override
+  String get goal => 'ہدف';
+
+  @override
+  String get travelIllnessOrABreak => 'سفر، بیماری یا وقفہ';
+
+  @override
+  String get shareWithSomeone => 'کسی سے شیئر کریں';
+
+  @override
+  String get theySeeOnlyThisRoutine => 'وہ صرف یہی معمول دیکھیں گے';
+
+  @override
+  String get archive => 'محفوظ خانے میں رکھیں';
+
+  @override
+  String get keepsAllHistory => 'پوری تاریخ برقرار رہتی ہے';
+
+  @override
+  String get toCome => 'آنے والا';
+
+  @override
+  String get goalsAddUpByThemselvesFromWhat =>
+      'اہداف آپ کے اندراجات سے خود جمع ہوتے ہیں۔';
+
+  @override
+  String get newGoal => 'نیا ہدف';
+
+  @override
+  String get goals => 'اہداف';
+
+  @override
+  String get pausedDaysAreNeutralTheyNeverCount =>
+      'وقفے کے دن رہ جانے میں شمار نہیں ہوتے۔';
+
+  @override
+  String get travel => 'سفر';
+
+  @override
+  String get illness => 'بیماری';
+
+  @override
+  String get aBreak => 'وقفہ';
+
+  @override
+  String get untilIReturn => 'جب تک واپس نہ آؤں';
+
+  @override
+  String get someoneWithAPhone => 'جس کے پاس فون ہے';
+
+  @override
+  String get theyAcceptYourInviteAndStayIn =>
+      'وہ آپ کی دعوت قبول کرتے ہیں اور اختیار انہی کے پاس رہتا ہے';
+
+  @override
+  String get aChildOnThisPhone => 'اس فون پر بچہ';
+
+  @override
+  String get noAccountNeeded => 'اکاؤنٹ کی ضرورت نہیں';
+
+  @override
+  String get theirName => 'ان کا نام';
+
+  @override
+  String get theyAreMy => 'میرا رشتہ';
+
+  @override
+  String get parent => 'والد یا والدہ';
+
+  @override
+  String get partner => 'شریکِ حیات';
+
+  @override
+  String get brotherOrSister => 'بھائی یا بہن';
+
+  @override
+  String get friend => 'دوست';
+
+  @override
+  String get relative => 'رشتہ دار';
+
+  @override
+  String get whoDoesTheRoutines => 'معمولات کون کرے گا؟';
+
+  @override
+  String get forThem => 'ان کے لیے';
+
+  @override
+  String get bothOfUs => 'ہم دونوں';
+
+  @override
+  String get theyDoTheRoutinesYouSeeHow =>
+      'معمولات وہ کریں گے۔ آپ دیکھیں گے کیسا چل رہا ہے۔';
+
+  @override
+  String get next => 'آگے';
+
+  @override
+  String get whoIsItFor => 'یہ کس کے لیے ہے؟';
+
+  @override
+  String get archivedYourHistoryIsKept =>
+      'محفوظ ہو گیا۔ آپ کی تاریخ برقرار ہے۔';
+
+  @override
+  String get howDoYouTrackIt => 'آپ اسے کیسے ناپیں گے؟';
+
+  @override
+  String get tick => 'نشان';
+
+  @override
+  String get count => 'گنتی';
+
+  @override
+  String get timer => 'ٹائمر';
+
+  @override
+  String get clockTime => 'گھڑی کا وقت';
+
+  @override
+  String get steps => 'قدم';
+
+  @override
+  String get doneOrNotDone => 'کیا یا نہیں کیا۔';
+
+  @override
+  String get colour => 'رنگ';
+
+  @override
+  String get more => 'مزید';
+
+  @override
+  String get startAndEndDates => 'آغاز اور اختتام';
+
+  @override
+  String get startsTodayNoEnd => 'آج سے، کوئی اختتام نہیں';
+
+  @override
+  String get followsMeWhenITravel => 'سفر میں میرے ساتھ بدلے';
+
+  @override
+  String get quickAmounts => 'فوری مقدار';
+
+  @override
+  String get changesStartTodayPastDaysKeepTheir =>
+      'تبدیلی آج سے لاگو ہو گی۔ پچھلے دنوں کا ہدف وہی رہے گا۔';
+
+  @override
+  String get save => 'محفوظ کریں';
+
+  @override
+  String get editRoutine => 'معمول بدلیں';
+
+  @override
+  String get aShortListDoneInOrder => 'ترتیب سے کرنے والی مختصر فہرست۔';
+
+  @override
+  String get aQuickAnswerLikeHowYouFeel =>
+      'فوری جواب، جیسے آپ کیسا محسوس کر رہے ہیں۔';
+
+  @override
+  String get onWeekdays => 'ہفتے کے کام کے دنوں میں';
+
+  @override
+  String get chooseADate => 'تاریخ چنیں';
+
+  @override
+  String get followMeWhenITravel => 'سفر میں میرے ساتھ بدلے';
+
+  @override
+  String get goodForCallsHome => 'گھر فون کرنے کے لیے اچھا';
+
+  @override
+  String get saved => 'محفوظ ہو گیا';
+
+  @override
+  String get whatIsIt => 'یہ کیا ہے؟';
+
+  @override
+  String get paySchoolFees => 'اسکول کی فیس';
+
+  @override
+  String get oneTime => 'ایک بار';
+
+  @override
+  String get everyYear => 'ہر سال';
+
+  @override
+  String get date => 'تاریخ';
+
+  @override
+  String get anyTime => 'کسی بھی وقت';
+
+  @override
+  String get noneYet => 'ابھی کوئی نہیں';
+
+  @override
+  String get reminder => 'یاد دہانی';
+
+  @override
+  String get oneDayBefore => 'ایک دن پہلے';
+
+  @override
+  String get taskOrDate => 'کام یا تاریخ';
+
+  @override
+  String get youPressSendYourself => 'آپ خود بھیجیں دبائیں گے';
+
+  @override
+  String get showMeFirst => 'پہلے مجھے دکھائیں';
+
+  @override
+  String get aReminderLetsYouCheckItBefore =>
+      'جانے سے پہلے دیکھنے کی یاد دہانی';
+
+  @override
+  String get include => 'شامل کریں';
+
+  @override
+  String get whatIFinished => 'جو مکمل کیا';
+
+  @override
+  String get whatIMissed => 'جو رہ گیا';
+
+  @override
+  String get myReasons => 'میری وجوہات';
+
+  @override
+  String get moodAndNote => 'موڈ اور نوٹ';
+
+  @override
+  String get prayers => 'نمازیں';
+
+  @override
+  String get offUnlessYouChooseIt => 'بند، جب تک آپ نہ چنیں';
+
+  @override
+  String get previewAnUpdate => 'اپ ڈیٹ کی جھلک';
+
+  @override
+  String get dailyUpdates => 'روزانہ اپ ڈیٹ';
+
+  @override
+  String get whatYouSendAboutYourDay => 'آپ اپنے دن کے بارے میں کیا بھیجتے ہیں';
+
+  @override
+  String get prayersAreNotIncludedYouCanChange =>
+      'نمازیں شامل نہیں ہیں۔ روزانہ اپ ڈیٹ میں بدل سکتے ہیں۔';
+
+  @override
+  String get yourUpdate => 'آپ کی اپ ڈیٹ';
+
+  @override
+  String get yourDayIsSaved => 'آپ کا دن محفوظ ہو گیا';
+
+  @override
+  String get bedtime => 'سونے کے وقت';
+
+  @override
+  String get yourPhoneSendsItIfThePhone =>
+      'آپ کا فون بھیجتا ہے۔ فون بند یا آف لائن ہو تو دوبارہ جڑنے پر جائے گی۔';
+
+  @override
+  String get opensYourPhonesShareMenu => 'آپ کے فون کا شیئر مینو کھلتا ہے';
+
+  @override
+  String get insights => 'جائزہ';
+
+  @override
+  String get tapASquareToChangeItDone =>
+      'بدلنے کے لیے خانہ دبائیں: مکمل، رہ گیا یا عذر۔';
+
+  @override
+  String get missed2 => 'رہ گیا';
+
+  @override
+  String get done3 => 'مکمل';
+
+  @override
+  String get toCome2 => 'آنے والا';
+
+  @override
+  String get fillInSeveralDays => 'کئی دن ایک ساتھ بھریں';
+
+  @override
+  String get darkerDaysAreFullerDaysTapA =>
+      'گہرا رنگ یعنی بھرپور دن۔ کھولنے کے لیے مہینہ دبائیں۔';
+
+  @override
+  String get vsLastMonth => 'پچھلے مہینے سے';
+
+  @override
+  String get fullDays => 'مکمل دن';
+
+  @override
+  String get whichDaysGoBest => 'کون سے دن بہتر جاتے ہیں؟';
+
+  @override
+  String get whatWeNoticed => 'ہم نے کیا دیکھا';
+
+  @override
+  String get fajrSlipsOnSundays => 'اتوار کو فجر رہ جاتی ہے';
+
+  @override
+  String get waterIsImproving => 'پانی بہتر ہو رہا ہے';
+
+  @override
+  String get milestones => 'سنگِ میل';
+
+  @override
+  String get weekRecap => 'ہفتے کا خلاصہ';
+
+  @override
+  String get makeUpPrayers => 'قضا نمازیں';
+
+  @override
+  String get pauseForTravelOrIllness => 'سفر یا بیماری کے لیے وقفہ';
+
+  @override
+  String get excused2 => 'عذر';
+
+  @override
+  String get thisWeek => 'یہ ہفتہ';
+
+  @override
+  String get lastWeek => 'پچھلا ہفتہ';
+
+  @override
+  String get theseEntriesAreMarkedAddedLaterWith =>
+      'یہ اندراجات آج کے وقت کے ساتھ \"بعد میں شامل\" لکھے جائیں گے۔';
+
+  @override
+  String get tapSquaresToChangeThem => 'بدلنے کے لیے خانے دبائیں';
+
+  @override
+  String get stillToCome => 'ابھی آنا باقی';
+
+  @override
+  String done4(Object v0, Object v1) {
+    return '$v0: $v1% مکمل';
+  }
+
+  @override
+  String get firstFullDay => 'پہلا مکمل دن';
+
+  @override
+  String get backAgain => 'دوبارہ واپسی';
+
+  @override
+  String get returnedAfterAWeekAway => 'ایک ہفتے بعد واپس آئے';
+
+  @override
+  String get anyDayWithAtLeastOneRoutine =>
+      'جس دن کم از کم ایک معمول ہو وہ شمار ہوتا ہے';
+
+  @override
+  String get theyStayYoursEvenAfterABreak => 'وقفے کے بعد بھی یہ آپ کے ہیں';
+
+  @override
+  String get iWantToReach => 'میں پہنچنا چاہتا ہوں';
+
+  @override
+  String get thisMonth => 'یہ مہینہ';
+
+  @override
+  String get thisYear => 'یہ سال';
+
+  @override
+  String get savedMarkedAsAddedLater => 'محفوظ۔ بعد میں شامل لکھا گیا۔';
+
+  @override
+  String left(Object v0) {
+    return '$v0 باقی';
+  }
+
+  @override
+  String get logOne => 'ایک درج کریں';
+
+  @override
+  String get oneADay => 'روز ایک';
+
+  @override
+  String get aPaceYouChoseChangeItAny =>
+      'آپ کی اپنی چنی ہوئی رفتار۔ کبھی بھی بدلیں۔';
+
+  @override
+  String get setStartingNumbers => 'ابتدائی تعداد رکھیں';
+
+  @override
+  String get anEstimateIsFine => 'اندازہ بھی ٹھیک ہے';
+
+  @override
+  String get makingUpAPrayerNeverChangesThe =>
+      'قضا ادا کرنے سے اصل دن کبھی نہیں بدلتا۔ مسائل کے لیے کسی قابلِ اعتماد عالم سے پوچھیں۔';
+
+  @override
+  String get atYourOwnPace => 'اپنی رفتار سے';
+
+  @override
+  String get moonSightingDiffersByPlaceCorrectThe =>
+      'رویتِ ہلال ہر جگہ مختلف ہو سکتی ہے۔ ضرورت ہو تو تاریخ درست کریں۔';
+
+  @override
+  String get hijriDate => 'ہجری تاریخ';
+
+  @override
+  String get peopleIHelp => 'جن کی میں مدد کرتا ہوں';
+
+  @override
+  String get justNow => 'ابھی ابھی';
+
+  @override
+  String get here => 'یہیں';
+
+  @override
+  String get peopleWhoCareForMe => 'جو میرا خیال رکھتے ہیں';
+
+  @override
+  String get getsMyDailyUpdate => 'میری روزانہ اپ ڈیٹ پاتی ہیں';
+
+  @override
+  String get weReadTogether => 'ہم ساتھ مطالعہ کرتے ہیں';
+
+  @override
+  String get makeAPlanForSomeone => 'کسی کے لیے منصوبہ بنائیں';
+
+  @override
+  String get everyoneUnderTheirOwnSky => 'ہر کوئی اپنے آسمان تلے';
+
+  @override
+  String get enterACode => 'کوڈ درج کریں';
+
+  @override
+  String get you2 => 'آپ';
+
+  @override
+  String get updates => 'اپ ڈیٹس';
+
+  @override
+  String get breakfast => 'ناشتہ';
+
+  @override
+  String get medicine => 'دوا';
+
+  @override
+  String get dinner => 'رات کا کھانا';
+
+  @override
+  String get sendAKindWord => 'اچھا سا پیغام بھیجیں';
+
+  @override
+  String get suggestARoutine => 'معمول تجویز کریں';
+
+  @override
+  String get planSettings => 'منصوبے کی ترتیبات';
+
+  @override
+  String get today2 => 'آج';
+
+  @override
+  String get daysThisWeek => 'دن اس ہفتے';
+
+  @override
+  String get toConfirm => 'تصدیق باقی';
+
+  @override
+  String get startChildMode => 'بچوں کا موڈ شروع کریں';
+
+  @override
+  String get bigPicturesNothingElseToTap => 'بڑی تصویریں، اور کچھ نہیں کھلتا';
+
+  @override
+  String get editSteps => 'قدم بدلیں';
+
+  @override
+  String get morningBedtime => 'صبح، سونے کا وقت';
+
+  @override
+  String get addAnotherParent => 'دوسرے والدین کو شامل کریں';
+
+  @override
+  String get theyUseTheirOwnPhone => 'وہ اپنا فون استعمال کرتے ہیں';
+
+  @override
+  String get onThisPhone => 'اس فون پر';
+
+  @override
+  String get sees => 'دیکھتی ہیں';
+
+  @override
+  String get dailyUpdateOnly => 'صرف روزانہ اپ ڈیٹ';
+
+  @override
+  String get since => 'کب سے';
+
+  @override
+  String get changeWhatSheSees => 'وہ کیا دیکھیں، بدلیں';
+
+  @override
+  String get pauseSharing => 'شیئر کرنا روکیں';
+
+  @override
+  String get nothingNewIsSent => 'کچھ نیا نہیں بھیجا جائے گا';
+
+  @override
+  String get sheLosesAccessAtOnceWhenOnline => 'آن لائن ہوتے ہی رسائی ختم';
+
+  @override
+  String get safety => 'حفاظت';
+
+  @override
+  String get reportOrBlockSomeone => 'کسی کی رپورٹ کریں یا بلاک کریں';
+
+  @override
+  String get weNeverTellThem => 'ہم انہیں کبھی نہیں بتاتے';
+
+  @override
+  String get noOneCanBeAddedHereWithout =>
+      'آپ کے بغیر یہاں کوئی شامل نہیں ہو سکتا۔';
+
+  @override
+  String get whoCanSeeMyDay => 'میرا دن کون دیکھ سکتا ہے';
+
+  @override
+  String get fromOthers => 'دوسروں سے';
+
+  @override
+  String get fromMe => 'میری طرف سے';
+
+  @override
+  String get examWentWell => 'امتحان اچھا ہوا!';
+
+  @override
+  String get youSoProudOfYou => 'آپ: تم پر بہت فخر ہے!';
+
+  @override
+  String get oneUpdateADayAndOneReply =>
+      'روز ایک اپ ڈیٹ اور ہر ایک کا ایک جواب۔ یہ چیٹ نہیں ہے۔';
+
+  @override
+  String get walksAreMissedMostlyOnRainyDays =>
+      'ان کے نوٹس کے مطابق چہل قدمی زیادہ تر بارش کے دن رہ جاتی ہے۔';
+
+  @override
+  String get seeAllUpdates => 'سب اپ ڈیٹس دیکھیں';
+
+  @override
+  String get aGentleReminder => 'ہلکی سی یاد دہانی';
+
+  @override
+  String get routine => 'معمول';
+
+  @override
+  String get fruit => 'پھل';
+
+  @override
+  String get callAFriend => 'دوست کو فون';
+
+  @override
+  String get whyOptional => 'کیوں؟ (اختیاری)';
+
+  @override
+  String get itMayHelpYourKnee => 'شاید آپ کے گھٹنے کو آرام ملے';
+
+  @override
+  String get sendSuggestion => 'تجویز بھیجیں';
+
+  @override
+  String get routines => 'معمولات';
+
+  @override
+  String get suggestAnother => 'ایک اور تجویز کریں';
+
+  @override
+  String get tellMeWhenHisUpdateArrives => 'ان کی اپ ڈیٹ آنے پر بتائیں';
+
+  @override
+  String get myEveningSummary => 'میرا شام کا خلاصہ';
+
+  @override
+  String get inviteAnotherHelper => 'ایک اور مددگار بلائیں';
+
+  @override
+  String get leaveThisPlan => 'یہ منصوبہ چھوڑیں';
+
+  @override
+  String get accessEndsWhenBothPhonesAreOnline =>
+      'دونوں فون آن لائن ہونے پر رسائی ختم ہوتی ہے۔ دوسرے کو وجہ نہیں دکھائی جاتی۔';
+
+  @override
+  String get yesEndIt => 'ہاں، ختم کریں';
+
+  @override
+  String get cancel => 'منسوخ';
+
+  @override
+  String get areYouSure => 'کیا آپ کو یقین ہے؟';
+
+  @override
+  String get nameOrNickname => 'نام یا عرفیت';
+
+  @override
+  String get pictureSteps => 'تصویری قدم';
+
+  @override
+  String get morning => 'صبح';
+
+  @override
+  String get wakeUpBrushDressBreakfast => 'جاگنا، دانت، کپڑے، ناشتہ';
+
+  @override
+  String get tidyBathTeethStory => 'صفائی، غسل، دانت، کہانی';
+
+  @override
+  String get afterSchool => 'اسکول کے بعد';
+
+  @override
+  String get snackHomeworkPlay => 'کھانا، ہوم ورک، کھیل';
+
+  @override
+  String get iConfirmFinishedSteps => 'مکمل قدموں کی تصدیق میں کروں گا';
+
+  @override
+  String get offMeansTheyCountAtOnce => 'بند ہو تو فوراً شمار ہوں گے';
+
+  @override
+  String get noAccountEmailOrBirthDateIs =>
+      'اکاؤنٹ، ای میل یا تاریخِ پیدائش کی ضرورت نہیں۔';
+
+  @override
+  String get addAChild => 'بچہ شامل کریں';
+
+  @override
+  String get staysOnYourPhone => 'آپ کے فون پر ہی رہتا ہے';
+
+  @override
+  String get youBothDoThemAndSeeEach =>
+      'آپ دونوں کرتے ہیں اور ایک دوسرے کو دیکھتے ہیں۔ یہ زیادہ برابری محسوس ہوتی ہے۔';
+
+  @override
+  String whatWouldHelp(Object v0) {
+    return '$v0 کے لیے کیا مددگار ہو گا؟';
+  }
+
+  @override
+  String get howAreYouToday => 'آج آپ کیسے ہیں؟';
+
+  @override
+  String get readTogether => 'ساتھ مطالعہ';
+
+  @override
+  String get callHome => 'گھر فون';
+
+  @override
+  String get writeMyOwn => 'اپنا لکھیں';
+
+  @override
+  String get startSmallThreeOrFourRoutinesAre =>
+      'تھوڑے سے شروع کریں۔ تین یا چار معمولات قبول کرنا آسان ہے۔';
+
+  @override
+  String get waterThePlants => 'پودوں کو پانی';
+
+  @override
+  String get addToThePlan => 'منصوبے میں شامل کریں';
+
+  @override
+  String get writeYourOwn => 'اپنا لکھیں';
+
+  @override
+  String get timesAreInTheirLocalTime => 'اوقات ان کے مقامی وقت میں ہیں';
+
+  @override
+  String get youWillSee => 'آپ دیکھیں گے';
+
+  @override
+  String get whatIsDoneAndWhen => 'کیا مکمل ہوا، اور کب';
+
+  @override
+  String get reasonsTheyChooseToShare => 'جو وجوہات وہ بتانا چاہیں';
+
+  @override
+  String get theirDailyUpdate => 'ان کی روزانہ اپ ڈیٹ';
+
+  @override
+  String get youWillNeverSee => 'آپ کبھی نہیں دیکھیں گے';
+
+  @override
+  String get theirOtherRoutinesAndPrayers => 'ان کے دوسرے معمولات اور نمازیں';
+
+  @override
+  String get locationMessagesOrPhoneUse => 'مقام، پیغامات یا فون کا استعمال';
+
+  @override
+  String get makeTheInvite => 'دعوت بنائیں';
+
+  @override
+  String get timesAndSharing => 'اوقات اور شیئرنگ';
+
+  @override
+  String get inTheirLocalTime => 'ان کے مقامی وقت میں';
+
+  @override
+  String get noon => 'دوپہر';
+
+  @override
+  String get afternoon => 'سہ پہر';
+
+  @override
+  String get evening => 'شام';
+
+  @override
+  String invite(Object v0) {
+    return '$v0 کو دعوت دیں';
+  }
+
+  @override
+  String get inviteQrCode => 'دعوت کا QR کوڈ';
+
+  @override
+  String get addAShortMessage => 'مختصر پیغام شامل کریں';
+
+  @override
+  String get iMadeThisForYouTryIt =>
+      'یہ میں نے آپ کے لیے بنایا ہے۔ میرے ساتھ آزمائیں؟';
+
+  @override
+  String get sendTheLink => 'لنک بھیجیں';
+
+  @override
+  String get copyTheLink => 'لنک کاپی کریں';
+
+  @override
+  String get linkCopied => 'لنک کاپی ہو گیا';
+
+  @override
+  String planFor(Object v0) {
+    return '$v0 کا منصوبہ';
+  }
+
+  @override
+  String get nothingIsTrackedUntilTheyAccept =>
+      'ان کے قبول کرنے تک کچھ درج نہیں ہوتا۔';
+
+  @override
+  String get suggested => 'تجویز';
+
+  @override
+  String get showTheInviteAgain => 'دعوت دوبارہ دکھائیں';
+
+  @override
+  String get changeThePlan => 'منصوبہ بدلیں';
+
+  @override
+  String get beforeTheyAccept => 'ان کے قبول کرنے سے پہلے';
+
+  @override
+  String get cancelTheInvite => 'دعوت منسوخ کریں';
+
+  @override
+  String get theLinkStopsWorking => 'لنک کام کرنا بند کر دے گا';
+
+  @override
+  String get waitingForAnAnswer => 'جواب کا انتظار';
+
+  @override
+  String get inviteCancelled => 'دعوت منسوخ ہو گئی';
+
+  @override
+  String get chooseWhatYouWant => 'جو چاہیں چنیں';
+
+  @override
+  String get theseRoutinesAndTheirTimes => 'یہ معمولات اور ان کے اوقات';
+
+  @override
+  String get yourDailyUpdateIfYouSendIt => 'آپ کی روزانہ اپ ڈیٹ، اگر آپ بھیجیں';
+
+  @override
+  String get anythingElseInYourApp => 'آپ کی ایپ میں کچھ اور';
+
+  @override
+  String get yourLocationOrYourPhoneUse => 'آپ کا مقام یا فون کا استعمال';
+
+  @override
+  String get youCanPauseOrLeaveAtAny => 'آپ کبھی بھی روک یا چھوڑ سکتے ہیں۔';
+
+  @override
+  String get acceptThese => 'یہ قبول کریں';
+
+  @override
+  String get noThanks => 'نہیں، شکریہ';
+
+  @override
+  String get busyAtWork => 'کام میں مصروف۔';
+
+  @override
+  String get whatIsWrong => 'کیا مسئلہ ہے؟';
+
+  @override
+  String get unkindOrThreateningWords => 'برے یا دھمکی والے الفاظ';
+
+  @override
+  String get pressureToShareOrLogThings => 'شیئر یا درج کرنے کا دباؤ';
+
+  @override
+  String get iDoNotKnowThisPerson => 'میں اس شخص کو نہیں جانتا';
+
+  @override
+  String get somethingElse => 'کچھ اور';
+
+  @override
+  String get tellUsMoreOptional => 'مزید بتائیں (اختیاری)';
+
+  @override
+  String get onlyOurSupportSeesThis => 'یہ صرف ہماری سپورٹ ٹیم دیکھتی ہے';
+
+  @override
+  String get ifYouAreInDangerContactLocal =>
+      'اگر آپ خطرے میں ہیں تو مقامی ہنگامی سروس یا کسی قابلِ اعتماد شخص سے رابطہ کریں۔';
+
+  @override
+  String get blockAndReport => 'بلاک اور رپورٹ کریں';
+
+  @override
+  String get onlyBlock => 'صرف بلاک کریں';
+
+  @override
+  String get reportOrBlock => 'رپورٹ یا بلاک';
+
+  @override
+  String get updateRemoved => 'اپ ڈیٹ ہٹا دی گئی';
+
+  @override
+  String get sharingPaused => 'شیئرنگ رک گئی';
+
+  @override
+  String get blockedTheyCanNoLongerSeeYour =>
+      'بلاک ہو گیا۔ اب وہ آپ کا دن نہیں دیکھ سکتے۔';
+
+  @override
+  String get holdForAGrownUp => 'بڑوں کے لیے دبائے رکھیں';
+
+  @override
+  String get confirmed => 'تصدیق ہو گئی';
+
+  @override
+  String get app => 'ایپ';
+
+  @override
+  String get appearance => 'ظاہری شکل';
+
+  @override
+  String get themeColourTextSize => 'تھیم، رنگ، تحریر کا سائز';
+
+  @override
+  String get light => 'روشن';
+
+  @override
+  String get languageDatesTimeZone => 'زبان، تاریخیں، ٹائم زون';
+
+  @override
+  String get reminders => 'یاد دہانیاں';
+
+  @override
+  String get soundQuietHoursCheck => 'آواز، خاموش اوقات، جانچ';
+
+  @override
+  String get prayerAndHijri => 'نماز اور ہجری';
+
+  @override
+  String get timesMethodRamadan => 'اوقات، طریقہ، رمضان';
+
+  @override
+  String get sharingAndPrivacy => 'شیئرنگ اور رازداری';
+
+  @override
+  String get sendYourDayByHandOrBy => 'اپنا دن بھیجیں، خود یا خودکار';
+
+  @override
+  String get privacyAndSecurity => 'رازداری اور حفاظت';
+
+  @override
+  String get appLockHiddenReminders => 'ایپ لاک، چھپی یاد دہانیاں';
+
+  @override
+  String get dataAndBackup => 'ڈیٹا اور بیک اپ';
+
+  @override
+  String get exportRestoreDelete => 'ایکسپورٹ، واپسی، حذف';
+
+  @override
+  String get helpAndLegal => 'مدد اور قانونی';
+
+  @override
+  String get helpAndSupport => 'مدد اور سپورٹ';
+
+  @override
+  String get questionsContactUs => 'سوالات، ہم سے رابطہ';
+
+  @override
+  String get aboutDaytwine => 'Daytwine کے بارے میں';
+
+  @override
+  String get versionWhatIsNew => 'ورژن، نیا کیا ہے';
+
+  @override
+  String get privacyPolicy => 'رازداری کی پالیسی';
+
+  @override
+  String get termsOfUse => 'استعمال کی شرائط';
+
+  @override
+  String get theme => 'تھیم';
+
+  @override
+  String get dark => 'گہرا';
+
+  @override
+  String get sameAsPhone => 'فون کے مطابق';
+
+  @override
+  String get petrol => 'پیٹرول';
+
+  @override
+  String get indigo => 'نیل';
+
+  @override
+  String get forest => 'جنگل';
+
+  @override
+  String get textSize => 'تحریر کا سائز';
+
+  @override
+  String get normal => 'عام';
+
+  @override
+  String get large => 'بڑا';
+
+  @override
+  String get lessMotion => 'کم حرکت';
+
+  @override
+  String get stopsMovingPictures => 'حرکت کرتی تصویریں روکتا ہے';
+
+  @override
+  String get preview => 'جھلک';
+
+  @override
+  String get reminderCheck => 'یاد دہانی کی جانچ';
+
+  @override
+  String get sound => 'آواز';
+
+  @override
+  String get vibration => 'تھرتھراہٹ';
+
+  @override
+  String get groupRemindersTogether => 'یاد دہانیاں اکٹھی کریں';
+
+  @override
+  String get quietHours => 'خاموش اوقات';
+
+  @override
+  String get quietAtNight => 'رات کو خاموش';
+
+  @override
+  String get whatTheyLookLike => 'یہ کیسی دکھتی ہیں';
+
+  @override
+  String get cityAndMethod => 'شہر اور طریقہ';
+
+  @override
+  String get adjustMinutes => 'منٹ درست کریں';
+
+  @override
+  String get noChanges => 'کوئی تبدیلی نہیں';
+
+  @override
+  String get showHijriDate => 'ہجری تاریخ دکھائیں';
+
+  @override
+  String get jumuahOnFridays => 'جمعہ کو نمازِ جمعہ';
+
+  @override
+  String get inPlaceOfDhuhr => 'ظہر کی جگہ';
+
+  @override
+  String get askAboutCongregation => 'جماعت کے بارے میں پوچھیں';
+
+  @override
+  String get aSmallExtraStep => 'ایک چھوٹا اضافی قدم';
+
+  @override
+  String get ramadanMode => 'رمضان موڈ';
+
+  @override
+  String get asksYouBeforeItStarts => 'شروع ہونے سے پہلے پوچھتا ہے';
+
+  @override
+  String get pausePrayersAndFasts => 'نماز اور روزے میں وقفہ';
+
+  @override
+  String get privateToYou => 'صرف آپ کے لیے';
+
+  @override
+  String get youCanTurnTheWholePrayerPart =>
+      'نماز کا پورا حصہ تیار معمولات میں بند کیا جا سکتا ہے۔';
+
+  @override
+  String get appLock => 'ایپ لاک';
+
+  @override
+  String get fingerprintFaceOrPin => 'فنگر پرنٹ، چہرہ یا PIN';
+
+  @override
+  String get hideWordsInReminders => 'یاد دہانی میں الفاظ چھپائیں';
+
+  @override
+  String get showsOnlyYouHaveAReminder =>
+      'صرف \"آپ کی ایک یاد دہانی ہے\" دکھاتا ہے';
+
+  @override
+  String get shareUsageStatistics => 'استعمال کے اعداد شیئر کریں';
+
+  @override
+  String get countsOnlyNeverNamesOrNotes => 'صرف گنتی۔ نام یا نوٹ کبھی نہیں۔';
+
+  @override
+  String get daytwineNeverAsksForYourLocationIn =>
+      'Daytwine پس منظر میں مقام، رابطے، کیمرا یا پیغامات کبھی نہیں مانگتا۔';
+
+  @override
+  String get syncAndBackup => 'سنک اور بیک اپ';
+
+  @override
+  String get syncNow => 'ابھی سنک کریں';
+
+  @override
+  String get everythingIsUpToDate => 'سب کچھ تازہ ہے';
+
+  @override
+  String get yourCopy => 'آپ کی نقل';
+
+  @override
+  String get exportAsATable => 'جدول کے طور پر نکالیں';
+
+  @override
+  String get csvOpensInExcelOrSheets => 'CSV، ایکسل یا شیٹس میں کھلتی ہے';
+
+  @override
+  String get saveABackupFile => 'بیک اپ فائل محفوظ کریں';
+
+  @override
+  String get protectedWithAPassword => 'پاس ورڈ سے محفوظ';
+
+  @override
+  String get delete => 'حذف';
+
+  @override
+  String get clearThisPhone => 'یہ فون صاف کریں';
+
+  @override
+  String get syncedDataStaysInYourAccount => 'سنک شدہ ڈیٹا اکاؤنٹ میں رہتا ہے';
+
+  @override
+  String get commonQuestions => 'عام سوالات';
+
+  @override
+  String get whyDidAReminderComeLate => 'یاد دہانی دیر سے کیوں آئی؟';
+
+  @override
+  String get doesItWorkWithoutInternet => 'کیا یہ انٹرنیٹ کے بغیر چلتی ہے؟';
+
+  @override
+  String get canSomeoneSeeMyPrayers => 'کیا کوئی میری نمازیں دیکھ سکتا ہے؟';
+
+  @override
+  String get howDoIFixAPastDay => 'پچھلا دن کیسے درست کروں؟';
+
+  @override
+  String get whatHappensIfIChangePhones => 'فون بدلنے پر کیا ہو گا؟';
+
+  @override
+  String get contact => 'رابطہ';
+
+  @override
+  String get writeToUs => 'ہمیں لکھیں';
+
+  @override
+  String get weAnswerByEmail => 'ہم ای میل سے جواب دیتے ہیں';
+
+  @override
+  String get suggestAFeatureOrLanguage => 'خصوصیت یا زبان تجویز کریں';
+
+  @override
+  String get version => 'ورژن';
+
+  @override
+  String get whatIsNew => 'نیا کیا ہے';
+
+  @override
+  String get website => 'ویب سائٹ';
+
+  @override
+  String get rateTheApp => 'ایپ کو درجہ دیں';
+
+  @override
+  String get legal => 'قانونی';
+
+  @override
+  String get healthNotice => 'صحت کا نوٹس';
+
+  @override
+  String get openSourceLicences => 'اوپن سورس لائسنس';
+
+  @override
+  String get legalPagesAreShownInEnglishUntil =>
+      'پیشہ ورانہ جانچ تک قانونی صفحات انگریزی میں دکھائے جاتے ہیں۔';
+
+  @override
+  String get on => 'چالو';
+
+  @override
+  String get signedOutYouCanKeepUsingThe =>
+      'سائن آؤٹ ہو گیا۔ آپ ایپ استعمال کرتے رہ سکتے ہیں۔';
+
+  @override
+  String get thisCannotBeUndone => 'یہ واپس نہیں ہو سکتا';
+
+  @override
+  String get yourAccountAndProfile => 'آپ کا اکاؤنٹ اور پروفائل';
+
+  @override
+  String get deleted => 'حذف';
+
+  @override
+  String get yourRoutinesAndHistory => 'آپ کے معمولات اور تاریخ';
+
+  @override
+  String get updatesAndRepliesYouSent => 'آپ کی بھیجی اپ ڈیٹس اور جواب';
+
+  @override
+  String get peopleYouHelp => 'جن کی آپ مدد کرتے ہیں';
+
+  @override
+  String get theyKeepTheirOwnHistory => 'ان کی تاریخ ان کے پاس رہتی ہے';
+
+  @override
+  String get kept => 'برقرار';
+
+  @override
+  String get exportMyDataFirst => 'پہلے میرا ڈیٹا نکالیں';
+
+  @override
+  String get wantABreakInsteadYouCanPause =>
+      'صرف وقفہ چاہیے؟ آپ سب کچھ روک سکتے ہیں یا سائن آؤٹ کر سکتے ہیں۔';
+
+  @override
+  String get keepMyAccount => 'میرا اکاؤنٹ رکھیں';
+
+  @override
+  String get notificationsAllowed => 'اطلاعات کی اجازت ہے';
+
+  @override
+  String get exactTimeAllowed => 'درست وقت کی اجازت ہے';
+
+  @override
+  String get batteryLimits => 'بیٹری کی پابندیاں';
+
+  @override
+  String get somePhonesStopRemindersToSaveBattery =>
+      'کچھ فون بیٹری بچانے کے لیے یاد دہانیاں روک دیتے ہیں';
+
+  @override
+  String get onXiaomiOppoAndHuaweiPhonesAlso =>
+      'Xiaomi، Oppo اور Huawei فون پر Daytwine کے لیے \"Autostart\" کی اجازت بھی دیں۔';
+
+  @override
+  String get sendATestReminder => 'آزمائشی یاد دہانی بھیجیں';
+
+  @override
+  String get upToDate => 'تازہ ہے';
+
+  @override
+  String get exportSavedToYourPhone => 'فائل آپ کے فون پر محفوظ ہو گئی';
+
+  @override
+  String get withoutThisPasswordNobodyCanOpenThe =>
+      'اس پاس ورڈ کے بغیر کوئی فائل نہیں کھول سکتا۔ ہم اسے بدل نہیں سکتے۔';
+
+  @override
+  String get saveTheFile => 'فائل محفوظ کریں';
+
+  @override
+  String get saveABackup => 'بیک اپ محفوظ کریں';
+
+  @override
+  String get yourAccountAndSyncedDataStaySafe =>
+      'آپ کا اکاؤنٹ اور سنک شدہ ڈیٹا محفوظ رہتا ہے۔ جو ابھی سنک نہیں ہوا وہ ضائع ہو جائے گا۔';
+
+  @override
+  String get clearThisPhone2 => 'یہ فون صاف کریں؟';
+
+  @override
+  String get typeDelete => 'DELETE لکھیں';
+
+  @override
+  String get youMayBeAskedToSignIn => 'ایک بار پھر سائن اِن کرنا پڑ سکتا ہے۔';
+
+  @override
+  String get deleteMyAccount => 'میرا اکاؤنٹ حذف کریں';
+
+  @override
+  String get confirmItIsYou => 'تصدیق کریں کہ یہ آپ ہیں';
+
+  @override
+  String get yourAccountIsDeleted => 'آپ کا اکاؤنٹ حذف ہو گیا';
+
+  @override
+  String get syncedDataIsRemovedFromOurServers =>
+      'سنک شدہ ڈیٹا ہمارے سرور سے ہٹا دیا گیا۔ سسٹم بیک اپ کی نقلیں ختم ہونے میں زیادہ وقت لگ سکتا ہے۔ اس فون پر ایپ اب خالی ہے۔';
+
+  @override
+  String get startAgain => 'دوبارہ شروع کریں';
+
+  @override
+  String get somePhonesStopAppsToSaveBattery =>
+      'کچھ فون بیٹری بچانے کے لیے ایپس روک دیتے ہیں۔ یاد دہانیاں کھولیں، پھر یاد دہانی کی جانچ، اور اپنے فون کے قدم دیکھیں۔';
+
+  @override
+  String get yesLoggingRemindersAndHistoryWorkOffline =>
+      'جی ہاں۔ اندراج، یاد دہانیاں اور تاریخ آف لائن چلتی ہیں۔ دوسروں کی اپ ڈیٹس انٹرنیٹ آنے پر جاتی ہیں۔';
+
+  @override
+  String get noUnlessYouAddThemToA =>
+      'نہیں، جب تک آپ انہیں منصوبے میں شامل نہ کریں یا روزانہ اپ ڈیٹ میں چالو نہ کریں۔';
+
+  @override
+  String get openCalendarChooseWeekAndTapThe =>
+      'کیلنڈر کھولیں، ہفتہ چنیں، اور خانہ دبائیں۔';
+
+  @override
+  String get signInOnTheNewPhoneOr =>
+      'نئے فون پر سائن اِن کریں، یا بیک اپ فائل واپس لائیں۔';
+
+  @override
+  String get problem => 'مسئلہ';
+
+  @override
+  String get question => 'سوال';
+
+  @override
+  String get idea => 'خیال';
+
+  @override
+  String get whatHappened => 'کیا ہوا؟';
+
+  @override
+  String get tellUsInAFewWords => 'چند الفاظ میں بتائیں';
+
+  @override
+  String get addPhoneDetails => 'فون کی تفصیل شامل کریں';
+
+  @override
+  String get phoneModelAndAppVersionOnly => 'صرف فون کا ماڈل اور ایپ کا ورژن';
+
+  @override
+  String get doNotSendPasswordsOrPrivateNotes =>
+      'پاس ورڈ یا ذاتی نوٹ نہ بھیجیں۔';
+
+  @override
+  String get send => 'بھیجیں';
+
+  @override
+  String get opensYourEmailApp => 'آپ کی ای میل ایپ کھلتی ہے';
+
+  @override
+  String get sendYourDayAndGetAStamp => 'اپنا دن بھیجیں اور جواب میں مہر پائیں';
+
+  @override
+  String get plansForPeopleYouLove => 'اپنے پیاروں کے لیے منصوبے';
+
+  @override
+  String get theyAcceptTheyStayInControl => 'وہ قبول کرتے ہیں، اختیار انہی کا';
+
+  @override
+  String get worksOffline => 'آف لائن چلتی ہے';
+
+  @override
+  String get everythingImportantWithoutInternet =>
+      'ہر اہم کام، انٹرنیٹ کے بغیر';
+
+  @override
+  String get opensInYourBrowser => 'آپ کے براؤزر میں کھلتا ہے';
+
+  @override
+  String get opensGooglePlay => 'Google Play کھلتا ہے';
+
+  @override
+  String get notAMedicalDevice => 'یہ طبی آلہ نہیں ہے';
+
+  @override
+  String get daytwineDoesNotDiagnoseTreatCureOr =>
+      'Daytwine کسی بیماری کی تشخیص، علاج یا روک تھام نہیں کرتی۔ دوا کی یاد دہانی صرف یاد دہانی ہے۔ یہ خوراک یا دواؤں کے آپسی اثر کی جانچ نہیں کرتی۔';
+
+  @override
+  String get alwaysFollowYourDoctorOrPharmacistIn =>
+      'ہمیشہ اپنے ڈاکٹر یا فارماسسٹ کی ہدایت پر عمل کریں۔ ہنگامی صورت میں مقامی ہنگامی سروس سے رابطہ کریں۔';
+
+  @override
+  String get readexProFont => 'Readex Pro فونٹ';
+
+  @override
+  String get silOpenFontLicense => 'SIL اوپن فونٹ لائسنس';
+
+  @override
+  String get cityList => 'شہروں کی فہرست';
+
+  @override
+  String get dailyUpdateArrives => 'روزانہ اپ ڈیٹ آتی ہے';
+
+  @override
+  String get open => 'کھولیں';
+
+  @override
+  String get beforeYourUpdateGoes => 'آپ کی اپ ڈیٹ جانے سے پہلے';
+
+  @override
+  String get tapToCheckItFirst => 'پہلے دیکھنے کے لیے دبائیں';
+
+  @override
+  String get check => 'دیکھیں';
+
+  @override
+  String get sendNow => 'ابھی بھیجیں';
+
+  @override
+  String get homeScreenWidget => 'ہوم اسکرین ویجٹ';
+
+  @override
+  String get walkAfterDinner => 'کھانے کے بعد چہل قدمی';
+
+  @override
+  String get sevenPacks => 'سات پیک';
+
+  @override
+  String get somethingWithADueDate => 'جس کی کوئی آخری تاریخ ہو';
+
+  @override
+  String get moreSettings => 'مزید ترتیبات';
+
+  @override
+  String get typeColourDates => 'قسم، رنگ، تاریخیں';
+
+  @override
+  String get planForSomeoneElse => 'کسی اور کے لیے منصوبہ';
+
+  @override
+  String get whatWouldYouLikeToKeepUp => 'آپ کیا باقاعدگی سے کرنا چاہیں گے؟';
+
+  @override
+  String get anyTimeToday => 'آج کسی بھی وقت';
+
+  @override
+  String get timeSaved => 'وقت محفوظ ہو گیا';
+
+  @override
+  String get aReasonIsOnlyForYouUnless =>
+      'وجہ صرف آپ کے لیے ہے، جب تک آپ اسے روزانہ اپ ڈیٹ میں شامل نہ کریں۔';
+
+  @override
+  String get aFewWordsOptional => 'چند الفاظ (اختیاری)';
+
+  @override
+  String get whyNotToday => 'آج کیوں نہیں؟';
+
+  @override
+  String get excusedYourStreakIsSafe => 'عذر درج ہو گیا۔ آپ کا تسلسل محفوظ ہے۔';
+
+  @override
+  String get everyRoutineIsFinishedWouldYouLike =>
+      'تمام معمولات مکمل ہیں۔ کیا آپ کسی کو بتانا چاہیں گے؟';
+
+  @override
+  String get allDoneToday => 'آج سب مکمل';
+
+  @override
+  String get pausedComeBackWhenYouAreReady =>
+      'وقفہ ہو گیا۔ جب تیار ہوں واپس آئیں۔';
+
+  @override
+  String get goalSaved => 'ہدف محفوظ ہو گیا';
+
+  @override
+  String get addedToThePlan => 'منصوبے میں شامل ہو گیا';
+
+  @override
+  String get ended => 'ختم ہو گیا';
+
+  @override
+  String get backupSavedToYourPhone => 'بیک اپ آپ کے فون پر محفوظ ہو گیا';
+
+  @override
+  String get thisPhoneIsCleared => 'یہ فون صاف ہو گیا';
+
+  @override
+  String get min => 'منٹ';
+
+  @override
+  String ofDays(Object v0, Object v1) {
+    return '$v1 میں سے $v0 دن';
+  }
+
+  @override
+  String ofHours(Object v0, Object v1) {
+    return '$v1 میں سے $v0 گھنٹے';
+  }
+
+  @override
+  String ofPages(Object v0, Object v1) {
+    return '$v1 میں سے $v0 صفحات';
+  }
+
+  @override
+  String get aRingMarksADayWhenEverything =>
+      'دائرہ اُس دن پر ہے جب سب کچھ مکمل ہوا۔';
+
+  @override
+  String done5(Object v0) {
+    return '$v0 مکمل';
+  }
+
+  @override
+  String get prayersAreIncludedBecauseYouChoseIt =>
+      'نمازیں شامل ہیں، کیونکہ آپ نے یہ چنا ہے۔';
+}

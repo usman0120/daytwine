@@ -1,0 +1,11 @@
+{
+  "indexes": [
+    {"collectionGroup": "spaces", "queryScope": "COLLECTION", "fields": [
+      {"fieldPath": "memberIds", "arrayConfig": "CONTAINS"},
+      {"fieldPath": "updatedAt", "order": "ASCENDING"}]}
+  ],
+  "fieldOverrides": [
+    {"collectionGroup": "days", "fieldPath": "e", "indexes": []},
+    {"collectionGroup": "routines", "fieldPath": "versions", "indexes": []}
+  ]
+}

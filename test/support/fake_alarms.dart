@@ -85,4 +85,11 @@ class FakeAlarms implements Alarms {
 
   @override
   Future<void> startDailyJob() async => asked.add('daily');
+
+  @override
+  Future<void> setSyncJob({required bool isOn}) async =>
+      asked.add(isOn ? 'sync' : 'no sync');
+
+  @override
+  Future<void> sendWhenOnline() async => asked.add('send');
 }

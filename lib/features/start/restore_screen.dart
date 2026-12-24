@@ -74,6 +74,7 @@ class RestoreScreen extends ConsumerWidget {
               icon: AppIcon.person,
               title: text.signInAndRestore,
               detail: text.getYourSyncedRoutinesBack,
+              onTap: () => context.push('/start/signin?again=1'),
             ),
             RowEntry(
               icon: AppIcon.download,

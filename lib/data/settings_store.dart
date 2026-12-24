@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:daytwine/data/database/app_database.dart';
+import 'package:daytwine/data/remote/outbox.dart';
 import 'package:daytwine/domain/app_settings.dart';
 import 'package:drift/drift.dart';
 
@@ -25,6 +26,7 @@ class SettingsStore {
             .insertOnConflictUpdate(
               KvCompanion.insert(key: _key, value: jsonEncode(next.toJson())),
             );
+        await enqueue(_db, 'private/settings/$_key');
       });
 
   SimpleSelectStatement<Kv, KvRow> _row() =>

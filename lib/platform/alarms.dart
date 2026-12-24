@@ -48,6 +48,12 @@ abstract interface class Alarms {
   /// Runs once a day when the app is closed.
   Future<void> startDailyJob();
 
+  /// Lets the account be synced while the app is closed, or stops that.
+  Future<void> setSyncJob({required bool isOn});
+
+  /// Sends what waits as soon as there is a connection.
+  Future<void> sendWhenOnline();
+
   Future<void> set(int id, DateTime at, AlarmContent content, AlarmStyle style);
 
   /// Takes away a reminder that waits, or one that is on the screen.

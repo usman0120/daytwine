@@ -10,7 +10,7 @@ Your day belongs to you. You can use Daytwine without an account, and then every
 
 ## What we store
 
-With an account: your name, email, routines, entries, reasons, moods, notes and updates you choose to send. Prayer and health-related routines can be sensitive, so they stay private unless you share them.
+With an account: your name, email, routines, entries, goals, reasons, moods, notes, settings (with the city you chose for prayer times) and updates you choose to send. Prayer and health-related routines can be sensitive, so they stay private unless you share them.
 
 ## What others see
 

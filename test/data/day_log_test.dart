@@ -56,7 +56,7 @@ void main() {
     expect((await resultOf(asr)).status, DayStatus.done);
     expect((event.zone, event.source), ('Asia/Riyadh', 'app'));
     expect(event.doneAt, SampleClock().nowUtc().millisecondsSinceEpoch ~/ 1000);
-    expect(sent.path, 'spaces/me/days/2027-01-26');
+    expect(sent.path, 'spaces/personal/days/2027-01-26');
     expect(jsonDecode(sent.payload), {'event': event.id});
   });
 
@@ -151,7 +151,7 @@ void main() {
     test('keeps its reason out of everything that is sent', () async {
       await log.excuse(asr, reason: busy);
       final event = (await eventsOf(asr)).single;
-      final sent = await db.select(db.outbox).getSingle();
+      final sent = await db.select(db.outbox).get();
 
       expect((await resultOf(asr)).status, DayStatus.excused);
       expect(await log.watchReason(asr).first, busy);

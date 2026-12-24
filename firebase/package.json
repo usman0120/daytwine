@@ -1,1 +1,13 @@
-{"name":"daytwine-rules","private":true,"scripts":{"test":"firebase emulators:exec --only firestore --project demo-daytwine \"node rules.test.mjs\""},"devDependencies":{"@firebase/rules-unit-testing":"5.0.2","firebase":"12.19.0","firebase-tools":"14.27.0"}}
+{
+  "name": "daytwine-rules",
+  "private": true,
+  "scripts": {
+    "test": "firebase emulators:exec --only firestore --project demo-daytwine \"node rules.test.mjs\"",
+    "sync": "firebase emulators:exec --only firestore --project demo-daytwine \"cd .. && flutter test test/data/sync_rules_test.dart\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "5.0.2",
+    "firebase": "12.19.0",
+    "firebase-tools": "14.27.0"
+  }
+}

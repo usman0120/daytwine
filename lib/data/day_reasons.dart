@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:daytwine/data/database/app_database.dart';
+import 'package:daytwine/data/remote/outbox.dart';
 import 'package:daytwine/domain/day.dart';
 import 'package:daytwine/domain/excuse.dart';
 import 'package:drift/drift.dart';
@@ -17,17 +18,24 @@ Future<DayNoteRow?> _note(AppDatabase db, Day day) => (db.select(
   db.dayNotes,
 )..where((n) => n.day.equals('$day'))).getSingleOrNull();
 
-Future<void> _write(AppDatabase db, Day day, Map<String, Object?> reasons) => db
-    .into(db.dayNotes)
-    .insert(
-      DayNotesCompanion.insert(
-        day: '$day',
-        reasons: Value(jsonEncode(reasons)),
-      ),
-      onConflict: DoUpdate(
-        (_) => DayNotesCompanion(reasons: Value(jsonEncode(reasons))),
-      ),
-    );
+Future<void> _write(
+  AppDatabase db,
+  Day day,
+  Map<String, Object?> reasons,
+) async {
+  await db
+      .into(db.dayNotes)
+      .insert(
+        DayNotesCompanion.insert(
+          day: '$day',
+          reasons: Value(jsonEncode(reasons)),
+        ),
+        onConflict: DoUpdate(
+          (_) => DayNotesCompanion(reasons: Value(jsonEncode(reasons))),
+        ),
+      );
+  await enqueue(db, 'private/notes/$day');
+}
 
 Future<Reason?> readReason(
   AppDatabase db,

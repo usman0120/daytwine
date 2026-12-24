@@ -189,7 +189,7 @@ void main() {
         .insert(
           EventsCompanion.insert(
             id: 'new',
-            spaceId: 'me',
+            spaceId: 'personal',
             routineId: 'study',
             day: '2027-01-26',
             action: 'done',

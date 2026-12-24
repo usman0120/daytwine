@@ -36,7 +36,7 @@ enum AsrRule { standard, hanafi }
 enum HighLatitudeRule { middleOfNight, seventhOfNight, twilightAngle }
 
 /// How the person's prayer times are worked out, and what the prayer part
-/// shows (P1, P2, P4, P5, P6). They stay on this phone.
+/// shows (P1, P2, P4, P5, P6). Nobody else ever gets them.
 @immutable
 class PrayerSettings {
   const PrayerSettings({

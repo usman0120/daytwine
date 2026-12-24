@@ -4,6 +4,7 @@ import 'package:daytwine/app/widgets/app_icon.dart';
 import 'package:daytwine/app/widgets/app_page.dart';
 import 'package:daytwine/app/widgets/form_parts.dart';
 import 'package:daytwine/domain/app_settings.dart';
+import 'package:daytwine/features/settings/account_rows.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -16,18 +17,32 @@ class SettingsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final text = AppText.of(context);
     final settings = ref.watch(currentSettingsProvider);
+    final account = ref.watch(accountProvider).value;
+    final isSignedOut = ref.watch(
+      syncStateProvider.select((s) => s.value?.isSignedOut ?? false),
+    );
     VoidCallback open(String page) =>
         () => context.push('/settings/$page');
     return TabPage(
       title: text.settings,
       children: [
         RowGroup([
-          RowEntry(
-            icon: AppIcon.person,
-            title: text.youUseItAsAGuest,
-            detail: text.onlyOnThisPhone,
-            isInfo: true,
-          ),
+          if (account == null)
+            RowEntry(
+              icon: AppIcon.person,
+              title: text.youUseItAsAGuest,
+              detail: text.onlyOnThisPhone,
+              onTap: () => context.push('/start/signin'),
+            )
+          else
+            RowEntry(
+              icon: AppIcon.person,
+              title: account.name.isEmpty ? account.email : account.name,
+              detail: signedInText(text, ref, account),
+              onTap: isSignedOut
+                  ? () => context.push('/start/signin?again=1')
+                  : open('profile'),
+            ),
         ]),
         SectionTitle(text.app),
         RowGroup([

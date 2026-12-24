@@ -3698,4 +3698,152 @@ class AppTextUr extends AppText {
   String notificationsNew(int count) {
     return 'اطلاعات، $count نئی';
   }
+
+  @override
+  String iAm16OrOlder(int age) {
+    return 'میری عمر $age سال یا زیادہ ہے';
+  }
+
+  @override
+  String get emailExample => 'you@example.com';
+
+  @override
+  String signedInBackedUp(String when) {
+    return 'سائن اِن ہے۔ بیک اپ: $when۔';
+  }
+
+  @override
+  String get signedInNotBackedUp => 'سائن اِن ہے۔ ابھی بیک اپ نہیں ہوا۔';
+
+  @override
+  String get signedInSyncOff => 'سائن اِن ہے۔ سنک بند ہے۔';
+
+  @override
+  String get signInAgain => 'سنک جاری رکھنے کے لیے دوبارہ سائن اِن کریں';
+
+  @override
+  String lastSynced(String when) {
+    return 'آخری سنک: $when';
+  }
+
+  @override
+  String get notSyncedYet => 'ابھی سنک نہیں ہوا';
+
+  @override
+  String get syncIsOff => 'بند۔ سب کچھ اسی فون پر رہتا ہے۔';
+
+  @override
+  String get momentAgo => 'ابھی';
+
+  @override
+  String longMinutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count منٹ پہلے',
+      one: '1 منٹ پہلے',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String longHoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count گھنٹے پہلے',
+      one: '1 گھنٹہ پہلے',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String longDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دن پہلے',
+      one: '1 دن پہلے',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get changesWaiting => 'تبدیلیاں بھیجے جانے کی منتظر ہیں';
+
+  @override
+  String changesRefused(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تبدیلیاں نہیں بھیجی جا سکیں',
+      one: '1 تبدیلی نہیں بھیجی جا سکی',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncing => 'سنک ہو رہا ہے…';
+
+  @override
+  String get noConnectionTryLater =>
+      'ابھی انٹرنیٹ نہیں۔ بعد میں خود جاری ہو جائے گا۔';
+
+  @override
+  String get signInNoConnection => 'انٹرنیٹ نہیں ہے۔ دیکھ کر دوبارہ کوشش کریں۔';
+
+  @override
+  String get signInWrong => 'یہ ای میل اور پاس ورڈ کسی اکاؤنٹ سے نہیں ملتے۔';
+
+  @override
+  String get signInWeak => 'لمبا پاس ورڈ چنیں جس کا اندازہ لگانا مشکل ہو۔';
+
+  @override
+  String get signInBadEmail => 'ای میل پتا دیکھ لیں۔';
+
+  @override
+  String get signInTooMany =>
+      'بہت زیادہ کوششیں ہوئیں۔ تھوڑا رک کر دوبارہ کریں۔';
+
+  @override
+  String get signInOther => 'یہ نہیں ہو سکا۔ بعد میں دوبارہ کوشش کریں۔';
+
+  @override
+  String get signInOtherOwner =>
+      'اس فون پر کسی دوسرے اکاؤنٹ کے معمولات ہیں۔ اسی سے سائن اِن کریں، یا پہلے یہ فون صاف کریں۔';
+
+  @override
+  String get writeYourEmailFirst => 'پہلے اپنا ای میل لکھیں';
+
+  @override
+  String get yourRoutinesAreBack => 'آپ کے معمولات واپس آ گئے';
+
+  @override
+  String get gettingYourRoutines => 'آپ کے معمولات لائے جا رہے ہیں';
+
+  @override
+  String get unsentChanges =>
+      'اس فون کی کچھ تبدیلیاں ابھی نہیں بھیجی گئیں۔ وہ ضائع ہو جائیں گی۔';
+
+  @override
+  String get deletingAccount => 'حذف ہو رہا ہے۔ ایپ کھلی رکھیں۔';
+
+  @override
+  String get deleteWordHint => 'DELETE';
+
+  @override
+  String get chooseACity => 'منتخب نہیں';
+
+  @override
+  String sayYourAgeFirst(int age) {
+    return 'پہلے نشان لگائیں کہ آپ کی عمر $age سال یا زیادہ ہے۔';
+  }
+
+  @override
+  String get usageCounter => 'روزانہ کلاؤڈ استعمال';
+
+  @override
+  String usageOfDay(int reads, int writes) {
+    return '50 میں سے $reads پڑھے، 16 میں سے $writes لکھے';
+  }
 }

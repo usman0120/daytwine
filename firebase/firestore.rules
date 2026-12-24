@@ -10,13 +10,39 @@ service cloud.firestore {
     }
     function stamped() { return request.resource.data.updatedAt == request.time; }
 
+    function short(v, size) { return v is string && v.size() <= size; }
+    // True when a map changes nothing but this person's own entry.
+    function onlyMine(fresh, old) {
+      return fresh.diff(old).affectedKeys().hasOnly([uid()]);
+    }
+
+    // The person's own things that no plan needs: goals, reminders, reasons.
     match /users/{id} {
-      allow read, write: if request.auth != null && id == uid();
+      allow read, delete: if request.auth != null && id == uid();
+      allow create, update: if request.auth != null && id == uid() && stamped()
+        && request.resource.data.keys().hasOnly(['name', 'language', 'settings',
+             'goals', 'reminders', 'pauses', 'makeup', 'updatedAt'])
+        && short(request.resource.data.get('name', ''), 40)
+        && short(request.resource.data.get('language', ''), 10)
+        && request.resource.data.get('settings', {}).size() <= 20
+        && request.resource.data.get('goals', {}).size() <= 500
+        && request.resource.data.get('reminders', {}).size() <= 500
+        && request.resource.data.get('pauses', {}).size() <= 1000
+        && request.resource.data.get('makeup', {}).size() <= 10;
     }
 
     match /invites/{code} {
       allow get: if request.auth != null;
-      allow create: if request.auth != null && code.size() >= 10
+      allow create: if request.auth != null && code.size() >= 10 && code.size() <= 20
+        && request.resource.data.keys().hasOnly(['spaceId', 'role', 'createdBy',
+             'preview', 'usedBy', 'expiresAt'])
+        && request.resource.data.get('preview', {}).size() <= 8
+        && short(request.resource.data.get('preview', {}).get('from', ''), 40)
+        && short(request.resource.data.get('preview', {}).get('title', ''), 140)
+        && short(request.resource.data.get('preview', {}).get('for', ''), 40)
+        && short(request.resource.data.get('preview', {}).get('note', ''), 140)
+        && short(request.resource.data.get('preview', {}).get('pair', ''), 20)
+        && request.resource.data.get('preview', {}).get('items', []).size() <= 60
         && request.resource.data.createdBy == uid()
         && request.resource.data.usedBy == null
         && request.resource.data.expiresAt <= request.time + duration.value(7, 'd')
@@ -41,8 +67,20 @@ service cloud.firestore {
       function changed() { return after().diff(before()).affectedKeys(); }
       function myRole() { return before().members.get(uid(), 'none'); }
 
+      function sized() {
+        return after().keys().hasOnly(['type', 'ownerUid', 'doerUid', 'members',
+                 'memberIds', 'names', 'title', 'tz', 'paused', 'pauses', 'confirm',
+                 'cheer', 'pair', 'via', 'updatedAt'])
+          && short(after().get('title', ''), 140) && short(after().get('tz', ''), 64)
+          && short(after().get('pair', ''), 64)
+          && after().get('paused', false) is bool && after().get('confirm', false) is bool
+          && after().get('pauses', {}).size() <= 500
+          && short(after().get('names', {}).get(uid(), ''), 40);
+      }
       function validNew() {
-        return after().ownerUid == uid() && after().memberIds == [uid()]
+        return sized() && !after().keys().hasAny(['cheer'])
+          && after().get('names', {}).keys().hasOnly([uid()])
+          && after().ownerUid == uid() && after().memberIds == [uid()]
           && after().members.keys().hasOnly([uid()])
           && ((after().type == 'personal' && sid == 'p_' + uid()
                 && after().members[uid()] == 'doer' && after().doerUid == uid())
@@ -54,14 +92,28 @@ service cloud.firestore {
       }
       function validEdit() {
         return myRole() in ['doer', 'helper', 'parent']
-          && changed().hasOnly(['title', 'names', 'doerName', 'tz', 'cheer', 'paused', 'updatedAt'])
-          && (!changed().hasAny(['paused', 'tz']) || myRole() in ['doer', 'parent']);
+          && changed().hasOnly(['title', 'names', 'tz', 'cheer', 'paused', 'pauses',
+                                'confirm', 'updatedAt'])
+          && sized()
+          && (!changed().hasAny(['paused', 'pauses', 'tz']) || myRole() in ['doer', 'parent'])
+          && (!changed().hasAny(['confirm']) || myRole() == 'parent')
+          && onlyMine(after().get('names', {}), before().get('names', {}))
+          && validCheer();
+      }
+      // One kind word from each person. A new one takes the place of the last.
+      function validCheer() {
+        let now = after().get('cheer', {});
+        let mine = now.get(uid(), {});
+        return onlyMine(now, before().get('cheer', {}))
+          && mine.keys().hasOnly(['k', 'at']) && short(mine.get('k', ''), 16)
+          && mine.get('at', request.time) is timestamp;
       }
       function validJoin() {
         let inv = getAfter(/databases/$(db)/documents/invites/$(after().via)).data;
         return !(uid() in before().memberIds)
           && changed().hasOnly(['members', 'memberIds', 'names', 'doerUid', 'via', 'updatedAt'])
-          && changed().hasAny(['via'])
+          && changed().hasAny(['via']) && sized()
+          && onlyMine(after().get('names', {}), before().get('names', {}))
           && inv.spaceId == sid && inv.usedBy == uid() && inv.expiresAt > request.time
           && after().members.diff(before().members).affectedKeys().hasOnly([uid()])
           && after().members[uid()] == inv.role
@@ -74,6 +126,7 @@ service cloud.firestore {
         let gone = before().members.diff(after().members).addedKeys();
         return changed().hasOnly(['members', 'memberIds', 'names', 'doerUid', 'updatedAt'])
           && gone.size() == 1
+          && gone.hasAll(after().get('names', {}).diff(before().get('names', {})).affectedKeys())
           && after().members.diff(before().members).affectedKeys() == gone
           && before().memberIds.toSet().difference(after().memberIds.toSet()) == gone
           && after().memberIds.size() == before().memberIds.size() - 1
@@ -82,7 +135,10 @@ service cloud.firestore {
           && after().doerUid == (before().doerUid in gone ? null : before().doerUid);
       }
 
-      allow read: if request.auth != null && uid() in resource.data.memberIds;
+      // One's own is asked for before it exists, to see whether to make it.
+      allow get: if personal(sid)
+        || (request.auth != null && uid() in resource.data.memberIds);
+      allow list: if request.auth != null && uid() in resource.data.memberIds;
       allow create: if request.auth != null && stamped() && validNew();
       allow update: if request.auth != null && stamped()
         && (validEdit() || validJoin() || validRemoval());
@@ -90,20 +146,43 @@ service cloud.firestore {
         && (myRole() == 'doer' || (before().ownerUid == uid() && before().doerUid == null));
 
       match /routines/{rid} {
+        function next() { return request.resource.data; }
+        function routineOk() {
+          return next().keys().hasOnly(['title', 'icon', 'colour', 'kind', 'unit', 'prayer',
+                   'pack', 'status', 'order', 'zone', 'versions', 'createdBy', 'createdAt',
+                   'changedBy', 'updatedAt'])
+            && stamped() && next().changedBy == uid()
+            && short(next().title, 140) && next().title.size() > 0
+            && next().status in ['proposed', 'active', 'archived']
+            && short(next().get('icon', ''), 40) && short(next().get('colour', ''), 20)
+            && short(next().get('kind', ''), 10) && short(next().get('unit', ''), 40)
+            && short(next().get('prayer', ''), 10) && short(next().get('pack', ''), 40)
+            && short(next().get('zone', ''), 64)
+            && next().versions is list && next().versions.size() <= 200;
+        }
         allow read: if has(sid, ['doer', 'helper', 'parent']);
-        allow create: if stamped() && (has(sid, ['doer', 'parent'])
-          || (has(sid, ['helper']) && request.resource.data.status == 'proposed'));
-        allow update: if stamped() && (has(sid, ['doer', 'parent'])
-          || (has(sid, ['helper'])
-              && request.resource.data.status in [resource.data.status, 'archived']));
+        allow create: if routineOk() && next().createdBy == uid()
+          && (has(sid, ['doer', 'parent'])
+            || (has(sid, ['helper']) && next().status == 'proposed'));
+        allow update: if routineOk() && next().createdBy == resource.data.createdBy
+          && (has(sid, ['doer', 'parent'])
+            || (has(sid, ['helper']) && next().status in [resource.data.status, 'archived']));
         allow delete: if has(sid, ['doer', 'parent']);
       }
       match /days/{day} {
+        // Mood, note and reasons. They exist only where nobody else can read.
+        function noteOk(n) {
+          return n.keys().hasOnly(['m', 't', 'r', 'c'])
+            && short(n.get('t', ''), 140) && short(n.get('r', ''), 40000);
+        }
         allow read: if has(sid, ['doer', 'helper', 'parent']);
         allow create, update: if has(sid, ['doer', 'parent']) && stamped()
           && day.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
-          && request.resource.data.keys().hasOnly(['e', 'tz', 'updatedAt'])
-          && request.resource.data.e.size() <= 200;
+          && request.resource.data.keys().hasOnly(personal(sid)
+               ? ['e', 'tz', 'n', 'updatedAt'] : ['e', 'tz', 'updatedAt'])
+          && request.resource.data.get('e', {}).size() <= 400
+          && short(request.resource.data.get('tz', ''), 64)
+          && noteOk(request.resource.data.get('n', {}));
         allow delete: if has(sid, ['doer', 'parent']);
       }
 

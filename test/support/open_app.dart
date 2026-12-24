@@ -4,6 +4,8 @@ import 'package:daytwine/app/providers.dart';
 import 'package:daytwine/data/backup.dart';
 import 'package:daytwine/data/database/app_database.dart' hide Alarms;
 import 'package:daytwine/data/prayer_store.dart';
+import 'package:daytwine/data/remote/account_store.dart';
+import 'package:daytwine/data/remote/accounts.dart';
 import 'package:daytwine/data/settings_store.dart';
 import 'package:daytwine/domain/app_settings.dart';
 import 'package:daytwine/domain/city.dart';
@@ -16,7 +18,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'fake_alarms.dart';
+import 'fake_cloud.dart';
 import 'fake_phone.dart';
+import 'fake_sign_in.dart';
 import 'sample_day.dart';
 
 class Riyadh implements PhoneZone {
@@ -49,6 +53,9 @@ Future<AppDatabase> openApp(
   SampleClock? clock,
   FakeAlarms? alarms,
   FakePhone? phone,
+  FakeSignIn? signIn,
+  FakeCloud? cloud,
+  Account? account,
   AppFacts facts = const AppFacts(),
   // The prototype shows no Hijri date beside the day.
   PrayerSettings prayer = const PrayerSettings(showHijri: false),
@@ -77,6 +84,14 @@ Future<AppDatabase> openApp(
     ),
   );
   await PrayerStore(db).change((_) => prayer);
+  if (account != null) {
+    await takeAccount(db, (
+      uid: account.uid,
+      email: account.email,
+      name: account.name,
+      way: account.way,
+    ));
+  }
   final container = ProviderContainer(
     overrides: [
       databaseProvider.overrideWithValue(db),
@@ -84,6 +99,8 @@ Future<AppDatabase> openApp(
       phoneZoneProvider.overrideWithValue(Riyadh()),
       alarmsProvider.overrideWithValue(alarms ?? FakeAlarms()),
       phoneProvider.overrideWithValue(phone ?? FakePhone()),
+      signInProvider.overrideWithValue(signIn ?? FakeSignIn()),
+      cloudProvider.overrideWithValue(cloud ?? FakeCloud()),
       appFactsProvider.overrideWithValue(facts),
       // The real ones take a second on purpose.
       backupProvider.overrideWithValue(

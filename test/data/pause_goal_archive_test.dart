@@ -93,7 +93,7 @@ void main() {
     test('the queue for sync never holds the reason', () async {
       await store.start(today: today, reason: PauseReason.illness, days: 3);
       final rows = await db.select(db.outbox).get();
-      expect(rows.single.path, startsWith('spaces/me/pauses/'));
+      expect(rows.single.path, startsWith('spaces/personal/pauses/'));
       expect(rows.single.payload, isNot(contains('illness')));
     });
   });

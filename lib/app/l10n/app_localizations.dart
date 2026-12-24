@@ -6483,6 +6483,210 @@ abstract class AppText {
   /// In en, this message translates to:
   /// **'Notifications, {count} new'**
   String notificationsNew(int count);
+
+  /// No description provided for @iAm16OrOlder.
+  ///
+  /// In en, this message translates to:
+  /// **'I am {age} or older'**
+  String iAm16OrOlder(int age);
+
+  /// No description provided for @emailExample.
+  ///
+  /// In en, this message translates to:
+  /// **'you@example.com'**
+  String get emailExample;
+
+  /// No description provided for @signedInBackedUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in. Backed up {when}.'**
+  String signedInBackedUp(String when);
+
+  /// No description provided for @signedInNotBackedUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in. Not backed up yet.'**
+  String get signedInNotBackedUp;
+
+  /// No description provided for @signedInSyncOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in. Sync is off.'**
+  String get signedInSyncOff;
+
+  /// No description provided for @signInAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again to go on syncing'**
+  String get signInAgain;
+
+  /// No description provided for @lastSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Last synced {when}'**
+  String lastSynced(String when);
+
+  /// No description provided for @notSyncedYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not synced yet'**
+  String get notSyncedYet;
+
+  /// No description provided for @syncIsOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off. Everything stays on this phone.'**
+  String get syncIsOff;
+
+  /// No description provided for @momentAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'a moment ago'**
+  String get momentAgo;
+
+  /// No description provided for @longMinutesAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 minute ago} other{{count} minutes ago}}'**
+  String longMinutesAgo(int count);
+
+  /// No description provided for @longHoursAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 hour ago} other{{count} hours ago}}'**
+  String longHoursAgo(int count);
+
+  /// No description provided for @longDaysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 day ago} other{{count} days ago}}'**
+  String longDaysAgo(int count);
+
+  /// No description provided for @changesWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes wait to be sent'**
+  String get changesWaiting;
+
+  /// No description provided for @changesRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 change could not be sent} other{{count} changes could not be sent}}'**
+  String changesRefused(int count);
+
+  /// No description provided for @syncing.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing…'**
+  String get syncing;
+
+  /// No description provided for @noConnectionTryLater.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection now. It goes on by itself later.'**
+  String get noConnectionTryLater;
+
+  /// No description provided for @signInNoConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no connection. Check the internet and try again.'**
+  String get signInNoConnection;
+
+  /// No description provided for @signInWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'This email and password do not match an account.'**
+  String get signInWrong;
+
+  /// No description provided for @signInWeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a longer password that is harder to guess.'**
+  String get signInWeak;
+
+  /// No description provided for @signInBadEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the email address.'**
+  String get signInBadEmail;
+
+  /// No description provided for @signInTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many tries. Wait a little and try again.'**
+  String get signInTooMany;
+
+  /// No description provided for @signInOther.
+  ///
+  /// In en, this message translates to:
+  /// **'That did not work. Try again later.'**
+  String get signInOther;
+
+  /// No description provided for @signInOtherOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone holds the routines of another account. Sign in with that one, or clear this phone first.'**
+  String get signInOtherOwner;
+
+  /// No description provided for @writeYourEmailFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your email first'**
+  String get writeYourEmailFirst;
+
+  /// No description provided for @yourRoutinesAreBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Your routines are back'**
+  String get yourRoutinesAreBack;
+
+  /// No description provided for @gettingYourRoutines.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting your routines'**
+  String get gettingYourRoutines;
+
+  /// No description provided for @unsentChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Some changes on this phone were not sent yet. They will be lost.'**
+  String get unsentChanges;
+
+  /// No description provided for @deletingAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting. Keep the app open.'**
+  String get deletingAccount;
+
+  /// No description provided for @deleteWordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'DELETE'**
+  String get deleteWordHint;
+
+  /// No description provided for @chooseACity.
+  ///
+  /// In en, this message translates to:
+  /// **'Not chosen'**
+  String get chooseACity;
+
+  /// No description provided for @sayYourAgeFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'First tick that you are {age} or older.'**
+  String sayYourAgeFirst(int age);
+
+  /// No description provided for @usageCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud use per day'**
+  String get usageCounter;
+
+  /// No description provided for @usageOfDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{reads} of 50 reads, {writes} of 16 writes'**
+  String usageOfDay(int reads, int writes);
 }
 
 class _AppTextDelegate extends LocalizationsDelegate<AppText> {

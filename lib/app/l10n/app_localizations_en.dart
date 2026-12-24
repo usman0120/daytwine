@@ -3723,4 +3723,152 @@ class AppTextEn extends AppText {
   String notificationsNew(int count) {
     return 'Notifications, $count new';
   }
+
+  @override
+  String iAm16OrOlder(int age) {
+    return 'I am $age or older';
+  }
+
+  @override
+  String get emailExample => 'you@example.com';
+
+  @override
+  String signedInBackedUp(String when) {
+    return 'Signed in. Backed up $when.';
+  }
+
+  @override
+  String get signedInNotBackedUp => 'Signed in. Not backed up yet.';
+
+  @override
+  String get signedInSyncOff => 'Signed in. Sync is off.';
+
+  @override
+  String get signInAgain => 'Sign in again to go on syncing';
+
+  @override
+  String lastSynced(String when) {
+    return 'Last synced $when';
+  }
+
+  @override
+  String get notSyncedYet => 'Not synced yet';
+
+  @override
+  String get syncIsOff => 'Off. Everything stays on this phone.';
+
+  @override
+  String get momentAgo => 'a moment ago';
+
+  @override
+  String longMinutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes ago',
+      one: '1 minute ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String longHoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours ago',
+      one: '1 hour ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String longDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days ago',
+      one: '1 day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get changesWaiting => 'Changes wait to be sent';
+
+  @override
+  String changesRefused(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes could not be sent',
+      one: '1 change could not be sent',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncing => 'Syncing…';
+
+  @override
+  String get noConnectionTryLater =>
+      'No connection now. It goes on by itself later.';
+
+  @override
+  String get signInNoConnection =>
+      'There is no connection. Check the internet and try again.';
+
+  @override
+  String get signInWrong => 'This email and password do not match an account.';
+
+  @override
+  String get signInWeak => 'Choose a longer password that is harder to guess.';
+
+  @override
+  String get signInBadEmail => 'Check the email address.';
+
+  @override
+  String get signInTooMany => 'Too many tries. Wait a little and try again.';
+
+  @override
+  String get signInOther => 'That did not work. Try again later.';
+
+  @override
+  String get signInOtherOwner =>
+      'This phone holds the routines of another account. Sign in with that one, or clear this phone first.';
+
+  @override
+  String get writeYourEmailFirst => 'Write your email first';
+
+  @override
+  String get yourRoutinesAreBack => 'Your routines are back';
+
+  @override
+  String get gettingYourRoutines => 'Getting your routines';
+
+  @override
+  String get unsentChanges =>
+      'Some changes on this phone were not sent yet. They will be lost.';
+
+  @override
+  String get deletingAccount => 'Deleting. Keep the app open.';
+
+  @override
+  String get deleteWordHint => 'DELETE';
+
+  @override
+  String get chooseACity => 'Not chosen';
+
+  @override
+  String sayYourAgeFirst(int age) {
+    return 'First tick that you are $age or older.';
+  }
+
+  @override
+  String get usageCounter => 'Cloud use per day';
+
+  @override
+  String usageOfDay(int reads, int writes) {
+    return '$reads of 50 reads, $writes of 16 writes';
+  }
 }

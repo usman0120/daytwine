@@ -6,6 +6,8 @@ import 'dart:math';
 import 'package:cryptography/cryptography.dart';
 import 'package:cryptography/dart.dart';
 import 'package:daytwine/data/database/app_database.dart';
+import 'package:daytwine/data/remote/account_store.dart';
+import 'package:daytwine/data/remote/outbox.dart';
 import 'package:drift/drift.dart';
 
 /// Why a backup file could not be opened. Nothing on the phone has changed.
@@ -55,6 +57,9 @@ class Backup {
   };
   static const _ownKeys = {'alarm_texts', 'alarm_speech'};
 
+  bool _staysHere(Object? key) =>
+      _left.contains(key) || AccountStore.keys.contains(key);
+
   final AppDatabase _db;
 
   /// In KiB. Tests use less, to be quick.
@@ -78,7 +83,7 @@ class Backup {
                   in await _db
                       .customSelect('SELECT * FROM "${table.actualTableName}"')
                       .get())
-                if (!_left.contains(row.data['key'])) row.data,
+                if (!_staysHere(row.data['key'])) row.data,
             ],
         },
       ),
@@ -97,6 +102,8 @@ class Backup {
     final saved = content['tables']! as Map<String, Object?>;
     await _db.transaction(() async {
       await _db.customStatement('PRAGMA defer_foreign_keys = ON');
+      final account = await AccountStore(_db).read();
+      final owner = await readKey(_db, AccountStore.ownerKey);
       await _empty();
       for (final table in _tables) {
         final name = table.actualTableName;
@@ -114,6 +121,12 @@ class Backup {
             values.values.toList(),
           );
         }
+      }
+      // Someone who is signed in stays so, and what came back is sent too.
+      if (account != null) {
+        await AccountStore(_db).save(account);
+        await writeKey(_db, AccountStore.ownerKey, owner);
+        await enqueueAll(_db);
       }
     });
     _db.markTablesUpdated(_db.allTables);

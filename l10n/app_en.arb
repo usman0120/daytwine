@@ -2415,5 +2415,105 @@
         "type": "int"
       }
     }
+  },
+  "iAm16OrOlder": "I am {age} or older",
+  "@iAm16OrOlder": {
+    "placeholders": {
+      "age": {
+        "type": "int"
+      }
+    }
+  },
+  "emailExample": "you@example.com",
+  "signedInBackedUp": "Signed in. Backed up {when}.",
+  "@signedInBackedUp": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "signedInNotBackedUp": "Signed in. Not backed up yet.",
+  "signedInSyncOff": "Signed in. Sync is off.",
+  "signInAgain": "Sign in again to go on syncing",
+  "lastSynced": "Last synced {when}",
+  "@lastSynced": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "notSyncedYet": "Not synced yet",
+  "syncIsOff": "Off. Everything stays on this phone.",
+  "momentAgo": "a moment ago",
+  "longMinutesAgo": "{count, plural, one{1 minute ago} other{{count} minutes ago}}",
+  "@longMinutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "longHoursAgo": "{count, plural, one{1 hour ago} other{{count} hours ago}}",
+  "@longHoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "longDaysAgo": "{count, plural, one{1 day ago} other{{count} days ago}}",
+  "@longDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "changesWaiting": "Changes wait to be sent",
+  "changesRefused": "{count, plural, one{1 change could not be sent} other{{count} changes could not be sent}}",
+  "@changesRefused": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncing": "Syncing…",
+  "noConnectionTryLater": "No connection now. It goes on by itself later.",
+  "signInNoConnection": "There is no connection. Check the internet and try again.",
+  "signInWrong": "This email and password do not match an account.",
+  "signInWeak": "Choose a longer password that is harder to guess.",
+  "signInBadEmail": "Check the email address.",
+  "signInTooMany": "Too many tries. Wait a little and try again.",
+  "signInOther": "That did not work. Try again later.",
+  "signInOtherOwner": "This phone holds the routines of another account. Sign in with that one, or clear this phone first.",
+  "writeYourEmailFirst": "Write your email first",
+  "yourRoutinesAreBack": "Your routines are back",
+  "gettingYourRoutines": "Getting your routines",
+  "unsentChanges": "Some changes on this phone were not sent yet. They will be lost.",
+  "deletingAccount": "Deleting. Keep the app open.",
+  "deleteWordHint": "DELETE",
+  "chooseACity": "Not chosen",
+  "sayYourAgeFirst": "First tick that you are {age} or older.",
+  "@sayYourAgeFirst": {
+    "placeholders": {
+      "age": {
+        "type": "int"
+      }
+    }
+  },
+  "usageCounter": "Cloud use per day",
+  "usageOfDay": "{reads} of 50 reads, {writes} of 16 writes",
+  "@usageOfDay": {
+    "placeholders": {
+      "reads": {
+        "type": "int"
+      },
+      "writes": {
+        "type": "int"
+      }
+    }
   }
 }

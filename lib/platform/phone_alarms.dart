@@ -45,6 +45,13 @@ class PhoneAlarms implements Alarms {
   Future<void> startDailyJob() => background.startDailyJob();
 
   @override
+  Future<void> setSyncJob({required bool isOn}) =>
+      background.setSyncJob(isOn: isOn);
+
+  @override
+  Future<void> sendWhenOnline() => background.sendWhenOnline();
+
+  @override
   Future<void> set(
     int id,
     DateTime at,

@@ -14,7 +14,7 @@ void main() {
 
   Future<void> addRoutine(
     String id, {
-    String space = 'me',
+    String space = 'personal',
     String kind = 'count',
     String? prayer,
   }) => db
@@ -67,7 +67,7 @@ void main() {
         .insert(
           EventsCompanion.insert(
             id: id,
-            spaceId: 'me',
+            spaceId: 'personal',
             routineId: routine,
             day: day,
             action: action,
@@ -86,7 +86,7 @@ void main() {
   Future<void> addPause(
     String from,
     String to, {
-    String space = 'me',
+    String space = 'personal',
     String? routine,
     bool onlyPrayers = false,
   }) => db
@@ -110,7 +110,7 @@ void main() {
 
   setUp(() async {
     db = openTestDatabase();
-    for (final space in ['me', 'other']) {
+    for (final space in ['personal', 'other']) {
       await db
           .into(db.spaces)
           .insert(

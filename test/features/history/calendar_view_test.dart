@@ -126,7 +126,7 @@ void main() {
             db.events,
             EventsCompanion.insert(
               id: '$id-$day',
-              spaceId: 'me',
+              spaceId: 'personal',
               routineId: id,
               day: '$day',
               action: 'done',

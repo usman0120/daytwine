@@ -132,3 +132,11 @@ String hijriMonths(AppText text, HijriDate first, HijriDate? last) =>
     last == null || (last.month == first.month && last.year == first.year)
     ? hijriMonthText(text, first)
     : text.timeRange(hijriMonthText(text, first), hijriMonthText(text, last));
+
+/// Such as "5 minutes ago".
+String agoText(AppText text, Duration passed) => switch (passed) {
+  Duration(inMinutes: < 1) => text.momentAgo,
+  Duration(inHours: < 1) => text.longMinutesAgo(passed.inMinutes),
+  Duration(inDays: < 1) => text.longHoursAgo(passed.inHours),
+  _ => text.longDaysAgo(passed.inDays),
+};

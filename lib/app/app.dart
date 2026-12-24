@@ -3,6 +3,7 @@ import 'package:daytwine/app/day_keeper.dart';
 import 'package:daytwine/app/l10n/app_localizations.dart';
 import 'package:daytwine/app/reminders/reminder_keeper.dart';
 import 'package:daytwine/app/router.dart';
+import 'package:daytwine/app/sync_keeper.dart';
 import 'package:daytwine/app/theme/theme.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -42,7 +43,9 @@ class DaytwineApp extends ConsumerWidget {
               ? SystemUiOverlayStyle.light
               : SystemUiOverlayStyle.dark,
           child: _OwnMedia(
-            child: ReminderKeeper(child: DayKeeper(child: child!)),
+            child: ReminderKeeper(
+              child: SyncKeeper(child: DayKeeper(child: child!)),
+            ),
           ),
         ),
       ),

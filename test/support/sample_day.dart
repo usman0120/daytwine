@@ -29,13 +29,13 @@ Future<void> addSampleDay(
     'study': 'پڑھائی',
     'call': 'بابا کو فون',
   };
-  for (final (id, role) in [('me', 'doer'), ('someone', 'helper')]) {
+  for (final (id, role) in [('personal', 'doer'), ('someone', 'helper')]) {
     await db
         .into(db.spaces)
         .insert(
           SpacesCompanion.insert(
             id: id,
-            type: id == 'me' ? 'personal' : 'shared',
+            type: id == 'personal' ? 'personal' : 'shared',
             myRole: role,
             title: '',
           ),
@@ -53,7 +53,7 @@ Future<void> addSampleDay(
     String? unit,
     String? prayer,
     String? steps,
-    String space = 'me',
+    String space = 'personal',
   }) async {
     await db
         .into(db.routines)
@@ -141,7 +141,7 @@ Future<void> addSampleDay(
       .insert(
         EventsCompanion.insert(
           id: 'sample-${'${nextEvent++}'.padLeft(4, '0')}',
-          spaceId: 'me',
+          spaceId: 'personal',
           routineId: routine,
           day: '2027-01-${'$day'.padLeft(2, '0')}',
           action: action,

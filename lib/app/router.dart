@@ -23,21 +23,26 @@ import 'package:daytwine/features/routine/task_screen.dart';
 import 'package:daytwine/features/settings/about_screens.dart';
 import 'package:daytwine/features/settings/appearance_screen.dart';
 import 'package:daytwine/features/settings/data_screen.dart';
+import 'package:daytwine/features/settings/delete_account_screens.dart';
 import 'package:daytwine/features/settings/help_screens.dart';
 import 'package:daytwine/features/settings/language_screen.dart';
 import 'package:daytwine/features/settings/legal_screen.dart';
 import 'package:daytwine/features/settings/licences_screen.dart';
 import 'package:daytwine/features/settings/privacy_screen.dart';
+import 'package:daytwine/features/settings/profile_screen.dart';
 import 'package:daytwine/features/settings/settings_screen.dart';
+import 'package:daytwine/features/settings/usage_screen.dart';
 import 'package:daytwine/features/start/ask_reminders_screen.dart';
 import 'package:daytwine/features/start/choose_packs_screen.dart';
 import 'package:daytwine/features/start/restore_screen.dart';
+import 'package:daytwine/features/start/sign_in_screen.dart';
 import 'package:daytwine/features/start/welcome_screen.dart';
 import 'package:daytwine/features/today/inbox_screen.dart';
 import 'package:daytwine/features/today/review_screen.dart';
 import 'package:daytwine/features/today/steps_screen.dart';
 import 'package:daytwine/features/today/timer_screen.dart';
 import 'package:daytwine/features/today/today_screen.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -69,6 +74,14 @@ final routerProvider = Provider<GoRouter>((ref) {
       page('/updates/review', (context, state) => const ReviewScreen()),
       page('/start/remask', (context, state) => const AskRemindersScreen()),
       page('/start/restore', (context, state) => const RestoreScreen()),
+      page(
+        '/start/signin',
+        (context, state) => SignInScreen(
+          restores: state.uri.queryParameters['again'] == '1',
+          next: state.uri.queryParameters['next'],
+        ),
+      ),
+      page('/start/deleted', (context, state) => const AccountDeletedScreen()),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppTabs(
           current: _tabs[shell.currentIndex],
@@ -178,6 +191,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                     ('prayset', PrayerTimesScreen()),
                     ('privs', PrivacyScreen()),
                     ('datas', DataScreen()),
+                    if (kDebugMode) ('usage', UsageScreen()),
+                    ('profile', ProfileScreen()),
+                    ('del1', DeleteAccountScreen()),
+                    ('del2', ConfirmDeleteScreen()),
                     ('helps', HelpScreen()),
                     ('report', WriteToUsScreen()),
                     ('about', AboutScreen()),

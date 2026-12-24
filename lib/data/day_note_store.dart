@@ -4,6 +4,7 @@ import 'package:daytwine/core/clock.dart';
 import 'package:daytwine/data/database/app_database.dart';
 import 'package:daytwine/data/day_log.dart';
 import 'package:daytwine/data/day_reasons.dart';
+import 'package:daytwine/data/remote/outbox.dart';
 import 'package:daytwine/domain/day.dart';
 import 'package:daytwine/domain/excuse.dart';
 import 'package:drift/drift.dart';
@@ -86,10 +87,6 @@ class DayNoteStore {
     for (final MapEntry(key: slot, value: reason) in reasons.entries) {
       await writeReason(_db, slot.routineId, slot.day, slot.slot, reason);
     }
-    await _db
-        .into(_db.outbox)
-        .insert(
-          OutboxCompanion.insert(path: 'private/notes/$day', payload: '{}'),
-        );
+    await enqueue(_db, 'private/notes/$day');
   });
 }

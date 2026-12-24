@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:daytwine/app/app_facts.dart';
 import 'package:daytwine/app/reminders/reminder_sync.dart';
 import 'package:daytwine/core/clock.dart';
 import 'package:daytwine/data/backup.dart';
@@ -14,6 +15,14 @@ import 'package:daytwine/data/pause_store.dart';
 import 'package:daytwine/data/prayer_store.dart';
 import 'package:daytwine/data/ramadan_store.dart';
 import 'package:daytwine/data/reminder_store.dart';
+import 'package:daytwine/data/remote/account_store.dart';
+import 'package:daytwine/data/remote/account_work.dart';
+import 'package:daytwine/data/remote/accounts.dart';
+import 'package:daytwine/data/remote/cloud.dart';
+import 'package:daytwine/data/remote/firebase_sign_in.dart';
+import 'package:daytwine/data/remote/firestore_cloud.dart';
+import 'package:daytwine/data/remote/sync.dart';
+import 'package:daytwine/data/remote/usage.dart';
 import 'package:daytwine/data/routine_store.dart';
 import 'package:daytwine/data/settings_store.dart';
 import 'package:daytwine/data/timer_store.dart';
@@ -117,6 +126,43 @@ final backupProvider = Provider<Backup>(
 /// Such as "Asia/Riyadh".
 final zoneNameProvider = FutureProvider<String>(
   (ref) => ref.watch(phoneZoneProvider).name(),
+);
+
+final signInProvider = Provider<SignIn>(
+  (ref) => FirebaseSignIn(googleId: ref.watch(appFactsProvider).googleClientId),
+);
+
+final cloudProvider = Provider<Cloud>(
+  (ref) => CountingCloud(
+    const FirestoreCloud(),
+    ref.watch(databaseProvider),
+    ref.watch(clockProvider),
+  ),
+);
+
+final syncProvider = Provider<Sync>(
+  (ref) => Sync(
+    ref.watch(databaseProvider),
+    cloud: ref.watch(cloudProvider),
+    clock: ref.watch(clockProvider),
+  ),
+);
+
+final accountWorkProvider = Provider<AccountWork>(
+  (ref) => AccountWork(
+    ref.watch(databaseProvider),
+    signIn: ref.watch(signInProvider),
+    sync: ref.watch(syncProvider),
+  ),
+);
+
+/// Who is signed in, or null for a guest.
+final accountProvider = StreamProvider<Account?>(
+  (ref) => AccountStore(ref.watch(databaseProvider)).watch(),
+);
+
+final syncStateProvider = StreamProvider<SyncState>(
+  (ref) => AccountStore(ref.watch(databaseProvider)).watchState(),
 );
 
 final alarmsProvider = Provider<Alarms>((ref) => PhoneAlarms());

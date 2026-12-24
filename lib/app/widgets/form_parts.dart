@@ -34,6 +34,8 @@ class AppField extends StatelessWidget {
     this.hint,
     this.numeric = false,
     this.secret = false,
+    this.isEmail = false,
+    this.hints,
     this.lines = 1,
     this.enabled = true,
     super.key,
@@ -48,6 +50,10 @@ class AppField extends StatelessWidget {
 
   /// For a password.
   final bool secret;
+  final bool isEmail;
+
+  /// Lets a password manager fill it in.
+  final List<String>? hints;
 
   /// Null grows with what is written.
   final int? lines;
@@ -78,15 +84,18 @@ class AppField extends StatelessWidget {
             onChanged: onChanged,
             enabled: enabled,
             obscureText: secret,
-            autocorrect: !secret,
-            enableSuggestions: !secret,
+            autofillHints: hints,
+            autocorrect: !secret && !isEmail,
+            enableSuggestions: !secret && !isEmail,
             maxLines: lines,
-            keyboardType: numeric
+            keyboardType: isEmail
+                ? TextInputType.emailAddress
+                : numeric
                 ? const TextInputType.numberWithOptions(decimal: true)
                 : lines == 1
                 ? TextInputType.text
                 : TextInputType.multiline,
-            textCapitalization: secret
+            textCapitalization: secret || isEmail
                 ? TextCapitalization.none
                 : TextCapitalization.sentences,
             inputFormatters: [

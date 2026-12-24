@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:daytwine/core/named_zone.dart';
 import 'package:daytwine/data/database/app_database.dart';
+import 'package:daytwine/data/remote/outbox.dart';
 import 'package:daytwine/domain/day.dart';
 import 'package:daytwine/domain/local_time.dart';
 import 'package:daytwine/domain/prayer.dart';
@@ -30,6 +31,7 @@ class PrayerStore {
             .insertOnConflictUpdate(
               KvCompanion.insert(key: _key, value: jsonEncode(next.toJson())),
             );
+        await enqueue(_db, 'private/settings/$_key');
       });
 
   /// Whether the person keeps any of the five prayers.

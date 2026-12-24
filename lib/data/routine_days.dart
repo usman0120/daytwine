@@ -47,6 +47,12 @@ class RoutineDays {
   double get quickAmount => quickAmounts.first;
 }
 
+/// Something was logged and not taken back.
+const _wasEverDone =
+    'EXISTS (SELECT 1 FROM events e WHERE e.routine_id = routines.id '
+    "AND e.action <> 'void' AND NOT EXISTS "
+    '(SELECT 1 FROM events v WHERE v.target_event = e.id))';
+
 /// The routines this person does, again after every change. An archived one is
 /// there only when something was logged for it.
 Stream<List<RoutineDays>> watchRoutineDays(
@@ -55,64 +61,89 @@ Stream<List<RoutineDays>> watchRoutineDays(
   required Day to,
   required Day today,
 }) => db
-    .customSelect(
-      'SELECT 1',
-      readsFrom: {
-        db.spaces,
-        db.routines,
-        db.routineVersions,
-        db.events,
-        db.pauses,
-      },
-    )
+    .customSelect('SELECT 1', readsFrom: db.routineTables)
     .watch()
-    .asyncMap((_) => _read(db, from, to, today));
+    .asyncMap((_) => readRoutineDays(db, from: from, to: to, today: today));
 
-Future<List<RoutineDays>> _read(AppDatabase db, Day from, Day to, Day today) =>
-    db.transaction(() async {
-      final mine =
-          db.select(db.routines).join([
-              innerJoin(db.spaces, db.spaces.id.equalsExp(db.routines.spaceId)),
-            ])
-            ..where(
-              (db.routines.status.equals('active') |
-                      (db.routines.status.equals('archived') &
-                          existsQuery(
-                            db.select(db.events)..where(
-                              (e) => e.routineId.equalsExp(db.routines.id),
-                            ),
-                          ))) &
-                  db.spaces.myRole.equals('doer') &
-                  db.spaces.endedAt.isNull(),
-            )
-            ..orderBy([
-              OrderingTerm(expression: db.routines.sortOrder),
-              OrderingTerm(expression: db.routines.createdAt),
-              OrderingTerm(expression: db.routines.id),
-            ]);
-      final routines = [
-        for (final row in await mine.get()) row.readTable(db.routines),
-      ];
-      final histories = await readHistories(db, routines, from: from, to: to);
-      final (:quick, :steps) = await _extras(db, routines);
-      return [
-        for (final routine in routines)
-          if (histories[routine.id] case final history?)
-            RoutineDays(
-              id: routine.id,
-              title: routine.title,
-              colour: routine.colour,
-              judge: history.judge(today: today),
-              unit: routine.unit,
-              isPrayer: routine.prayer != null,
-              isArchived: routine.status == 'archived',
-              quickAmounts:
-                  quick[routine.id] ??
-                  defaultQuickAmounts(history.schedule.versions.last.target),
-              stepTitles: steps[routine.id] ?? const {},
-            ),
-      ];
-    });
+/// One routine with every day since its start. Null when it does not exist.
+Stream<RoutineDays?> watchWholeRoutine(
+  AppDatabase db,
+  String id, {
+  required Day today,
+}) => db
+    .customSelect('SELECT 1', readsFrom: db.routineTables)
+    .watch()
+    .asyncMap(
+      (_) async => (await readRoutineDays(
+        db,
+        only: id,
+        to: today,
+        today: today,
+      )).firstOrNull,
+    );
+
+extension RoutineTables on AppDatabase {
+  /// Every table that decides what a routine shows.
+  Set<ResultSetImplementation<dynamic, dynamic>> get routineTables => {
+    spaces,
+    routines,
+    routineVersions,
+    events,
+    pauses,
+  };
+}
+
+/// The same once. Without [from] it holds every day since the start, and
+/// with [only] a single routine.
+Future<List<RoutineDays>> readRoutineDays(
+  AppDatabase db, {
+  required Day to,
+  required Day today,
+  Day? from,
+  String? only,
+}) => db.transaction(() async {
+  final mine =
+      db.select(db.routines).join([
+          innerJoin(db.spaces, db.spaces.id.equalsExp(db.routines.spaceId)),
+        ])
+        ..where(
+          (db.routines.status.equals('active') |
+                  (db.routines.status.equals('archived') &
+                      const CustomExpression<bool>(_wasEverDone))) &
+              (only == null
+                  ? const Constant(true)
+                  : db.routines.id.equals(only)) &
+              db.spaces.myRole.equals('doer') &
+              db.spaces.endedAt.isNull(),
+        )
+        ..orderBy([
+          OrderingTerm(expression: db.routines.sortOrder),
+          OrderingTerm(expression: db.routines.createdAt),
+          OrderingTerm(expression: db.routines.id),
+        ]);
+  final routines = [
+    for (final row in await mine.get()) row.readTable(db.routines),
+  ];
+  final histories = await readHistories(db, routines, from: from, to: to);
+  final (:quick, :steps) = await _extras(db, routines);
+  return [
+    for (final routine in routines)
+      if (histories[routine.id] case final history?)
+        RoutineDays(
+          id: routine.id,
+          title: routine.title,
+          colour: routine.colour,
+          judge: history.judge(today: today),
+          unit: routine.unit,
+          isPrayer: routine.prayer != null,
+          isArchived: routine.status == 'archived',
+          quickAmounts:
+              quick[routine.id] ??
+              defaultQuickAmounts(history.schedule.versions.last.target),
+          stepTitles: steps[routine.id] ?? const {},
+        ),
+  ];
+});
 
 /// The quick buttons of each routine's newest version, and the name of every
 /// step it ever had.

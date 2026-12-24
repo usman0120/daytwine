@@ -1,3 +1,4 @@
+import 'package:daytwine/app/l10n/app_localizations.dart';
 import 'package:daytwine/app/theme/theme.dart';
 import 'package:daytwine/app/theme/tokens.dart';
 import 'package:daytwine/app/widgets/app_icon.dart';
@@ -170,6 +171,7 @@ class RowEntry {
     this.value,
     this.onTap,
     this.danger = false,
+    this.isInfo = false,
   }) : isOn = null,
        _isSwitch = false;
 
@@ -183,6 +185,7 @@ class RowEntry {
   }) : _isSwitch = true,
        dot = null,
        value = null,
+       isInfo = false,
        danger = false;
 
   /// One of several things that can be picked.
@@ -195,6 +198,7 @@ class RowEntry {
     this.onTap,
   }) : _isSwitch = false,
        value = null,
+       isInfo = false,
        danger = false;
 
   final AppIcon? icon;
@@ -212,6 +216,9 @@ class RowEntry {
 
   /// For what cannot be undone.
   final bool danger;
+
+  /// It only tells something and leads nowhere.
+  final bool isInfo;
   final bool? isOn;
   final bool _isSwitch;
 }
@@ -251,10 +258,10 @@ class _Row extends StatelessWidget {
     final sizes = context.sizes;
     final quiet = sizes.detail.copyWith(color: palette.quiet);
     return Semantics(
-      button: row.isOn == null,
+      button: row.isOn == null && !row.isInfo,
       toggled: row._isSwitch ? row.isOn : null,
       checked: row._isSwitch ? null : row.isOn,
-      enabled: row.onTap != null,
+      enabled: row.isInfo ? null : row.onTap != null,
       child: InkWell(
         onTap: row.onTap,
         child: Container(
@@ -307,6 +314,7 @@ class _Row extends StatelessWidget {
                   ),
                 ),
               switch (row.isOn) {
+                _ when row.isInfo => const SizedBox.shrink(),
                 null => DirectionalIcon(
                   AppIcon.forward,
                   colour: palette.quiet,
@@ -474,4 +482,55 @@ class DirectionalIcon extends StatelessWidget {
     flipX: Directionality.of(context) == TextDirection.rtl,
     child: AppIconView(icon, colour: colour, size: size),
   );
+}
+
+/// A month, week or year with an arrow at each side.
+class PeriodRow extends StatelessWidget {
+  const PeriodRow({
+    required this.label,
+    required this.onEarlier,
+    required this.onLater,
+    super.key,
+  });
+
+  final String label;
+  final VoidCallback? onEarlier;
+  final VoidCallback? onLater;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = AppText.of(context);
+    final palette = context.palette;
+    Widget arrow(AppIcon icon, String label, VoidCallback? onTap) => Semantics(
+      button: true,
+      enabled: onTap != null,
+      label: label,
+      child: InkResponse(
+        onTap: onTap,
+        child: SizedBox.square(
+          dimension: Sizes.touchMin,
+          child: Center(
+            child: DirectionalIcon(
+              icon,
+              colour: onTap == null ? palette.edge : palette.text,
+              size: 20,
+            ),
+          ),
+        ),
+      ),
+    );
+    return Row(
+      children: [
+        arrow(AppIcon.back, text.earlierPeriod, onEarlier),
+        Expanded(
+          child: Text(
+            label,
+            textAlign: TextAlign.center,
+            style: context.sizes.smallButton.copyWith(color: palette.text),
+          ),
+        ),
+        arrow(AppIcon.forward, text.laterPeriod, onLater),
+      ],
+    );
+  }
 }

@@ -151,7 +151,7 @@ class _DaySquare extends StatelessWidget {
                       borderRadius: radius,
                       border: Border.all(color: palette.text, width: 3),
                     )
-                  : data.isFull
+                  : data.isFull && data.hasRing
                   ? BoxDecoration(
                       borderRadius: radius,
                       border: Border.all(color: palette.primary, width: 2),

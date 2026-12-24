@@ -23,7 +23,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-enum _Next { excuse, edit }
+enum _Next { excuse, edit, history }
 
 /// Log a routine (`log`): done, amounts, another time or an excuse (R5 to R7).
 Future<void> showLogSheet(BuildContext context, TodayRow row) async {
@@ -38,6 +38,8 @@ Future<void> showLogSheet(BuildContext context, TodayRow row) async {
       await _showExcuseSheet(context, row.key);
     case _Next.edit:
       unawaited(context.push('/today/edit?id=${row.key.routineId}'));
+    case _Next.history:
+      unawaited(context.push('/today/routine?id=${row.key.routineId}'));
     case null:
   }
 }
@@ -174,8 +176,11 @@ class _LogSheetState extends ConsumerState<_LogSheet> {
                 : text.itWillNotCountAsMissed,
             onTap: () => Navigator.of(context).pop(_Next.excuse),
           ),
-          // The routine page comes later.
-          RowEntry(icon: AppIcon.chart, title: text.detailsAndHistory),
+          RowEntry(
+            icon: AppIcon.chart,
+            title: text.detailsAndHistory,
+            onTap: () => Navigator.of(context).pop(_Next.history),
+          ),
           RowEntry(
             icon: AppIcon.settings,
             title: text.edit,

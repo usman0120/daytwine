@@ -1489,5 +1489,192 @@
         "type": "String"
       }
     }
-  }
+  },
+  "goalWithAmount": "{name} {amount}",
+  "@goalWithAmount": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "goalOnDays": "{count, plural, one{{name} on {count} day} other{{name} on {count} days}}",
+  "@goalOnDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "goalDaysLeft": "{days, plural, one{{days} day left} other{{days} days left}}. About {amount} a day.",
+  "@goalDaysLeft": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "goalDaysToGo": "{days, plural, one{{days} day left} other{{days} days left}} and {left} to go.",
+  "@goalDaysToGo": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "reachedOnDate": "Reached on {date}",
+  "@reachedOnDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "endedOnDate": "Ended on {date}",
+  "@endedOnDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "labelWithUnit": "{label} ({unit})",
+  "@labelWithUnit": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "unitDays": "days",
+  "countHours": "{count, plural, one{{count} hour} other{{count} hours}}",
+  "@countHours": {
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "countDays": "{count, plural, one{{count} day} other{{count} days}}",
+  "@countDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "countWeeks": "{count, plural, one{{count} week} other{{count} weeks}}",
+  "@countWeeks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "oneWeek": "1 week",
+  "countMonths": "{count, plural, one{{count} month} other{{count} months}}",
+  "@countMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursAndMinutes": "{hours} {minutes}",
+  "@hoursAndMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "editGoal": "Edit goal",
+  "deleteGoal": "Delete goal",
+  "goalDeleted": "Goal deleted",
+  "noGoalsYet": "No goals yet",
+  "setSomethingToReach": "Set something to reach",
+  "statOfDays": "{count, plural, one{of {count} day} other{of {count} days}}",
+  "@statOfDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statOfWeeks": "{count, plural, one{of {count} week} other{of {count} weeks}}",
+  "@statOfWeeks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weekStreak": "week streak",
+  "missedMostlyOn": "{count} of the last {total} misses were on {weekday}s. A reminder may help.",
+  "@missedMostlyOn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "betweenTimes": "Between {from} and {to}",
+  "@betweenTimes": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "pausedUntil": "Paused until {date}",
+  "@pausedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "pausedUntilYouReturn": "Paused until you return",
+  "endThePause": "End the pause",
+  "welcomeBackTodayCounts": "Welcome back. Today counts again.",
+  "undo": "Undo",
+  "twoDays": "{from} to {to}",
+  "@twoDays": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "addARoutineFirst": "Add a routine first. A goal counts what you log for it."
 }

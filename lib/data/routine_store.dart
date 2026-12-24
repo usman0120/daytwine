@@ -4,6 +4,7 @@ import 'package:daytwine/core/clock.dart';
 import 'package:daytwine/data/database/app_database.dart';
 import 'package:daytwine/data/day_log.dart';
 import 'package:daytwine/data/day_reasons.dart';
+import 'package:daytwine/data/own_space.dart';
 import 'package:daytwine/data/timer_store.dart';
 import 'package:daytwine/domain/day.dart';
 import 'package:daytwine/domain/repeat_rule.dart';
@@ -27,9 +28,6 @@ typedef EditableRoutine = ({
 class RoutineStore {
   RoutineStore(this._db, {required this._clock});
 
-  /// The space of a person who has no account yet.
-  static const _personalSpace = 'personal';
-
   final AppDatabase _db;
   final Clock _clock;
 
@@ -38,7 +36,7 @@ class RoutineStore {
   /// Adds a routine to the person's own day. It never creates a reminder (R13).
   Future<String> add(RoutineDraft draft) => _db.transaction(() async {
     final id = newId();
-    final space = await _ownSpace();
+    final space = await ownSpace(_db);
     final last = _db.routines.sortOrder.max();
     final order = await (_db.selectOnly(
       _db.routines,
@@ -153,6 +151,54 @@ class RoutineStore {
         await _queue(routine.spaceId, id);
       });
 
+  /// Ends a routine and keeps all its history (R1). Today still counts when
+  /// something was logged for it. Returns what brings it back.
+  Future<Future<void> Function()> archive(String id, {required Day today}) =>
+      _db.transaction(() async {
+        final routine = await _routine(id);
+        final versions = await _versions(id);
+        final hasToday = (await liveEvents(_db, id, today)).isNotEmpty;
+        final last = '${hasToday ? today : today.addDays(-1)}';
+        final kept = [
+          for (final version in versions)
+            if (version.fromDay.compareTo(last) <= 0) version,
+        ];
+        // Without a past day there is nothing to end, and nothing to show.
+        if (kept.isNotEmpty) {
+          final until = kept.last.untilDay;
+          await _putVersions(id, [
+            ...kept.take(kept.length - 1),
+            if (until != null && until.compareTo(last) <= 0)
+              kept.last
+            else
+              kept.last.copyWith(untilDay: Value(last)),
+          ]);
+        }
+        await _setStatus(routine, 'archived');
+        return () => _db.transaction(() async {
+          await _putVersions(id, versions);
+          await _setStatus(routine, 'active');
+        });
+      });
+
+  Future<void> _putVersions(String id, List<RoutineVersionRow> rows) async {
+    await (_db.delete(
+      _db.routineVersions,
+    )..where((v) => v.routineId.equals(id))).go();
+    for (final row in rows) {
+      await _db.into(_db.routineVersions).insert(row);
+    }
+  }
+
+  Future<void> _setStatus(RoutineRow routine, String status) async {
+    await (_db.update(
+      _db.routines,
+    )..where((r) => r.id.equals(routine.id))).write(
+      RoutinesCompanion(status: Value(status), updatedAt: Value(_now)),
+    );
+    await _queue(routine.spaceId, routine.id);
+  }
+
   /// The colour used least, so routines are easy to tell apart.
   Future<String> freshColour(List<String> colours) async {
     final active = await (_db.select(
@@ -170,26 +216,6 @@ class RoutineStore {
             ..where((v) => v.routineId.equals(id))
             ..orderBy([(v) => OrderingTerm(expression: v.fromDay)]))
           .get();
-
-  Future<String> _ownSpace() async {
-    final own =
-        await (_db.select(_db.spaces)
-              ..where((s) => s.type.equals('personal') & s.endedAt.isNull())
-              ..limit(1))
-            .getSingleOrNull();
-    if (own != null) return own.id;
-    await _db
-        .into(_db.spaces)
-        .insert(
-          SpacesCompanion.insert(
-            id: _personalSpace,
-            type: 'personal',
-            myRole: 'doer',
-            title: '',
-          ),
-        );
-    return _personalSpace;
-  }
 
   Future<void> _addVersion(String id, RoutineDraft draft, Day from) {
     final version = draft.versionFrom(from);

@@ -78,6 +78,7 @@ class MonthDay {
     required this.colours,
     required this.isFuture,
     required this.isResting,
+    this.hasRing = true,
   });
 
   factory MonthDay.of(Day day, List<RoutineDays> routines, Day today) {
@@ -102,6 +103,17 @@ class MonthDay {
     );
   }
 
+  /// The same day when only one routine is shown: three lines of one colour,
+  /// and no ring, because every finished day would have one.
+  MonthDay alone() => MonthDay(
+    day: day,
+    count: count,
+    colours: [for (final colour in colours) ...List.filled(3, colour)],
+    isFuture: isFuture,
+    isResting: isResting,
+    hasRing: false,
+  );
+
   /// More lines would not fit in a square.
   static const mostLines = 5;
 
@@ -114,6 +126,7 @@ class MonthDay {
 
   /// Paused, or everything was excused.
   final bool isResting;
+  final bool hasRing;
 
   bool get isFull => !isFuture && count.total > 0 && count.done == count.total;
 

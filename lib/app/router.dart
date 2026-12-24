@@ -2,8 +2,10 @@ import 'package:daytwine/app/widgets/app_tabs.dart';
 import 'package:daytwine/domain/routine_draft.dart';
 import 'package:daytwine/features/history/calendar_screen.dart';
 import 'package:daytwine/features/history/fill_screen.dart';
+import 'package:daytwine/features/history/goals_screen.dart';
 import 'package:daytwine/features/routine/edit_routine_screen.dart';
 import 'package:daytwine/features/routine/quick_add_sheet.dart';
+import 'package:daytwine/features/routine/routine_screen.dart';
 import 'package:daytwine/features/today/steps_screen.dart';
 import 'package:daytwine/features/today/timer_screen.dart';
 import 'package:daytwine/features/today/today_screen.dart';
@@ -51,6 +53,11 @@ final routerProvider = Provider<GoRouter>((ref) {
                     ),
                   ),
                   page(
+                    'routine',
+                    (context, state) =>
+                        RoutineScreen(state.uri.queryParameters['id'] ?? ''),
+                  ),
+                  page(
                     'timer',
                     (context, state) => TimerScreen((
                       routineId: state.uri.queryParameters['id'] ?? '',
@@ -73,7 +80,10 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: '/calendar',
                 builder: (context, state) => const CalendarScreen(),
-                routes: [page('fill', (context, state) => const FillScreen())],
+                routes: [
+                  page('fill', (context, state) => const FillScreen()),
+                  page('goals', (context, state) => const GoalsScreen()),
+                ],
               ),
             ],
           ),

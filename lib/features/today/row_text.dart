@@ -123,19 +123,7 @@ class RowText {
     final target = number(row.result.target);
     switch (row.kind) {
       case TrackingKind.count:
-        final unit = row.routine.unit;
-        return switch (unit) {
-          null || '' => _text.ofAmount(done, target),
-          // Known units have their own words in every language.
-          'glasses' when amount == amount.roundToDouble() => _text.ofGlasses(
-            amount.round(),
-            row.result.target.round(),
-          ),
-          'meals' => _text.ofMeals(done, target),
-          'pages' => _text.ofPages(done, target),
-          'hours' => _text.ofHours(done, target),
-          _ => _text.ofUnit(done, target, unitName(_text, unit)),
-        };
+        return countText(_text, amount, row.result.target, row.routine.unit);
       case TrackingKind.timer:
         return amount > 0 ? _text.ofMinutes(done, target) : null;
       case TrackingKind.steps:

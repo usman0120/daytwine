@@ -16,6 +16,7 @@ import 'package:daytwine/domain/routine_schedule.dart';
 import 'package:daytwine/features/history/calendar_view.dart';
 import 'package:daytwine/features/history/day_times.dart';
 import 'package:daytwine/features/history/month_grid.dart';
+import 'package:daytwine/features/history/pause_sheet.dart';
 import 'package:daytwine/features/history/week_grid.dart';
 import 'package:daytwine/features/history/year_grid.dart';
 import 'package:daytwine/features/today/log_sheet.dart';
@@ -327,10 +328,21 @@ Future<void> _showMore(BuildContext context) => showAppSheet<void>(
         title: text.fillInSeveralDays,
         onTap: () => open('/calendar/fill'),
       ),
-      RowEntry(icon: AppIcon.goal, title: text.goals),
+      RowEntry(
+        icon: AppIcon.goal,
+        title: text.goals,
+        onTap: () => open('/calendar/goals'),
+      ),
       RowEntry(icon: AppIcon.star, title: text.milestones),
       RowEntry(icon: AppIcon.chart, title: text.weekRecap),
-      RowEntry(icon: AppIcon.pause, title: text.pauseForTravelOrIllness),
+      RowEntry(
+        icon: AppIcon.pause,
+        title: text.pauseForTravelOrIllness,
+        onTap: () {
+          Navigator.of(sheet).pop();
+          unawaited(showPauseSheet(context));
+        },
+      ),
     ]);
   },
 );

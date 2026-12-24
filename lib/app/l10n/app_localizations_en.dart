@@ -2803,4 +2803,188 @@ class AppTextEn extends AppText {
   String fullDay(String day) {
     return '$day, everything done';
   }
+
+  @override
+  String goalWithAmount(String name, String amount) {
+    return '$name $amount';
+  }
+
+  @override
+  String goalOnDays(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$name on $count days',
+      one: '$name on $count day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String goalDaysLeft(int days, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days left',
+      one: '$days day left',
+    );
+    return '$_temp0. About $amount a day.';
+  }
+
+  @override
+  String goalDaysToGo(int days, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days left',
+      one: '$days day left',
+    );
+    return '$_temp0 and $left to go.';
+  }
+
+  @override
+  String reachedOnDate(String date) {
+    return 'Reached on $date';
+  }
+
+  @override
+  String endedOnDate(String date) {
+    return 'Ended on $date';
+  }
+
+  @override
+  String labelWithUnit(String label, String unit) {
+    return '$label ($unit)';
+  }
+
+  @override
+  String get unitDays => 'days';
+
+  @override
+  String countHours(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours',
+      one: '$count hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String countDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '$count day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String countWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count weeks',
+      one: '$count week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get oneWeek => '1 week';
+
+  @override
+  String countMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count months',
+      one: '$count month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hoursAndMinutes(String hours, String minutes) {
+    return '$hours $minutes';
+  }
+
+  @override
+  String get editGoal => 'Edit goal';
+
+  @override
+  String get deleteGoal => 'Delete goal';
+
+  @override
+  String get goalDeleted => 'Goal deleted';
+
+  @override
+  String get noGoalsYet => 'No goals yet';
+
+  @override
+  String get setSomethingToReach => 'Set something to reach';
+
+  @override
+  String statOfDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'of $count days',
+      one: 'of $count day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statOfWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'of $count weeks',
+      one: 'of $count week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weekStreak => 'week streak';
+
+  @override
+  String missedMostlyOn(int count, int total, String weekday) {
+    return '$count of the last $total misses were on ${weekday}s. A reminder may help.';
+  }
+
+  @override
+  String betweenTimes(String from, String to) {
+    return 'Between $from and $to';
+  }
+
+  @override
+  String pausedUntil(String date) {
+    return 'Paused until $date';
+  }
+
+  @override
+  String get pausedUntilYouReturn => 'Paused until you return';
+
+  @override
+  String get endThePause => 'End the pause';
+
+  @override
+  String get welcomeBackTodayCounts => 'Welcome back. Today counts again.';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String twoDays(String from, String to) {
+    return '$from to $to';
+  }
+
+  @override
+  String get addARoutineFirst =>
+      'Add a routine first. A goal counts what you log for it.';
 }

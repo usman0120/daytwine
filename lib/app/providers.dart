@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:daytwine/core/clock.dart';
 import 'package:daytwine/data/database/app_database.dart';
 import 'package:daytwine/data/day_log.dart';
+import 'package:daytwine/data/goal_store.dart';
+import 'package:daytwine/data/pause_store.dart';
 import 'package:daytwine/data/routine_store.dart';
 import 'package:daytwine/data/timer_store.dart';
 import 'package:daytwine/domain/day.dart';
@@ -41,6 +43,14 @@ final timerStoreProvider = Provider<TimerStore>(
 /// Every timer that was started and not finished.
 final timersProvider = StreamProvider<Map<TimerKey, FocusTimer>>(
   (ref) => ref.watch(timerStoreProvider).watch(),
+);
+
+final pauseStoreProvider = Provider<PauseStore>(
+  (ref) => PauseStore(ref.watch(databaseProvider)),
+);
+
+final goalStoreProvider = Provider<GoalStore>(
+  (ref) => GoalStore(ref.watch(databaseProvider)),
 );
 
 final routineStoreProvider = Provider<RoutineStore>(

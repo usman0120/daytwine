@@ -5193,6 +5193,192 @@ abstract class AppText {
   /// In en, this message translates to:
   /// **'{day}, everything done'**
   String fullDay(String day);
+
+  /// No description provided for @goalWithAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} {amount}'**
+  String goalWithAmount(String name, String amount);
+
+  /// No description provided for @goalOnDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{name} on {count} day} other{{name} on {count} days}}'**
+  String goalOnDays(int count, String name);
+
+  /// No description provided for @goalDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{{days} day left} other{{days} days left}}. About {amount} a day.'**
+  String goalDaysLeft(int days, String amount);
+
+  /// No description provided for @goalDaysToGo.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{{days} day left} other{{days} days left}} and {left} to go.'**
+  String goalDaysToGo(int days, int left);
+
+  /// No description provided for @reachedOnDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Reached on {date}'**
+  String reachedOnDate(String date);
+
+  /// No description provided for @endedOnDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended on {date}'**
+  String endedOnDate(String date);
+
+  /// No description provided for @labelWithUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} ({unit})'**
+  String labelWithUnit(String label, String unit);
+
+  /// No description provided for @unitDays.
+  ///
+  /// In en, this message translates to:
+  /// **'days'**
+  String get unitDays;
+
+  /// No description provided for @countHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} hour} other{{count} hours}}'**
+  String countHours(num count);
+
+  /// No description provided for @countDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} day} other{{count} days}}'**
+  String countDays(int count);
+
+  /// No description provided for @countWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} week} other{{count} weeks}}'**
+  String countWeeks(int count);
+
+  /// No description provided for @oneWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'1 week'**
+  String get oneWeek;
+
+  /// No description provided for @countMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} month} other{{count} months}}'**
+  String countMonths(int count);
+
+  /// No description provided for @hoursAndMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} {minutes}'**
+  String hoursAndMinutes(String hours, String minutes);
+
+  /// No description provided for @editGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit goal'**
+  String get editGoal;
+
+  /// No description provided for @deleteGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete goal'**
+  String get deleteGoal;
+
+  /// No description provided for @goalDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal deleted'**
+  String get goalDeleted;
+
+  /// No description provided for @noGoalsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No goals yet'**
+  String get noGoalsYet;
+
+  /// No description provided for @setSomethingToReach.
+  ///
+  /// In en, this message translates to:
+  /// **'Set something to reach'**
+  String get setSomethingToReach;
+
+  /// No description provided for @statOfDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{of {count} day} other{of {count} days}}'**
+  String statOfDays(int count);
+
+  /// No description provided for @statOfWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{of {count} week} other{of {count} weeks}}'**
+  String statOfWeeks(int count);
+
+  /// No description provided for @weekStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'week streak'**
+  String get weekStreak;
+
+  /// No description provided for @missedMostlyOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of the last {total} misses were on {weekday}s. A reminder may help.'**
+  String missedMostlyOn(int count, int total, String weekday);
+
+  /// No description provided for @betweenTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Between {from} and {to}'**
+  String betweenTimes(String from, String to);
+
+  /// No description provided for @pausedUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused until {date}'**
+  String pausedUntil(String date);
+
+  /// No description provided for @pausedUntilYouReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused until you return'**
+  String get pausedUntilYouReturn;
+
+  /// No description provided for @endThePause.
+  ///
+  /// In en, this message translates to:
+  /// **'End the pause'**
+  String get endThePause;
+
+  /// No description provided for @welcomeBackTodayCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back. Today counts again.'**
+  String get welcomeBackTodayCounts;
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// No description provided for @twoDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to}'**
+  String twoDays(String from, String to);
+
+  /// No description provided for @addARoutineFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a routine first. A goal counts what you log for it.'**
+  String get addARoutineFirst;
 }
 
 class _AppTextDelegate extends LocalizationsDelegate<AppText> {

@@ -56,3 +56,34 @@ String _date(AppText text, String pattern, Day day) => DateFormat(
   pattern,
   text.localeName,
 ).format(DateTime.utc(day.year, day.month, day.day));
+
+/// Such as "Sunday".
+String fullWeekdayText(AppText text, Day day) => _date(text, 'EEEE', day);
+
+/// Such as "6 of 10 glasses".
+String countText(AppText text, double amount, double target, String? unit) {
+  final done = numberText(text, amount);
+  final all = numberText(text, target);
+  return switch (unit) {
+    null || '' => text.ofAmount(done, all),
+    // Known units have their own words in every language.
+    'glasses' when amount == amount.roundToDouble() => text.ofGlasses(
+      amount.round(),
+      target.round(),
+    ),
+    'meals' => text.ofMeals(done, all),
+    'pages' => text.ofPages(done, all),
+    'hours' => text.ofHours(done, all),
+    _ => text.ofUnit(done, all, unitName(text, unit)),
+  };
+}
+
+/// Such as "1 hour 36 minutes".
+String minutesText(AppText text, int minutes) {
+  final hours = minutes ~/ 60;
+  final rest = minutes % 60;
+  if (hours == 0) return text.countMinutes(rest);
+  return rest == 0
+      ? text.countHours(hours)
+      : text.hoursAndMinutes(text.countHours(hours), text.countMinutes(rest));
+}

@@ -1280,7 +1280,7 @@ class AppTextUr extends AppText {
   String get theyStayYoursEvenAfterABreak => 'وقفے کے بعد بھی یہ آپ کے ہیں';
 
   @override
-  String get iWantToReach => 'میں پہنچنا چاہتا ہوں';
+  String get iWantToReach => 'میرا ہدف';
 
   @override
   String get thisMonth => 'یہ مہینہ';
@@ -2794,4 +2794,179 @@ class AppTextUr extends AppText {
   String fullDay(String day) {
     return '$day، سب مکمل';
   }
+
+  @override
+  String goalWithAmount(String name, String amount) {
+    return '$amount $name';
+  }
+
+  @override
+  String goalOnDays(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دن $name',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String goalDaysLeft(int days, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days دن باقی',
+    );
+    return '$_temp0۔ روز تقریباً $amount۔';
+  }
+
+  @override
+  String goalDaysToGo(int days, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days دن باقی',
+    );
+    return '$_temp0، $left بار اور۔';
+  }
+
+  @override
+  String reachedOnDate(String date) {
+    return '$date کو مکمل';
+  }
+
+  @override
+  String endedOnDate(String date) {
+    return '$date کو ختم ہوا';
+  }
+
+  @override
+  String labelWithUnit(String label, String unit) {
+    return '$label ($unit)';
+  }
+
+  @override
+  String get unitDays => 'دن';
+
+  @override
+  String countHours(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count گھنٹے',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String countDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دن',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String countWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ہفتے',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get oneWeek => '1 ہفتہ';
+
+  @override
+  String countMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مہینے',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hoursAndMinutes(String hours, String minutes) {
+    return '$hours $minutes';
+  }
+
+  @override
+  String get editGoal => 'ہدف بدلیں';
+
+  @override
+  String get deleteGoal => 'ہدف حذف کریں';
+
+  @override
+  String get goalDeleted => 'ہدف حذف ہو گیا';
+
+  @override
+  String get noGoalsYet => 'ابھی کوئی ہدف نہیں';
+
+  @override
+  String get setSomethingToReach => 'کوئی ہدف رکھیں';
+
+  @override
+  String statOfDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دن میں سے',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statOfWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ہفتوں میں سے',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weekStreak => 'ہفتے مسلسل';
+
+  @override
+  String missedMostlyOn(int count, int total, String weekday) {
+    return 'پچھلی $total بار رہ جانے میں سے $count بار $weekday کا دن تھا۔ یاد دہانی مدد کر سکتی ہے۔';
+  }
+
+  @override
+  String betweenTimes(String from, String to) {
+    return '$from اور $to کے درمیان';
+  }
+
+  @override
+  String pausedUntil(String date) {
+    return '$date تک وقفہ';
+  }
+
+  @override
+  String get pausedUntilYouReturn => 'واپسی تک وقفہ';
+
+  @override
+  String get endThePause => 'وقفہ ختم کریں';
+
+  @override
+  String get welcomeBackTodayCounts => 'خوش آمدید۔ آج پھر سے شمار ہو گا۔';
+
+  @override
+  String get undo => 'واپس لائیں';
+
+  @override
+  String twoDays(String from, String to) {
+    return '$from سے $to';
+  }
+
+  @override
+  String get addARoutineFirst =>
+      'پہلے ایک معمول شامل کریں۔ ہدف اسی کے اندراجات گنتا ہے۔';
 }

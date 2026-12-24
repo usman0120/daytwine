@@ -1,5 +1,6 @@
 import 'package:daytwine/app/app.dart';
 import 'package:daytwine/data/database/app_database.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -228,6 +229,19 @@ void main() {
     expect(find.text('Nothing planned'), findsOneWidget);
     final version = await versionOf(db, (await newest(db)).id);
     expect(version.fromDay, '2027-01-29');
+  });
+
+  testWidgets('the clock and battery stay readable on Edit', (tester) async {
+    Brightness? icons() => SystemChrome.latestStyle?.statusBarIconBrightness;
+    for (final dark in [true, false]) {
+      tester.view.padding = const FakeViewPadding(top: 40);
+      await openApp(tester, dark: dark);
+      // The day sky on Today needs dark icons in both themes.
+      expect(icons(), Brightness.dark);
+      await tap(tester, find.text('Water'));
+      expect(icons(), dark ? Brightness.light : Brightness.dark);
+      await tester.pumpWidget(const SizedBox());
+    }
   });
 
   testWidgets('labels and touch targets meet the guidelines', (tester) async {

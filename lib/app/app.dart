@@ -2,6 +2,7 @@ import 'package:daytwine/app/appearance.dart';
 import 'package:daytwine/app/l10n/app_localizations.dart';
 import 'package:daytwine/app/router.dart';
 import 'package:daytwine/app/theme/theme.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -33,7 +34,13 @@ class DaytwineApp extends ConsumerWidget {
           accent: look.accent,
           locale: Localizations.localeOf(context),
         ),
-        child: child!,
+        // Clock and battery follow the theme, unless a screen draws a sky.
+        child: AnnotatedRegion(
+          value: Theme.of(context).brightness == Brightness.dark
+              ? SystemUiOverlayStyle.light
+              : SystemUiOverlayStyle.dark,
+          child: child!,
+        ),
       ),
     );
   }

@@ -37,3 +37,19 @@ DateTime momentOf(Day day, int minutes, ZoneRules zone) {
   }
   return after;
 }
+
+/// The doer's day at the moment [utc].
+///
+/// [dayEndsAt] is minutes after midnight, for people who sleep late.
+Day dayAt(DateTime utc, ZoneRules zone, {int dayEndsAt = 0}) {
+  final wall = utc
+      .add(zone.offsetAt(utc))
+      .subtract(Duration(minutes: dayEndsAt));
+  return Day(wall.year, wall.month, wall.day);
+}
+
+/// Minutes on the clock since [day] began. It passes 1440 after midnight.
+int minutesInto(Day day, DateTime utc, ZoneRules zone) => utc
+    .add(zone.offsetAt(utc))
+    .difference(DateTime.utc(day.year, day.month, day.day))
+    .inMinutes;

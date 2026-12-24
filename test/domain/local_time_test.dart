@@ -100,4 +100,34 @@ void main() {
       DateTime.utc(2011, 12, 30, 10),
     );
   });
+
+  group('which day a moment belongs to', () {
+    final karachi = _OneChange(
+      DateTime.utc(1900),
+      before: Duration.zero,
+      after: const Duration(hours: 5),
+    );
+    // 00:30 on 6 January in Karachi.
+    final halfPastMidnight = DateTime.utc(2027, 1, 5, 19, 30);
+
+    test('a day ends at midnight unless the person chose later', () {
+      expect(dayAt(halfPastMidnight, karachi), Day(2027, 1, 6));
+      expect(
+        dayAt(halfPastMidnight, karachi, dayEndsAt: 3 * 60),
+        Day(2027, 1, 5),
+      );
+      expect(
+        dayAt(DateTime.utc(2027, 1, 5, 22), karachi, dayEndsAt: 3 * 60),
+        Day(2027, 1, 6),
+      );
+    });
+
+    test('minutes keep counting after midnight on the same day', () {
+      expect(
+        minutesInto(Day(2027, 1, 5), halfPastMidnight, karachi),
+        24 * 60 + 30,
+      );
+      expect(minutesInto(Day(2027, 1, 6), halfPastMidnight, karachi), 30);
+    });
+  });
 }

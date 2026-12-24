@@ -1,0 +1,13 @@
+targets:
+  $default:
+    builders:
+      drift_dev:
+        options:
+          databases:
+            app: lib/data/database/app_database.dart
+          schema_dir: database/versions/
+          test_dir: test/data/migrations/
+          sql:
+            dialect: sqlite
+            options:
+              version: "3.45"

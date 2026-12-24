@@ -4,6 +4,8 @@ analyzer:
   exclude:
     - lib/app/l10n/**
     - "**/*.g.dart"
+    - "**/*.steps.dart"
+    - test/data/migrations/app/generated/**
     - build/**
     - android/**
 

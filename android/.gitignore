@@ -15,3 +15,6 @@ key.properties
 
 # Reports Gradle writes
 /build/
+
+# Kotlin compiler sessions
+/.kotlin/

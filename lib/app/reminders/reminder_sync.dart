@@ -1,0 +1,417 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:daytwine/app/l10n/app_localizations.dart';
+import 'package:daytwine/app/words.dart';
+import 'package:daytwine/core/clock.dart';
+import 'package:daytwine/data/database/app_database.dart' hide Alarms;
+import 'package:daytwine/data/reminder_store.dart';
+import 'package:daytwine/data/routine_days.dart';
+import 'package:daytwine/data/settings_store.dart';
+import 'package:daytwine/data/timer_store.dart';
+import 'package:daytwine/domain/app_settings.dart';
+import 'package:daytwine/domain/day.dart';
+import 'package:daytwine/domain/day_judge.dart';
+import 'package:daytwine/domain/focus_timer.dart';
+import 'package:daytwine/domain/local_time.dart';
+import 'package:daytwine/domain/reminder_plan.dart';
+import 'package:daytwine/domain/routine_schedule.dart';
+import 'package:daytwine/features/today/row_text.dart';
+import 'package:daytwine/features/today/today_view.dart';
+import 'package:daytwine/platform/alarms.dart';
+import 'package:material_ui/material_ui.dart'
+    show GlobalMaterialLocalizations, Locale;
+
+/// Where a tap on a reminder leads.
+typedef ReminderTarget = ({String owner, Day day, int slot});
+
+const _finish = 'finish';
+const _group = 'group';
+const _later = 'later/';
+const _timer = 'timer/';
+
+/// Keeps Android's alarms the same as what the person asked for.
+///
+/// It compares what should be set with what is set, and changes only the
+/// difference. Running it twice changes nothing.
+class ReminderSync {
+  ReminderSync(
+    this._db, {
+    required this._alarms,
+    required this._timers,
+    required this._clock,
+    required this._zone,
+  }) : _store = ReminderStore(_db),
+       _settings = SettingsStore(_db);
+
+  static const laterBy = Duration(minutes: 15);
+  static const _textsKey = 'alarm_texts';
+  static const _speechKey = 'alarm_speech';
+
+  final AppDatabase _db;
+  final Alarms _alarms;
+  final TimerStore _timers;
+  final Clock _clock;
+  final ZoneRules _zone;
+  final ReminderStore _store;
+  final SettingsStore _settings;
+
+  Future<void>? _running;
+  bool _again = false;
+  bool _fresh = false;
+
+  /// Remembers the language and clock style for when the app is closed.
+  Future<void> speak(String language, {required bool use24Hours}) =>
+      _write(_speechKey, {'language': language, 'use24Hours': use24Hours});
+
+  /// Calls while it runs are answered with one more run. With [fresh] every
+  /// alarm is given to Android again, in case it forgot them.
+  Future<void> run({bool fresh = false}) {
+    _fresh = _fresh || fresh;
+    if (_running case final running?) {
+      _again = true;
+      return running;
+    }
+    return _running = _loop().whenComplete(() => _running = null);
+  }
+
+  Future<void> _loop() async {
+    do {
+      _again = false;
+      await _once();
+    } while (_again);
+  }
+
+  Future<void> _once() async {
+    final fresh = _fresh;
+    _fresh = false;
+    final now = _clock.nowUtc();
+    final today = dayAt(now, _zone);
+    final settings = await _settings.read();
+    final rules = await _store.rules();
+    final set = await _store.alarms();
+    final timers = await _timers.read();
+    if (rules.isEmpty &&
+        set.isEmpty &&
+        timers.isEmpty &&
+        !settings.finishReminder) {
+      return;
+    }
+    final routines = {
+      for (final routine in await readRoutineDays(
+        _db,
+        // This week too, so that "3 times a week" can be counted.
+        from: today.addDays(-6),
+        to: today.addDays(13),
+        today: today,
+      ))
+        routine.id: routine,
+    };
+    final plan = planReminders(
+      routines: [
+        for (final MapEntry(key: id, value: own) in rules.entries)
+          if (routines[id] case final routine? when !routine.isArchived)
+            (id: id, judge: routine.judge, rules: own),
+      ],
+      now: now,
+      today: today,
+      zone: _zone,
+      firstWeekday: DateTime.sunday,
+      quiet: settings.quietHours,
+      finishAt: settings.finishReminder ? settings.finishAt : null,
+      grouped: settings.groupReminders,
+    );
+    final words = await _words(settings);
+    final wanted = <ReminderTarget, (DateTime, AlarmContent)>{
+      for (final reminder in plan)
+        _targetOf(reminder): (reminder.at, words.of(reminder, routines)),
+      for (final MapEntry(:key, value: timer) in timers.entries)
+        if (_endOf(timer) case final end? when end.isAfter(now))
+          if (routines[key.routineId] case final routine?)
+            (owner: '$_timer${key.routineId}', day: timer.day, slot: key.slot):
+                (end, words.ofTimer(routine, timer.goal)),
+    };
+
+    bool isOpen(String id, Day day, int slot) {
+      final results = routines[id]?.judge.resultOn(day).slots;
+      return results != null &&
+          slot < results.length &&
+          results[slot].status == DayStatus.open;
+    }
+
+    /// Whether a reminder that already came may stay on the screen.
+    bool mayStay(SetAlarm alarm) => switch (alarm.owner) {
+      _finish || _group => alarm.day == today,
+      final owner when owner.startsWith(_timer) => timers.containsKey((
+        routineId: owner.substring(_timer.length),
+        slot: alarm.slot,
+      )),
+      final owner => isOpen(
+        owner.startsWith(_later) ? owner.substring(_later.length) : owner,
+        alarm.day,
+        alarm.slot,
+      ),
+    };
+
+    final style = words.style;
+    final before = await _read(_textsKey);
+    final texts = <String, Object?>{};
+    for (final alarm in set) {
+      final key = (owner: alarm.owner, day: alarm.day, slot: alarm.slot);
+      final isPast = !alarm.at.isAfter(now);
+      final waitsForLater = alarm.owner.startsWith(_later);
+      final next = wanted[key];
+      final stays = isPast || waitsForLater
+          ? mayStay(alarm)
+          : next != null &&
+                next.$1 == alarm.at &&
+                before['${alarm.id}'] == _print(next.$2, style);
+      if (stays) {
+        texts['${alarm.id}'] = before['${alarm.id}'];
+        // The same reminder at a new time today is a new alarm.
+        if (!isPast) {
+          wanted.remove(key);
+          if (fresh && next != null) {
+            await _alarms.set(alarm.id, next.$1, next.$2, style);
+          }
+        }
+      } else {
+        await _alarms.cancel(alarm.id);
+        await _store.removeAlarm(alarm.id);
+      }
+    }
+    for (final MapEntry(:key, value: (at, content)) in wanted.entries) {
+      final id = await _store.addAlarm(
+        owner: key.owner,
+        day: key.day,
+        slot: key.slot,
+        at: at,
+      );
+      await _alarms.set(id, at, content, style);
+      texts['$id'] = _print(content, style);
+    }
+    if ('$texts' != '$before') await _write(_textsKey, texts);
+  }
+
+  /// "Later" brings the same reminder back in a quarter of an hour.
+  Future<void> remindLater(ReminderTarget target) async {
+    final now = _clock.nowUtc();
+    final settings = await _settings.read();
+    final routine = (await readRoutineDays(
+      _db,
+      only: target.owner,
+      from: target.day,
+      to: target.day,
+      today: dayAt(now, _zone),
+    )).firstOrNull;
+    if (routine == null) return;
+    final at = now.add(laterBy);
+    final id = await _store.addAlarm(
+      owner: '$_later${target.owner}',
+      day: target.day,
+      slot: target.slot,
+      at: at,
+    );
+    final words = await _words(settings);
+    final content = words.of(
+      PlannedReminder(
+        at: at,
+        day: target.day,
+        slots: [(routineId: routine.id, day: target.day, slot: target.slot)],
+        isExact: true,
+      ),
+      {routine.id: routine},
+    );
+    await _alarms.set(id, at, content, words.style);
+  }
+
+  /// Something to look at in ten seconds, for the reminder check.
+  Future<void> test() async {
+    final words = await _words(await _settings.read());
+    await _alarms.set(
+      // Far above the numbers of the table.
+      1 << 30,
+      _clock.nowUtc().add(const Duration(seconds: 10)),
+      AlarmContent(
+        title: words.text.reminder,
+        body: words.text.thisIsATestReminder,
+        payload: '',
+        isExact: words.isExactAllowed,
+      ),
+      words.style,
+    );
+  }
+
+  /// When a running timer fills its dial.
+  static DateTime? _endOf(FocusTimer timer) => switch (timer.runningSince) {
+    final since? when timer.goal > 0 => since.add(
+      Duration(minutes: timer.goal) - timer.before,
+    ),
+    _ => null,
+  };
+
+  static ReminderTarget _targetOf(PlannedReminder reminder) =>
+      switch (reminder.slots) {
+        [] => (owner: _finish, day: reminder.day, slot: 0),
+        [final slot] => (owner: slot.routineId, day: slot.day, slot: slot.slot),
+        _ => (
+          owner: _group,
+          day: reminder.day,
+          slot: reminder.at.hour * 60 + reminder.at.minute,
+        ),
+      };
+
+  /// A text that changes when anything about the alarm does. It is a number,
+  /// so no names are kept twice.
+  static String _print(AlarmContent content, AlarmStyle style) => _stableHash(
+    '${content.title}|${content.body}|${content.payload}|'
+    '${content.buttons}|${content.isExact}|${content.isSilent}|'
+    '${content.hidesText}|$style',
+  ).toRadixString(36);
+
+  /// Not `hashCode`, which differs every time the app starts.
+  static int _stableHash(String text) => utf8
+      .encode(text)
+      .fold(17, (hash, byte) => (hash * 31 + byte) & 0x3fffffffffff);
+
+  Future<ReminderWords> _words(AppSettings settings) async {
+    final speech = await _read(_speechKey);
+    final language = speech['language'] == 'ur' ? 'ur' : 'en';
+    final locale = Locale(language);
+    return ReminderWords(
+      lookupAppText(locale),
+      RowText(
+        lookupAppText(locale),
+        await GlobalMaterialLocalizations.delegate.load(locale),
+        zone: _zone,
+        use24Hours: speech['use24Hours'] == true,
+      ),
+      settings,
+      isExactAllowed: await _alarms.areExact(),
+    );
+  }
+
+  Future<Map<String, Object?>> _read(String key) async {
+    final row = await (_db.select(
+      _db.kv,
+    )..where((k) => k.key.equals(key))).getSingleOrNull();
+    return row == null
+        ? const {}
+        : jsonDecode(row.value) as Map<String, Object?>;
+  }
+
+  Future<void> _write(String key, Map<String, Object?> value) => _db
+      .into(_db.kv)
+      .insertOnConflictUpdate(
+        KvCompanion.insert(key: key, value: jsonEncode(value)),
+      );
+}
+
+/// Reads what was put in a reminder's payload.
+ReminderTarget? targetOfPayload(String payload) {
+  try {
+    if (jsonDecode(payload) case {
+      'owner': final String owner,
+      'day': final String day,
+      'slot': final int slot,
+    }) {
+      return (owner: owner, day: Day.parse(day), slot: slot);
+    }
+  } on FormatException {
+    // It was not ours, or came from another version.
+  }
+  return null;
+}
+
+/// The words of a reminder, also when the app is closed.
+class ReminderWords {
+  const ReminderWords(
+    this.text,
+    this._rows,
+    this._settings, {
+    required this.isExactAllowed,
+  });
+
+  final AppText text;
+  final RowText _rows;
+  final AppSettings _settings;
+
+  final bool isExactAllowed;
+
+  AlarmStyle get style => (
+    sound: _settings.sound,
+    vibration: _settings.vibration,
+    name: text.reminders,
+    silentName: text.silentReminders,
+  );
+
+  AlarmContent of(PlannedReminder reminder, Map<String, RoutineDays> routines) {
+    final payload = _payload(ReminderSync._targetOf(reminder));
+    if (reminder.isFinish) {
+      return AlarmContent(
+        title: text.finishYourDay,
+        body: text.howWasToday,
+        payload: payload,
+        isSilent: reminder.isSilent,
+      );
+    }
+    final own = [for (final slot in reminder.slots) routines[slot.routineId]!];
+    if (own.length > 1) {
+      return AlarmContent(
+        title: _hides ? text.reminder : text.remindersTogether(own.length),
+        body: _hides
+            ? text.youHaveAReminder
+            : own.map((r) => r.title).join(text.listComma),
+        payload: payload,
+        isExact: reminder.isExact && isExactAllowed,
+        isSilent: reminder.isSilent,
+        hidesText: _hides,
+      );
+    }
+    final slot = reminder.slots.single;
+    final routine = own.single;
+    final row = rowsOn(slot.day, [
+      routine,
+    ]).firstWhere((row) => row.key.slot == slot.slot);
+    return AlarmContent(
+      title: _hides ? text.reminder : routine.title,
+      body: _hides
+          ? text.youHaveAReminder
+          : row.kind == TrackingKind.count
+          ? countText(text, row.result.amount, row.version.target, routine.unit)
+          : _rows.detail(row, isToday: true),
+      payload: payload,
+      isExact: reminder.isExact && isExactAllowed,
+      isSilent: reminder.isSilent,
+      hidesText: _hides,
+      buttons: [
+        switch (row.kind) {
+          TrackingKind.tick ||
+          TrackingKind.clock => (AlarmButton.done, text.done2),
+          TrackingKind.count => (AlarmButton.done, _rows.quickLabel(row)),
+          TrackingKind.timer ||
+          TrackingKind.steps => (AlarmButton.start, text.start),
+          // A rating needs an answer, which is given in the app.
+          TrackingKind.rating => null,
+        },
+        (AlarmButton.later, text.later),
+      ].nonNulls.toList(),
+    );
+  }
+
+  AlarmContent ofTimer(RoutineDays routine, int minutes) => AlarmContent(
+    title: _hides ? text.reminder : text.timeIsUp(routine.title),
+    body: minutesText(text, minutes),
+    payload: '',
+    isExact: isExactAllowed,
+    hidesText: _hides,
+  );
+
+  bool get _hides => _settings.hideReminderText;
+
+  static String _payload(ReminderTarget target) => jsonEncode({
+    'owner': target.owner,
+    'day': '${target.day}',
+    'slot': target.slot,
+  });
+}

@@ -22,15 +22,19 @@ class TimerStore {
   final Clock _clock;
 
   /// Every timer that was started and not finished.
-  Stream<Map<TimerKey, FocusTimer>> watch() =>
-      (_db.select(_db.kv)..where((k) => k.key.like('$_prefix%'))).watch().map(
-        (rows) => {
-          for (final row in rows)
-            _keyOf(row.key): FocusTimer.fromJson(
-              jsonDecode(row.value) as Map<String, Object?>,
-            ),
-        },
-      );
+  Stream<Map<TimerKey, FocusTimer>> watch() => _all().watch().map(_decode);
+
+  Future<Map<TimerKey, FocusTimer>> read() async => _decode(await _all().get());
+
+  SimpleSelectStatement<Kv, KvRow> _all() =>
+      _db.select(_db.kv)..where((k) => k.key.like('$_prefix%'));
+
+  static Map<TimerKey, FocusTimer> _decode(List<KvRow> rows) => {
+    for (final row in rows)
+      _keyOf(row.key): FocusTimer.fromJson(
+        jsonDecode(row.value) as Map<String, Object?>,
+      ),
+  };
 
   Future<void> save(TimerKey key, FocusTimer timer) => _db
       .into(_db.kv)

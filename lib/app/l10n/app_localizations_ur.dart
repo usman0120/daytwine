@@ -2969,4 +2969,111 @@ class AppTextUr extends AppText {
   @override
   String get addARoutineFirst =>
       'پہلے ایک معمول شامل کریں۔ ہدف اسی کے اندراجات گنتا ہے۔';
+
+  @override
+  String get allChecksPassed => 'تینوں جانچیں درست';
+
+  @override
+  String checksToFix(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count چیز ٹھیک کریں',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notAllowedYet => 'اجازت کے لیے دبائیں';
+
+  @override
+  String get mayComeLate => 'یاد دہانی کچھ منٹ دیر سے آ سکتی ہے';
+
+  @override
+  String get when3OrMoreComeAtOnce => 'جب 3 یا زیادہ ایک ساتھ آئیں';
+
+  @override
+  String get aTestReminderWillArrive => '10 سیکنڈ میں آزمائشی یاد دہانی آئے گی';
+
+  @override
+  String get thisIsATestReminder => 'یاد دہانی ایسی دکھتی ہے';
+
+  @override
+  String aReminderAt(String time) {
+    return '$time پر یاد دہانی';
+  }
+
+  @override
+  String get aReminderEachTime => 'ہر وقت پر یاد دہانی';
+
+  @override
+  String get noReminderChoice => 'یاد دہانی نہیں';
+
+  @override
+  String reminderAtTime(String time) {
+    return '$time پر';
+  }
+
+  @override
+  String get eachTime => 'ہر وقت پر';
+
+  @override
+  String get anotherTime => 'کوئی اور وقت';
+
+  @override
+  String get soundInQuietHours => 'خاموش اوقات میں بھی آواز';
+
+  @override
+  String remindersTogether(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ابھی $count معمولات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get youHaveAReminder => 'آپ کی ایک یاد دہانی ہے';
+
+  @override
+  String timeIsUp(String name) {
+    return '$name: وقت پورا ہوا';
+  }
+
+  @override
+  String get silentReminders => 'خاموش یاد دہانیاں';
+
+  @override
+  String get exactTimeQuestion => 'بالکل وقت پر یاد دلائیں؟';
+
+  @override
+  String get exactTimeReason =>
+      'بیٹری بچانے کے لیے فون یاد دہانی کچھ منٹ روک سکتا ہے۔ اگلے صفحے پر آپ Daytwine کو وقت پر یاد دلانے کی اجازت دے سکتے ہیں۔';
+
+  @override
+  String get allowExactTime => 'بالکل وقت کی اجازت دیں';
+
+  @override
+  String get remindersAreOffInYourPhone =>
+      'آپ کے فون میں یاد دہانیاں بند ہیں۔ اجازت دینے کے لیے دبائیں۔';
+
+  @override
+  String timeRange(String from, String to) {
+    return '$from سے $to';
+  }
+
+  @override
+  String quietFromTime(String time) {
+    return '$time سے';
+  }
+
+  @override
+  String quietToTime(String time) {
+    return '$time تک';
+  }
+
+  @override
+  String get soundsDuringQuietHoursOff =>
+      'یاد دہانیاں آتی رہیں گی، مگر بغیر آواز۔';
 }

@@ -1,5 +1,6 @@
 import 'package:daytwine/app/appearance.dart';
 import 'package:daytwine/app/l10n/app_localizations.dart';
+import 'package:daytwine/app/reminders/reminder_keeper.dart';
 import 'package:daytwine/app/router.dart';
 import 'package:daytwine/app/theme/theme.dart';
 import 'package:flutter/services.dart';
@@ -39,7 +40,7 @@ class DaytwineApp extends ConsumerWidget {
           value: Theme.of(context).brightness == Brightness.dark
               ? SystemUiOverlayStyle.light
               : SystemUiOverlayStyle.dark,
-          child: child!,
+          child: ReminderKeeper(child: child!),
         ),
       ),
     );

@@ -306,7 +306,10 @@ class _Row extends StatelessWidget {
                 ),
               ),
               if (row.value case final value?)
-                Flexible(
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: MediaQuery.sizeOf(context).width * 0.32,
+                  ),
                   child: Text(
                     value,
                     textAlign: TextAlign.end,

@@ -5379,6 +5379,162 @@ abstract class AppText {
   /// In en, this message translates to:
   /// **'Add a routine first. A goal counts what you log for it.'**
   String get addARoutineFirst;
+
+  /// No description provided for @allChecksPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'All 3 checks passed'**
+  String get allChecksPassed;
+
+  /// No description provided for @checksToFix.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} thing to fix} other{{count} things to fix}}'**
+  String checksToFix(int count);
+
+  /// No description provided for @notAllowedYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to allow'**
+  String get notAllowedYet;
+
+  /// No description provided for @mayComeLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders may come some minutes late'**
+  String get mayComeLate;
+
+  /// No description provided for @when3OrMoreComeAtOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'When 3 or more come at once'**
+  String get when3OrMoreComeAtOnce;
+
+  /// No description provided for @aTestReminderWillArrive.
+  ///
+  /// In en, this message translates to:
+  /// **'A test reminder will arrive in 10 seconds'**
+  String get aTestReminderWillArrive;
+
+  /// No description provided for @thisIsATestReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'This is how a reminder looks'**
+  String get thisIsATestReminder;
+
+  /// No description provided for @aReminderAt.
+  ///
+  /// In en, this message translates to:
+  /// **'a reminder at {time}'**
+  String aReminderAt(String time);
+
+  /// No description provided for @aReminderEachTime.
+  ///
+  /// In en, this message translates to:
+  /// **'a reminder each time'**
+  String get aReminderEachTime;
+
+  /// No description provided for @noReminderChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'No reminder'**
+  String get noReminderChoice;
+
+  /// No description provided for @reminderAtTime.
+  ///
+  /// In en, this message translates to:
+  /// **'At {time}'**
+  String reminderAtTime(String time);
+
+  /// No description provided for @eachTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Each time'**
+  String get eachTime;
+
+  /// No description provided for @anotherTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Another time'**
+  String get anotherTime;
+
+  /// No description provided for @soundInQuietHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound in quiet hours too'**
+  String get soundInQuietHours;
+
+  /// No description provided for @remindersTogether.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} routine now} other{{count} routines now}}'**
+  String remindersTogether(int count);
+
+  /// No description provided for @youHaveAReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'You have a reminder'**
+  String get youHaveAReminder;
+
+  /// No description provided for @timeIsUp.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: time is up'**
+  String timeIsUp(String name);
+
+  /// No description provided for @silentReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet reminders'**
+  String get silentReminders;
+
+  /// No description provided for @exactTimeQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me at the exact time?'**
+  String get exactTimeQuestion;
+
+  /// No description provided for @exactTimeReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone may hold reminders back for some minutes to save battery. On the next page you can allow Daytwine to be on time.'**
+  String get exactTimeReason;
+
+  /// No description provided for @allowExactTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow exact time'**
+  String get allowExactTime;
+
+  /// No description provided for @remindersAreOffInYourPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders are off in your phone. Tap to allow them.'**
+  String get remindersAreOffInYourPhone;
+
+  /// No description provided for @timeRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to}'**
+  String timeRange(String from, String to);
+
+  /// No description provided for @quietFromTime.
+  ///
+  /// In en, this message translates to:
+  /// **'From {time}'**
+  String quietFromTime(String time);
+
+  /// No description provided for @quietToTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Until {time}'**
+  String quietToTime(String time);
+
+  /// No description provided for @soundsDuringQuietHoursOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders still arrive, without a sound.'**
+  String get soundsDuringQuietHoursOff;
 }
 
 class _AppTextDelegate extends LocalizationsDelegate<AppText> {

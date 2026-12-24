@@ -15,6 +15,7 @@ import 'package:daytwine/domain/day_judge.dart';
 import 'package:daytwine/domain/focus_timer.dart';
 import 'package:daytwine/domain/routine_schedule.dart';
 import 'package:daytwine/domain/sky.dart';
+import 'package:daytwine/features/reminders/allow_reminders.dart';
 import 'package:daytwine/features/today/log_sheet.dart';
 import 'package:daytwine/features/today/row_text.dart';
 import 'package:daytwine/features/today/today_actions.dart';
@@ -81,6 +82,7 @@ class TodayScreen extends ConsumerWidget {
             const SizedBox(height: Sizes.gap),
             _Strip(routines: routines ?? const [], today: today, selected: day),
             const SizedBox(height: Sizes.gap),
+            const _RemindersOff(),
             if (routines != null &&
                 rows.isEmpty &&
                 routines.every((r) => r.isArchived))
@@ -95,6 +97,38 @@ class TodayScreen extends ConsumerWidget {
           child: SkyStatusBar(sky: sky),
         ),
       ],
+    );
+  }
+}
+
+/// Reminders were asked for, but the phone holds them back (R13).
+class _RemindersOff extends ConsumerWidget {
+  const _RemindersOff();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final wanted = ref.watch(remindersWantedProvider).value ?? false;
+    if (!wanted) return const SizedBox.shrink();
+    final checks = ref.watch(reminderChecksProvider).value;
+    if (checks == null || checks.allowed) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        Sizes.screenEdge,
+        0,
+        Sizes.screenEdge,
+        Sizes.gap,
+      ),
+      child: Semantics(
+        button: true,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () => context.push('/settings/remcheck'),
+          child: NoteBox(
+            icon: AppIcon.bell,
+            text: AppText.of(context).remindersAreOffInYourPhone,
+          ),
+        ),
+      ),
     );
   }
 }

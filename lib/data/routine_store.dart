@@ -5,6 +5,7 @@ import 'package:daytwine/data/database/app_database.dart';
 import 'package:daytwine/data/day_log.dart';
 import 'package:daytwine/data/day_reasons.dart';
 import 'package:daytwine/data/own_space.dart';
+import 'package:daytwine/data/reminder_store.dart';
 import 'package:daytwine/data/timer_store.dart';
 import 'package:daytwine/domain/day.dart';
 import 'package:daytwine/domain/repeat_rule.dart';
@@ -59,6 +60,7 @@ class RoutineStore {
           ),
         );
     await _addVersion(id, draft, draft.start);
+    if (draft.reminder != null) await writeReminder(_db, id, draft);
     await _queue(space, id);
     return id;
   });
@@ -100,6 +102,7 @@ class RoutineStore {
                 for (final amount in jsonDecode(amounts) as List)
                   (amount as num).toDouble(),
             ],
+            reminder: await readReminder(_db, id, _slotsOf(latest)),
           ),
           hasStarted: start <= today,
           keepsKind: start < today || event != null,
@@ -147,6 +150,10 @@ class RoutineStore {
           await _moveTodaysLogs(id, today, places);
           await moveReasons(_db, id, today, places);
           await moveTimers(_db, id, places);
+        }
+        if (draft.reminder != before.draft.reminder ||
+            draft.timesInOrder.length != before.draft.timesInOrder.length) {
+          await writeReminder(_db, id, draft);
         }
         await _queue(routine.spaceId, id);
       });

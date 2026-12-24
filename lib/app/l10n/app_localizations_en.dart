@@ -2987,4 +2987,114 @@ class AppTextEn extends AppText {
   @override
   String get addARoutineFirst =>
       'Add a routine first. A goal counts what you log for it.';
+
+  @override
+  String get allChecksPassed => 'All 3 checks passed';
+
+  @override
+  String checksToFix(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count things to fix',
+      one: '$count thing to fix',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notAllowedYet => 'Tap to allow';
+
+  @override
+  String get mayComeLate => 'Reminders may come some minutes late';
+
+  @override
+  String get when3OrMoreComeAtOnce => 'When 3 or more come at once';
+
+  @override
+  String get aTestReminderWillArrive =>
+      'A test reminder will arrive in 10 seconds';
+
+  @override
+  String get thisIsATestReminder => 'This is how a reminder looks';
+
+  @override
+  String aReminderAt(String time) {
+    return 'a reminder at $time';
+  }
+
+  @override
+  String get aReminderEachTime => 'a reminder each time';
+
+  @override
+  String get noReminderChoice => 'No reminder';
+
+  @override
+  String reminderAtTime(String time) {
+    return 'At $time';
+  }
+
+  @override
+  String get eachTime => 'Each time';
+
+  @override
+  String get anotherTime => 'Another time';
+
+  @override
+  String get soundInQuietHours => 'Sound in quiet hours too';
+
+  @override
+  String remindersTogether(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count routines now',
+      one: '$count routine now',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get youHaveAReminder => 'You have a reminder';
+
+  @override
+  String timeIsUp(String name) {
+    return '$name: time is up';
+  }
+
+  @override
+  String get silentReminders => 'Quiet reminders';
+
+  @override
+  String get exactTimeQuestion => 'Remind me at the exact time?';
+
+  @override
+  String get exactTimeReason =>
+      'Your phone may hold reminders back for some minutes to save battery. On the next page you can allow Daytwine to be on time.';
+
+  @override
+  String get allowExactTime => 'Allow exact time';
+
+  @override
+  String get remindersAreOffInYourPhone =>
+      'Reminders are off in your phone. Tap to allow them.';
+
+  @override
+  String timeRange(String from, String to) {
+    return '$from to $to';
+  }
+
+  @override
+  String quietFromTime(String time) {
+    return 'From $time';
+  }
+
+  @override
+  String quietToTime(String time) {
+    return 'Until $time';
+  }
+
+  @override
+  String get soundsDuringQuietHoursOff =>
+      'Reminders still arrive, without a sound.';
 }

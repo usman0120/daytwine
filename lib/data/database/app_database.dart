@@ -1,8 +1,15 @@
 import 'package:daytwine/data/database/app_database.steps.dart';
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
+import 'package:sqlite3/common.dart' show CommonDatabase;
 
 part 'app_database.g.dart';
+
+/// A reminder's Done button and the daily job open the same file while the app
+/// may be open, so they wait for each other.
+void _shareWithBackground(CommonDatabase db) => db
+  ..execute('PRAGMA journal_mode = WAL')
+  ..execute('PRAGMA busy_timeout = 5000');
 
 /// Everything the app knows. Screens read only from here.
 ///
@@ -14,7 +21,13 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   /// The database file on this phone.
-  AppDatabase.onPhone() : super(driftDatabase(name: 'daytwine'));
+  AppDatabase.onPhone()
+    : super(
+        driftDatabase(
+          name: 'daytwine',
+          native: const DriftNativeOptions(setup: _shareWithBackground),
+        ),
+      );
 
   @override
   int get schemaVersion => 2;

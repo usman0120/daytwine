@@ -145,7 +145,7 @@ class _PartButton extends StatelessWidget {
 }
 
 /// The time picker of the phone's own style, in minutes after midnight.
-Future<int?> _pickTime(BuildContext context, int start) async {
+Future<int?> pickTime(BuildContext context, int start) async {
   final time = await showTimePicker(
     context: context,
     initialTime: TimeOfDay(hour: start ~/ 60, minute: start % 60),
@@ -202,7 +202,7 @@ class _AmountChoices extends StatelessWidget {
               label: text.chooseTheTime,
               selected: false,
               onTap: () async {
-                final time = await _pickTime(context, draft.target.round());
+                final time = await pickTime(context, draft.target.round());
                 if (time == null) return;
                 // Midnight would be the first minute of the day.
                 parent.onChanged(
@@ -449,7 +449,7 @@ class _TimeChoices extends StatelessWidget {
         label: text.chooseTheTime,
         selected: false,
         onTap: () async {
-          final minutes = await _pickTime(context, 18 * 60);
+          final minutes = await pickTime(context, 18 * 60);
           if (minutes == null) return;
           final time = ExactTime(minutes);
           if (!slots.contains(time)) toggle(time);

@@ -1676,5 +1676,90 @@
       }
     }
   },
-  "addARoutineFirst": "Add a routine first. A goal counts what you log for it."
+  "addARoutineFirst": "Add a routine first. A goal counts what you log for it.",
+  "allChecksPassed": "All 3 checks passed",
+  "checksToFix": "{count, plural, one{{count} thing to fix} other{{count} things to fix}}",
+  "@checksToFix": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notAllowedYet": "Tap to allow",
+  "mayComeLate": "Reminders may come some minutes late",
+  "when3OrMoreComeAtOnce": "When 3 or more come at once",
+  "aTestReminderWillArrive": "A test reminder will arrive in 10 seconds",
+  "thisIsATestReminder": "This is how a reminder looks",
+  "aReminderAt": "a reminder at {time}",
+  "@aReminderAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "aReminderEachTime": "a reminder each time",
+  "noReminderChoice": "No reminder",
+  "reminderAtTime": "At {time}",
+  "@reminderAtTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "eachTime": "Each time",
+  "anotherTime": "Another time",
+  "soundInQuietHours": "Sound in quiet hours too",
+  "remindersTogether": "{count, plural, one{{count} routine now} other{{count} routines now}}",
+  "@remindersTogether": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "youHaveAReminder": "You have a reminder",
+  "timeIsUp": "{name}: time is up",
+  "@timeIsUp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "silentReminders": "Quiet reminders",
+  "exactTimeQuestion": "Remind me at the exact time?",
+  "exactTimeReason": "Your phone may hold reminders back for some minutes to save battery. On the next page you can allow Daytwine to be on time.",
+  "allowExactTime": "Allow exact time",
+  "remindersAreOffInYourPhone": "Reminders are off in your phone. Tap to allow them.",
+  "timeRange": "{from} to {to}",
+  "@timeRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "quietFromTime": "From {time}",
+  "@quietFromTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "quietToTime": "Until {time}",
+  "@quietToTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "soundsDuringQuietHoursOff": "Reminders still arrive, without a sound."
 }

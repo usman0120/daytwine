@@ -16,6 +16,8 @@ import 'package:daytwine/data/day_log.dart';
 import 'package:daytwine/domain/repeat_rule.dart';
 import 'package:daytwine/domain/routine_draft.dart';
 import 'package:daytwine/domain/routine_schedule.dart';
+import 'package:daytwine/features/reminders/allow_reminders.dart';
+import 'package:daytwine/features/reminders/reminder_sheet.dart';
 import 'package:daytwine/features/routine/draft_sentence.dart';
 import 'package:daytwine/features/routine/number_box.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -40,6 +42,7 @@ class _EditRoutineScreenState extends ConsumerState<EditRoutineScreen> {
   bool _hasStarted = false;
   bool _keepsKind = false;
   bool _saving = false;
+  DraftReminder? _reminderBefore;
 
   @override
   void initState() {
@@ -59,6 +62,7 @@ class _EditRoutineScreenState extends ConsumerState<EditRoutineScreen> {
     if (!mounted) return;
     setState(() {
       _draft = saved.draft;
+      _reminderBefore = saved.draft.reminder;
       _hasStarted = saved.hasStarted;
       _keepsKind = saved.keepsKind;
       _name.text = saved.draft.name;
@@ -82,6 +86,11 @@ class _EditRoutineScreenState extends ConsumerState<EditRoutineScreen> {
       await store.add(_draft!);
     }
     if (!mounted) return;
+    if (_draft!.reminder case final reminder?
+        when reminder != _reminderBefore) {
+      await askForReminders(context, ref, exact: true);
+      if (!mounted) return;
+    }
     showNotice(context, AppText.of(context).saved);
     context.pop();
   }
@@ -163,6 +172,17 @@ class _EditRoutineScreenState extends ConsumerState<EditRoutineScreen> {
         ),
         SectionTitle(text.more),
         RowGroup([
+          RowEntry(
+            icon: AppIcon.bell,
+            title: text.reminder,
+            detail: reminderText(context, draft),
+            onTap: () => showReminderSheet(
+              context,
+              draft: draft,
+              onChanged: (reminder) =>
+                  _change(_draft!.copyWith(reminder: () => reminder)),
+            ),
+          ),
           RowEntry(
             icon: AppIcon.calendar,
             title: text.startAndEndDates,

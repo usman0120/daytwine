@@ -7,6 +7,10 @@ import 'package:meta/meta.dart';
 /// One step of a routine. Its ID stays when the words change.
 typedef DraftStep = ({String id, String title});
 
+/// When to remind. The minutes are after midnight, or null for a routine with
+/// several times, which reminds at each of them (R13).
+typedef DraftReminder = ({int? minutes, bool isImportant});
+
 /// A routine while it is being written (R1, R2, R3, R4).
 @immutable
 class RoutineDraft {
@@ -22,6 +26,7 @@ class RoutineDraft {
     this.colour = 'indigo',
     this.until,
     this.quickAmounts = const [],
+    this.reminder,
   });
 
   static const maxNameLength = 140;
@@ -51,6 +56,9 @@ class RoutineDraft {
   /// The person's own quick buttons. Empty means [defaultQuickAmounts].
   final List<double> quickAmounts;
 
+  /// Null until the person asks for one.
+  final DraftReminder? reminder;
+
   RoutineDraft copyWith({
     String? name,
     double? target,
@@ -62,6 +70,7 @@ class RoutineDraft {
     Day? start,
     Day? Function()? until,
     List<double>? quickAmounts,
+    DraftReminder? Function()? reminder,
   }) => _copy(
     kind: kind,
     name: name,
@@ -74,6 +83,7 @@ class RoutineDraft {
     start: start,
     until: until,
     quickAmounts: quickAmounts,
+    reminder: reminder,
   );
 
   /// The same routine tracked another way, with a sensible first target.
@@ -104,6 +114,7 @@ class RoutineDraft {
     Day? start,
     Day? Function()? until,
     List<double>? quickAmounts,
+    DraftReminder? Function()? reminder,
   }) => RoutineDraft(
     kind: kind,
     name: name ?? this.name,
@@ -116,7 +127,50 @@ class RoutineDraft {
     start: start ?? this.start,
     until: until == null ? this.until : until(),
     quickAmounts: quickAmounts ?? this.quickAmounts,
+    reminder: reminder == null ? this.reminder : reminder(),
+  )._movedFrom(this);
+
+  /// A reminder follows its routine: half an hour before 6 PM stays half an
+  /// hour before 7 PM.
+  RoutineDraft _movedFrom(RoutineDraft before) {
+    final now = reminder;
+    if (now == null || now != before.reminder) return this;
+    final (was, times) = (before.timesInOrder, timesInOrder);
+    if (_sameTimes(was, times)) return this;
+    final minutes = now.minutes;
+    return _withReminder((
+      minutes: times.length > 1
+          ? null
+          : minutes != null &&
+                was.single is ExactTime &&
+                times.single is ExactTime
+          ? (minutes + times.single.order - was.single.order) % (24 * 60)
+          : usualReminderMinutes,
+      isImportant: now.isImportant,
+    ));
+  }
+
+  RoutineDraft _withReminder(DraftReminder? next) => RoutineDraft(
+    name: name,
+    kind: kind,
+    target: target,
+    unit: unit,
+    steps: steps,
+    repeat: repeat,
+    slots: slots,
+    colour: colour,
+    start: start,
+    until: until,
+    quickAmounts: quickAmounts,
+    reminder: next,
   );
+
+  /// Where a new reminder starts. "By 11 PM" is reminded half an hour before.
+  int? get usualReminderMinutes => switch (timesInOrder) {
+    [final time] =>
+      kind == TrackingKind.clock ? (time.order - 30) % (24 * 60) : time.order,
+    _ => null,
+  };
 
   /// Steps without the empty lines.
   List<DraftStep> get writtenSteps => [
@@ -179,3 +233,7 @@ Map<int, int> matchSlots(List<SlotTime> before, List<SlotTime> after) {
   }
   return moved;
 }
+
+bool _sameTimes(List<SlotTime> a, List<SlotTime> b) =>
+    a.length == b.length &&
+    Iterable<int>.generate(a.length).every((i) => a[i] == b[i]);

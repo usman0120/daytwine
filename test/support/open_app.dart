@@ -1,7 +1,7 @@
 import 'package:daytwine/app/app.dart';
 import 'package:daytwine/app/appearance.dart';
 import 'package:daytwine/app/providers.dart';
-import 'package:daytwine/data/database/app_database.dart';
+import 'package:daytwine/data/database/app_database.dart' hide Alarms;
 import 'package:daytwine/platform/phone_zone.dart';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
@@ -9,9 +9,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'fake_alarms.dart';
 import 'sample_day.dart';
 
-class _Riyadh implements PhoneZone {
+class Riyadh implements PhoneZone {
   @override
   Future<String> name() async => 'Asia/Riyadh';
 
@@ -37,6 +38,7 @@ Future<AppDatabase> openApp(
   double textScale = 1,
   Size size = const Size(390, 844),
   SampleClock? clock,
+  FakeAlarms? alarms,
 }) async {
   tester.view
     ..physicalSize = size
@@ -57,7 +59,8 @@ Future<AppDatabase> openApp(
       overrides: [
         databaseProvider.overrideWithValue(db),
         clockProvider.overrideWithValue(clock ?? SampleClock()),
-        phoneZoneProvider.overrideWithValue(_Riyadh()),
+        phoneZoneProvider.overrideWithValue(Riyadh()),
+        alarmsProvider.overrideWithValue(alarms ?? FakeAlarms()),
         appearanceProvider.overrideWith(
           () => _Look(
             Appearance(

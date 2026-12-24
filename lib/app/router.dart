@@ -3,6 +3,8 @@ import 'package:daytwine/domain/routine_draft.dart';
 import 'package:daytwine/features/history/calendar_screen.dart';
 import 'package:daytwine/features/history/fill_screen.dart';
 import 'package:daytwine/features/history/goals_screen.dart';
+import 'package:daytwine/features/reminders/reminder_check_screen.dart';
+import 'package:daytwine/features/reminders/reminders_screen.dart';
 import 'package:daytwine/features/routine/edit_routine_screen.dart';
 import 'package:daytwine/features/routine/quick_add_sheet.dart';
 import 'package:daytwine/features/routine/routine_screen.dart';
@@ -23,6 +25,11 @@ final routerProvider = Provider<GoRouter>((ref) {
     navigatorKey: root,
     initialLocation: '/today',
     routes: [
+      page('/settings/rems', (context, state) => const RemindersScreen()),
+      page(
+        '/settings/remcheck',
+        (context, state) => const ReminderCheckScreen(),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppTabs(
           current: AppTab.values[shell.currentIndex],

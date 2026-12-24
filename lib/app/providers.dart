@@ -1,15 +1,21 @@
 import 'dart:async';
 
+import 'package:daytwine/app/reminders/reminder_sync.dart';
 import 'package:daytwine/core/clock.dart';
-import 'package:daytwine/data/database/app_database.dart';
+import 'package:daytwine/data/database/app_database.dart' hide Alarms;
 import 'package:daytwine/data/day_log.dart';
 import 'package:daytwine/data/goal_store.dart';
 import 'package:daytwine/data/pause_store.dart';
+import 'package:daytwine/data/reminder_store.dart';
 import 'package:daytwine/data/routine_store.dart';
+import 'package:daytwine/data/settings_store.dart';
 import 'package:daytwine/data/timer_store.dart';
+import 'package:daytwine/domain/app_settings.dart';
 import 'package:daytwine/domain/day.dart';
 import 'package:daytwine/domain/focus_timer.dart';
 import 'package:daytwine/domain/local_time.dart';
+import 'package:daytwine/platform/alarms.dart';
+import 'package:daytwine/platform/phone_alarms.dart';
 import 'package:daytwine/platform/phone_zone.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -51,6 +57,31 @@ final pauseStoreProvider = Provider<PauseStore>(
 
 final goalStoreProvider = Provider<GoalStore>(
   (ref) => GoalStore(ref.watch(databaseProvider)),
+);
+
+final settingsStoreProvider = Provider<SettingsStore>(
+  (ref) => SettingsStore(ref.watch(databaseProvider)),
+);
+
+final settingsProvider = StreamProvider<AppSettings>(
+  (ref) => ref.watch(settingsStoreProvider).watch(),
+);
+
+final alarmsProvider = Provider<Alarms>((ref) => PhoneAlarms());
+
+/// Whether any reminder was asked for.
+final remindersWantedProvider = StreamProvider<bool>(
+  (ref) => ReminderStore(ref.watch(databaseProvider)).watchAny(),
+);
+
+final reminderSyncProvider = Provider<ReminderSync>(
+  (ref) => ReminderSync(
+    ref.watch(databaseProvider),
+    alarms: ref.watch(alarmsProvider),
+    timers: ref.watch(timerStoreProvider),
+    clock: ref.watch(clockProvider),
+    zone: ref.watch(phoneZoneProvider),
+  ),
 );
 
 final routineStoreProvider = Provider<RoutineStore>(

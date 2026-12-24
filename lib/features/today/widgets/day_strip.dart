@@ -15,17 +15,20 @@ typedef StripDay = ({
 
 /// The last seven days, each with a small bar of how full it was.
 class DayStrip extends StatelessWidget {
-  const DayStrip({required this.days, super.key});
+  const DayStrip({required this.days, this.hasMargin = true, super.key});
 
   static const double _gap = 6;
 
   final List<StripDay> days;
 
+  /// False inside a page that already has margins.
+  final bool hasMargin;
+
   @override
   Widget build(BuildContext context) => Padding(
     // Half of every gap belongs to a day, so each target is over 48 wide.
-    padding: const EdgeInsets.symmetric(
-      horizontal: Sizes.screenEdge - _gap / 2,
+    padding: EdgeInsets.symmetric(
+      horizontal: hasMargin ? Sizes.screenEdge - _gap / 2 : 0,
     ),
     // Seven days must fit side by side, so they grow only a little.
     child: MediaQuery.withClampedTextScaling(

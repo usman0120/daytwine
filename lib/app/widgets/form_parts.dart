@@ -159,16 +159,64 @@ class ChipRow extends StatelessWidget {
   }
 }
 
-typedef RowEntry = ({
-  AppIcon icon,
-  String title,
-  String? detail,
+/// One row of a [RowGroup].
+@immutable
+class RowEntry {
+  const RowEntry({
+    required this.title,
+    this.icon,
+    this.dot,
+    this.detail,
+    this.value,
+    this.onTap,
+    this.danger = false,
+  }) : isOn = null,
+       _isSwitch = false;
+
+  /// A setting that is on or off.
+  const RowEntry.toggle({
+    required this.title,
+    required bool this.isOn,
+    this.icon,
+    this.detail,
+    this.onTap,
+  }) : _isSwitch = true,
+       dot = null,
+       value = null,
+       danger = false;
+
+  /// One of several things that can be picked.
+  const RowEntry.check({
+    required this.title,
+    required bool this.isOn,
+    this.icon,
+    this.dot,
+    this.detail,
+    this.onTap,
+  }) : _isSwitch = false,
+       value = null,
+       danger = false;
+
+  final AppIcon? icon;
+
+  /// A colour in place of an icon.
+  final Color? dot;
+  final String title;
+  final String? detail;
+
+  /// What is chosen now, at the end of the row.
+  final String? value;
 
   /// Null while there is nothing to open.
-  VoidCallback? onTap,
-});
+  final VoidCallback? onTap;
 
-/// Rows on one card, each leading somewhere.
+  /// For what cannot be undone.
+  final bool danger;
+  final bool? isOn;
+  final bool _isSwitch;
+}
+
+/// Rows on one card, each leading somewhere or switching something.
 class RowGroup extends StatelessWidget {
   const RowGroup(this.rows, {super.key});
 
@@ -184,60 +232,225 @@ class RowGroup extends StatelessWidget {
       child: Column(
         children: [
           for (final (i, row) in rows.indexed)
-            Semantics(
-              button: true,
-              enabled: row.onTap != null,
-              child: InkWell(
-                onTap: row.onTap,
-                child: Container(
-                  constraints: const BoxConstraints(minHeight: 60),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 9,
+            _Row(row, isLast: i == rows.length - 1),
+        ],
+      ),
+    );
+  }
+}
+
+class _Row extends StatelessWidget {
+  const _Row(this.row, {required this.isLast});
+
+  final RowEntry row;
+  final bool isLast;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.palette;
+    final sizes = context.sizes;
+    final quiet = sizes.detail.copyWith(color: palette.quiet);
+    return Semantics(
+      button: row.isOn == null,
+      toggled: row._isSwitch ? row.isOn : null,
+      checked: row._isSwitch ? null : row.isOn,
+      enabled: row.onTap != null,
+      child: InkWell(
+        onTap: row.onTap,
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 60),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
+          decoration: isLast
+              ? null
+              : BoxDecoration(
+                  border: Border(bottom: BorderSide(color: palette.empty)),
+                ),
+          child: Row(
+            spacing: 14,
+            children: [
+              if (row.icon case final icon?)
+                AppIconView(
+                  icon,
+                  colour: row.danger ? palette.danger : palette.primary,
+                ),
+              if (row.dot case final dot?)
+                Container(
+                  width: 14,
+                  height: 30,
+                  decoration: BoxDecoration(
+                    color: dot,
+                    borderRadius: BorderRadius.circular(7),
                   ),
-                  decoration: i == rows.length - 1
-                      ? null
-                      : BoxDecoration(
-                          border: Border(
-                            bottom: BorderSide(color: palette.empty),
-                          ),
-                        ),
-                  child: Row(
-                    spacing: 14,
-                    children: [
-                      AppIconView(row.icon, colour: palette.primary),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              row.title,
-                              style: context.sizes.routine.copyWith(
-                                fontSize: 16,
-                                color: palette.text,
-                              ),
-                            ),
-                            if (row.detail case final detail?)
-                              Text(
-                                detail,
-                                style: context.sizes.detail.copyWith(
-                                  color: palette.quiet,
-                                ),
-                              ),
-                          ],
+                ),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      row.title,
+                      style: sizes.routine.copyWith(
+                        fontSize: 16,
+                        color: row.danger ? palette.danger : palette.text,
+                      ),
+                    ),
+                    if (row.detail case final detail?)
+                      Text(detail, style: quiet),
+                  ],
+                ),
+              ),
+              if (row.value case final value?)
+                Flexible(
+                  child: Text(
+                    value,
+                    textAlign: TextAlign.end,
+                    style: sizes.note.copyWith(color: palette.quiet),
+                  ),
+                ),
+              switch (row.isOn) {
+                null => DirectionalIcon(
+                  AppIcon.forward,
+                  colour: palette.quiet,
+                  size: 20,
+                ),
+                final on when row._isSwitch => _Switch(isOn: on),
+                final on => _Check(isOn: on),
+              },
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Switch extends StatelessWidget {
+  const _Switch({required this.isOn});
+
+  final bool isOn;
+
+  @override
+  Widget build(BuildContext context) => AnimatedContainer(
+    duration: MediaQuery.disableAnimationsOf(context)
+        ? Duration.zero
+        : const Duration(milliseconds: 150),
+    width: 50,
+    height: 30,
+    padding: const EdgeInsets.all(3),
+    alignment: isOn
+        ? AlignmentDirectional.centerEnd
+        : AlignmentDirectional.centerStart,
+    decoration: BoxDecoration(
+      color: isOn ? context.palette.primary : context.palette.edge,
+      borderRadius: BorderRadius.circular(15),
+    ),
+    child: const SizedBox.square(
+      dimension: 24,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: Color(0xFFFFFFFF),
+          shape: BoxShape.circle,
+        ),
+      ),
+    ),
+  );
+}
+
+class _Check extends StatelessWidget {
+  const _Check({required this.isOn});
+
+  final bool isOn;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.palette;
+    return Container(
+      width: 26,
+      height: 26,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: isOn ? palette.primary : null,
+        border: Border.all(
+          color: isOn ? palette.primary : palette.edge,
+          width: 2.5,
+        ),
+      ),
+      child: isOn
+          ? AppIconView(
+              AppIcon.tick,
+              colour: palette.onPrimary,
+              size: 16,
+              stroke: 4,
+            )
+          : null,
+    );
+  }
+}
+
+/// A few choices side by side, one of them chosen.
+class SegmentRow<T> extends StatelessWidget {
+  const SegmentRow({
+    required this.choices,
+    required this.selected,
+    required this.onSelect,
+    super.key,
+  });
+
+  final List<(T, String)> choices;
+  final T selected;
+  final ValueChanged<T> onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.palette;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: palette.empty,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      // The colour leaves 4 around each choice, and a tap there counts too.
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final (value, label) in choices)
+              Expanded(
+                child: Semantics(
+                  button: true,
+                  selected: value == selected,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => onSelect(value),
+                    child: Container(
+                      constraints: const BoxConstraints(minHeight: 44),
+                      margin: const EdgeInsets.all(4),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 6,
+                        vertical: 4,
+                      ),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: value == selected ? palette.surface : null,
+                        borderRadius: BorderRadius.circular(11),
+                      ),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          label,
+                          textAlign: TextAlign.center,
+                          style:
+                              (value == selected
+                                      ? context.sizes.smallButton
+                                      : context.sizes.note)
+                                  .copyWith(color: palette.text),
                         ),
                       ),
-                      DirectionalIcon(
-                        AppIcon.forward,
-                        colour: palette.quiet,
-                        size: 20,
-                      ),
-                    ],
+                    ),
                   ),
                 ),
               ),
-            ),
-        ],
+          ],
+        ),
       ),
     );
   }

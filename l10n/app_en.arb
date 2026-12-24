@@ -1453,5 +1453,41 @@
     }
   },
   "timerRunning": "Timer running",
-  "timerPaused": "Timer paused"
+  "timerPaused": "Timer paused",
+  "earlierPeriod": "Go back",
+  "laterPeriod": "Go forward",
+  "partlyDone": "Partly done",
+  "cellMeaning": "{name}, {day}, {state}",
+  "@cellMeaning": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "percentOf": "{name} {percent}",
+  "@percentOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "fullDay": "{day}, everything done",
+  "@fullDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -30,6 +30,7 @@ void main() {
     final routines = await watchRoutineDays(
       db,
       from: today.addDays(-6),
+      to: today,
       today: today,
     ).first;
     return routines
@@ -200,18 +201,19 @@ void main() {
 
   test('screens hear about every change, and only see routines I do', () async {
     final amounts = <double>[];
-    final subscription = watchRoutineDays(db, from: today, today: today).listen(
-      (routines) {
-        expect([for (final r in routines) r.id], isNot(contains('helped')));
-        amounts.add(
-          routines
-              .singleWhere((r) => r.id == 'water')
-              .judge
-              .resultOn(today)
-              .amount,
-        );
-      },
-    );
+    final subscription =
+        watchRoutineDays(db, from: today, to: today, today: today).listen((
+          routines,
+        ) {
+          expect([for (final r in routines) r.id], isNot(contains('helped')));
+          amounts.add(
+            routines
+                .singleWhere((r) => r.id == 'water')
+                .judge
+                .resultOn(today)
+                .amount,
+          );
+        });
     addTearDown(subscription.cancel);
     await pumpEventQueue();
     await log.add(water, const [NewLog.done(amount: 2)]);

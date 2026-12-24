@@ -2779,4 +2779,28 @@ class AppTextEn extends AppText {
 
   @override
   String get timerPaused => 'Timer paused';
+
+  @override
+  String get earlierPeriod => 'Go back';
+
+  @override
+  String get laterPeriod => 'Go forward';
+
+  @override
+  String get partlyDone => 'Partly done';
+
+  @override
+  String cellMeaning(String name, String day, String state) {
+    return '$name, $day, $state';
+  }
+
+  @override
+  String percentOf(String name, String percent) {
+    return '$name $percent';
+  }
+
+  @override
+  String fullDay(String day) {
+    return '$day, everything done';
+  }
 }

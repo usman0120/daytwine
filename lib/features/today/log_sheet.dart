@@ -152,7 +152,7 @@ class _LogSheetState extends ConsumerState<_LogSheet> {
         RowGroup([
           // A rating has no time before it has an answer.
           if (row.kind != TrackingKind.rating || row.isDone)
-            (
+            RowEntry(
               icon: AppIcon.clock,
               title: row.kind == TrackingKind.count
                   ? text.addAtAnotherTime
@@ -166,7 +166,7 @@ class _LogSheetState extends ConsumerState<_LogSheet> {
                   : text.chooseTheTime,
               onTap: () => _pickTime(row),
             ),
-          (
+          RowEntry(
             icon: AppIcon.edit,
             title: text.excuseIt,
             detail: excused && reason != null
@@ -175,16 +175,10 @@ class _LogSheetState extends ConsumerState<_LogSheet> {
             onTap: () => Navigator.of(context).pop(_Next.excuse),
           ),
           // The routine page comes later.
-          (
-            icon: AppIcon.chart,
-            title: text.detailsAndHistory,
-            detail: null,
-            onTap: null,
-          ),
-          (
+          RowEntry(icon: AppIcon.chart, title: text.detailsAndHistory),
+          RowEntry(
             icon: AppIcon.settings,
             title: text.edit,
-            detail: null,
             onTap: () => Navigator.of(context).pop(_Next.edit),
           ),
         ]),

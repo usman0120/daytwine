@@ -5,9 +5,9 @@ import 'package:daytwine/app/providers.dart';
 import 'package:daytwine/app/theme/theme.dart';
 import 'package:daytwine/app/theme/tokens.dart';
 import 'package:daytwine/app/widgets/app_icon.dart';
-import 'package:daytwine/app/widgets/app_tabs.dart';
 import 'package:daytwine/app/widgets/note_box.dart';
 import 'package:daytwine/app/widgets/wide_button.dart';
+import 'package:daytwine/app/words.dart';
 import 'package:daytwine/data/routine_days.dart';
 import 'package:daytwine/data/timer_store.dart';
 import 'package:daytwine/domain/day.dart';
@@ -15,7 +15,6 @@ import 'package:daytwine/domain/day_judge.dart';
 import 'package:daytwine/domain/focus_timer.dart';
 import 'package:daytwine/domain/routine_schedule.dart';
 import 'package:daytwine/domain/sky.dart';
-import 'package:daytwine/features/routine/quick_add_sheet.dart';
 import 'package:daytwine/features/today/log_sheet.dart';
 import 'package:daytwine/features/today/row_text.dart';
 import 'package:daytwine/features/today/today_actions.dart';
@@ -60,56 +59,45 @@ class TodayScreen extends ConsumerWidget {
     final rows = rowsOn(day, routines ?? const []);
     final count = countOf(rows);
     final sky = Sky.at(ref.watch(minuteOfDayProvider));
-    return AppTabs(
-      current: AppTab.today,
-      onAdd: () => showQuickAdd(context),
-      child: Stack(
-        children: [
-          ListView(
-            padding: EdgeInsets.zero,
-            children: [
-              SkyHeader(
-                sky: sky,
-                date: _longDate(text, day),
-                sentence: switch (count) {
-                  // Nothing is known for a moment while the phone reads.
-                  _ when routines == null => '',
-                  _ when routines.isEmpty => text.aFreshStart,
-                  (:final done, :final total)
-                      when day == today && done > 0 && done == total =>
-                    text.allDoneToday,
-                  (done: _, total: 0) => text.nothingPlanned,
-                  (:final done, :final total) => text.ofDone(done, total),
-                },
-              ),
-              const SizedBox(height: Sizes.gap),
-              _Strip(
-                routines: routines ?? const [],
-                today: today,
-                selected: day,
-              ),
-              const SizedBox(height: Sizes.gap),
-              if (routines != null && routines.isEmpty)
-                const _Empty()
-              else if (rows.isNotEmpty)
-                _DayBody(rows: rows, count: count, isToday: day == today),
-              const SizedBox(height: Sizes.listEnd),
-            ],
-          ),
-          Align(
-            alignment: Alignment.topCenter,
-            child: SkyStatusBar(sky: sky),
-          ),
-        ],
-      ),
+    return Stack(
+      children: [
+        ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            SkyHeader(
+              sky: sky,
+              date: longDateText(text, day),
+              sentence: switch (count) {
+                // Nothing is known for a moment while the phone reads.
+                _ when routines == null => '',
+                _ when routines.every((r) => r.isArchived) => text.aFreshStart,
+                (:final done, :final total)
+                    when day == today && done > 0 && done == total =>
+                  text.allDoneToday,
+                (done: _, total: 0) => text.nothingPlanned,
+                (:final done, :final total) => text.ofDone(done, total),
+              },
+            ),
+            const SizedBox(height: Sizes.gap),
+            _Strip(routines: routines ?? const [], today: today, selected: day),
+            const SizedBox(height: Sizes.gap),
+            if (routines != null &&
+                rows.isEmpty &&
+                routines.every((r) => r.isArchived))
+              const _Empty()
+            else if (rows.isNotEmpty)
+              _DayBody(rows: rows, count: count, isToday: day == today),
+            const SizedBox(height: Sizes.listEnd),
+          ],
+        ),
+        Align(
+          alignment: Alignment.topCenter,
+          child: SkyStatusBar(sky: sky),
+        ),
+      ],
     );
   }
 }
-
-String _longDate(AppText text, Day day) => DateFormat(
-  'EEEE d MMMM',
-  text.localeName,
-).format(DateTime.utc(day.year, day.month, day.day));
 
 class _Strip extends ConsumerWidget {
   const _Strip({
@@ -140,9 +128,9 @@ class _Strip extends ConsumerWidget {
               fill: total == 0 ? 0.0 : done / total,
               selected: day == selected,
               label: total == 0
-                  ? _longDate(text, day)
+                  ? longDateText(text, day)
                   : text.twoDetails(
-                      _longDate(text, day),
+                      longDateText(text, day),
                       text.ofDone(done, total),
                     ),
               onTap: () => ref

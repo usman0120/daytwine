@@ -843,5 +843,11 @@
   "continueNamed": "{name} جاری رکھیں",
   "answerNamed": "{name} کا جواب دیں",
   "timerRunning": "ٹائمر چل رہا ہے",
-  "timerPaused": "ٹائمر رکا ہوا ہے"
+  "timerPaused": "ٹائمر رکا ہوا ہے",
+  "earlierPeriod": "پیچھے جائیں",
+  "laterPeriod": "آگے جائیں",
+  "partlyDone": "کچھ حصہ مکمل",
+  "cellMeaning": "{name}، {day}، {state}",
+  "percentOf": "{name} {percent}",
+  "fullDay": "{day}، سب مکمل"
 }

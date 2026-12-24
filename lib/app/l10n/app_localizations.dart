@@ -5157,6 +5157,42 @@ abstract class AppText {
   /// In en, this message translates to:
   /// **'Timer paused'**
   String get timerPaused;
+
+  /// No description provided for @earlierPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back'**
+  String get earlierPeriod;
+
+  /// No description provided for @laterPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Go forward'**
+  String get laterPeriod;
+
+  /// No description provided for @partlyDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Partly done'**
+  String get partlyDone;
+
+  /// No description provided for @cellMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {day}, {state}'**
+  String cellMeaning(String name, String day, String state);
+
+  /// No description provided for @percentOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} {percent}'**
+  String percentOf(String name, String percent);
+
+  /// No description provided for @fullDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}, everything done'**
+  String fullDay(String day);
 }
 
 class _AppTextDelegate extends LocalizationsDelegate<AppText> {

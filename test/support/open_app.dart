@@ -31,6 +31,7 @@ class _Look extends AppearanceNotifier {
 Future<AppDatabase> openApp(
   WidgetTester tester, {
   bool empty = false,
+  bool month = false,
   bool dark = false,
   String language = 'en',
   double textScale = 1,
@@ -50,7 +51,7 @@ Future<AppDatabase> openApp(
     ),
   );
   addTearDown(db.close);
-  if (!empty) await addSampleDay(db, urdu: language == 'ur');
+  if (!empty) await addSampleDay(db, urdu: language == 'ur', month: month);
   await tester.pumpWidget(
     ProviderScope(
       overrides: [

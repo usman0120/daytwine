@@ -17,6 +17,7 @@ class SampleClock implements Clock {
 Future<void> addSampleDay(
   AppDatabase db, {
   bool urdu = false,
+  bool month = false,
 }) => db.transaction(() async {
   const urduTitles = {
     'fajr': 'فجر',
@@ -134,6 +135,7 @@ Future<void> addSampleDay(
     int minute, {
     double amount = 1,
     String? step,
+    String action = 'done',
   }) => db
       .into(db.events)
       .insert(
@@ -141,8 +143,8 @@ Future<void> addSampleDay(
           id: 'sample-${'${nextEvent++}'.padLeft(4, '0')}',
           spaceId: 'me',
           routineId: routine,
-          day: '2027-01-$day',
-          action: 'done',
+          day: '2027-01-${'$day'.padLeft(2, '0')}',
+          action: action,
           amount: Value(amount),
           detail: Value(step),
           doneAt:
@@ -168,7 +170,17 @@ Future<void> addSampleDay(
   }
 
   // Which routines were missed on the six days before, as in the prototype.
-  const missed = {
+  final missed = {
+    if (month) ...{
+      for (var day = 1; day < 20; day++)
+        if (day != 13 && day != 14)
+          day: {
+            if (day % 7 == 3) 'fajr',
+            if (day % 3 == 0) 'study',
+            if (day % 4 == 1) 'water',
+            if (day % 5 == 2) 'call',
+          },
+    },
     20: <String>{},
     21: {'study', 'call'},
     22: {'meals'},
@@ -189,6 +201,14 @@ Future<void> addSampleDay(
     await unlessMissed('asr', () => done('asr', day, 15, 40));
     await unlessMissed('study', () => done('study', day, 18, 30, amount: 30));
     await unlessMissed('call', () => done('call', day, 20, 0));
+  }
+
+  if (month) {
+    for (final day in [13, 14]) {
+      for (final id in urduTitles.keys) {
+        await done(id, day, 9, 0, action: 'excuse');
+      }
+    }
   }
 
   await done('fajr', 26, 5, 21);

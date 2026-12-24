@@ -68,12 +68,16 @@ class RowText {
 
   String quickLabel(TodayRow row) => '+${number(row.routine.quickAmount)}';
 
-  String _done(TodayRow row) {
-    final doneAt = row.result.doneAt;
-    // A past day corrected today has no time of its own.
-    final at = doneAt == null || dayAt(doneAt, zone) != row.key.day
+  /// When it was done. A past day corrected today has no time of its own.
+  String? doneTime(TodayRow row) {
+    final doneAt = row.isDone ? row.result.doneAt : null;
+    return doneAt == null || dayAt(doneAt, zone) != row.key.day
         ? null
         : _clock(doneAt);
+  }
+
+  String _done(TodayRow row) {
+    final at = doneTime(row);
     return switch (row.kind) {
       TrackingKind.count => _progress(row)!,
       TrackingKind.timer => _text.countMinutes(row.result.amount.round()),

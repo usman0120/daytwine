@@ -40,7 +40,12 @@ void main() {
       final space = await db.select(db.spaces).getSingle();
       expect((space.type, space.myRole), ('personal', 'doer'));
 
-      final shown = await watchRoutineDays(db, from: today, today: today).first;
+      final shown = await watchRoutineDays(
+        db,
+        from: today,
+        to: today,
+        today: today,
+      ).first;
       expect([for (final r in shown) r.title], ['Walk', 'Read']);
       expect((await result(id, today)).status, DayStatus.open);
       expect(await db.select(db.reminders).get(), isEmpty);

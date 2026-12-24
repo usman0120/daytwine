@@ -1,42 +1,81 @@
+import 'package:daytwine/app/widgets/app_tabs.dart';
 import 'package:daytwine/domain/routine_draft.dart';
+import 'package:daytwine/features/history/calendar_screen.dart';
+import 'package:daytwine/features/history/fill_screen.dart';
 import 'package:daytwine/features/routine/edit_routine_screen.dart';
+import 'package:daytwine/features/routine/quick_add_sheet.dart';
 import 'package:daytwine/features/today/steps_screen.dart';
 import 'package:daytwine/features/today/timer_screen.dart';
 import 'package:daytwine/features/today/today_screen.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
+  final root = GlobalKey<NavigatorState>();
+  // A page covers the tabs, so it belongs to the outer navigator.
+  GoRoute page(String path, GoRouterWidgetBuilder builder) =>
+      GoRoute(path: path, parentNavigatorKey: root, builder: builder);
+
   final router = GoRouter(
+    navigatorKey: root,
     initialLocation: '/today',
     routes: [
-      GoRoute(
-        path: '/today',
-        builder: (context, state) => const TodayScreen(),
-        routes: [
-          GoRoute(
-            path: 'edit',
-            builder: (context, state) => EditRoutineScreen(
-              id: state.uri.queryParameters['id'],
-              // What was already chosen in Quick add.
-              begun: state.extra is RoutineDraft
-                  ? state.extra! as RoutineDraft
-                  : null,
-            ),
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, shell) => AppTabs(
+          current: AppTab.values[shell.currentIndex],
+          onAdd: () => showQuickAdd(context),
+          // A second tap goes back to the start of a tab.
+          onSelect: (tab) => shell.goBranch(
+            tab.index,
+            initialLocation: tab.index == shell.currentIndex,
           ),
-          GoRoute(
-            path: 'timer',
-            builder: (context, state) => TimerScreen((
-              routineId: state.uri.queryParameters['id'] ?? '',
-              slot: _slotOf(state),
-            )),
+          built: shell.route.branches.length,
+          child: shell,
+        ),
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/today',
+                builder: (context, state) => const TodayScreen(),
+                routes: [
+                  page(
+                    'edit',
+                    (context, state) => EditRoutineScreen(
+                      id: state.uri.queryParameters['id'],
+                      // What was already chosen in Quick add.
+                      begun: state.extra is RoutineDraft
+                          ? state.extra! as RoutineDraft
+                          : null,
+                    ),
+                  ),
+                  page(
+                    'timer',
+                    (context, state) => TimerScreen((
+                      routineId: state.uri.queryParameters['id'] ?? '',
+                      slot: _slotOf(state),
+                    )),
+                  ),
+                  page(
+                    'steps',
+                    (context, state) => StepsScreen(
+                      routineId: state.uri.queryParameters['id'] ?? '',
+                      slot: _slotOf(state),
+                    ),
+                  ),
+                ],
+              ),
+            ],
           ),
-          GoRoute(
-            path: 'steps',
-            builder: (context, state) => StepsScreen(
-              routineId: state.uri.queryParameters['id'] ?? '',
-              slot: _slotOf(state),
-            ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/calendar',
+                builder: (context, state) => const CalendarScreen(),
+                routes: [page('fill', (context, state) => const FillScreen())],
+              ),
+            ],
           ),
         ],
       ),

@@ -39,3 +39,20 @@ String dateText(AppText text, Day day, {bool withYear = true}) => DateFormat(
 
 String numberText(AppText text, double value) =>
     NumberFormat.decimalPattern(text.localeName).format(value);
+
+/// Such as "Tuesday 26 January".
+String longDateText(AppText text, Day day) => _date(text, 'EEEE d MMMM', day);
+
+/// Such as "Tue".
+String weekdayText(AppText text, Day day) => _date(text, 'E', day);
+
+/// Such as "Jan".
+String shortMonthText(AppText text, Day day) => _date(text, 'MMM', day);
+
+/// Such as "January 2027".
+String monthText(AppText text, Day day) => _date(text, 'MMMM y', day);
+
+String _date(AppText text, String pattern, Day day) => DateFormat(
+  pattern,
+  text.localeName,
+).format(DateTime.utc(day.year, day.month, day.day));

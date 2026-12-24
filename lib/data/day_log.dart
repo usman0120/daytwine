@@ -95,6 +95,10 @@ class DayLog {
     (writer) => writer.takeBack((e) => e.action != 'done'),
   );
 
+  /// Saves several changes together, or none of them.
+  Future<void> together(Future<void> Function() changes) =>
+      _db.transaction(changes);
+
   Stream<Reason?> watchReason(DaySlot slot) =>
       (_db.select(
         _db.dayNotes,

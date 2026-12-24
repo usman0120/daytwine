@@ -105,30 +105,23 @@ class _QuickAddState extends ConsumerState<_QuickAdd> {
           onTap: _draft.isComplete && !_saving ? _add : null,
         ),
         RowGroup([
-          (
+          RowEntry(
             icon: AppIcon.grid,
             title: text.readyRoutines,
             detail: text.sevenPacks,
-            onTap: null,
           ),
-          (
+          RowEntry(
             icon: AppIcon.calendar,
             title: text.taskOrDate,
             detail: text.somethingWithADueDate,
-            onTap: null,
           ),
-          (
+          RowEntry(
             icon: AppIcon.settings,
             title: text.moreSettings,
             detail: text.typeColourDates,
             onTap: _more,
           ),
-          (
-            icon: AppIcon.people,
-            title: text.planForSomeoneElse,
-            detail: null,
-            onTap: null,
-          ),
+          RowEntry(icon: AppIcon.people, title: text.planForSomeoneElse),
         ]),
       ],
     );

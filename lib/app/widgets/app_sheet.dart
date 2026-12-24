@@ -12,6 +12,8 @@ Future<T?> showAppSheet<T>(
   final still = MediaQuery.disableAnimationsOf(context);
   return showModalBottomSheet<T>(
     context: context,
+    // Above the tabs and the Add button.
+    useRootNavigator: true,
     isScrollControlled: true,
     useSafeArea: true,
     barrierColor: const Color(0x8C0A1620),

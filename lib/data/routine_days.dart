@@ -16,6 +16,7 @@ class RoutineDays {
     required this.judge,
     this.unit,
     this.isPrayer = false,
+    this.isArchived = false,
     this.quickAmounts = const [1],
     this.stepTitles = const {},
   });
@@ -33,6 +34,9 @@ class RoutineDays {
   final String? unit;
   final bool isPrayer;
 
+  /// Ended by the person. Its past stays in the calendar.
+  final bool isArchived;
+
   /// What the quick buttons add, in the person's order.
   final List<double> quickAmounts;
 
@@ -43,10 +47,12 @@ class RoutineDays {
   double get quickAmount => quickAmounts.first;
 }
 
-/// The active routines this person does, again after every change.
+/// The routines this person does, again after every change. An archived one is
+/// there only when something was logged for it.
 Stream<List<RoutineDays>> watchRoutineDays(
   AppDatabase db, {
   required Day from,
+  required Day to,
   required Day today,
 }) => db
     .customSelect(
@@ -60,16 +66,22 @@ Stream<List<RoutineDays>> watchRoutineDays(
       },
     )
     .watch()
-    .asyncMap((_) => _read(db, from, today));
+    .asyncMap((_) => _read(db, from, to, today));
 
-Future<List<RoutineDays>> _read(AppDatabase db, Day from, Day today) =>
+Future<List<RoutineDays>> _read(AppDatabase db, Day from, Day to, Day today) =>
     db.transaction(() async {
       final mine =
           db.select(db.routines).join([
               innerJoin(db.spaces, db.spaces.id.equalsExp(db.routines.spaceId)),
             ])
             ..where(
-              db.routines.status.equals('active') &
+              (db.routines.status.equals('active') |
+                      (db.routines.status.equals('archived') &
+                          existsQuery(
+                            db.select(db.events)..where(
+                              (e) => e.routineId.equalsExp(db.routines.id),
+                            ),
+                          ))) &
                   db.spaces.myRole.equals('doer') &
                   db.spaces.endedAt.isNull(),
             )
@@ -81,12 +93,7 @@ Future<List<RoutineDays>> _read(AppDatabase db, Day from, Day today) =>
       final routines = [
         for (final row in await mine.get()) row.readTable(db.routines),
       ];
-      final histories = await readHistories(
-        db,
-        routines,
-        from: from,
-        to: today,
-      );
+      final histories = await readHistories(db, routines, from: from, to: to);
       final (:quick, :steps) = await _extras(db, routines);
       return [
         for (final routine in routines)
@@ -98,6 +105,7 @@ Future<List<RoutineDays>> _read(AppDatabase db, Day from, Day today) =>
               judge: history.judge(today: today),
               unit: routine.unit,
               isPrayer: routine.prayer != null,
+              isArchived: routine.status == 'archived',
               quickAmounts:
                   quick[routine.id] ??
                   defaultQuickAmounts(history.schedule.versions.last.target),

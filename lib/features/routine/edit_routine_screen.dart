@@ -163,20 +163,19 @@ class _EditRoutineScreenState extends ConsumerState<EditRoutineScreen> {
         ),
         SectionTitle(text.more),
         RowGroup([
-          (
+          RowEntry(
             icon: AppIcon.calendar,
             title: text.startAndEndDates,
             detail: _dates(text, draft),
             onTap: _openDates,
           ),
-          (
+          RowEntry(
             icon: AppIcon.globe,
             title: text.timeZone,
             detail: text.followsMeWhenITravel,
-            onTap: null,
           ),
           if (draft.kind == TrackingKind.count)
-            (
+            RowEntry(
               icon: AppIcon.download,
               title: text.quickAmounts,
               detail: draft.shownQuickAmounts
@@ -228,7 +227,7 @@ class _EditRoutineScreenState extends ConsumerState<EditRoutineScreen> {
           spacing: Sizes.gap,
           children: [
             RowGroup([
-              (
+              RowEntry(
                 icon: AppIcon.calendar,
                 title: text.startDate,
                 detail: dateText(text, draft.start),
@@ -257,7 +256,7 @@ class _EditRoutineScreenState extends ConsumerState<EditRoutineScreen> {
                         );
                       },
               ),
-              (
+              RowEntry(
                 icon: AppIcon.calendar,
                 title: text.endDate,
                 detail: switch (draft.until) {

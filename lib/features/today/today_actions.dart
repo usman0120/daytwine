@@ -83,11 +83,50 @@ class TodayActions {
     later: !isToday(row),
   );
 
+  /// A tap on a square of the week grid: done, missed, excused, and around
+  /// again. Every time of that day changes together (H1). A rating needs its
+  /// own answer, so it opens the sheet instead.
+  Future<void> tapSquare(List<TodayRow> rows) => _log.together(() async {
+    final allDone = rows.every((row) => row.isDone);
+    for (final row in rows) {
+      if (allDone) {
+        await markNotDone(row);
+      } else if (!isToday(row)) {
+        await _correct(row);
+      } else if (!row.isDone) {
+        await markDone(row);
+      }
+    }
+  });
+
+  /// Saves what was chosen for several days at once (H7).
+  Future<void> fillIn(Iterable<(List<TodayRow>, DayStatus)> days) =>
+      _log.together(() async {
+        for (final (rows, status) in days) {
+          for (final row in rows) {
+            await switch (status) {
+              DayStatus.done when row.isDone => Future<void>.value(),
+              DayStatus.done => markDone(row),
+              DayStatus.excused => _log.excuse(
+                row.key,
+                takeBack: true,
+                later: !isToday(row),
+              ),
+              _ => markNotDone(row),
+            };
+          }
+        }
+      });
+
   Future<void> removeExcuse(TodayRow row) => _log.removeExcuse(row.key);
 
   Future<void> _correct(TodayRow row) => switch (row.result.status) {
     DayStatus.done => markNotDone(row),
-    DayStatus.excused || DayStatus.skipped || DayStatus.paused => markDone(row),
+    DayStatus.excused ||
+    DayStatus.skipped ||
+    // There is no miss to excuse on a free day.
+    DayStatus.free ||
+    DayStatus.paused => markDone(row),
     _ => _log.excuse(row.key, takeBack: true, later: true),
   };
 

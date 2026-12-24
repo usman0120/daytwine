@@ -73,6 +73,9 @@ final todayProvider = Provider<Day>(
   (ref) => dayAt(ref.watch(nowProvider), ref.watch(phoneZoneProvider)),
 );
 
+/// The first day of a week: Monday is 1 and Sunday is 7.
+final firstWeekdayProvider = Provider<int>((ref) => DateTime.sunday);
+
 /// Minutes after midnight on the person's clock.
 final minuteOfDayProvider = Provider<int>((ref) {
   final now = ref.watch(nowProvider);

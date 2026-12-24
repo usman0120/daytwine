@@ -2770,4 +2770,28 @@ class AppTextUr extends AppText {
 
   @override
   String get timerPaused => 'ٹائمر رکا ہوا ہے';
+
+  @override
+  String get earlierPeriod => 'پیچھے جائیں';
+
+  @override
+  String get laterPeriod => 'آگے جائیں';
+
+  @override
+  String get partlyDone => 'کچھ حصہ مکمل';
+
+  @override
+  String cellMeaning(String name, String day, String state) {
+    return '$name، $day، $state';
+  }
+
+  @override
+  String percentOf(String name, String percent) {
+    return '$name $percent';
+  }
+
+  @override
+  String fullDay(String day) {
+    return '$day، سب مکمل';
+  }
 }

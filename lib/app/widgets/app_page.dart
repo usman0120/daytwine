@@ -6,17 +6,23 @@ import 'package:daytwine/app/widgets/form_parts.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+typedef PageAction = ({AppIcon icon, String label, VoidCallback? onTap});
+
 /// A page above the tabs: a way back, a title, a part that scrolls and
 /// buttons that stay at the bottom.
 class AppPage extends StatelessWidget {
   const AppPage({
     required this.title,
     required this.child,
+    this.subtitle,
+    this.actions = const [],
     this.buttons = const [],
     super.key,
   });
 
   final String title;
+  final String? subtitle;
+  final List<PageAction> actions;
   final Widget child;
   final List<Widget> buttons;
 
@@ -26,7 +32,35 @@ class AppPage extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _Header(title: title),
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(10, 14, 10, 6),
+            child: Row(
+              children: [
+                if (context.canPop())
+                  _IconButton(
+                    icon: AppIcon.back,
+                    label: AppText.of(context).back,
+                    onTap: () => context.pop(),
+                  )
+                else
+                  const SizedBox(width: 10),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: _Titles(
+                    title: title,
+                    subtitle: subtitle,
+                    style: context.sizes.sheetTitle,
+                  ),
+                ),
+                for (final action in actions)
+                  _IconButton(
+                    icon: action.icon,
+                    label: action.label,
+                    onTap: action.onTap,
+                  ),
+              ],
+            ),
+          ),
           Expanded(
             child: SingleChildScrollView(
               padding: const EdgeInsets.fromLTRB(
@@ -38,64 +72,150 @@ class AppPage extends StatelessWidget {
               child: child,
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(
-              Sizes.screenEdge,
-              10,
-              Sizes.screenEdge,
-              18,
+          if (buttons.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                Sizes.screenEdge,
+                10,
+                Sizes.screenEdge,
+                18,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: Sizes.gap,
+                children: buttons,
+              ),
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: Sizes.gap,
-              children: buttons,
-            ),
-          ),
         ],
       ),
     ),
   );
 }
 
-class _Header extends StatelessWidget {
-  const _Header({required this.title});
+/// What a tab shows above its tab bar: a large title and a list.
+class TabPage extends StatelessWidget {
+  const TabPage({
+    required this.title,
+    required this.children,
+    this.subtitle,
+    this.actions = const [],
+    super.key,
+  });
 
   final String title;
+  final String? subtitle;
+  final List<PageAction> actions;
+  final List<Widget> children;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsetsDirectional.fromSTEB(10, 14, Sizes.screenEdge, 6),
-    child: Row(
-      spacing: 8,
+  Widget build(BuildContext context) => SafeArea(
+    bottom: false,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Semantics(
-          button: true,
-          label: AppText.of(context).back,
-          child: InkResponse(
-            onTap: () => context.pop(),
-            child: SizedBox.square(
-              dimension: Sizes.touchMin,
-              child: Center(
-                child: DirectionalIcon(
-                  AppIcon.back,
-                  colour: context.palette.text,
+        Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(20, 10, 10, 4),
+          child: Row(
+            children: [
+              Expanded(
+                child: _Titles(
+                  title: title,
+                  subtitle: subtitle,
+                  style: context.sizes.screenTitle,
                 ),
               ),
-            ),
+              for (final action in actions)
+                _IconButton(
+                  icon: action.icon,
+                  label: action.label,
+                  onTap: action.onTap,
+                ),
+            ],
           ),
         ),
         Expanded(
-          child: Semantics(
-            header: true,
-            child: Text(
-              title,
-              style: context.sizes.sheetTitle.copyWith(
-                color: context.palette.text,
-              ),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(
+              Sizes.screenEdge,
+              10,
+              Sizes.screenEdge,
+              Sizes.listEnd,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: Sizes.gap,
+              children: children,
             ),
           ),
         ),
       ],
     ),
   );
+}
+
+class _Titles extends StatelessWidget {
+  const _Titles({
+    required this.title,
+    required this.subtitle,
+    required this.style,
+  });
+
+  final String title;
+  final String? subtitle;
+  final TextStyle style;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Semantics(
+        header: true,
+        // A single long word becomes smaller and is never split.
+        child: title.contains(' ')
+            ? _text(context)
+            : FittedBox(fit: BoxFit.scaleDown, child: _text(context)),
+      ),
+      if (subtitle case final subtitle?)
+        Text(
+          subtitle,
+          style: context.sizes.detail.copyWith(color: context.palette.quiet),
+        ),
+    ],
+  );
+
+  Widget _text(BuildContext context) =>
+      Text(title, style: style.copyWith(color: context.palette.text));
+}
+
+class _IconButton extends StatelessWidget {
+  const _IconButton({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
+
+  final AppIcon icon;
+  final String label;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colour = onTap == null ? context.palette.edge : context.palette.text;
+    return Semantics(
+      button: true,
+      enabled: onTap != null,
+      label: label,
+      child: InkResponse(
+        onTap: onTap,
+        child: SizedBox.square(
+          dimension: Sizes.touchMin,
+          child: Center(
+            child: icon == AppIcon.back || icon == AppIcon.forward
+                ? DirectionalIcon(icon, colour: colour)
+                : AppIconView(icon, colour: colour, stroke: 2.2),
+          ),
+        ),
+      ),
+    );
+  }
 }

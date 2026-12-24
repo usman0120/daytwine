@@ -96,7 +96,10 @@ class _LogSheetState extends ConsumerState<_LogSheet> {
     final saved = row.result.doneAt;
     final time = row.time;
     return switch (saved) {
-          final at? when dayAt(at, zone) == day => minutesInto(day, at, zone),
+          final at?
+              when dayAt(at, zone, dayEndsAt: ref.read(dayEndsAtProvider)) ==
+                  day =>
+            minutesInto(day, at, zone),
           _ when _actions.isToday(row) => ref.read(minuteOfDayProvider),
           _ when time is ExactTime => time.minutes,
           _ => 12 * 60,
@@ -109,7 +112,11 @@ class _LogSheetState extends ConsumerState<_LogSheet> {
     final row = ref.watch(todayRowProvider(widget.slot));
     if (row == null) return const SizedBox.shrink();
     final text = AppText.of(context);
-    final words = RowText.of(context, ref.watch(phoneZoneProvider));
+    final words = RowText.of(
+      context,
+      ref.watch(phoneZoneProvider),
+      dayEndsAt: ref.watch(dayEndsAtProvider),
+    );
     final excused = row.result.status == DayStatus.excused;
     final reason = ref.watch(_reasonProvider(widget.slot)).value;
     final quiet = context.sizes.body.copyWith(color: context.palette.quiet);

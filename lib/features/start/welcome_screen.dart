@@ -87,6 +87,7 @@ class WelcomeScreen extends ConsumerWidget {
                     OutlineWideButton(label: text.iHaveAnInvite),
                     OutlineWideButton(
                       label: text.restoreABackup,
+                      onTap: () => context.push('/start/restore'),
                       outlined: false,
                     ),
                   ],

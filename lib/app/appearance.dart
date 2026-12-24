@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:daytwine/app/providers.dart';
 import 'package:daytwine/app/theme/tokens.dart';
 import 'package:daytwine/domain/app_settings.dart';
@@ -13,6 +15,7 @@ class Appearance {
     this.locale,
     this.largerText = false,
     this.lessMotion = false,
+    this.use24Hours,
   });
 
   Appearance.of(AppSettings settings)
@@ -29,6 +32,7 @@ class Appearance {
         },
         largerText: settings.largerText,
         lessMotion: settings.lessMotion,
+        use24Hours: settings.use24Hours,
       );
 
   final ThemeMode mode;
@@ -38,6 +42,36 @@ class Appearance {
   final Locale? locale;
   final bool largerText;
   final bool lessMotion;
+
+  /// Null follows the phone.
+  final bool? use24Hours;
+}
+
+/// Text a little larger than the phone's own. It never grows past twice the
+/// usual size by itself, because the pages are checked up to there.
+@immutable
+class LargerText extends TextScaler {
+  const LargerText(this.phone);
+
+  static const double by = 1.14;
+
+  final TextScaler phone;
+
+  @override
+  double scale(double fontSize) {
+    final own = phone.scale(fontSize);
+    return math.max(own, math.min(own * by, fontSize * 2));
+  }
+
+  @override
+  // The framework still asks for it.
+  double get textScaleFactor => scale(14) / 14;
+
+  @override
+  bool operator ==(Object other) => other is LargerText && other.phone == phone;
+
+  @override
+  int get hashCode => Object.hash(LargerText, phone);
 }
 
 final appearanceProvider = Provider<Appearance>(

@@ -33,6 +33,8 @@ class AppField extends StatelessWidget {
     required this.maxLength,
     this.hint,
     this.numeric = false,
+    this.secret = false,
+    this.lines = 1,
     this.enabled = true,
     super.key,
   });
@@ -43,6 +45,12 @@ class AppField extends StatelessWidget {
   final int maxLength;
   final String? hint;
   final bool numeric;
+
+  /// For a password.
+  final bool secret;
+
+  /// Null grows with what is written.
+  final int? lines;
   final bool enabled;
 
   @override
@@ -69,10 +77,18 @@ class AppField extends StatelessWidget {
             controller: controller,
             onChanged: onChanged,
             enabled: enabled,
+            obscureText: secret,
+            autocorrect: !secret,
+            enableSuggestions: !secret,
+            maxLines: lines,
             keyboardType: numeric
                 ? const TextInputType.numberWithOptions(decimal: true)
-                : TextInputType.text,
-            textCapitalization: TextCapitalization.sentences,
+                : lines == 1
+                ? TextInputType.text
+                : TextInputType.multiline,
+            textCapitalization: secret
+                ? TextCapitalization.none
+                : TextCapitalization.sentences,
             inputFormatters: [
               LengthLimitingTextInputFormatter(maxLength),
               if (numeric) FilteringTextInputFormatter.allow(RegExp('[0-9.,]')),
@@ -257,6 +273,15 @@ class _Row extends StatelessWidget {
     final palette = context.palette;
     final sizes = context.sizes;
     final quiet = sizes.detail.copyWith(color: palette.quiet);
+    // Large text leaves no room side by side.
+    final isWide = MediaQuery.textScalerOf(context).scale(10) < 15;
+    final value = row.value == null
+        ? null
+        : Text(
+            row.value!,
+            textAlign: isWide ? TextAlign.end : TextAlign.start,
+            style: sizes.note.copyWith(color: palette.quiet),
+          );
     return Semantics(
       button: row.isOn == null && !row.isInfo,
       toggled: row._isSwitch ? row.isOn : null,
@@ -302,19 +327,16 @@ class _Row extends StatelessWidget {
                     ),
                     if (row.detail case final detail?)
                       Text(detail, style: quiet),
+                    if (!isWide && value != null) value,
                   ],
                 ),
               ),
-              if (row.value case final value?)
+              if (isWide && value != null)
                 ConstrainedBox(
                   constraints: BoxConstraints(
                     maxWidth: MediaQuery.sizeOf(context).width * 0.32,
                   ),
-                  child: Text(
-                    value,
-                    textAlign: TextAlign.end,
-                    style: sizes.note.copyWith(color: palette.quiet),
-                  ),
+                  child: value,
                 ),
               switch (row.isOn) {
                 _ when row.isInfo => const SizedBox.shrink(),
@@ -444,18 +466,13 @@ class SegmentRow<T> extends StatelessWidget {
                         color: value == selected ? palette.surface : null,
                         borderRadius: BorderRadius.circular(11),
                       ),
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(
-                          label,
-                          textAlign: TextAlign.center,
-                          style:
-                              (value == selected
-                                      ? context.sizes.smallButton
-                                      : context.sizes.note)
-                                  .copyWith(color: palette.text),
-                        ),
-                      ),
+                      // Words wrap, and a single long word becomes smaller.
+                      child: label.contains(' ')
+                          ? _label(context, value, label)
+                          : FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: _label(context, value, label),
+                            ),
                     ),
                   ),
                 ),
@@ -465,6 +482,13 @@ class SegmentRow<T> extends StatelessWidget {
       ),
     );
   }
+
+  Widget _label(BuildContext context, T value, String label) => Text(
+    label,
+    textAlign: TextAlign.center,
+    style: (value == selected ? context.sizes.smallButton : context.sizes.note)
+        .copyWith(color: context.palette.text),
+  );
 }
 
 /// An arrow that turns around in right-to-left languages.

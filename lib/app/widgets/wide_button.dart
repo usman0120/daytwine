@@ -57,10 +57,18 @@ class OutlineWideButton extends StatelessWidget {
 
 /// The main action of a page or sheet. Pale while something is missing.
 class FilledWideButton extends StatelessWidget {
-  const FilledWideButton({required this.label, required this.onTap, super.key});
+  const FilledWideButton({
+    required this.label,
+    required this.onTap,
+    this.danger = false,
+    super.key,
+  });
 
   final String label;
   final VoidCallback? onTap;
+
+  /// For what cannot be undone.
+  final bool danger;
 
   @override
   Widget build(BuildContext context) {
@@ -69,7 +77,11 @@ class FilledWideButton extends StatelessWidget {
       button: true,
       enabled: onTap != null,
       child: Material(
-        color: onTap == null ? palette.empty : palette.primary,
+        color: onTap == null
+            ? palette.empty
+            : danger
+            ? palette.danger
+            : palette.primary,
         borderRadius: BorderRadius.circular(Sizes.buttonRadius),
         clipBehavior: Clip.antiAlias,
         child: InkWell(

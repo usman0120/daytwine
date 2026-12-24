@@ -192,7 +192,11 @@ class _DayBody extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final text = AppText.of(context);
     final actions = ref.watch(todayActionsProvider);
-    final words = RowText.of(context, ref.watch(phoneZoneProvider));
+    final words = RowText.of(
+      context,
+      ref.watch(phoneZoneProvider),
+      dayEndsAt: ref.watch(dayEndsAtProvider),
+    );
     final timers = ref.watch(timersProvider).value ?? const {};
     const edge = EdgeInsets.symmetric(horizontal: Sizes.screenEdge);
     return Column(

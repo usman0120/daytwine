@@ -13,15 +13,15 @@ class AppTabs extends StatelessWidget {
     required this.child,
     this.onAdd,
     this.onSelect,
-    this.built = 4,
+    this.built = AppTab.values,
     super.key,
   });
 
   final AppTab current;
   final Widget child;
 
-  /// How many of the tabs open something yet.
-  final int built;
+  /// The tabs that open something. The others come later.
+  final List<AppTab> built;
 
   /// Null while there is nothing to open.
   final VoidCallback? onAdd;
@@ -107,7 +107,7 @@ class _TabBar extends StatelessWidget {
 
   final AppTab current;
   final ValueChanged<AppTab>? onSelect;
-  final int built;
+  final List<AppTab> built;
 
   @override
   Widget build(BuildContext context) {
@@ -140,7 +140,7 @@ class _TabBar extends StatelessWidget {
                         icon: icon,
                         name: name,
                         selected: tab == current,
-                        onTap: onSelect == null || tab.index >= built
+                        onTap: onSelect == null || !built.contains(tab)
                             ? null
                             : () => onSelect!(tab),
                       ),

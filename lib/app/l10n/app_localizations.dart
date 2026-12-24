@@ -5571,6 +5571,186 @@ abstract class AppText {
   /// In en, this message translates to:
   /// **'Water, every 2 hours'**
   String get waterEvery2Hours;
+
+  /// No description provided for @onlyOnThisPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything stays on this phone'**
+  String get onlyOnThisPhone;
+
+  /// No description provided for @youUseItAsAGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'You use Daytwine without an account'**
+  String get youUseItAsAGuest;
+
+  /// No description provided for @zoneFollowsPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'{zone}, follows this phone'**
+  String zoneFollowsPhone(String zone);
+
+  /// No description provided for @hours12.
+  ///
+  /// In en, this message translates to:
+  /// **'12-hour'**
+  String get hours12;
+
+  /// No description provided for @hours24.
+  ///
+  /// In en, this message translates to:
+  /// **'24-hour'**
+  String get hours24;
+
+  /// No description provided for @dayEndsLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Until then, what you log counts for the day before.'**
+  String get dayEndsLater;
+
+  /// No description provided for @clearGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything on this phone is deleted: routines, history and settings. Save a backup file first if you want to keep them.'**
+  String get clearGuest;
+
+  /// No description provided for @clearGuestDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Deletes everything on it'**
+  String get clearGuestDetail;
+
+  /// No description provided for @backupTakesAMoment.
+  ///
+  /// In en, this message translates to:
+  /// **'This takes a few seconds.'**
+  String get backupTakesAMoment;
+
+  /// No description provided for @backupRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Your backup is back'**
+  String get backupRestored;
+
+  /// No description provided for @wrongBackupPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'That password does not open this file. Nothing has changed.'**
+  String get wrongBackupPassword;
+
+  /// No description provided for @notABackupFile.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a Daytwine backup file. Nothing has changed.'**
+  String get notABackupFile;
+
+  /// No description provided for @backupTooNew.
+  ///
+  /// In en, this message translates to:
+  /// **'This file was made by a newer Daytwine. Update the app first.'**
+  String get backupTooNew;
+
+  /// No description provided for @couldNotSaveFile.
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be saved'**
+  String get couldNotSaveFile;
+
+  /// No description provided for @openTheBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the backup'**
+  String get openTheBackup;
+
+  /// No description provided for @replacesThisPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup takes the place of everything that is on this phone now.'**
+  String get replacesThisPhone;
+
+  /// No description provided for @csvResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Result'**
+  String get csvResult;
+
+  /// No description provided for @csvAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get csvAmount;
+
+  /// No description provided for @csvNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get csvNote;
+
+  /// No description provided for @statusSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'skipped'**
+  String get statusSkipped;
+
+  /// No description provided for @versionNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String versionNumber(String version);
+
+  /// No description provided for @draftVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft, version 0.1'**
+  String get draftVersion;
+
+  /// No description provided for @atLeast10Characters.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 10 characters'**
+  String get atLeast10Characters;
+
+  /// No description provided for @showThePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the password'**
+  String get showThePassword;
+
+  /// No description provided for @passwordOfTheFile.
+  ///
+  /// In en, this message translates to:
+  /// **'The password you chose for this file'**
+  String get passwordOfTheFile;
+
+  /// No description provided for @couldNotOpenFile.
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be opened'**
+  String get couldNotOpenFile;
+
+  /// No description provided for @noEmailApp.
+  ///
+  /// In en, this message translates to:
+  /// **'No email app was found on this phone'**
+  String get noEmailApp;
+
+  /// No description provided for @couldNotOpenLink.
+  ///
+  /// In en, this message translates to:
+  /// **'This could not be opened'**
+  String get couldNotOpenLink;
+
+  /// No description provided for @yourProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get yourProfile;
+
+  /// No description provided for @mailSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Daytwine: {topic}'**
+  String mailSubject(String topic);
 }
 
 class _AppTextDelegate extends LocalizationsDelegate<AppText> {

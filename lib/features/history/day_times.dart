@@ -19,7 +19,11 @@ class DayTimes extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final palette = context.palette;
     final today = ref.watch(todayProvider);
-    final words = RowText.of(context, ref.watch(phoneZoneProvider));
+    final words = RowText.of(
+      context,
+      ref.watch(phoneZoneProvider),
+      dayEndsAt: ref.watch(dayEndsAtProvider),
+    );
     final large = MediaQuery.textScalerOf(context).scale(10) > 15;
     final quiet = context.sizes.detail.copyWith(color: palette.quiet);
     return Material(

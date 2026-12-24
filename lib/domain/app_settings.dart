@@ -24,6 +24,8 @@ class AppSettings {
     this.largerText = false,
     this.lessMotion = false,
     this.firstWeekday = DateTime.sunday,
+    this.use24Hours,
+    this.dayEndsAt = 0,
   });
 
   /// What is missing or damaged gets its usual value, so an older or newer
@@ -51,6 +53,14 @@ class AppSettings {
       hideReminderText: read('hideReminderText', usual.hideReminderText),
       askedForExactTime: read('askedForExactTime', usual.askedForExactTime),
       started: read('started', usual.started),
+      use24Hours: switch (json['use24Hours']) {
+        final bool value => value,
+        _ => null,
+      },
+      dayEndsAt: switch (minutes('dayEndsAt', usual.dayEndsAt)) {
+        final value when value <= latestDayEnd => value,
+        _ => usual.dayEndsAt,
+      },
       language: switch (json['language']) {
         final String code => code,
         _ => null,
@@ -106,6 +116,14 @@ class AppSettings {
   /// Monday is 1. A week starts on Saturday, Sunday or Monday.
   final int firstWeekday;
 
+  /// Null follows the phone.
+  final bool? use24Hours;
+
+  /// Minutes after midnight that still belong to the day before.
+  final int dayEndsAt;
+
+  static const int latestDayEnd = 5 * 60;
+
   QuietHours? get quietHours =>
       quietAtNight ? (from: quietFrom, to: quietTo) : null;
 
@@ -127,6 +145,8 @@ class AppSettings {
     'largerText': largerText,
     'lessMotion': lessMotion,
     'firstWeekday': firstWeekday,
+    'use24Hours': use24Hours,
+    'dayEndsAt': dayEndsAt,
   };
 
   AppSettings copyWith({
@@ -147,6 +167,8 @@ class AppSettings {
     bool? largerText,
     bool? lessMotion,
     int? firstWeekday,
+    bool? use24Hours,
+    int? dayEndsAt,
   }) => AppSettings(
     sound: sound ?? this.sound,
     vibration: vibration ?? this.vibration,
@@ -165,6 +187,8 @@ class AppSettings {
     largerText: largerText ?? this.largerText,
     lessMotion: lessMotion ?? this.lessMotion,
     firstWeekday: firstWeekday ?? this.firstWeekday,
+    use24Hours: use24Hours ?? this.use24Hours,
+    dayEndsAt: dayEndsAt ?? this.dayEndsAt,
   );
 
   @override

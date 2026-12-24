@@ -61,6 +61,7 @@ class TodayActions {
       minutes,
       _ref.read(phoneZoneProvider),
       clockTarget: row.kind == TrackingKind.clock ? row.version.target : null,
+      dayEndsAt: _ref.read(dayEndsAtProvider),
     );
     if (at.isAfter(now)) return TimeOutcome.notYet;
     if (row.kind == TrackingKind.count) {

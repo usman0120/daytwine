@@ -251,7 +251,8 @@ class _RoutineScreenState extends ConsumerState<RoutineScreen> {
         for (final slot in routine.judge.resultOn(today.addDays(-i)).slots)
           if (slot.status == DayStatus.done && !slot.addedLater)
             if (slot.doneAt case final at?)
-              if (dayAt(at, zone) == today.addDays(-i))
+              if (dayAt(at, zone, dayEndsAt: ref.watch(dayEndsAtProvider)) ==
+                  today.addDays(-i))
                 minutesInto(today.addDays(-i), at, zone),
     ]);
     if (usual == null) return null;

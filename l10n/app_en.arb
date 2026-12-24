@@ -1767,5 +1767,56 @@
   "languageEnglish": "English",
   "languageUrdu": "اردو",
   "exceptWhatYouHave": "What you already have is not ticked.",
-  "waterEvery2Hours": "Water, every 2 hours"
+  "waterEvery2Hours": "Water, every 2 hours",
+  "onlyOnThisPhone": "Everything stays on this phone",
+  "youUseItAsAGuest": "You use Daytwine without an account",
+  "zoneFollowsPhone": "{zone}, follows this phone",
+  "@zoneFollowsPhone": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "hours12": "12-hour",
+  "hours24": "24-hour",
+  "dayEndsLater": "Until then, what you log counts for the day before.",
+  "clearGuest": "Everything on this phone is deleted: routines, history and settings. Save a backup file first if you want to keep them.",
+  "clearGuestDetail": "Deletes everything on it",
+  "backupTakesAMoment": "This takes a few seconds.",
+  "backupRestored": "Your backup is back",
+  "wrongBackupPassword": "That password does not open this file. Nothing has changed.",
+  "notABackupFile": "This is not a Daytwine backup file. Nothing has changed.",
+  "backupTooNew": "This file was made by a newer Daytwine. Update the app first.",
+  "couldNotSaveFile": "The file could not be saved",
+  "openTheBackup": "Open the backup",
+  "replacesThisPhone": "The backup takes the place of everything that is on this phone now.",
+  "csvResult": "Result",
+  "csvAmount": "Amount",
+  "csvNote": "Note",
+  "statusSkipped": "skipped",
+  "versionNumber": "Version {version}",
+  "@versionNumber": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "draftVersion": "Draft, version 0.1",
+  "atLeast10Characters": "At least 10 characters",
+  "showThePassword": "Show the password",
+  "passwordOfTheFile": "The password you chose for this file",
+  "couldNotOpenFile": "The file could not be opened",
+  "noEmailApp": "No email app was found on this phone",
+  "couldNotOpenLink": "This could not be opened",
+  "yourProfile": "You",
+  "mailSubject": "Daytwine: {topic}",
+  "@mailSubject": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  }
 }

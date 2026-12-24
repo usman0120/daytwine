@@ -109,6 +109,7 @@ List<PlannedReminder> planReminders({
   bool grouped = true,
   int days = 7,
   int limit = 200,
+  int dayEndsAt = 0,
 }) {
   final single = <PlannedReminder>[];
   for (var i = 0; i < days; i++) {
@@ -138,7 +139,7 @@ List<PlannedReminder> planReminders({
             )
               next,
         ].indexed) {
-          final at = momentOf(day, minutes, zone);
+          final at = momentPicked(day, minutes, zone, dayEndsAt: dayEndsAt);
           if (!at.isAfter(now)) continue;
           single.add(
             PlannedReminder(
@@ -159,7 +160,7 @@ List<PlannedReminder> planReminders({
       }
     }
     if (finishAt != null && !(finishedToday && i == 0)) {
-      final at = momentOf(day, finishAt, zone);
+      final at = momentPicked(day, finishAt, zone, dayEndsAt: dayEndsAt);
       if (at.isAfter(now)) {
         single.add(
           PlannedReminder(

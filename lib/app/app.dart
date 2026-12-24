@@ -40,9 +40,30 @@ class DaytwineApp extends ConsumerWidget {
           value: Theme.of(context).brightness == Brightness.dark
               ? SystemUiOverlayStyle.light
               : SystemUiOverlayStyle.dark,
-          child: ReminderKeeper(child: child!),
+          child: _OwnMedia(child: ReminderKeeper(child: child!)),
         ),
       ),
+    );
+  }
+}
+
+/// The phone's own settings with the person's choices for this app on top.
+class _OwnMedia extends ConsumerWidget {
+  const _OwnMedia({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final look = ref.watch(appearanceProvider);
+    final phone = MediaQuery.of(context);
+    return MediaQuery(
+      data: phone.copyWith(
+        textScaler: look.largerText ? LargerText(phone.textScaler) : null,
+        disableAnimations: look.lessMotion || phone.disableAnimations,
+        alwaysUse24HourFormat: look.use24Hours,
+      ),
+      child: child,
     );
   }
 }

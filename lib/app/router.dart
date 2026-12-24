@@ -11,8 +11,18 @@ import 'package:daytwine/features/reminders/reminders_screen.dart';
 import 'package:daytwine/features/routine/edit_routine_screen.dart';
 import 'package:daytwine/features/routine/quick_add_sheet.dart';
 import 'package:daytwine/features/routine/routine_screen.dart';
+import 'package:daytwine/features/settings/about_screens.dart';
+import 'package:daytwine/features/settings/appearance_screen.dart';
+import 'package:daytwine/features/settings/data_screen.dart';
+import 'package:daytwine/features/settings/help_screens.dart';
+import 'package:daytwine/features/settings/language_screen.dart';
+import 'package:daytwine/features/settings/legal_screen.dart';
+import 'package:daytwine/features/settings/licences_screen.dart';
+import 'package:daytwine/features/settings/privacy_screen.dart';
+import 'package:daytwine/features/settings/settings_screen.dart';
 import 'package:daytwine/features/start/ask_reminders_screen.dart';
 import 'package:daytwine/features/start/choose_packs_screen.dart';
+import 'package:daytwine/features/start/restore_screen.dart';
 import 'package:daytwine/features/start/welcome_screen.dart';
 import 'package:daytwine/features/today/steps_screen.dart';
 import 'package:daytwine/features/today/timer_screen.dart';
@@ -20,6 +30,9 @@ import 'package:daytwine/features/today/today_screen.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+
+/// The tabs that are built, in the order of the branches below.
+const List<AppTab> _tabs = [AppTab.today, AppTab.calendar, AppTab.settings];
 
 final routerProvider = Provider<GoRouter>((ref) {
   final root = GlobalKey<NavigatorState>();
@@ -39,21 +52,17 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       page('/start/packs', (context, state) => const ChoosePacksScreen()),
       page('/start/remask', (context, state) => const AskRemindersScreen()),
-      page('/settings/rems', (context, state) => const RemindersScreen()),
-      page(
-        '/settings/remcheck',
-        (context, state) => const ReminderCheckScreen(),
-      ),
+      page('/start/restore', (context, state) => const RestoreScreen()),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppTabs(
-          current: AppTab.values[shell.currentIndex],
+          current: _tabs[shell.currentIndex],
           onAdd: () => showQuickAdd(context),
           // A second tap goes back to the start of a tab.
           onSelect: (tab) => shell.goBranch(
-            tab.index,
-            initialLocation: tab.index == shell.currentIndex,
+            _tabs.indexOf(tab),
+            initialLocation: _tabs.indexOf(tab) == shell.currentIndex,
           ),
-          built: shell.route.branches.length,
+          built: _tabs,
           child: shell,
         ),
         branches: [
@@ -113,6 +122,38 @@ final routerProvider = Provider<GoRouter>((ref) {
                 routes: [
                   page('fill', (context, state) => const FillScreen()),
                   page('goals', (context, state) => const GoalsScreen()),
+                ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/settings',
+                builder: (context, state) => const SettingsScreen(),
+                routes: [
+                  for (final (path, screen) in const [
+                    ('rems', RemindersScreen()),
+                    ('remcheck', ReminderCheckScreen()),
+                    ('looks', AppearanceScreen()),
+                    ('langs', LanguageScreen()),
+                    ('privs', PrivacyScreen()),
+                    ('datas', DataScreen()),
+                    ('helps', HelpScreen()),
+                    ('report', WriteToUsScreen()),
+                    ('about', AboutScreen()),
+                    ('newv', WhatIsNewScreen()),
+                    ('legalp', LegalScreen(LegalText.privacy)),
+                    ('terms', LegalScreen(LegalText.terms)),
+                    ('health', LegalScreen(LegalText.health)),
+                    ('lic', LicencesScreen()),
+                  ])
+                    page(path, (context, state) => screen),
+                  page(
+                    'lictext',
+                    (context, state) =>
+                        LicenceScreen(state.uri.queryParameters['name'] ?? ''),
+                  ),
                 ],
               ),
             ],

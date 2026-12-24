@@ -3115,4 +3115,106 @@ class AppTextEn extends AppText {
 
   @override
   String get waterEvery2Hours => 'Water, every 2 hours';
+
+  @override
+  String get onlyOnThisPhone => 'Everything stays on this phone';
+
+  @override
+  String get youUseItAsAGuest => 'You use Daytwine without an account';
+
+  @override
+  String zoneFollowsPhone(String zone) {
+    return '$zone, follows this phone';
+  }
+
+  @override
+  String get hours12 => '12-hour';
+
+  @override
+  String get hours24 => '24-hour';
+
+  @override
+  String get dayEndsLater =>
+      'Until then, what you log counts for the day before.';
+
+  @override
+  String get clearGuest =>
+      'Everything on this phone is deleted: routines, history and settings. Save a backup file first if you want to keep them.';
+
+  @override
+  String get clearGuestDetail => 'Deletes everything on it';
+
+  @override
+  String get backupTakesAMoment => 'This takes a few seconds.';
+
+  @override
+  String get backupRestored => 'Your backup is back';
+
+  @override
+  String get wrongBackupPassword =>
+      'That password does not open this file. Nothing has changed.';
+
+  @override
+  String get notABackupFile =>
+      'This is not a Daytwine backup file. Nothing has changed.';
+
+  @override
+  String get backupTooNew =>
+      'This file was made by a newer Daytwine. Update the app first.';
+
+  @override
+  String get couldNotSaveFile => 'The file could not be saved';
+
+  @override
+  String get openTheBackup => 'Open the backup';
+
+  @override
+  String get replacesThisPhone =>
+      'The backup takes the place of everything that is on this phone now.';
+
+  @override
+  String get csvResult => 'Result';
+
+  @override
+  String get csvAmount => 'Amount';
+
+  @override
+  String get csvNote => 'Note';
+
+  @override
+  String get statusSkipped => 'skipped';
+
+  @override
+  String versionNumber(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get draftVersion => 'Draft, version 0.1';
+
+  @override
+  String get atLeast10Characters => 'At least 10 characters';
+
+  @override
+  String get showThePassword => 'Show the password';
+
+  @override
+  String get passwordOfTheFile => 'The password you chose for this file';
+
+  @override
+  String get couldNotOpenFile => 'The file could not be opened';
+
+  @override
+  String get noEmailApp => 'No email app was found on this phone';
+
+  @override
+  String get couldNotOpenLink => 'This could not be opened';
+
+  @override
+  String get yourProfile => 'You';
+
+  @override
+  String mailSubject(String topic) {
+    return 'Daytwine: $topic';
+  }
 }

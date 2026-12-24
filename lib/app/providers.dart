@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:daytwine/app/reminders/reminder_sync.dart';
 import 'package:daytwine/core/clock.dart';
+import 'package:daytwine/data/backup.dart';
 import 'package:daytwine/data/database/app_database.dart' hide Alarms;
 import 'package:daytwine/data/day_log.dart';
 import 'package:daytwine/data/goal_store.dart';
@@ -15,6 +16,7 @@ import 'package:daytwine/domain/day.dart';
 import 'package:daytwine/domain/focus_timer.dart';
 import 'package:daytwine/domain/local_time.dart';
 import 'package:daytwine/platform/alarms.dart';
+import 'package:daytwine/platform/phone.dart';
 import 'package:daytwine/platform/phone_alarms.dart';
 import 'package:daytwine/platform/phone_zone.dart';
 import 'package:flutter/widgets.dart';
@@ -99,6 +101,17 @@ final currentSettingsProvider = Provider<AppSettings>(
       ref.watch(settingsProvider).value ?? ref.watch(startProvider).settings,
 );
 
+final phoneProvider = Provider<Phone>((ref) => const AndroidPhone());
+
+final backupProvider = Provider<Backup>(
+  (ref) => Backup(ref.watch(databaseProvider)),
+);
+
+/// Such as "Asia/Riyadh".
+final zoneNameProvider = FutureProvider<String>(
+  (ref) => ref.watch(phoneZoneProvider).name(),
+);
+
 final alarmsProvider = Provider<Alarms>((ref) => PhoneAlarms());
 
 /// Whether any reminder was asked for.
@@ -143,7 +156,16 @@ final nowProvider = NotifierProvider<NowNotifier, DateTime>(NowNotifier.new);
 
 /// The person's date now. It changes only at the end of a day.
 final todayProvider = Provider<Day>(
-  (ref) => dayAt(ref.watch(nowProvider), ref.watch(phoneZoneProvider)),
+  (ref) => dayAt(
+    ref.watch(nowProvider),
+    ref.watch(phoneZoneProvider),
+    dayEndsAt: ref.watch(dayEndsAtProvider),
+  ),
+);
+
+/// Minutes after midnight that still belong to the day before.
+final dayEndsAtProvider = Provider<int>(
+  (ref) => ref.watch(currentSettingsProvider.select((s) => s.dayEndsAt)),
 );
 
 /// The first day of a week: Monday is 1 and Sunday is 7.

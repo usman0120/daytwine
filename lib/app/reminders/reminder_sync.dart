@@ -90,8 +90,8 @@ class ReminderSync {
     final fresh = _fresh;
     _fresh = false;
     final now = _clock.nowUtc();
-    final today = dayAt(now, _zone);
     final settings = await _settings.read();
+    final today = dayAt(now, _zone, dayEndsAt: settings.dayEndsAt);
     final rules = await _store.rules();
     final set = await _store.alarms();
     final timers = await _timers.read();
@@ -122,6 +122,7 @@ class ReminderSync {
       zone: _zone,
       firstWeekday: settings.firstWeekday,
       quiet: settings.quietHours,
+      dayEndsAt: settings.dayEndsAt,
       finishAt: settings.finishReminder ? settings.finishAt : null,
       grouped: settings.groupReminders,
     );
@@ -206,7 +207,7 @@ class ReminderSync {
       only: target.owner,
       from: target.day,
       to: target.day,
-      today: dayAt(now, _zone),
+      today: dayAt(now, _zone, dayEndsAt: settings.dayEndsAt),
     )).firstOrNull;
     if (routine == null) return;
     final at = now.add(laterBy);

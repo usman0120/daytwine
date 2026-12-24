@@ -18,20 +18,25 @@ class RowText {
     this._material, {
     required this.zone,
     required this.use24Hours,
+    this.dayEndsAt = 0,
   });
 
-  RowText.of(BuildContext context, ZoneRules zone)
+  RowText.of(BuildContext context, ZoneRules zone, {int dayEndsAt = 0})
     : this(
         AppText.of(context),
         MaterialLocalizations.of(context),
         zone: zone,
         use24Hours: MediaQuery.alwaysUse24HourFormatOf(context),
+        dayEndsAt: dayEndsAt,
       );
 
   final AppText _text;
   final MaterialLocalizations _material;
   final ZoneRules zone;
   final bool use24Hours;
+
+  /// Minutes after midnight that still belong to the day before.
+  final int dayEndsAt;
 
   String detail(TodayRow row, {required bool isToday, FocusTimer? timer}) =>
       switch (row.result.status) {
@@ -71,7 +76,8 @@ class RowText {
   /// When it was done. A past day corrected today has no time of its own.
   String? doneTime(TodayRow row) {
     final doneAt = row.isDone ? row.result.doneAt : null;
-    return doneAt == null || dayAt(doneAt, zone) != row.key.day
+    return doneAt == null ||
+            dayAt(doneAt, zone, dayEndsAt: dayEndsAt) != row.key.day
         ? null
         : _clock(doneAt);
   }

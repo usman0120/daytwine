@@ -1,5 +1,7 @@
 import 'package:daytwine/app/app.dart';
+import 'package:daytwine/app/app_facts.dart';
 import 'package:daytwine/app/providers.dart';
+import 'package:daytwine/data/backup.dart';
 import 'package:daytwine/data/database/app_database.dart' hide Alarms;
 import 'package:daytwine/data/settings_store.dart';
 import 'package:daytwine/domain/app_settings.dart';
@@ -11,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'fake_alarms.dart';
+import 'fake_phone.dart';
 import 'sample_day.dart';
 
 class Riyadh implements PhoneZone {
@@ -33,6 +36,8 @@ Future<AppDatabase> openApp(
   Size size = const Size(390, 844),
   SampleClock? clock,
   FakeAlarms? alarms,
+  FakePhone? phone,
+  AppFacts facts = const AppFacts(),
 }) async {
   // A file read in another test would never arrive in this one.
   rootBundle.clear();
@@ -63,6 +68,12 @@ Future<AppDatabase> openApp(
       clockProvider.overrideWithValue(clock ?? SampleClock()),
       phoneZoneProvider.overrideWithValue(Riyadh()),
       alarmsProvider.overrideWithValue(alarms ?? FakeAlarms()),
+      phoneProvider.overrideWithValue(phone ?? FakePhone()),
+      appFactsProvider.overrideWithValue(facts),
+      // The real ones take a second on purpose.
+      backupProvider.overrideWithValue(
+        Backup(db, memory: 64, iterations: 1, inPlace: true),
+      ),
     ],
   );
   addTearDown(container.dispose);

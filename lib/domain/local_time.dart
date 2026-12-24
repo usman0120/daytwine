@@ -63,8 +63,11 @@ DateTime momentPicked(
   int minutes,
   ZoneRules zone, {
   double? clockTarget,
+  int dayEndsAt = 0,
 }) {
   const halfDay = 12 * 60;
-  final nextMorning = clockTarget != null && clockTarget - minutes > halfDay;
+  final nextMorning =
+      (minutes >= 0 && minutes < dayEndsAt) ||
+      clockTarget != null && clockTarget - minutes > halfDay;
   return momentOf(day, nextMorning ? minutes + 2 * halfDay : minutes, zone);
 }

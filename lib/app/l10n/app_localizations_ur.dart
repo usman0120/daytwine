@@ -3094,4 +3094,105 @@ class AppTextUr extends AppText {
 
   @override
   String get waterEvery2Hours => 'پانی، ہر 2 گھنٹے';
+
+  @override
+  String get onlyOnThisPhone => 'سب کچھ اسی فون میں رہتا ہے';
+
+  @override
+  String get youUseItAsAGuest => 'آپ Daytwine بغیر اکاؤنٹ استعمال کر رہے ہیں';
+
+  @override
+  String zoneFollowsPhone(String zone) {
+    return '$zone، اس فون کے مطابق';
+  }
+
+  @override
+  String get hours12 => '12 گھنٹے';
+
+  @override
+  String get hours24 => '24 گھنٹے';
+
+  @override
+  String get dayEndsLater => 'اس وقت تک کا اندراج پچھلے دن میں گنا جاتا ہے۔';
+
+  @override
+  String get clearGuest =>
+      'اس فون سے سب کچھ مٹ جائے گا: معمولات، تاریخ اور ترتیبات۔ رکھنا چاہیں تو پہلے بیک اپ فائل محفوظ کریں۔';
+
+  @override
+  String get clearGuestDetail => 'اس کا سب کچھ مٹا دیتا ہے';
+
+  @override
+  String get backupTakesAMoment => 'اس میں چند سیکنڈ لگتے ہیں۔';
+
+  @override
+  String get backupRestored => 'آپ کا بیک اپ واپس آ گیا';
+
+  @override
+  String get wrongBackupPassword =>
+      'اس پاس ورڈ سے فائل نہیں کھلتی۔ کچھ نہیں بدلا۔';
+
+  @override
+  String get notABackupFile =>
+      'یہ Daytwine کی بیک اپ فائل نہیں۔ کچھ نہیں بدلا۔';
+
+  @override
+  String get backupTooNew =>
+      'یہ فائل Daytwine کے نئے ورژن میں بنی ہے۔ پہلے ایپ اپ ڈیٹ کریں۔';
+
+  @override
+  String get couldNotSaveFile => 'فائل محفوظ نہیں ہو سکی';
+
+  @override
+  String get openTheBackup => 'بیک اپ کھولیں';
+
+  @override
+  String get replacesThisPhone =>
+      'بیک اپ اس فون پر موجود ہر چیز کی جگہ لے لے گا۔';
+
+  @override
+  String get csvResult => 'نتیجہ';
+
+  @override
+  String get csvAmount => 'مقدار';
+
+  @override
+  String get csvNote => 'نوٹ';
+
+  @override
+  String get statusSkipped => 'چھوڑا';
+
+  @override
+  String versionNumber(String version) {
+    return 'ورژن $version';
+  }
+
+  @override
+  String get draftVersion => 'مسودہ، ورژن 0.1';
+
+  @override
+  String get atLeast10Characters => 'کم از کم 10 حروف';
+
+  @override
+  String get showThePassword => 'پاس ورڈ دکھائیں';
+
+  @override
+  String get passwordOfTheFile => 'وہ پاس ورڈ جو آپ نے اس فائل کے لیے چنا';
+
+  @override
+  String get couldNotOpenFile => 'فائل نہیں کھل سکی';
+
+  @override
+  String get noEmailApp => 'اس فون پر کوئی ای میل ایپ نہیں ملی';
+
+  @override
+  String get couldNotOpenLink => 'یہ نہیں کھل سکا';
+
+  @override
+  String get yourProfile => 'آپ';
+
+  @override
+  String mailSubject(String topic) {
+    return 'Daytwine: $topic';
+  }
 }

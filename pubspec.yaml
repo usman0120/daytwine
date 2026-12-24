@@ -8,6 +8,7 @@ environment:
 
 # Exact versions on purpose. Packages for later phases are added when first used.
 dependencies:
+  cryptography: 2.9.0
   drift: 2.36.0
   drift_flutter: 0.3.1
   flutter:
@@ -38,6 +39,9 @@ flutter:
   assets:
     - assets/packs/packs_en.json
     - assets/packs/packs_ur.json
+    - docs/legal/privacy-policy.md
+    - docs/legal/terms-of-use.md
+    - docs/legal/health-notice.md
     - assets/fonts/ReadexPro-OFL.txt
     - assets/fonts/NotoSansArabic-OFL.txt
   fonts:

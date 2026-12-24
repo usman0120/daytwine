@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12 and newer. Moving to a new phone by cable is always allowed. -->
+<data-extraction-rules>
+    <cloud-backup disableIfNoEncryptionCapabilities="true">
+        <include domain="root" path="app_flutter/"/>
+    </cloud-backup>
+    <device-transfer>
+        <include domain="root" path="app_flutter/"/>
+    </device-transfer>
+</data-extraction-rules>

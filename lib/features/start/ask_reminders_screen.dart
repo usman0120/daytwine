@@ -9,8 +9,10 @@ import 'package:daytwine/app/widgets/reminder_card.dart';
 import 'package:daytwine/app/widgets/wide_button.dart';
 import 'package:daytwine/app/words.dart';
 import 'package:daytwine/domain/pack.dart';
+import 'package:daytwine/domain/prayer.dart';
 import 'package:daytwine/domain/routine_draft.dart';
 import 'package:daytwine/features/packs/packs.dart';
+import 'package:daytwine/features/reminders/allow_reminders.dart';
 import 'package:daytwine/features/start/first_use.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -26,19 +28,25 @@ class AskRemindersScreen extends ConsumerStatefulWidget {
 }
 
 class _AskRemindersScreenState extends ConsumerState<AskRemindersScreen> {
+  bool _prayers = false;
   bool _water = false;
   bool _evening = false;
   bool _saving = false;
 
   Future<void> _finish(List<PackRoutine> routines, {required bool ask}) async {
     setState(() => _saving = true);
-    if (ask) await ref.read(alarmsProvider).askToAllow();
+    // A prayer reminder is only useful on time.
+    if (ask) await askForReminders(context, ref, exact: _prayers);
     await ref
         .read(routineStoreProvider)
         .addFromPack(
           routines,
           today: ref.read(todayProvider),
           reminders: {
+            if (ask && _prayers)
+              for (final routine in routines)
+                if (Prayer.values.asNameMap()[routine.faith] case final prayer?)
+                  routine.key: DraftReminder(minutes: prayer.usual),
             if (ask && _water)
               for (final routine in routines.where(_isWater))
                 routine.key: DraftReminder.twoHourly,
@@ -73,6 +81,18 @@ class _AskRemindersScreenState extends ConsumerState<AskRemindersScreen> {
       }
     }
     final ready = packs != null && !_saving;
+    final hasPrayers = picked.contains('muslim');
+    final asrEnd =
+        ref
+            .watch(prayerTimesProvider)
+            ?.on(ref.watch(todayProvider))
+            .endOf(Prayer.asr) ??
+        Prayer.maghrib.usual;
+    String clock(int minutes) => clockText(
+      MaterialLocalizations.of(context),
+      minutes,
+      use24Hours: MediaQuery.alwaysUse24HourFormatOf(context),
+    );
     return AppPage(
       title: text.wouldRemindersHelp,
       buttons: [
@@ -90,16 +110,30 @@ class _AskRemindersScreenState extends ConsumerState<AskRemindersScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: Sizes.gap,
         children: [
-          ReminderCard(
-            title: text.water,
-            detail: countText(text, 6, 8, 'glasses'),
-            buttons: ['+${numberText(text, 1)}', text.later],
-          ),
+          if (hasPrayers)
+            ReminderCard(
+              title: text.hasStarted(text.asr),
+              detail: text.quietToTime(clock(asrEnd)),
+              buttons: [text.done2, text.later],
+            )
+          else
+            ReminderCard(
+              title: text.water,
+              detail: countText(text, 6, 8, 'glasses'),
+              buttons: ['+${numberText(text, 1)}', text.later],
+            ),
           Text(
             text.remindersComeFromYourOwnPhoneEven,
             style: context.sizes.body.copyWith(color: context.palette.quiet),
           ),
           RowGroup([
+            if (hasPrayers)
+              RowEntry.toggle(
+                icon: AppIcon.bell,
+                title: text.prayerTimes,
+                isOn: _prayers,
+                onTap: () => setState(() => _prayers = !_prayers),
+              ),
             if (routines.any(_isWater))
               RowEntry.toggle(
                 icon: AppIcon.bell,

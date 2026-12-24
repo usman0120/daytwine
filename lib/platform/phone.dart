@@ -1,5 +1,7 @@
 import 'package:flutter/services.dart';
 
+typedef RoughPlace = ({double latitude, double longitude});
+
 /// Files, links and facts of this phone that need Android itself.
 abstract interface class Phone {
   /// Asks where to keep a file and writes it. False when the person went back.
@@ -10,6 +12,10 @@ abstract interface class Phone {
 
   /// Opens a web page, or the email app for a `mailto:` link.
   Future<bool> openLink(Uri link);
+
+  /// Where the phone roughly is, asked for once and never kept. Null when
+  /// the person refused or the phone does not know.
+  Future<RoughPlace?> roughPlace();
 
   /// Such as "Samsung SM-A065F, Android 16".
   Future<String> model();
@@ -35,6 +41,16 @@ class AndroidPhone implements Phone {
   @override
   Future<bool> openLink(Uri link) async =>
       await _phone.invokeMethod<bool>('openLink', '$link') ?? false;
+
+  @override
+  Future<RoughPlace?> roughPlace() async =>
+      switch (await _phone.invokeListMethod<double>('roughPlace')) {
+        [final latitude, final longitude] => (
+          latitude: latitude,
+          longitude: longitude,
+        ),
+        _ => null,
+      };
 
   @override
   Future<String> model() async =>

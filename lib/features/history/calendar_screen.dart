@@ -72,6 +72,11 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     final start = starts.fold(today, (a, b) => b < a ? b : a);
     final canGoBack = range.from > start;
     final canGoOn = range.to < today.addDays(366);
+    // The month shows its first and last Hijri month, a day only its own.
+    final hijri = watchHijri(
+      ref,
+      _view == CalendarView.month ? range.from : day,
+    );
     void go(int count) => _show(_view, movedBy(_view, day, count));
 
     return GestureDetector(
@@ -87,7 +92,14 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
         title: text.calendar,
         subtitle: _view == CalendarView.year
             ? '${day.year}'
-            : monthText(text, day),
+            : hijri == null
+            ? monthText(text, day)
+            : text.twoDetails(
+                monthText(text, day),
+                _view == CalendarView.month
+                    ? hijriMonths(text, hijri, watchHijri(ref, range.to))
+                    : hijriText(text, hijri),
+              ),
         actions: [
           (
             icon: AppIcon.back,
@@ -103,7 +115,10 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
           (
             icon: AppIcon.more,
             label: text.more,
-            onTap: () => _showMore(context),
+            onTap: () => _showMore(
+              context,
+              hasPrayers: ref.read(prayerPackProvider).value ?? false,
+            ),
           ),
         ],
         children: [
@@ -312,37 +327,50 @@ class _Quiet extends StatelessWidget {
   );
 }
 
-Future<void> _showMore(BuildContext context) => showAppSheet<void>(
-  context,
-  title: AppText.of(context).more,
-  builder: (sheet) {
-    final text = AppText.of(sheet);
-    void open(String path) {
-      Navigator.of(sheet).pop();
-      unawaited(context.push(path));
-    }
-
-    return RowGroup([
-      RowEntry(
-        icon: AppIcon.edit,
-        title: text.fillInSeveralDays,
-        onTap: () => open('/calendar/fill'),
-      ),
-      RowEntry(
-        icon: AppIcon.goal,
-        title: text.goals,
-        onTap: () => open('/calendar/goals'),
-      ),
-      RowEntry(icon: AppIcon.star, title: text.milestones),
-      RowEntry(icon: AppIcon.chart, title: text.weekRecap),
-      RowEntry(
-        icon: AppIcon.pause,
-        title: text.pauseForTravelOrIllness,
-        onTap: () {
+Future<void> _showMore(BuildContext context, {required bool hasPrayers}) =>
+    showAppSheet<void>(
+      context,
+      title: AppText.of(context).more,
+      builder: (sheet) {
+        final text = AppText.of(sheet);
+        void open(String path) {
           Navigator.of(sheet).pop();
-          unawaited(showPauseSheet(context));
-        },
-      ),
-    ]);
-  },
-);
+          unawaited(context.push(path));
+        }
+
+        return RowGroup([
+          RowEntry(
+            icon: AppIcon.edit,
+            title: text.fillInSeveralDays,
+            onTap: () => open('/calendar/fill'),
+          ),
+          RowEntry(
+            icon: AppIcon.goal,
+            title: text.goals,
+            onTap: () => open('/calendar/goals'),
+          ),
+          RowEntry(icon: AppIcon.star, title: text.milestones),
+          RowEntry(icon: AppIcon.chart, title: text.weekRecap),
+          if (hasPrayers) ...[
+            RowEntry(
+              icon: AppIcon.moon,
+              title: text.makeUpPrayers,
+              onTap: () => open('/calendar/makeup'),
+            ),
+            RowEntry(
+              icon: AppIcon.moon,
+              title: text.ramadan,
+              onTap: () => open('/calendar/ramadan'),
+            ),
+          ],
+          RowEntry(
+            icon: AppIcon.pause,
+            title: text.pauseForTravelOrIllness,
+            onTap: () {
+              Navigator.of(sheet).pop();
+              unawaited(showPauseSheet(context));
+            },
+          ),
+        ]);
+      },
+    );

@@ -4,6 +4,7 @@ import 'package:daytwine/data/database/app_database.dart';
 import 'package:daytwine/data/routine_history.dart';
 import 'package:daytwine/domain/day.dart';
 import 'package:daytwine/domain/day_judge.dart';
+import 'package:daytwine/domain/prayer.dart';
 import 'package:daytwine/domain/routine_draft.dart';
 import 'package:drift/drift.dart';
 
@@ -15,7 +16,8 @@ class RoutineDays {
     required this.colour,
     required this.judge,
     this.unit,
-    this.isPrayer = false,
+    this.faith,
+    this.prayers,
     this.isArchived = false,
     this.quickAmounts = const [1],
     this.stepTitles = const {},
@@ -32,7 +34,16 @@ class RoutineDays {
   /// Covers only the days that were asked for.
   final DayJudge judge;
   final String? unit;
-  final bool isPrayer;
+
+  /// One of the [Prayer]s or a [FaithItem]. Such a routine stays out of
+  /// updates unless the person includes prayers.
+  final String? faith;
+
+  /// Null until the prayer part is known.
+  final PrayerClock? prayers;
+
+  /// Which of the five prayers this is.
+  Prayer? get prayer => Prayer.values.asNameMap()[faith];
 
   /// Ended by the person. Its past stays in the calendar.
   final bool isArchived;
@@ -60,16 +71,26 @@ Stream<List<RoutineDays>> watchRoutineDays(
   required Day from,
   required Day to,
   required Day today,
+  PrayerClock? prayers,
 }) => db
     .customSelect('SELECT 1', readsFrom: db.routineTables)
     .watch()
-    .asyncMap((_) => readRoutineDays(db, from: from, to: to, today: today));
+    .asyncMap(
+      (_) => readRoutineDays(
+        db,
+        from: from,
+        to: to,
+        today: today,
+        prayers: prayers,
+      ),
+    );
 
 /// One routine with every day since its start. Null when it does not exist.
 Stream<RoutineDays?> watchWholeRoutine(
   AppDatabase db,
   String id, {
   required Day today,
+  PrayerClock? prayers,
 }) => db
     .customSelect('SELECT 1', readsFrom: db.routineTables)
     .watch()
@@ -79,6 +100,7 @@ Stream<RoutineDays?> watchWholeRoutine(
         only: id,
         to: today,
         today: today,
+        prayers: prayers,
       )).firstOrNull,
     );
 
@@ -101,6 +123,7 @@ Future<List<RoutineDays>> readRoutineDays(
   required Day today,
   Day? from,
   String? only,
+  PrayerClock? prayers,
 }) => db.transaction(() async {
   final mine =
       db.select(db.routines).join([
@@ -133,9 +156,17 @@ Future<List<RoutineDays>> readRoutineDays(
           id: routine.id,
           title: routine.title,
           colour: routine.colour,
-          judge: history.judge(today: today),
+          judge: history.judge(
+            today: today,
+            openFrom:
+                routine.prayer == Prayer.isha.name &&
+                    (prayers?.isBeforeFajr ?? false)
+                ? today.addDays(-1)
+                : null,
+          ),
           unit: routine.unit,
-          isPrayer: routine.prayer != null,
+          faith: routine.prayer,
+          prayers: prayers,
           isArchived: routine.status == 'archived',
           quickAmounts:
               quick[routine.id] ??

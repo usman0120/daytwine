@@ -1818,5 +1818,298 @@
         "type": "String"
       }
     }
-  }
+  },
+  "jumuah": "Jumu'ah",
+  "hasStarted": "{name} has started",
+  "@hasStarted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "prayedLateAt": "Prayed at {time}, late",
+  "@prayedLateAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "prayedInCongregationAt": "In congregation at {time}",
+  "@prayedInCongregationAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "inCongregation": "In congregation",
+  "notRequired": "Not required",
+  "markedNotRequired": "Marked as not required",
+  "lastNight": "Last night",
+  "atPrayer": "at {prayer}",
+  "@atPrayer": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "afterPrayer": "{minutes} minutes after {prayer}",
+  "@afterPrayer": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "beforePrayer": "{minutes} minutes before {prayer}",
+  "@beforePrayer": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "minutesAfter": "{minutes} minutes after",
+  "@minutesAfter": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "minutesBefore": "{minutes} minutes before",
+  "@minutesBefore": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "whenItStarts": "When it starts",
+  "aReminderWhenItStarts": "a reminder when it starts",
+  "aReminderBefore": "a reminder {minutes} minutes before",
+  "@aReminderBefore": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "aReminderAfter": "a reminder {minutes} minutes after",
+  "@aReminderAfter": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "hijriMonth1": "Muharram",
+  "hijriMonth2": "Safar",
+  "hijriMonth3": "Rabi al-Awwal",
+  "hijriMonth4": "Rabi al-Thani",
+  "hijriMonth5": "Jumada al-Ula",
+  "hijriMonth6": "Jumada al-Thani",
+  "hijriMonth7": "Rajab",
+  "hijriMonth8": "Shaban",
+  "hijriMonth10": "Shawwal",
+  "hijriMonth11": "Dhu al-Qadah",
+  "hijriMonth12": "Dhu al-Hijjah",
+  "hijriNoCorrection": "{date}, no correction",
+  "@hijriNoCorrection": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "hijriCorrected": "{date}, corrected by {days}",
+  "@hijriCorrected": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "todayIs": "Today is {date}",
+  "@todayIs": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "signedMinutes": "{minutes} min",
+  "@signedMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "timesAdjusted": "{count, plural, one{{count} time changed} other{{count} times changed}}",
+  "@timesAdjusted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "isna": "ISNA",
+  "typeYourCity": "Type the name of your city",
+  "cityNotFound": "No city with this name. Try a larger one nearby.",
+  "citySetTo": "City set to {city}",
+  "@citySetTo": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "placeNotFound": "Your phone gave no place. Choose your city from the list.",
+  "chooseCityFirst": "Choose your city to see the times.",
+  "chooseYourCity": "Choose your city",
+  "farFromTheEquator": "Fajr and Isha in summer",
+  "farFromTheEquatorWhy": "Where you live, the sky hardly gets dark in summer. This rule keeps both times usable.",
+  "seventhOfNight": "One seventh of the night",
+  "middleOfNight": "Middle of the night",
+  "byTwilightAngle": "By the angle",
+  "addPrayersFirst": "Add the five prayers in Ready routines",
+  "turnPrayersOff": "Turn the prayer part off",
+  "prayersAreOff": "The prayer part is off. Your history is kept.",
+  "perDay": "{count} a day",
+  "@perDay": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "makeupLogged": "One make-up {prayer} logged",
+  "@makeupLogged": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingToMakeUp": "Nothing left to make up",
+  "howManyADay": "How many a day?",
+  "howManyAreLeft": "How many are left?",
+  "expectedOn": "Expected {date}",
+  "@expectedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dayPreview": "Day {day} preview",
+  "@dayPreview": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "dayOfRamadan": "Day {day} of Ramadan",
+  "@dayOfRamadan": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "iftarAt": "Iftar at {time}",
+  "@iftarAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "nOfTotal": "{count} of {total}",
+  "@nOfTotal": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "beginRamadanOn": "Begin on {date}",
+  "@beginRamadanOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ramadanAdds": "These three are added to your day when you begin. You can leave any out.",
+  "ramadanBegins": "Ramadan is set to begin on {date}",
+  "@ramadanBegins": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ramadanExpectedNote": "Ramadan is expected on {date}. Tap to confirm when it begins.",
+  "@ramadanExpectedNote": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "itHasNotBegun": "It has not begun yet",
+  "lengthOfRamadan": "Length of the month",
+  "pagesToday": "{count} pages today",
+  "@pagesToday": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "savedFor": "Saved for {date}",
+  "@savedFor": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "onTheDay": "On the day",
+  "dayBeforeAt": "One day before, {time}",
+  "@dayBeforeAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "onTheDayAt": "On the day, {time}",
+  "@onTheDayAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "editTask": "Edit task or date",
+  "deleteTask": "Remove it"
 }

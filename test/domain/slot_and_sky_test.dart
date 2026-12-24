@@ -47,4 +47,24 @@ void main() {
       }
     }
   });
+
+  test('the sky follows the sunrise and sunset of a city (J5)', () {
+    SkyPhase at(int minutes) =>
+        Sky.at(minutes, sunrise: 390, sunset: 1050).phase;
+    expect(at(389), SkyPhase.night);
+    expect(at(390), SkyPhase.dawn);
+    expect(at(510), SkyPhase.day);
+    expect(at(930), SkyPhase.dusk);
+    expect(at(1050), SkyPhase.night);
+    expect(Sky.at(720, sunrise: 390, sunset: 1050).along, closeTo(0.5, 0.001));
+  });
+
+  test('a short day has a dawn, a day and a dusk (J5)', () {
+    SkyPhase at(int minutes) =>
+        Sky.at(minutes, sunrise: 660, sunset: 840).phase;
+    expect(at(670), SkyPhase.dawn);
+    expect(at(750), SkyPhase.day);
+    expect(at(830), SkyPhase.dusk);
+    expect(at(841), SkyPhase.night);
+  });
 }

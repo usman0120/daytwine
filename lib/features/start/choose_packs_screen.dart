@@ -23,7 +23,9 @@ class ChoosePacksScreen extends ConsumerWidget {
       buttons: [
         FilledWideButton(
           label: text.continueLabel,
-          onTap: () => context.push('/start/remask'),
+          onTap: () => context.push(
+            picked.contains('muslim') ? '/start/prayset' : '/start/remask',
+          ),
         ),
       ],
       child: RowGroup([
@@ -33,9 +35,7 @@ class ChoosePacksScreen extends ConsumerWidget {
             title: pack.name,
             detail: pack.detail,
             isOn: picked.contains(pack.id),
-            onTap: pack.id == 'muslim'
-                ? null
-                : () => ref.read(pickedPacksProvider.notifier).toggle(pack.id),
+            onTap: () => ref.read(pickedPacksProvider.notifier).toggle(pack.id),
           ),
       ]),
     );

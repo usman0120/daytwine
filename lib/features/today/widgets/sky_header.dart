@@ -36,6 +36,7 @@ class SkyHeader extends StatelessWidget {
     required this.sentence,
     this.onNotifications,
     this.hasBell = true,
+    this.atTop = true,
     super.key,
   });
 
@@ -50,10 +51,13 @@ class SkyHeader extends StatelessWidget {
   final VoidCallback? onNotifications;
   final bool hasBell;
 
+  /// It also fills the space behind the phone's clock.
+  final bool atTop;
+
   @override
   Widget build(BuildContext context) {
     final colours = SkyColours.values.byName(sky.phase.name);
-    final statusBar = MediaQuery.paddingOf(context).top;
+    final statusBar = atTop ? MediaQuery.paddingOf(context).top : 0.0;
     final flip = Directionality.of(context) == TextDirection.rtl;
     return TweenAnimationBuilder<Color?>(
       tween: ColorTween(end: colours.air),

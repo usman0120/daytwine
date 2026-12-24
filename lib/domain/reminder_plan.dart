@@ -1,6 +1,7 @@
 import 'package:daytwine/domain/day.dart';
 import 'package:daytwine/domain/day_judge.dart';
 import 'package:daytwine/domain/local_time.dart';
+import 'package:daytwine/domain/prayer.dart';
 import 'package:daytwine/domain/repeat_rule.dart';
 import 'package:daytwine/domain/slot_time.dart';
 import 'package:meta/meta.dart';
@@ -110,9 +111,11 @@ List<PlannedReminder> planReminders({
   int days = 7,
   int limit = 200,
   int dayEndsAt = 0,
+  PrayerTimes? prayers,
 }) {
   final single = <PlannedReminder>[];
-  for (var i = 0; i < days; i++) {
+  // Yesterday is closed, except for Isha before the next Fajr.
+  for (var i = -1; i < days; i++) {
     final day = today.addDays(i);
     for (final routine in routines) {
       final judge = routine.judge;
@@ -128,7 +131,7 @@ List<PlannedReminder> planReminders({
         if (rule.slot >= results.length) continue;
         if (results[rule.slot].status != DayStatus.open) continue;
         final time = version.slots[rule.slot];
-        final first = time.order + rule.offset;
+        final first = time.on(prayers?.on(day)) + rule.offset;
         for (final (part, minutes) in [
           first,
           if (rule.every case final every? when every > 0)
@@ -159,7 +162,7 @@ List<PlannedReminder> planReminders({
         }
       }
     }
-    if (finishAt != null && !(finishedToday && i == 0)) {
+    if (finishAt != null && i >= 0 && !(finishedToday && i == 0)) {
       final at = momentPicked(day, finishAt, zone, dayEndsAt: dayEndsAt);
       if (at.isAfter(now)) {
         single.add(

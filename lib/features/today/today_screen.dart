@@ -5,6 +5,7 @@ import 'package:daytwine/app/providers.dart';
 import 'package:daytwine/app/theme/theme.dart';
 import 'package:daytwine/app/theme/tokens.dart';
 import 'package:daytwine/app/widgets/app_icon.dart';
+import 'package:daytwine/app/widgets/form_parts.dart';
 import 'package:daytwine/app/widgets/note_box.dart';
 import 'package:daytwine/app/widgets/wide_button.dart';
 import 'package:daytwine/app/words.dart';
@@ -14,7 +15,6 @@ import 'package:daytwine/domain/day.dart';
 import 'package:daytwine/domain/day_judge.dart';
 import 'package:daytwine/domain/focus_timer.dart';
 import 'package:daytwine/domain/routine_schedule.dart';
-import 'package:daytwine/domain/sky.dart';
 import 'package:daytwine/features/reminders/allow_reminders.dart';
 import 'package:daytwine/features/today/log_sheet.dart';
 import 'package:daytwine/features/today/row_text.dart';
@@ -59,7 +59,11 @@ class TodayScreen extends ConsumerWidget {
     final routines = ref.watch(todayRoutinesProvider).value;
     final rows = rowsOn(day, routines ?? const []);
     final count = countOf(rows);
-    final sky = Sky.at(ref.watch(minuteOfDayProvider));
+    final sky = ref.watch(skyProvider);
+    final hijri = watchHijri(ref, day);
+    final night = day == today
+        ? lastNightsIsha(today, routines ?? const [])
+        : null;
     return Stack(
       children: [
         ListView(
@@ -67,7 +71,12 @@ class TodayScreen extends ConsumerWidget {
           children: [
             SkyHeader(
               sky: sky,
-              date: longDateText(text, day),
+              date: hijri == null
+                  ? longDateText(text, day)
+                  : text.twoDetails(
+                      longDateText(text, day),
+                      hijriText(text, hijri),
+                    ),
               sentence: switch (count) {
                 // Nothing is known for a moment while the phone reads.
                 _ when routines == null => '',
@@ -83,6 +92,8 @@ class TodayScreen extends ConsumerWidget {
             _Strip(routines: routines ?? const [], today: today, selected: day),
             const SizedBox(height: Sizes.gap),
             const _RemindersOff(),
+            if (day == today) const _RamadanNear(),
+            if (night != null) _LastNight(night),
             if (routines != null &&
                 rows.isEmpty &&
                 routines.every((r) => r.isArchived))
@@ -111,6 +122,78 @@ class _RemindersOff extends ConsumerWidget {
     if (!wanted) return const SizedBox.shrink();
     final checks = ref.watch(reminderChecksProvider).value;
     if (checks == null || checks.allowed) return const SizedBox.shrink();
+    return _TapNote(
+      icon: AppIcon.bell,
+      text: AppText.of(context).remindersAreOffInYourPhone,
+      onTap: () => context.push('/settings/remcheck'),
+    );
+  }
+}
+
+/// Asks whether Ramadan began, some days around the expected one (P5).
+class _RamadanNear extends ConsumerWidget {
+  const _RamadanNear();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final today = ref.watch(todayProvider);
+    final settings = ref.watch(prayerSettingsProvider);
+    if (!(ref.watch(prayerPackProvider).value ?? false) ||
+        !settings.asksForRamadan(today)) {
+      return const SizedBox.shrink();
+    }
+    final text = AppText.of(context);
+    return _TapNote(
+      icon: AppIcon.moon,
+      text: text.ramadanExpectedNote(
+        dateText(text, settings.expectedRamadan(today)!, withYear: false),
+      ),
+      onTap: () => context.push('/calendar/ramadan'),
+    );
+  }
+}
+
+class _TapNote extends StatelessWidget {
+  const _TapNote({required this.icon, required this.text, required this.onTap});
+
+  final AppIcon icon;
+  final String text;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(
+      Sizes.screenEdge,
+      0,
+      Sizes.screenEdge,
+      Sizes.gap,
+    ),
+    child: Semantics(
+      button: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: NoteBox(icon: icon, text: text),
+      ),
+    ),
+  );
+}
+
+/// Isha of yesterday, which can still be prayed until Fajr. It counts for
+/// the day it began on, so it is not in today's numbers.
+class _LastNight extends ConsumerWidget {
+  const _LastNight(this.row);
+
+  final TodayRow row;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final text = AppText.of(context);
+    final words = RowText.of(
+      context,
+      ref.watch(phoneZoneProvider),
+      now: ref.watch(nowProvider),
+    );
     return Padding(
       padding: const EdgeInsets.fromLTRB(
         Sizes.screenEdge,
@@ -118,17 +201,18 @@ class _RemindersOff extends ConsumerWidget {
         Sizes.screenEdge,
         Sizes.gap,
       ),
-      child: Semantics(
-        button: true,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: () => context.push('/settings/remcheck'),
-          child: NoteBox(
-            icon: AppIcon.bell,
-            text: AppText.of(context).remindersAreOffInYourPhone,
+      child: RowGroup([
+        RowEntry.check(
+          dot: colourOf(row.routine).fill,
+          title: words.title(row),
+          detail: text.twoDetails(
+            text.lastNight,
+            words.detail(row, isToday: true),
           ),
+          isOn: row.isDone,
+          onTap: () => showLogSheet(context, row),
         ),
-      ),
+      ]),
     );
   }
 }
@@ -196,6 +280,7 @@ class _DayBody extends ConsumerWidget {
       context,
       ref.watch(phoneZoneProvider),
       dayEndsAt: ref.watch(dayEndsAtProvider),
+      now: ref.watch(nowProvider),
     );
     final timers = ref.watch(timersProvider).value ?? const {};
     const edge = EdgeInsets.symmetric(horizontal: Sizes.screenEdge);
@@ -227,7 +312,7 @@ class _DayBody extends ConsumerWidget {
             for (final row in rows)
               RoutineRow(
                 key: ValueKey(row.key),
-                title: row.routine.title,
+                title: words.title(row),
                 detail: words.detail(
                   row,
                   isToday: isToday,

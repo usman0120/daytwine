@@ -23,6 +23,7 @@ class LogEntry {
     this.slot = 0,
     this.amount = 1,
     this.step,
+    this.inCongregation = false,
     this.targetId,
     this.doneAt,
     this.addedLater = false,
@@ -40,6 +41,9 @@ class LogEntry {
 
   /// The finished step, for a routine made of steps.
   final String? step;
+
+  /// A prayer prayed together with others (P3).
+  final bool inCongregation;
 
   /// The entry an undo or a confirmation is about.
   final String? targetId;

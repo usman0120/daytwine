@@ -68,8 +68,7 @@ class _TemplatesScreenState extends ConsumerState<TemplatesScreen> {
                   dot: packColour(context, ref, pack.id),
                   title: pack.name,
                   detail: pack.detail,
-                  // Prayer times come in the next part.
-                  onTap: pack.id == 'muslim' ? null : () => open(pack.id),
+                  onTap: () => open(pack.id),
                 ),
           ]),
           SectionTitle(text.forASeason),
@@ -78,6 +77,7 @@ class _TemplatesScreenState extends ConsumerState<TemplatesScreen> {
               dot: RoutineColour.indigo.fill,
               title: text.ramadan,
               detail: text.fastingTaraweehQuran,
+              onTap: () => context.push('/calendar/ramadan'),
             ),
             RowEntry(
               dot: RoutineColour.plum.fill,

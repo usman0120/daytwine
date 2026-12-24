@@ -3,8 +3,11 @@ import 'package:daytwine/app/app_facts.dart';
 import 'package:daytwine/app/providers.dart';
 import 'package:daytwine/data/backup.dart';
 import 'package:daytwine/data/database/app_database.dart' hide Alarms;
+import 'package:daytwine/data/prayer_store.dart';
 import 'package:daytwine/data/settings_store.dart';
 import 'package:daytwine/domain/app_settings.dart';
+import 'package:daytwine/domain/city.dart';
+import 'package:daytwine/domain/prayer.dart';
 import 'package:daytwine/platform/phone_zone.dart';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
@@ -24,6 +27,15 @@ class Riyadh implements PhoneZone {
   Duration offsetAt(DateTime utc) => const Duration(hours: 3);
 }
 
+const riyadhCity = City(
+  name: 'Riyadh',
+  urduName: 'ریاض',
+  country: 'SA',
+  latitude: 24.68773,
+  longitude: 46.72185,
+  zone: 'Asia/Riyadh',
+);
+
 /// The whole app at 4:20 PM on the sample day, with a database in memory.
 Future<AppDatabase> openApp(
   WidgetTester tester, {
@@ -38,6 +50,8 @@ Future<AppDatabase> openApp(
   FakeAlarms? alarms,
   FakePhone? phone,
   AppFacts facts = const AppFacts(),
+  // The prototype shows no Hijri date beside the day.
+  PrayerSettings prayer = const PrayerSettings(showHijri: false),
 }) async {
   // A file read in another test would never arrive in this one.
   rootBundle.clear();
@@ -62,6 +76,7 @@ Future<AppDatabase> openApp(
       language: language,
     ),
   );
+  await PrayerStore(db).change((_) => prayer);
   final container = ProviderContainer(
     overrides: [
       databaseProvider.overrideWithValue(db),

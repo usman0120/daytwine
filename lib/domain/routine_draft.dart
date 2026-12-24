@@ -13,7 +13,12 @@ typedef DraftStep = ({String id, String title});
 /// With [every] it comes again after that many minutes until the evening.
 @immutable
 class DraftReminder {
-  const DraftReminder({this.minutes, this.isImportant = false, this.every});
+  const DraftReminder({
+    this.minutes,
+    this.isImportant = false,
+    this.every,
+    this.daysBefore = 0,
+  });
 
   /// Every two hours from nine, for water and the like.
   static const twoHourly = DraftReminder(minutes: 9 * 60, every: 120);
@@ -22,15 +27,19 @@ class DraftReminder {
   final bool isImportant;
   final int? every;
 
+  /// For a task with a date, such as one day before.
+  final int daysBefore;
+
   @override
   bool operator ==(Object other) =>
       other is DraftReminder &&
       other.minutes == minutes &&
       other.isImportant == isImportant &&
-      other.every == every;
+      other.every == every &&
+      other.daysBefore == daysBefore;
 
   @override
-  int get hashCode => Object.hash(minutes, isImportant, every);
+  int get hashCode => Object.hash(minutes, isImportant, every, daysBefore);
 }
 
 /// A routine while it is being written (R1, R2, R3, R4).
@@ -171,6 +180,7 @@ class RoutineDraft {
             : usualReminderMinutes,
         isImportant: now.isImportant,
         every: times.length > 1 ? null : now.every,
+        daysBefore: now.daysBefore,
       ),
     );
   }
@@ -202,6 +212,11 @@ class RoutineDraft {
     for (final step in steps)
       if (step.title.trim().isNotEmpty) (id: step.id, title: step.title.trim()),
   ];
+
+  /// Something with a date, which has a shorter page of its own (R3).
+  bool get isTask =>
+      (repeat is Once || repeat is Yearly) &&
+      (kind == TrackingKind.tick || kind == TrackingKind.steps);
 
   /// Whether everything needed to save is there.
   bool get isComplete =>

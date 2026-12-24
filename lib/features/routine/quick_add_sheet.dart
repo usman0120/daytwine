@@ -100,6 +100,7 @@ class _QuickAddState extends ConsumerState<_QuickAdd> {
         DraftSentence(
           draft: _draft,
           today: ref.watch(todayProvider),
+          hasPrayers: ref.watch(prayerPackProvider).value ?? false,
           choosesKind: true,
           onChanged: (next) => setState(() => _draft = next),
         ),
@@ -118,6 +119,7 @@ class _QuickAddState extends ConsumerState<_QuickAdd> {
             icon: AppIcon.calendar,
             title: text.taskOrDate,
             detail: text.somethingWithADueDate,
+            onTap: () => Navigator.of(context).pop('/today/event'),
           ),
           RowEntry(
             icon: AppIcon.settings,

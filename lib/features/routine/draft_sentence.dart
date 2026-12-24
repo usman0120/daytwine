@@ -4,6 +4,7 @@ import 'package:daytwine/app/theme/tokens.dart';
 import 'package:daytwine/app/widgets/form_parts.dart';
 import 'package:daytwine/app/words.dart';
 import 'package:daytwine/domain/day.dart';
+import 'package:daytwine/domain/prayer.dart';
 import 'package:daytwine/domain/repeat_rule.dart';
 import 'package:daytwine/domain/routine_draft.dart';
 import 'package:daytwine/domain/routine_schedule.dart';
@@ -23,6 +24,7 @@ class DraftSentence extends StatefulWidget {
     required this.onChanged,
     this.choosesKind = false,
     this.fixedUnit = false,
+    this.hasPrayers = false,
     super.key,
   });
 
@@ -33,6 +35,9 @@ class DraftSentence extends StatefulWidget {
   /// In Quick add the amount also decides how it is tracked.
   final bool choosesKind;
   final bool fixedUnit;
+
+  /// Whether a time may be tied to a prayer.
+  final bool hasPrayers;
 
   @override
   State<DraftSentence> createState() => _DraftSentenceState();
@@ -430,7 +435,8 @@ class _TimeChoices extends StatelessWidget {
       );
     }
 
-    return ChipRow([
+    final tied = slots.whereType<PrayerTied>().toList();
+    final chips = ChipRow([
       for (final (time, name) in <(SlotTime, String)>[
         (const AnyTime(), text.anyTime),
         (const PartOfDay(DayPart.morning), text.morning),
@@ -439,6 +445,11 @@ class _TimeChoices extends StatelessWidget {
         (const PartOfDay(DayPart.evening), text.evening),
         for (final slot in slots)
           if (slot is ExactTime) (slot, words.clock(slot.minutes)),
+        for (final slot in tied) (slot, words.times([slot])),
+        if (parent.hasPrayers)
+          for (final prayer in Prayer.values)
+            if (tied.every((t) => t.prayer != prayer))
+              (PrayerTied(prayer), prayerName(text, prayer)),
       ])
         (
           label: name,
@@ -456,5 +467,35 @@ class _TimeChoices extends StatelessWidget {
         },
       ),
     ]);
+    if (tied.length != 1) return chips;
+    // One prayer time can come a little earlier or later.
+    final time = tied.single;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: Sizes.gap,
+      children: [
+        chips,
+        SectionTitle(prayerName(text, time.prayer)),
+        ChipRow([
+          for (final by in const [-15, 0, 15, 30, 60])
+            (
+              label: switch (by) {
+                0 => text.whenItStarts,
+                > 0 => text.minutesAfter(by),
+                _ => text.minutesBefore(-by),
+              },
+              selected: time.offset == by,
+              onTap: () => parent.onChanged(
+                parent.draft.copyWith(
+                  slots: [
+                    for (final slot in slots)
+                      if (slot == time) PrayerTied(time.prayer, by) else slot,
+                  ],
+                ),
+              ),
+            ),
+        ]),
+      ],
+    );
   }
 }

@@ -1,10 +1,19 @@
 package com.daytwine.app
 
+import android.Manifest
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.location.Location
+import android.location.LocationListener
+import android.location.LocationManager
 import android.net.Uri
 import android.os.Build
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.os.PowerManager
 import android.provider.Settings
 import io.flutter.embedding.android.FlutterActivity
@@ -18,6 +27,7 @@ import kotlin.concurrent.thread
 class MainActivity : FlutterActivity() {
     private var waiting: MethodChannel.Result? = null
     private var toSave: ByteArray? = null
+    private var placeWaiting: MethodChannel.Result? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -57,6 +67,7 @@ class MainActivity : FlutterActivity() {
                     result,
                 )
             }
+            "roughPlace" -> askForPlace(result)
             "openFile" -> pick(Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*"), OPEN, result)
             else -> result.notImplemented()
         }
@@ -116,6 +127,70 @@ class MainActivity : FlutterActivity() {
         }
     }
 
+    /** The nearest city for prayer times. It is asked for once and never kept. */
+    private fun askForPlace(result: MethodChannel.Result) {
+        placeWaiting?.success(null)
+        placeWaiting = result
+        if (checkSelfPermission(PLACE) == PackageManager.PERMISSION_GRANTED) {
+            findPlace()
+        } else {
+            requestPermissions(arrayOf(PLACE), ASK_PLACE)
+        }
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray,
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode != ASK_PLACE) return
+        if (grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) {
+            findPlace()
+        } else {
+            answerPlace(null)
+        }
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun findPlace() {
+        val places = getSystemService(LocationManager::class.java)
+        try {
+            val known = places.getProviders(true)
+                .mapNotNull { places.getLastKnownLocation(it) }
+                .maxByOrNull { it.time }
+            if (known != null) {
+                answerPlace(known)
+                return
+            }
+            if (!places.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) {
+                answerPlace(null)
+                return
+            }
+            @Suppress("DEPRECATION")
+            places.requestSingleUpdate(
+                LocationManager.NETWORK_PROVIDER,
+                object : LocationListener {
+                    override fun onLocationChanged(location: Location) = answerPlace(location)
+                    @Deprecated("Old Android still calls it")
+                    override fun onStatusChanged(name: String?, status: Int, extras: Bundle?) = Unit
+                    override fun onProviderEnabled(provider: String) = Unit
+                    override fun onProviderDisabled(provider: String) = answerPlace(null)
+                },
+                Looper.getMainLooper(),
+            )
+            // Indoors it may never come.
+            Handler(Looper.getMainLooper()).postDelayed({ answerPlace(null) }, 15_000)
+        } catch (_: RuntimeException) {
+            answerPlace(null)
+        }
+    }
+
+    private fun answerPlace(place: Location?) {
+        placeWaiting?.success(place?.let { listOf(it.latitude, it.longitude) })
+        placeWaiting = null
+    }
+
     private fun openLink(link: Uri): Boolean = try {
         val action = if (link.scheme == "mailto") Intent.ACTION_SENDTO else Intent.ACTION_VIEW
         startActivity(Intent(action, link))
@@ -136,6 +211,8 @@ class MainActivity : FlutterActivity() {
     private companion object {
         const val SAVE = 7101
         const val OPEN = 7102
+        const val ASK_PLACE = 7103
+        const val PLACE = Manifest.permission.ACCESS_COARSE_LOCATION
         const val MAX_FILE = 64 * 1024 * 1024
     }
 }

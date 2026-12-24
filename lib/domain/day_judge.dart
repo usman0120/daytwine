@@ -47,6 +47,7 @@ class SlotResult {
     this.addedLater = false,
     this.rating,
     this.steps = const {},
+    this.inCongregation = false,
   });
 
   final DayStatus status;
@@ -64,6 +65,9 @@ class SlotResult {
 
   /// The finished steps, for a routine made of steps.
   final Set<String> steps;
+
+  /// Whether a prayer was prayed together with others (P3).
+  final bool inCongregation;
 }
 
 @immutable
@@ -244,6 +248,7 @@ class DayJudge {
       addedLater: done.any((e) => e.addedLater),
       rating: schedule.kind == TrackingKind.rating ? last?.amount : null,
       steps: {for (final e in done) ?e.step},
+      inCongregation: last?.inCongregation ?? false,
     );
   }
 

@@ -3,6 +3,7 @@ import 'package:daytwine/app/words.dart';
 import 'package:daytwine/domain/day_judge.dart';
 import 'package:daytwine/domain/focus_timer.dart';
 import 'package:daytwine/domain/local_time.dart';
+import 'package:daytwine/domain/prayer.dart';
 import 'package:daytwine/domain/repeat_rule.dart';
 import 'package:daytwine/domain/routine_schedule.dart';
 import 'package:daytwine/domain/slot_time.dart';
@@ -19,16 +20,22 @@ class RowText {
     required this.zone,
     required this.use24Hours,
     this.dayEndsAt = 0,
+    this.now,
   });
 
-  RowText.of(BuildContext context, ZoneRules zone, {int dayEndsAt = 0})
-    : this(
-        AppText.of(context),
-        MaterialLocalizations.of(context),
-        zone: zone,
-        use24Hours: MediaQuery.alwaysUse24HourFormatOf(context),
-        dayEndsAt: dayEndsAt,
-      );
+  RowText.of(
+    BuildContext context,
+    ZoneRules zone, {
+    int dayEndsAt = 0,
+    DateTime? now,
+  }) : this(
+         AppText.of(context),
+         MaterialLocalizations.of(context),
+         zone: zone,
+         use24Hours: MediaQuery.alwaysUse24HourFormatOf(context),
+         dayEndsAt: dayEndsAt,
+         now: now,
+       );
 
   final AppText _text;
   final MaterialLocalizations _material;
@@ -38,11 +45,27 @@ class RowText {
   /// Minutes after midnight that still belong to the day before.
   final int dayEndsAt;
 
+  /// The moment in UTC, to say until when a prayer can be prayed.
+  final DateTime? now;
+
+  RowText at(DateTime moment) => RowText(
+    _text,
+    _material,
+    zone: zone,
+    use24Hours: use24Hours,
+    dayEndsAt: dayEndsAt,
+    now: moment,
+  );
+
+  /// The name of a row. Only Friday prayer has another one on its day.
+  String title(TodayRow row) => row.isJumuah ? _text.jumuah : row.routine.title;
+
   String detail(TodayRow row, {required bool isToday, FocusTimer? timer}) =>
       switch (row.result.status) {
         _ when timer != null =>
           timer.isRunning ? _text.timerRunning : _text.timerPaused,
-        DayStatus.done => isToday ? _done(row) : _text.done2,
+        DayStatus.done =>
+          isToday || row.routine.prayer != null ? _done(row) : _text.done2,
         DayStatus.excused || DayStatus.skipped => _text.excused,
         DayStatus.paused => _text.paused,
         DayStatus.missed => _text.missed,
@@ -77,7 +100,10 @@ class RowText {
   String? doneTime(TodayRow row) {
     final doneAt = row.isDone ? row.result.doneAt : null;
     return doneAt == null ||
-            dayAt(doneAt, zone, dayEndsAt: dayEndsAt) != row.key.day
+            (dayAt(doneAt, zone, dayEndsAt: dayEndsAt) != row.key.day &&
+                // Isha belongs to the day it began on.
+                !(row.routine.prayer == Prayer.isha &&
+                    _howPrayed(row) != PrayedHow.late))
         ? null
         : _clock(doneAt);
   }
@@ -92,13 +118,45 @@ class RowText {
       TrackingKind.tick || TrackingKind.clock || TrackingKind.rating =>
         at == null
             ? _text.done2
-            : row.routine.isPrayer
-            ? _text.prayedAt(at)
-            : _text.doneAtTime(at),
+            : row.routine.prayer == null
+            ? _text.doneAtTime(at)
+            : switch (_howPrayed(row)) {
+                PrayedHow.late => _text.prayedLateAt(at),
+                PrayedHow.inCongregation => _text.prayedInCongregationAt(at),
+                PrayedHow.onTime => _text.prayedAt(at),
+              },
     };
   }
 
+  /// Without a city nobody can say what is late.
+  PrayedHow _howPrayed(TodayRow row) {
+    final (day, at) = (row.prayerDay, row.result.doneAt);
+    final together = row.result.inCongregation;
+    return day == null || at == null
+        ? (together ? PrayedHow.inCongregation : PrayedHow.onTime)
+        : prayedHow(
+            row.routine.prayer!,
+            day,
+            minutesInto(row.key.day, at, zone),
+            inCongregation: together,
+          );
+  }
+
+  /// Whether a prayer can be prayed at that moment.
+  bool isPrayerTime(TodayRow row) => _until(row) != null;
+
+  /// "Until 5:38 PM", while a prayer can be prayed.
+  String? _until(TodayRow row) {
+    final (prayer, day, now) = (row.routine.prayer, row.prayerDay, this.now);
+    if (prayer == null || day == null || now == null) return null;
+    final minutes = minutesInto(row.key.day, now, zone);
+    return minutes >= day.of(prayer) && minutes < day.endOf(prayer)
+        ? _text.quietToTime(_minutes(day.endOf(prayer) % (24 * 60)))
+        : null;
+  }
+
   String _open(TodayRow row) {
+    if (_until(row) case final until?) return until;
     final goal = switch (row.kind) {
       TrackingKind.count => _progress(row),
       TrackingKind.timer =>
@@ -114,7 +172,7 @@ class RowText {
       PartOfDay(part: DayPart.noon) => _text.noon,
       PartOfDay(part: DayPart.afternoon) => _text.afternoon,
       PartOfDay(part: DayPart.evening) => _text.evening,
-      ExactTime(:final minutes) => _minutes(minutes),
+      ExactTime() || PrayerTied() => _minutes(row.minutes % (24 * 60)),
     };
     if (goal == null) return time ?? _text.anyTimeToday;
     return time == null || row.kind == TrackingKind.clock

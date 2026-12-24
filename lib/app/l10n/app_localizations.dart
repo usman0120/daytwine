@@ -5751,6 +5751,432 @@ abstract class AppText {
   /// In en, this message translates to:
   /// **'Daytwine: {topic}'**
   String mailSubject(String topic);
+
+  /// No description provided for @jumuah.
+  ///
+  /// In en, this message translates to:
+  /// **'Jumu\'ah'**
+  String get jumuah;
+
+  /// No description provided for @hasStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has started'**
+  String hasStarted(String name);
+
+  /// No description provided for @prayedLateAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayed at {time}, late'**
+  String prayedLateAt(String time);
+
+  /// No description provided for @prayedInCongregationAt.
+  ///
+  /// In en, this message translates to:
+  /// **'In congregation at {time}'**
+  String prayedInCongregationAt(String time);
+
+  /// No description provided for @inCongregation.
+  ///
+  /// In en, this message translates to:
+  /// **'In congregation'**
+  String get inCongregation;
+
+  /// No description provided for @notRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Not required'**
+  String get notRequired;
+
+  /// No description provided for @markedNotRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as not required'**
+  String get markedNotRequired;
+
+  /// No description provided for @lastNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Last night'**
+  String get lastNight;
+
+  /// No description provided for @atPrayer.
+  ///
+  /// In en, this message translates to:
+  /// **'at {prayer}'**
+  String atPrayer(String prayer);
+
+  /// No description provided for @afterPrayer.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} minutes after {prayer}'**
+  String afterPrayer(int minutes, String prayer);
+
+  /// No description provided for @beforePrayer.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} minutes before {prayer}'**
+  String beforePrayer(int minutes, String prayer);
+
+  /// No description provided for @minutesAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} minutes after'**
+  String minutesAfter(int minutes);
+
+  /// No description provided for @minutesBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} minutes before'**
+  String minutesBefore(int minutes);
+
+  /// No description provided for @whenItStarts.
+  ///
+  /// In en, this message translates to:
+  /// **'When it starts'**
+  String get whenItStarts;
+
+  /// No description provided for @aReminderWhenItStarts.
+  ///
+  /// In en, this message translates to:
+  /// **'a reminder when it starts'**
+  String get aReminderWhenItStarts;
+
+  /// No description provided for @aReminderBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'a reminder {minutes} minutes before'**
+  String aReminderBefore(int minutes);
+
+  /// No description provided for @aReminderAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'a reminder {minutes} minutes after'**
+  String aReminderAfter(int minutes);
+
+  /// No description provided for @hijriMonth1.
+  ///
+  /// In en, this message translates to:
+  /// **'Muharram'**
+  String get hijriMonth1;
+
+  /// No description provided for @hijriMonth2.
+  ///
+  /// In en, this message translates to:
+  /// **'Safar'**
+  String get hijriMonth2;
+
+  /// No description provided for @hijriMonth3.
+  ///
+  /// In en, this message translates to:
+  /// **'Rabi al-Awwal'**
+  String get hijriMonth3;
+
+  /// No description provided for @hijriMonth4.
+  ///
+  /// In en, this message translates to:
+  /// **'Rabi al-Thani'**
+  String get hijriMonth4;
+
+  /// No description provided for @hijriMonth5.
+  ///
+  /// In en, this message translates to:
+  /// **'Jumada al-Ula'**
+  String get hijriMonth5;
+
+  /// No description provided for @hijriMonth6.
+  ///
+  /// In en, this message translates to:
+  /// **'Jumada al-Thani'**
+  String get hijriMonth6;
+
+  /// No description provided for @hijriMonth7.
+  ///
+  /// In en, this message translates to:
+  /// **'Rajab'**
+  String get hijriMonth7;
+
+  /// No description provided for @hijriMonth8.
+  ///
+  /// In en, this message translates to:
+  /// **'Shaban'**
+  String get hijriMonth8;
+
+  /// No description provided for @hijriMonth10.
+  ///
+  /// In en, this message translates to:
+  /// **'Shawwal'**
+  String get hijriMonth10;
+
+  /// No description provided for @hijriMonth11.
+  ///
+  /// In en, this message translates to:
+  /// **'Dhu al-Qadah'**
+  String get hijriMonth11;
+
+  /// No description provided for @hijriMonth12.
+  ///
+  /// In en, this message translates to:
+  /// **'Dhu al-Hijjah'**
+  String get hijriMonth12;
+
+  /// No description provided for @hijriNoCorrection.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}, no correction'**
+  String hijriNoCorrection(String date);
+
+  /// No description provided for @hijriCorrected.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}, corrected by {days}'**
+  String hijriCorrected(String date, String days);
+
+  /// No description provided for @todayIs.
+  ///
+  /// In en, this message translates to:
+  /// **'Today is {date}'**
+  String todayIs(String date);
+
+  /// No description provided for @signedMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String signedMinutes(String minutes);
+
+  /// No description provided for @timesAdjusted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} time changed} other{{count} times changed}}'**
+  String timesAdjusted(int count);
+
+  /// No description provided for @isna.
+  ///
+  /// In en, this message translates to:
+  /// **'ISNA'**
+  String get isna;
+
+  /// No description provided for @typeYourCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the name of your city'**
+  String get typeYourCity;
+
+  /// No description provided for @cityNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No city with this name. Try a larger one nearby.'**
+  String get cityNotFound;
+
+  /// No description provided for @citySetTo.
+  ///
+  /// In en, this message translates to:
+  /// **'City set to {city}'**
+  String citySetTo(String city);
+
+  /// No description provided for @placeNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone gave no place. Choose your city from the list.'**
+  String get placeNotFound;
+
+  /// No description provided for @chooseCityFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your city to see the times.'**
+  String get chooseCityFirst;
+
+  /// No description provided for @chooseYourCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your city'**
+  String get chooseYourCity;
+
+  /// No description provided for @farFromTheEquator.
+  ///
+  /// In en, this message translates to:
+  /// **'Fajr and Isha in summer'**
+  String get farFromTheEquator;
+
+  /// No description provided for @farFromTheEquatorWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Where you live, the sky hardly gets dark in summer. This rule keeps both times usable.'**
+  String get farFromTheEquatorWhy;
+
+  /// No description provided for @seventhOfNight.
+  ///
+  /// In en, this message translates to:
+  /// **'One seventh of the night'**
+  String get seventhOfNight;
+
+  /// No description provided for @middleOfNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Middle of the night'**
+  String get middleOfNight;
+
+  /// No description provided for @byTwilightAngle.
+  ///
+  /// In en, this message translates to:
+  /// **'By the angle'**
+  String get byTwilightAngle;
+
+  /// No description provided for @addPrayersFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the five prayers in Ready routines'**
+  String get addPrayersFirst;
+
+  /// No description provided for @turnPrayersOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the prayer part off'**
+  String get turnPrayersOff;
+
+  /// No description provided for @prayersAreOff.
+  ///
+  /// In en, this message translates to:
+  /// **'The prayer part is off. Your history is kept.'**
+  String get prayersAreOff;
+
+  /// No description provided for @perDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} a day'**
+  String perDay(int count);
+
+  /// No description provided for @makeupLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'One make-up {prayer} logged'**
+  String makeupLogged(String prayer);
+
+  /// No description provided for @nothingToMakeUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing left to make up'**
+  String get nothingToMakeUp;
+
+  /// No description provided for @howManyADay.
+  ///
+  /// In en, this message translates to:
+  /// **'How many a day?'**
+  String get howManyADay;
+
+  /// No description provided for @howManyAreLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'How many are left?'**
+  String get howManyAreLeft;
+
+  /// No description provided for @expectedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected {date}'**
+  String expectedOn(String date);
+
+  /// No description provided for @dayPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day} preview'**
+  String dayPreview(int day);
+
+  /// No description provided for @dayOfRamadan.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day} of Ramadan'**
+  String dayOfRamadan(int day);
+
+  /// No description provided for @iftarAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Iftar at {time}'**
+  String iftarAt(String time);
+
+  /// No description provided for @nOfTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {total}'**
+  String nOfTotal(int count, int total);
+
+  /// No description provided for @beginRamadanOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Begin on {date}'**
+  String beginRamadanOn(String date);
+
+  /// No description provided for @ramadanAdds.
+  ///
+  /// In en, this message translates to:
+  /// **'These three are added to your day when you begin. You can leave any out.'**
+  String get ramadanAdds;
+
+  /// No description provided for @ramadanBegins.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan is set to begin on {date}'**
+  String ramadanBegins(String date);
+
+  /// No description provided for @ramadanExpectedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan is expected on {date}. Tap to confirm when it begins.'**
+  String ramadanExpectedNote(String date);
+
+  /// No description provided for @itHasNotBegun.
+  ///
+  /// In en, this message translates to:
+  /// **'It has not begun yet'**
+  String get itHasNotBegun;
+
+  /// No description provided for @lengthOfRamadan.
+  ///
+  /// In en, this message translates to:
+  /// **'Length of the month'**
+  String get lengthOfRamadan;
+
+  /// No description provided for @pagesToday.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} pages today'**
+  String pagesToday(int count);
+
+  /// No description provided for @savedFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved for {date}'**
+  String savedFor(String date);
+
+  /// No description provided for @onTheDay.
+  ///
+  /// In en, this message translates to:
+  /// **'On the day'**
+  String get onTheDay;
+
+  /// No description provided for @dayBeforeAt.
+  ///
+  /// In en, this message translates to:
+  /// **'One day before, {time}'**
+  String dayBeforeAt(String time);
+
+  /// No description provided for @onTheDayAt.
+  ///
+  /// In en, this message translates to:
+  /// **'On the day, {time}'**
+  String onTheDayAt(String time);
+
+  /// No description provided for @editTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit task or date'**
+  String get editTask;
+
+  /// No description provided for @deleteTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove it'**
+  String get deleteTask;
 }
 
 class _AppTextDelegate extends LocalizationsDelegate<AppText> {

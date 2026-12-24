@@ -15,6 +15,7 @@ class AppPage extends StatelessWidget {
     required this.title,
     required this.child,
     this.subtitle,
+    this.banner,
     this.actions = const [],
     this.buttons = const [],
     super.key,
@@ -23,6 +24,9 @@ class AppPage extends StatelessWidget {
   final String title;
   final String? subtitle;
   final List<PageAction> actions;
+
+  /// Goes from edge to edge above [child].
+  final Widget? banner;
   final Widget child;
   final List<Widget> buttons;
 
@@ -63,13 +67,24 @@ class AppPage extends StatelessWidget {
           ),
           Expanded(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(
-                Sizes.screenEdge,
-                6,
-                Sizes.screenEdge,
-                Sizes.screenEdge,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (banner case final banner?) ...[
+                    const SizedBox(height: 6),
+                    banner,
+                  ],
+                  Padding(
+                    padding: EdgeInsets.fromLTRB(
+                      Sizes.screenEdge,
+                      banner == null ? 6 : Sizes.gap,
+                      Sizes.screenEdge,
+                      Sizes.screenEdge,
+                    ),
+                    child: child,
+                  ),
+                ],
               ),
-              child: child,
             ),
           ),
           if (buttons.isNotEmpty)

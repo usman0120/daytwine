@@ -2,13 +2,13 @@ import 'dart:async';
 
 import 'package:daytwine/app/l10n/app_localizations.dart';
 import 'package:daytwine/app/providers.dart';
-import 'package:daytwine/app/theme/theme.dart';
 import 'package:daytwine/app/theme/tokens.dart';
 import 'package:daytwine/app/widgets/app_icon.dart';
 import 'package:daytwine/app/widgets/app_page.dart';
 import 'package:daytwine/app/widgets/form_parts.dart';
 import 'package:daytwine/app/widgets/note_box.dart';
 import 'package:daytwine/app/widgets/notice.dart';
+import 'package:daytwine/app/widgets/stats_row.dart';
 import 'package:daytwine/app/words.dart';
 import 'package:daytwine/data/goal_store.dart';
 import 'package:daytwine/data/routine_days.dart';
@@ -40,6 +40,7 @@ final wholeRoutineProvider = StreamProvider.autoDispose
         ref.watch(databaseProvider),
         id,
         today: ref.watch(todayProvider),
+        prayers: ref.watch(prayerClockProvider),
       ),
     );
 
@@ -275,56 +276,19 @@ class _Stats extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = AppText.of(context);
-    final palette = context.palette;
-    final sizes = context.sizes;
     final byWeek = streaks.unit == StreakUnit.weeks;
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 14),
-      decoration: BoxDecoration(
-        color: palette.surface,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: IntrinsicHeight(
-        child: Row(
-          children: [
-            for (final (i, (value, label)) in [
-              (
-                streaks.doneRecently,
-                byWeek
-                    ? text.statOfWeeks(streaks.dueRecently)
-                    : text.statOfDays(streaks.dueRecently),
-              ),
-              (streaks.current, byWeek ? text.weekStreak : text.dayStreak),
-              (streaks.best, text.bestStreak),
-            ].indexed) ...[
-              if (i > 0) VerticalDivider(width: 1, color: palette.empty),
-              Expanded(
-                child: MergeSemantics(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 14),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          numberText(text, value.toDouble()),
-                          style: sizes.sheetTitle.copyWith(color: palette.text),
-                        ),
-                        Text(
-                          label,
-                          style: sizes.detail.copyWith(
-                            fontSize: 13,
-                            color: palette.quiet,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ],
+    return StatsRow([
+      for (final (value, label) in [
+        (
+          streaks.doneRecently,
+          byWeek
+              ? text.statOfWeeks(streaks.dueRecently)
+              : text.statOfDays(streaks.dueRecently),
         ),
-      ),
-    );
+        (streaks.current, byWeek ? text.weekStreak : text.dayStreak),
+        (streaks.best, text.bestStreak),
+      ])
+        (value: numberText(text, value.toDouble()), label: label),
+    ]);
   }
 }

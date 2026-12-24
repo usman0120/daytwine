@@ -2,6 +2,7 @@ import 'package:daytwine/data/day_log.dart';
 import 'package:daytwine/data/routine_days.dart';
 import 'package:daytwine/domain/day.dart';
 import 'package:daytwine/domain/day_judge.dart';
+import 'package:daytwine/domain/prayer.dart';
 import 'package:daytwine/domain/routine_schedule.dart';
 import 'package:daytwine/domain/slot_time.dart';
 
@@ -23,6 +24,23 @@ class TodayRow {
 
   TrackingKind get kind => routine.judge.schedule.kind;
   SlotTime get time => version.slots[key.slot];
+
+  /// Where it hangs on the day line, in minutes after midnight.
+  int get minutes => time.on(prayerDay);
+
+  /// The prayer times of this day, when a city is known.
+  PrayerDay? get prayerDay => routine.prayers?.times?.on(key.day);
+
+  /// Friday prayer stands in for Dhuhr (P6).
+  bool get isJumuah =>
+      routine.prayer == Prayer.dhuhr &&
+      key.day.weekday == DateTime.friday &&
+      (routine.prayers?.settings.jumuah ?? false);
+
+  /// Today, or yesterday while its Isha can still be prayed.
+  bool isStillOpen(Day today) =>
+      key.day <= today && key.day >= routine.judge.openFrom;
+
   bool get isDone => result.status == DayStatus.done;
 
   /// From 0 to 1, for its part of the day bar.
@@ -53,10 +71,18 @@ List<TodayRow> rowsOn(Day day, List<RoutineDays> routines) {
   // The person's own order decides between routines at the same time.
   final places = {for (final (i, row) in rows.indexed) row: i};
   return rows..sort((a, b) {
-    final byTime = a.time.order.compareTo(b.time.order);
+    final byTime = a.minutes.compareTo(b.minutes);
     return byTime != 0 ? byTime : places[a]!.compareTo(places[b]!);
   });
 }
+
+/// The Isha of last night, before Fajr of [today]. It belongs to the day it
+/// began on.
+TodayRow? lastNightsIsha(Day today, List<RoutineDays> routines) =>
+    rowsOn(today.addDays(-1), [
+      for (final routine in routines)
+        if (routine.judge.openFrom < today && !routine.isArchived) routine,
+    ]).firstOrNull;
 
 DayCount countOf(List<TodayRow> rows) => (
   done: rows.where((row) => row.isDone).length,

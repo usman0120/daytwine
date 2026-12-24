@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:daytwine/app/l10n/app_localizations.dart';
 import 'package:daytwine/app/providers.dart';
 import 'package:daytwine/app/theme/theme.dart';
@@ -7,6 +9,7 @@ import 'package:daytwine/app/widgets/form_parts.dart';
 import 'package:daytwine/app/widgets/notice.dart';
 import 'package:daytwine/app/widgets/wide_button.dart';
 import 'package:daytwine/domain/pack.dart';
+import 'package:daytwine/domain/slot_time.dart';
 import 'package:daytwine/features/packs/packs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -34,6 +37,28 @@ class _PackScreenState extends ConsumerState<PackScreen> {
         .addFromPack(chosen, today: ref.read(todayProvider));
     if (!mounted) return;
     showNotice(context, AppText.of(context).addedToYourDay);
+    // Without a city the five prayers have only rough times.
+    if (chosen.any((r) => r.slots.any((s) => s is PrayerTied)) &&
+        ref.read(prayerSettingsProvider).city == null) {
+      context.go('/today');
+      unawaited(context.push('/settings/prayset'));
+    } else {
+      context.go('/today');
+    }
+  }
+
+  Future<void> _turnOff() async {
+    setState(() => _saving = true);
+    final text = AppText.of(context);
+    final undo = await ref
+        .read(routineStoreProvider)
+        .archivePrayers(today: ref.read(todayProvider));
+    if (!mounted) return;
+    showNotice(
+      context,
+      text.prayersAreOff,
+      action: (label: text.undo, onTap: () => unawaited(undo())),
+    );
     context.go('/today');
   }
 
@@ -79,6 +104,12 @@ class _PackScreenState extends ConsumerState<PackScreen> {
                     setState(() => _changed[routine.key] = !isOn(routine)),
               ),
           ]),
+          if (widget.id == 'muslim' &&
+              (ref.watch(prayerPackProvider).value ?? false))
+            OutlineWideButton(
+              label: text.turnPrayersOff,
+              onTap: _saving ? null : _turnOff,
+            ),
           Text(text.youCanChangeEveryTargetAndTime, style: quiet),
           if (pack.routines.any((r) => used.contains(r.key)))
             Text(text.exceptWhatYouHave, style: quiet),

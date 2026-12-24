@@ -51,7 +51,15 @@ class PackRoutine {
 
   /// Such as "8 glasses a day".
   String get detail => _json['detail']! as String;
+
+  /// As in `RoutineDays.faith`.
+  String? get faith => _json['faith'] as String?;
   String get colour => _json['colour'] as String? ?? _packColour;
+
+  List<SlotTime> get slots => [
+    for (final slot in _json['slots'] as List? ?? const ['any'])
+      SlotTime.decode(slot as String),
+  ];
 
   /// The routine from [today] on. It has no reminder (R13).
   RoutineDraft draft(Day today) => RoutineDraft(
@@ -61,10 +69,7 @@ class PackRoutine {
     target: (_json['target'] as num? ?? 1).toDouble(),
     unit: _json['unit'] as String?,
     repeat: RepeatRule.decode(_json['repeat'] as String? ?? 'daily'),
-    slots: [
-      for (final slot in _json['slots'] as List? ?? const ['any'])
-        SlotTime.decode(slot as String),
-    ],
+    slots: slots,
     steps: [
       for (final step in _json['steps'] as List? ?? const <Object?>[])
         if (step case {'id': final String id, 'title': final String title})

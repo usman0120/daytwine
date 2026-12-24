@@ -87,12 +87,14 @@ Future<DraftReminder?> readReminder(
           .get();
   if (rows.isEmpty) return null;
   final first = _rule(rows.first);
+  final minutes = slots.first.order + first.offset;
   return DraftReminder(
-    minutes: slots.length == 1
-        ? (slots.single.order + first.offset) % (24 * 60)
-        : null,
+    minutes: slots.length == 1 ? minutes % (24 * 60) : null,
     isImportant: first.isImportant,
     every: first.every,
+    daysBefore: slots.length == 1 && minutes < 0
+        ? (-minutes / (24 * 60)).ceil()
+        : 0,
   );
 }
 
@@ -116,7 +118,11 @@ Future<void> writeReminder(
             RemindersCompanion.insert(
               routineId: routineId,
               slot: slot,
-              offsetMin: Value(minutes == null ? 0 : minutes - time.order),
+              offsetMin: Value(
+                minutes == null
+                    ? 0
+                    : minutes - time.order - reminder.daysBefore * 24 * 60,
+              ),
               important: Value(reminder.isImportant ? 1 : 0),
               everyMin: Value(minutes == null ? null : reminder.every),
             ),

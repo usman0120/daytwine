@@ -3,6 +3,8 @@ import 'package:daytwine/app/theme/tokens.dart';
 import 'package:daytwine/data/day_log.dart';
 import 'package:daytwine/data/routine_days.dart';
 import 'package:daytwine/domain/day.dart';
+import 'package:daytwine/domain/hijri.dart';
+import 'package:daytwine/domain/sky.dart';
 import 'package:daytwine/features/today/today_view.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -16,6 +18,7 @@ final todayRoutinesProvider = StreamProvider<List<RoutineDays>>((ref) {
     from: today.addDays(1 - daysShown),
     to: today,
     today: today,
+    prayers: ref.watch(prayerClockProvider),
   );
 });
 
@@ -31,6 +34,7 @@ final routineDaysProvider = StreamProvider.autoDispose
         from: range.from,
         to: range.to,
         today: ref.watch(todayProvider),
+        prayers: ref.watch(prayerClockProvider),
       ),
     );
 
@@ -58,3 +62,20 @@ final todayRowProvider = Provider.autoDispose.family<TodayRow?, DaySlot>((
 /// An unknown colour can only come from a newer version of the app.
 RoutineColour colourOf(RoutineDays routine) =>
     RoutineColour.values.asNameMap()[routine.colour] ?? RoutineColour.indigo;
+
+/// The sky over the person's own city now (J5).
+final skyProvider = Provider<Sky>((ref) {
+  final now = ref.watch(minuteOfDayProvider);
+  final day = ref.watch(prayerTimesProvider)?.on(ref.watch(todayProvider));
+  return day == null
+      ? Sky.at(now)
+      : Sky.at(now, sunrise: day.sunrise, sunset: day.sunset);
+});
+
+/// The Hijri date of [day], for those who keep the prayers and want it (P4).
+HijriDate? watchHijri(WidgetRef ref, Day day) {
+  final settings = ref.watch(prayerSettingsProvider);
+  return (ref.watch(prayerPackProvider).value ?? false) && settings.showHijri
+      ? settings.hijriOf(day)
+      : null;
+}

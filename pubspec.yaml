@@ -8,6 +8,7 @@ environment:
 
 # Exact versions on purpose. Packages for later phases are added when first used.
 dependencies:
+  adhan_dart: 2.0.2
   cryptography: 2.9.0
   drift: 2.36.0
   drift_flutter: 0.3.1
@@ -42,6 +43,8 @@ flutter:
     - docs/legal/privacy-policy.md
     - docs/legal/terms-of-use.md
     - docs/legal/health-notice.md
+    - assets/cities.tsv.gz
+    - assets/countries.tsv
     - assets/fonts/ReadexPro-OFL.txt
     - assets/fonts/NotoSansArabic-OFL.txt
   fonts:

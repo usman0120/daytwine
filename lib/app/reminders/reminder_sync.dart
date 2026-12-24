@@ -5,6 +5,7 @@ import 'package:daytwine/app/l10n/app_localizations.dart';
 import 'package:daytwine/app/words.dart';
 import 'package:daytwine/core/clock.dart';
 import 'package:daytwine/data/database/app_database.dart' hide Alarms;
+import 'package:daytwine/data/prayer_store.dart';
 import 'package:daytwine/data/reminder_store.dart';
 import 'package:daytwine/data/routine_days.dart';
 import 'package:daytwine/data/settings_store.dart';
@@ -101,6 +102,12 @@ class ReminderSync {
         !settings.finishReminder) {
       return;
     }
+    final prayers = await readPrayerClock(
+      _db,
+      now: now,
+      today: today,
+      zone: _zone,
+    );
     final routines = {
       for (final routine in await readRoutineDays(
         _db,
@@ -108,6 +115,7 @@ class ReminderSync {
         from: today.addDays(-6),
         to: today.addDays(13),
         today: today,
+        prayers: prayers,
       ))
         routine.id: routine,
     };
@@ -123,6 +131,7 @@ class ReminderSync {
       firstWeekday: settings.firstWeekday,
       quiet: settings.quietHours,
       dayEndsAt: settings.dayEndsAt,
+      prayers: prayers.times,
       finishAt: settings.finishReminder ? settings.finishAt : null,
       grouped: settings.groupReminders,
     );
@@ -202,12 +211,14 @@ class ReminderSync {
   Future<void> remindLater(ReminderTarget target) async {
     final now = _clock.nowUtc();
     final settings = await _settings.read();
+    final today = dayAt(now, _zone, dayEndsAt: settings.dayEndsAt);
     final routine = (await readRoutineDays(
       _db,
       only: target.owner,
       from: target.day,
       to: target.day,
-      today: dayAt(now, _zone, dayEndsAt: settings.dayEndsAt),
+      today: today,
+      prayers: await readPrayerClock(_db, now: now, today: today, zone: _zone),
     )).firstOrNull;
     if (routine == null) return;
     final at = now.add(laterBy);
@@ -386,13 +397,19 @@ class ReminderWords {
     final row = rowsOn(slot.day, [
       routine,
     ]).firstWhere((row) => row.key.slot == slot.slot);
+    final rows = _rows.at(reminder.at);
+    final name = rows.title(row);
     return AlarmContent(
-      title: _hides ? text.reminder : routine.title,
+      title: _hides
+          ? text.reminder
+          : rows.isPrayerTime(row)
+          ? text.hasStarted(name)
+          : name,
       body: _hides
           ? text.youHaveAReminder
           : row.kind == TrackingKind.count
           ? countText(text, row.result.amount, row.version.target, routine.unit)
-          : _rows.detail(row, isToday: true),
+          : rows.detail(row, isToday: true),
       payload: payload,
       isExact: reminder.isExact && isExactAllowed,
       isSilent: reminder.isSilent,

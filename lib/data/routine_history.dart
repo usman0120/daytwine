@@ -1,9 +1,11 @@
 import 'dart:convert';
 
 import 'package:daytwine/data/database/app_database.dart';
+import 'package:daytwine/data/day_log.dart';
 import 'package:daytwine/domain/day.dart';
 import 'package:daytwine/domain/day_judge.dart';
 import 'package:daytwine/domain/log_entry.dart';
+import 'package:daytwine/domain/prayer.dart';
 import 'package:daytwine/domain/repeat_rule.dart';
 import 'package:daytwine/domain/routine_schedule.dart';
 import 'package:daytwine/domain/slot_time.dart';
@@ -17,11 +19,13 @@ class RoutineHistory {
   final List<LogEntry> entries;
   final List<Pause> pauses;
 
-  DayJudge judge({required Day today}) => DayJudge(
+  /// [openFrom] is yesterday while its Isha can still be prayed.
+  DayJudge judge({required Day today, Day? openFrom}) => DayJudge(
     schedule: schedule,
     entries: entries,
     pauses: pauses,
     today: today,
+    openFrom: openFrom,
   );
 }
 
@@ -95,7 +99,9 @@ Map<String, List<T>> _groupBy<T>(List<T> rows, String Function(T row) key) {
 bool _covers(PauseRow pause, RoutineRow routine) =>
     pause.spaceId == routine.spaceId &&
     (pause.routineId == null || pause.routineId == routine.id) &&
-    (pause.onlyPrayers == 0 || routine.prayer != null);
+    (pause.onlyPrayers == 0 ||
+        // Reading the Quran goes on in a pause from prayer and fasting (P7).
+        (routine.prayer != null && routine.prayer != FaithItem.quran));
 
 TrackingKind _kindOf(RoutineRow routine) =>
     TrackingKind.values.byName(routine.kind);
@@ -131,6 +137,8 @@ LogEntry _entry(EventRow row, TrackingKind kind) => LogEntry(
   },
   amount: row.amount,
   step: kind == TrackingKind.steps ? row.detail : null,
+  inCongregation:
+      kind == TrackingKind.tick && row.detail == DayLog.congregation,
   targetId: row.targetEvent,
   doneAt: DateTime.fromMillisecondsSinceEpoch(row.doneAt * 1000, isUtc: true),
   addedLater: row.source == 'later',

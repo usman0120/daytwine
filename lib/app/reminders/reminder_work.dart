@@ -1,5 +1,6 @@
 import 'package:daytwine/app/providers.dart';
 import 'package:daytwine/app/reminders/reminder_sync.dart';
+import 'package:daytwine/data/prayer_store.dart';
 import 'package:daytwine/data/routine_days.dart';
 import 'package:daytwine/domain/day_judge.dart';
 import 'package:daytwine/domain/routine_schedule.dart';
@@ -59,6 +60,12 @@ class ReminderWork {
       from: target.day,
       to: today,
       today: today,
+      prayers: await readPrayerClock(
+        _ref.read(databaseProvider),
+        now: _ref.read(clockProvider).nowUtc(),
+        today: today,
+        zone: _ref.read(phoneZoneProvider),
+      ),
     );
     final row = rowsOn(
       target.day,

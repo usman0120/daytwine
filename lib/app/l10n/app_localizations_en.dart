@@ -3217,4 +3217,286 @@ class AppTextEn extends AppText {
   String mailSubject(String topic) {
     return 'Daytwine: $topic';
   }
+
+  @override
+  String get jumuah => 'Jumu\'ah';
+
+  @override
+  String hasStarted(String name) {
+    return '$name has started';
+  }
+
+  @override
+  String prayedLateAt(String time) {
+    return 'Prayed at $time, late';
+  }
+
+  @override
+  String prayedInCongregationAt(String time) {
+    return 'In congregation at $time';
+  }
+
+  @override
+  String get inCongregation => 'In congregation';
+
+  @override
+  String get notRequired => 'Not required';
+
+  @override
+  String get markedNotRequired => 'Marked as not required';
+
+  @override
+  String get lastNight => 'Last night';
+
+  @override
+  String atPrayer(String prayer) {
+    return 'at $prayer';
+  }
+
+  @override
+  String afterPrayer(int minutes, String prayer) {
+    return '$minutes minutes after $prayer';
+  }
+
+  @override
+  String beforePrayer(int minutes, String prayer) {
+    return '$minutes minutes before $prayer';
+  }
+
+  @override
+  String minutesAfter(int minutes) {
+    return '$minutes minutes after';
+  }
+
+  @override
+  String minutesBefore(int minutes) {
+    return '$minutes minutes before';
+  }
+
+  @override
+  String get whenItStarts => 'When it starts';
+
+  @override
+  String get aReminderWhenItStarts => 'a reminder when it starts';
+
+  @override
+  String aReminderBefore(int minutes) {
+    return 'a reminder $minutes minutes before';
+  }
+
+  @override
+  String aReminderAfter(int minutes) {
+    return 'a reminder $minutes minutes after';
+  }
+
+  @override
+  String get hijriMonth1 => 'Muharram';
+
+  @override
+  String get hijriMonth2 => 'Safar';
+
+  @override
+  String get hijriMonth3 => 'Rabi al-Awwal';
+
+  @override
+  String get hijriMonth4 => 'Rabi al-Thani';
+
+  @override
+  String get hijriMonth5 => 'Jumada al-Ula';
+
+  @override
+  String get hijriMonth6 => 'Jumada al-Thani';
+
+  @override
+  String get hijriMonth7 => 'Rajab';
+
+  @override
+  String get hijriMonth8 => 'Shaban';
+
+  @override
+  String get hijriMonth10 => 'Shawwal';
+
+  @override
+  String get hijriMonth11 => 'Dhu al-Qadah';
+
+  @override
+  String get hijriMonth12 => 'Dhu al-Hijjah';
+
+  @override
+  String hijriNoCorrection(String date) {
+    return '$date, no correction';
+  }
+
+  @override
+  String hijriCorrected(String date, String days) {
+    return '$date, corrected by $days';
+  }
+
+  @override
+  String todayIs(String date) {
+    return 'Today is $date';
+  }
+
+  @override
+  String signedMinutes(String minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String timesAdjusted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count times changed',
+      one: '$count time changed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get isna => 'ISNA';
+
+  @override
+  String get typeYourCity => 'Type the name of your city';
+
+  @override
+  String get cityNotFound => 'No city with this name. Try a larger one nearby.';
+
+  @override
+  String citySetTo(String city) {
+    return 'City set to $city';
+  }
+
+  @override
+  String get placeNotFound =>
+      'Your phone gave no place. Choose your city from the list.';
+
+  @override
+  String get chooseCityFirst => 'Choose your city to see the times.';
+
+  @override
+  String get chooseYourCity => 'Choose your city';
+
+  @override
+  String get farFromTheEquator => 'Fajr and Isha in summer';
+
+  @override
+  String get farFromTheEquatorWhy =>
+      'Where you live, the sky hardly gets dark in summer. This rule keeps both times usable.';
+
+  @override
+  String get seventhOfNight => 'One seventh of the night';
+
+  @override
+  String get middleOfNight => 'Middle of the night';
+
+  @override
+  String get byTwilightAngle => 'By the angle';
+
+  @override
+  String get addPrayersFirst => 'Add the five prayers in Ready routines';
+
+  @override
+  String get turnPrayersOff => 'Turn the prayer part off';
+
+  @override
+  String get prayersAreOff => 'The prayer part is off. Your history is kept.';
+
+  @override
+  String perDay(int count) {
+    return '$count a day';
+  }
+
+  @override
+  String makeupLogged(String prayer) {
+    return 'One make-up $prayer logged';
+  }
+
+  @override
+  String get nothingToMakeUp => 'Nothing left to make up';
+
+  @override
+  String get howManyADay => 'How many a day?';
+
+  @override
+  String get howManyAreLeft => 'How many are left?';
+
+  @override
+  String expectedOn(String date) {
+    return 'Expected $date';
+  }
+
+  @override
+  String dayPreview(int day) {
+    return 'Day $day preview';
+  }
+
+  @override
+  String dayOfRamadan(int day) {
+    return 'Day $day of Ramadan';
+  }
+
+  @override
+  String iftarAt(String time) {
+    return 'Iftar at $time';
+  }
+
+  @override
+  String nOfTotal(int count, int total) {
+    return '$count of $total';
+  }
+
+  @override
+  String beginRamadanOn(String date) {
+    return 'Begin on $date';
+  }
+
+  @override
+  String get ramadanAdds =>
+      'These three are added to your day when you begin. You can leave any out.';
+
+  @override
+  String ramadanBegins(String date) {
+    return 'Ramadan is set to begin on $date';
+  }
+
+  @override
+  String ramadanExpectedNote(String date) {
+    return 'Ramadan is expected on $date. Tap to confirm when it begins.';
+  }
+
+  @override
+  String get itHasNotBegun => 'It has not begun yet';
+
+  @override
+  String get lengthOfRamadan => 'Length of the month';
+
+  @override
+  String pagesToday(int count) {
+    return '$count pages today';
+  }
+
+  @override
+  String savedFor(String date) {
+    return 'Saved for $date';
+  }
+
+  @override
+  String get onTheDay => 'On the day';
+
+  @override
+  String dayBeforeAt(String time) {
+    return 'One day before, $time';
+  }
+
+  @override
+  String onTheDayAt(String time) {
+    return 'On the day, $time';
+  }
+
+  @override
+  String get editTask => 'Edit task or date';
+
+  @override
+  String get deleteTask => 'Remove it';
 }

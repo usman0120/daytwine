@@ -78,7 +78,7 @@ class DayTimes extends ConsumerWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      row.routine.title,
+                                      words.title(row),
                                       style: context.sizes.routine.copyWith(
                                         fontSize: 16,
                                         color: palette.text,

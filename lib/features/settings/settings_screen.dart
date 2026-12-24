@@ -61,6 +61,7 @@ class SettingsScreen extends ConsumerWidget {
             icon: AppIcon.moon,
             title: text.prayerAndHijri,
             detail: text.timesMethodRamadan,
+            onTap: open('prays'),
           ),
         ]),
         SectionTitle(text.sharingAndPrivacy),

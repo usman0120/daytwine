@@ -26,6 +26,11 @@ class FakePhone implements Phone {
     return canOpenLinks;
   }
 
+  RoughPlace? place;
+
+  @override
+  Future<RoughPlace?> roughPlace() async => place;
+
   @override
   Future<String> model() async => 'Test phone, Android 16';
 }

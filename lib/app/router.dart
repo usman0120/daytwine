@@ -6,11 +6,16 @@ import 'package:daytwine/features/history/fill_screen.dart';
 import 'package:daytwine/features/history/goals_screen.dart';
 import 'package:daytwine/features/packs/pack_screen.dart';
 import 'package:daytwine/features/packs/templates_screen.dart';
+import 'package:daytwine/features/prayer/makeup_screen.dart';
+import 'package:daytwine/features/prayer/prayer_settings_screen.dart';
+import 'package:daytwine/features/prayer/prayer_times_screen.dart';
+import 'package:daytwine/features/prayer/ramadan_screen.dart';
 import 'package:daytwine/features/reminders/reminder_check_screen.dart';
 import 'package:daytwine/features/reminders/reminders_screen.dart';
 import 'package:daytwine/features/routine/edit_routine_screen.dart';
 import 'package:daytwine/features/routine/quick_add_sheet.dart';
 import 'package:daytwine/features/routine/routine_screen.dart';
+import 'package:daytwine/features/routine/task_screen.dart';
 import 'package:daytwine/features/settings/about_screens.dart';
 import 'package:daytwine/features/settings/appearance_screen.dart';
 import 'package:daytwine/features/settings/data_screen.dart';
@@ -51,6 +56,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const WelcomeScreen(),
       ),
       page('/start/packs', (context, state) => const ChoosePacksScreen()),
+      page(
+        '/start/prayset',
+        (context, state) => const PrayerTimesScreen(isFirstUse: true),
+      ),
       page('/start/remask', (context, state) => const AskRemindersScreen()),
       page('/start/restore', (context, state) => const RestoreScreen()),
       StatefulShellRoute.indexedStack(
@@ -81,6 +90,11 @@ final routerProvider = Provider<GoRouter>((ref) {
                           ? state.extra! as RoutineDraft
                           : null,
                     ),
+                  ),
+                  page(
+                    'event',
+                    (context, state) =>
+                        TaskScreen(id: state.uri.queryParameters['id']),
                   ),
                   page(
                     'templates',
@@ -122,6 +136,8 @@ final routerProvider = Provider<GoRouter>((ref) {
                 routes: [
                   page('fill', (context, state) => const FillScreen()),
                   page('goals', (context, state) => const GoalsScreen()),
+                  page('makeup', (context, state) => const MakeupScreen()),
+                  page('ramadan', (context, state) => const RamadanScreen()),
                 ],
               ),
             ],
@@ -137,6 +153,8 @@ final routerProvider = Provider<GoRouter>((ref) {
                     ('remcheck', ReminderCheckScreen()),
                     ('looks', AppearanceScreen()),
                     ('langs', LanguageScreen()),
+                    ('prays', PrayerSettingsScreen()),
+                    ('prayset', PrayerTimesScreen()),
                     ('privs', PrivacyScreen()),
                     ('datas', DataScreen()),
                     ('helps', HelpScreen()),

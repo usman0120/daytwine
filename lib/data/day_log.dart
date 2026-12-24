@@ -13,7 +13,12 @@ typedef DaySlot = ({String routineId, Day day, int slot});
 
 /// Something done for a [DaySlot].
 class NewLog {
-  const NewLog.done({this.amount = 1, this.step, this.at});
+  const NewLog.done({
+    this.amount = 1,
+    this.step,
+    this.at,
+    this.inCongregation = false,
+  });
 
   final double amount;
 
@@ -22,6 +27,9 @@ class NewLog {
 
   /// When it was done, in UTC. Null is now.
   final DateTime? at;
+
+  /// A prayer prayed together with others (P3).
+  final bool inCongregation;
 }
 
 /// Saves what the person did (R5, R6, R7).
@@ -33,6 +41,12 @@ class DayLog {
 
   /// An entry made longer than this after it was done is "Added later".
   static const late = Duration(minutes: 15);
+
+  /// Make-up prayers are kept here, beside the times of a day (H5).
+  static const int makeupSlot = -1;
+
+  /// What the detail of an event says about a prayer.
+  static const congregation = 'congregation';
 
   final AppDatabase _db;
   final Clock _clock;
@@ -159,7 +173,12 @@ class _Writer {
   Future<void> done(NewLog log) async {
     final at = log.at ?? _now;
     if (at.isAfter(_now)) throw ArgumentError('That time has not come yet');
-    await _save('done', amount: log.amount, step: log.step, at: at);
+    await _save(
+      'done',
+      amount: log.amount,
+      detail: log.step ?? (log.inCongregation ? DayLog.congregation : null),
+      at: at,
+    );
   }
 
   Future<void> allDone(List<NewLog> logs) async {
@@ -179,7 +198,7 @@ class _Writer {
   Future<void> _save(
     String action, {
     double amount = 1,
-    String? step,
+    String? detail,
     String? target,
     DateTime? at,
   }) => addEvent(
@@ -192,7 +211,7 @@ class _Writer {
       slot: Value(_slot.slot),
       action: action,
       amount: Value(amount),
-      detail: Value(step),
+      detail: Value(detail),
       targetEvent: Value(target),
       doneAt: (at ?? _now).millisecondsSinceEpoch ~/ 1000,
       loggedAt: _now.millisecondsSinceEpoch ~/ 1000,

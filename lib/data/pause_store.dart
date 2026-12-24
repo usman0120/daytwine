@@ -29,27 +29,32 @@ class PauseStore {
   final AppDatabase _db;
 
   /// The pause of [day], for one routine or for everything.
-  Stream<ActivePause?> watch(Day day, {String? routineId}) =>
-      _covering(day, routineId).watch().map(
-        (rows) => switch (rows.firstOrNull) {
-          null => null,
-          final row => ActivePause(
-            from: Day.parse(row.fromDay),
-            to: row.toDay == null ? null : Day.parse(row.toDay!),
-            reason: PauseReason.values.asNameMap()[row.reason],
-          ),
-        },
-      );
+  /// With [onlyPrayers] it is the one of prayers and fasts (P7).
+  Stream<ActivePause?> watch(
+    Day day, {
+    String? routineId,
+    bool onlyPrayers = false,
+  }) => _covering(day, routineId, onlyPrayers: onlyPrayers).watch().map(
+    (rows) => switch (rows.firstOrNull) {
+      null => null,
+      final row => ActivePause(
+        from: Day.parse(row.fromDay),
+        to: row.toDay == null ? null : Day.parse(row.toDay!),
+        reason: PauseReason.values.asNameMap()[row.reason],
+      ),
+    },
+  );
 
   SimpleSelectStatement<Pauses, PauseRow> _covering(
     Day day,
-    String? routineId,
-  ) => _db.select(_db.pauses)
+    String? routineId, {
+    bool onlyPrayers = false,
+  }) => _db.select(_db.pauses)
     ..where(
       (p) =>
           p.fromDay.isSmallerOrEqualValue('$day') &
           (p.toDay.isNull() | p.toDay.isBiggerOrEqualValue('$day')) &
-          p.onlyPrayers.equals(0) &
+          p.onlyPrayers.equals(onlyPrayers ? 1 : 0) &
           (routineId == null
               ? p.routineId.isNull()
               : p.routineId.equals(routineId)),
@@ -59,11 +64,12 @@ class PauseStore {
   /// Rests [days] days from [today], or until the person ends it.
   Future<void> start({
     required Day today,
-    required PauseReason reason,
+    PauseReason? reason,
     int? days,
     String? routineId,
+    bool onlyPrayers = false,
   }) => _db.transaction(() async {
-    await end(today: today, routineId: routineId);
+    await end(today: today, routineId: routineId, onlyPrayers: onlyPrayers);
     for (final space in await _spacesFor(routineId)) {
       final id = newId();
       await _db
@@ -74,7 +80,8 @@ class PauseStore {
               spaceId: space,
               fromDay: '$today',
               toDay: Value(days == null ? null : '${today.addDays(days - 1)}'),
-              reason: Value(reason.name),
+              reason: Value(reason?.name),
+              onlyPrayers: Value(onlyPrayers ? 1 : 0),
               routineId: Value(routineId),
             ),
           );
@@ -83,20 +90,27 @@ class PauseStore {
   });
 
   /// Today counts again. The days before it stay paused.
-  Future<void> end({required Day today, String? routineId}) =>
-      _db.transaction(() async {
-        for (final pause in await _covering(today, routineId).get()) {
-          final row = _db.pauses.id.equals(pause.id);
-          if (pause.fromDay == '$today') {
-            await (_db.delete(_db.pauses)..where((_) => row)).go();
-          } else {
-            await (_db.update(_db.pauses)..where((_) => row)).write(
-              PausesCompanion(toDay: Value('${today.addDays(-1)}')),
-            );
-          }
-          await _queue(pause.spaceId, pause.id);
-        }
-      });
+  Future<void> end({
+    required Day today,
+    String? routineId,
+    bool onlyPrayers = false,
+  }) => _db.transaction(() async {
+    for (final pause in await _covering(
+      today,
+      routineId,
+      onlyPrayers: onlyPrayers,
+    ).get()) {
+      final row = _db.pauses.id.equals(pause.id);
+      if (pause.fromDay == '$today') {
+        await (_db.delete(_db.pauses)..where((_) => row)).go();
+      } else {
+        await (_db.update(_db.pauses)..where((_) => row)).write(
+          PausesCompanion(toDay: Value('${today.addDays(-1)}')),
+        );
+      }
+      await _queue(pause.spaceId, pause.id);
+    }
+  });
 
   /// Everything the person does, also what others planned for them.
   Future<List<String>> _spacesFor(String? routineId) async {

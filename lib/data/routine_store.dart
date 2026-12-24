@@ -36,7 +36,9 @@ class RoutineStore {
   int get _now => _clock.nowUtc().millisecondsSinceEpoch ~/ 1000;
 
   /// Adds a routine to the person's own day. It never creates a reminder (R13).
-  Future<String> add(RoutineDraft draft, {String? pack}) =>
+  ///
+  /// [faith] is as in `RoutineDays.faith`.
+  Future<String> add(RoutineDraft draft, {String? pack, String? faith}) =>
       _db.transaction(() async {
         final id = newId();
         final space = await ownSpace(_db);
@@ -56,6 +58,7 @@ class RoutineStore {
                 unit: Value(draft.unit),
                 colour: Value(draft.colour),
                 pack: Value(pack),
+                prayer: Value(faith),
                 status: 'active',
                 sortOrder: Value((order ?? -1) + 1),
                 createdAt: _now,
@@ -79,6 +82,7 @@ class RoutineStore {
       await add(
         routine.draft(today).copyWith(reminder: () => reminders[routine.key]),
         pack: routine.key,
+        faith: routine.faith,
       );
     }
   });
@@ -192,7 +196,11 @@ class RoutineStore {
       _db.transaction(() async {
         final routine = await _routine(id);
         final versions = await _versions(id);
-        final hasToday = (await liveEvents(_db, id, today)).isNotEmpty;
+        final hasToday = (await liveEvents(
+          _db,
+          id,
+          today,
+        )).any((e) => e.slot >= 0);
         final last = '${hasToday ? today : today.addDays(-1)}';
         final kept = [
           for (final version in versions)
@@ -215,6 +223,24 @@ class RoutineStore {
           await _setStatus(routine, 'active');
         });
       });
+
+  /// Turns the whole prayer part off, Ramadan too. The history stays. Returns
+  /// what brings it back.
+  Future<Future<void> Function()> archivePrayers({
+    required Day today,
+  }) => _db.transaction(() async {
+    final routines = await (_db.select(
+      _db.routines,
+    )..where((r) => r.prayer.isNotNull() & r.status.equals('active'))).get();
+    final undo = [
+      for (final routine in routines) await archive(routine.id, today: today),
+    ];
+    return () => _db.transaction(() async {
+      for (final back in undo) {
+        await back();
+      }
+    });
+  });
 
   Future<void> _putVersions(String id, List<RoutineVersionRow> rows) async {
     await (_db.delete(
@@ -289,6 +315,8 @@ class RoutineStore {
   ) async {
     final now = _now;
     for (final event in await liveEvents(_db, id, today)) {
+      // A make-up prayer has no place in the day.
+      if (event.slot < 0) continue;
       final place = places[event.slot];
       if (place == event.slot) continue;
       await addEvent(

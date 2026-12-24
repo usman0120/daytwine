@@ -233,7 +233,7 @@ class RowEntry {
   /// For what cannot be undone.
   final bool danger;
 
-  /// It only tells something and leads nowhere.
+  /// It opens nothing: it only tells something, or acts at once.
   final bool isInfo;
   final bool? isOn;
   final bool _isSwitch;
@@ -283,10 +283,10 @@ class _Row extends StatelessWidget {
             style: sizes.note.copyWith(color: palette.quiet),
           );
     return Semantics(
-      button: row.isOn == null && !row.isInfo,
+      button: row.isOn == null && (!row.isInfo || row.onTap != null),
       toggled: row._isSwitch ? row.isOn : null,
       checked: row._isSwitch ? null : row.isOn,
-      enabled: row.isInfo ? null : row.onTap != null,
+      enabled: row.isInfo && row.onTap == null ? null : row.onTap != null,
       child: InkWell(
         onTap: row.onTap,
         child: Container(

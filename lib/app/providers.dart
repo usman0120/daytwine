@@ -6,7 +6,10 @@ import 'package:daytwine/data/backup.dart';
 import 'package:daytwine/data/database/app_database.dart' hide Alarms;
 import 'package:daytwine/data/day_log.dart';
 import 'package:daytwine/data/goal_store.dart';
+import 'package:daytwine/data/makeup_store.dart';
 import 'package:daytwine/data/pause_store.dart';
+import 'package:daytwine/data/prayer_store.dart';
+import 'package:daytwine/data/ramadan_store.dart';
 import 'package:daytwine/data/reminder_store.dart';
 import 'package:daytwine/data/routine_store.dart';
 import 'package:daytwine/data/settings_store.dart';
@@ -15,6 +18,7 @@ import 'package:daytwine/domain/app_settings.dart';
 import 'package:daytwine/domain/day.dart';
 import 'package:daytwine/domain/focus_timer.dart';
 import 'package:daytwine/domain/local_time.dart';
+import 'package:daytwine/domain/prayer.dart';
 import 'package:daytwine/platform/alarms.dart';
 import 'package:daytwine/platform/phone.dart';
 import 'package:daytwine/platform/phone_alarms.dart';
@@ -179,3 +183,57 @@ final minuteOfDayProvider = Provider<int>((ref) {
   final zone = ref.watch(phoneZoneProvider);
   return minutesInto(dayAt(now, zone), now, zone);
 });
+
+final prayerStoreProvider = Provider<PrayerStore>(
+  (ref) => PrayerStore(ref.watch(databaseProvider)),
+);
+
+final makeupStoreProvider = Provider<MakeupStore>(
+  (ref) => MakeupStore(ref.watch(databaseProvider), ref.watch(dayLogProvider)),
+);
+
+final ramadanStoreProvider = Provider<RamadanStore>(
+  (ref) => RamadanStore(
+    ref.watch(databaseProvider),
+    ref.watch(routineStoreProvider),
+  ),
+);
+
+/// The private pause of prayers and fasts that runs now (P7).
+final prayerPauseProvider = StreamProvider<bool>(
+  (ref) => ref
+      .watch(pauseStoreProvider)
+      .watch(ref.watch(todayProvider), onlyPrayers: true)
+      .map((pause) => pause != null),
+);
+
+final _savedPrayerSettingsProvider = StreamProvider<PrayerSettings>(
+  (ref) => ref.watch(prayerStoreProvider).watch(),
+);
+
+final prayerSettingsProvider = Provider<PrayerSettings>(
+  (ref) =>
+      ref.watch(_savedPrayerSettingsProvider).value ?? const PrayerSettings(),
+);
+
+/// Null until a city is chosen.
+final prayerTimesProvider = Provider<PrayerTimes?>(
+  (ref) => prayerTimesOf(ref.watch(prayerSettingsProvider)),
+);
+
+/// It changes at Fajr and at midnight, not every minute.
+final prayerClockProvider = Provider<PrayerClock>(
+  (ref) => PrayerClock.at(
+    ref.watch(nowProvider),
+    ref.watch(prayerSettingsProvider),
+    ref.watch(prayerTimesProvider),
+    today: ref.watch(todayProvider),
+    zone: ref.watch(phoneZoneProvider),
+  ),
+);
+
+/// Whether the person keeps any of the five prayers. What belongs to them is
+/// invisible to everyone else.
+final prayerPackProvider = StreamProvider<bool>(
+  (ref) => ref.watch(prayerStoreProvider).watchIsOn(),
+);

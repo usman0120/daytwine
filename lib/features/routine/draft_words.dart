@@ -59,6 +59,11 @@ class DraftWords {
           PartOfDay(part: DayPart.afternoon) => _text.inTheAfternoon,
           PartOfDay(part: DayPart.evening) => _text.inTheEvening,
           ExactTime(:final minutes) => _text.atTime(clock(minutes)),
+          PrayerTied(:final prayer, :final offset) => switch (offset) {
+            0 => _text.atPrayer(prayerName(_text, prayer)),
+            > 0 => _text.afterPrayer(offset, prayerName(_text, prayer)),
+            _ => _text.beforePrayer(-offset, prayerName(_text, prayer)),
+          },
         },
       )
       .join(_text.listComma);

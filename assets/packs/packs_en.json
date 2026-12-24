@@ -108,6 +108,65 @@
       }
     ]
   },
+  "muslim": {
+    "colour": "indigo",
+    "routines": [
+      {
+        "id": "fajr",
+        "title": "Fajr",
+        "detail": "At its own time",
+        "slots": [
+          "fajr"
+        ],
+        "faith": "fajr"
+      },
+      {
+        "id": "dhuhr",
+        "title": "Dhuhr",
+        "detail": "At its own time",
+        "slots": [
+          "dhuhr"
+        ],
+        "faith": "dhuhr"
+      },
+      {
+        "id": "asr",
+        "title": "Asr",
+        "detail": "At its own time",
+        "slots": [
+          "asr"
+        ],
+        "faith": "asr"
+      },
+      {
+        "id": "maghrib",
+        "title": "Maghrib",
+        "detail": "At its own time",
+        "slots": [
+          "maghrib"
+        ],
+        "faith": "maghrib"
+      },
+      {
+        "id": "isha",
+        "title": "Isha",
+        "detail": "At its own time",
+        "slots": [
+          "isha"
+        ],
+        "faith": "isha"
+      },
+      {
+        "id": "quran",
+        "title": "Quran",
+        "detail": "10 minutes a day",
+        "kind": "timer",
+        "target": 10,
+        "colour": "leaf",
+        "faith": "quran"
+      }
+    ]
+  },
   "reflect": {
     "colour": "sky",
     "routines": [
@@ -294,6 +353,40 @@
         "kind": "clock",
         "target": 1380,
         "days": 14
+      }
+    ]
+  },
+  "ramadan": {
+    "colour": "indigo",
+    "routines": [
+      {
+        "id": "fast",
+        "title": "Today's fast",
+        "detail": "At sunset",
+        "slots": [
+          "maghrib"
+        ],
+        "faith": "fast"
+      },
+      {
+        "id": "taraweeh",
+        "title": "Taraweeh",
+        "detail": "After Isha",
+        "slots": [
+          "isha+30"
+        ],
+        "colour": "sky",
+        "faith": "taraweeh"
+      },
+      {
+        "id": "quran",
+        "title": "Quran",
+        "detail": "20 pages a day",
+        "kind": "count",
+        "target": 20,
+        "unit": "pages",
+        "colour": "leaf",
+        "faith": "quran"
       }
     ]
   }

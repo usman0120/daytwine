@@ -29,7 +29,7 @@ enum _Next { excuse, edit, history }
 Future<void> showLogSheet(BuildContext context, TodayRow row) async {
   final next = await showAppSheet<_Next>(
     context,
-    title: row.routine.title,
+    title: row.isJumuah ? AppText.of(context).jumuah : row.routine.title,
     builder: (context) => _LogSheet(row.key),
   );
   if (!context.mounted) return;
@@ -98,10 +98,11 @@ class _LogSheetState extends ConsumerState<_LogSheet> {
     return switch (saved) {
           final at?
               when dayAt(at, zone, dayEndsAt: ref.read(dayEndsAtProvider)) ==
-                  day =>
+                      day ||
+                  row.routine.prayer != null =>
             minutesInto(day, at, zone),
           _ when _actions.isToday(row) => ref.read(minuteOfDayProvider),
-          _ when time is ExactTime => time.minutes,
+          _ when time is ExactTime || time is PrayerTied => row.minutes,
           _ => 12 * 60,
         } %
         (24 * 60);
@@ -116,6 +117,7 @@ class _LogSheetState extends ConsumerState<_LogSheet> {
       context,
       ref.watch(phoneZoneProvider),
       dayEndsAt: ref.watch(dayEndsAtProvider),
+      now: ref.watch(nowProvider),
     );
     final excused = row.result.status == DayStatus.excused;
     final reason = ref.watch(_reasonProvider(widget.slot)).value;
@@ -148,6 +150,15 @@ class _LogSheetState extends ConsumerState<_LogSheet> {
             ),
           ),
         },
+        // One more button is the small extra step (P3).
+        if (row.routine.prayer != null &&
+            !row.isDone &&
+            ref.watch(prayerSettingsProvider).askCongregation)
+          OutlineWideButton(
+            label: text.inCongregation,
+            onTap: () =>
+                _then(() => _actions.markDone(row, inCongregation: true)),
+          ),
         if (row.kind == TrackingKind.rating && row.isDone)
           OutlineWideButton(
             label: text.markAsNotDone,
@@ -174,6 +185,21 @@ class _LogSheetState extends ConsumerState<_LogSheet> {
                     )
                   : text.chooseTheTime,
               onTap: () => _pickTime(row),
+            ),
+          if (row.routine.prayer != null)
+            RowEntry(
+              icon: AppIcon.lock,
+              title: text.notRequired,
+              detail: text.privateNeverShownToAnyone,
+              onTap: () => _then(() async {
+                await _actions.excuse(
+                  row,
+                  Reason(kind: ReasonKind.notRequired),
+                );
+                if (context.mounted) {
+                  showNotice(context, text.markedNotRequired);
+                }
+              }),
             ),
           RowEntry(
             icon: AppIcon.edit,
@@ -307,6 +333,7 @@ String _kindText(AppText text, ReasonKind kind) => switch (kind) {
   ReasonKind.forgot => text.forgot,
   ReasonKind.resting => text.resting,
   ReasonKind.other => text.other,
+  ReasonKind.notRequired => text.notRequired,
 };
 
 String _reasonText(AppText text, Reason reason) => switch (reason.kind) {
@@ -389,12 +416,15 @@ class _ExcuseSheetState extends ConsumerState<_ExcuseSheet> {
         ),
         ChipRow([
           for (final kind in ReasonKind.values)
-            (
-              label: _kindText(text, kind),
-              selected: kind == _kind,
-              // A second tap takes it away, since a reason is optional.
-              onTap: () => setState(() => _kind = kind == _kind ? null : kind),
-            ),
+            // A prayer has its own row for that.
+            if (kind != ReasonKind.notRequired)
+              (
+                label: _kindText(text, kind),
+                selected: kind == _kind,
+                // A second tap takes it away, since a reason is optional.
+                onTap: () =>
+                    setState(() => _kind = kind == _kind ? null : kind),
+              ),
         ]),
         AppField(
           label: text.aFewWordsOptional,

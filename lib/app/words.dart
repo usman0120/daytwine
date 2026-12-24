@@ -1,5 +1,7 @@
 import 'package:daytwine/app/l10n/app_localizations.dart';
 import 'package:daytwine/domain/day.dart';
+import 'package:daytwine/domain/hijri.dart';
+import 'package:daytwine/domain/prayer.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart'
     show MaterialLocalizations, TimeOfDay;
@@ -87,3 +89,38 @@ String minutesText(AppText text, int minutes) {
       ? text.countHours(hours)
       : text.hoursAndMinutes(text.countHours(hours), text.countMinutes(rest));
 }
+
+String prayerName(AppText text, Prayer prayer) => switch (prayer) {
+  Prayer.fajr => text.fajr,
+  Prayer.dhuhr => text.dhuhr,
+  Prayer.asr => text.asr,
+  Prayer.maghrib => text.maghrib,
+  Prayer.isha => text.isha,
+};
+
+/// Such as "Shaban 1448".
+String hijriMonthText(AppText text, HijriDate date) =>
+    '${switch (date.month) {
+      1 => text.hijriMonth1,
+      2 => text.hijriMonth2,
+      3 => text.hijriMonth3,
+      4 => text.hijriMonth4,
+      5 => text.hijriMonth5,
+      6 => text.hijriMonth6,
+      7 => text.hijriMonth7,
+      8 => text.hijriMonth8,
+      9 => text.ramadan,
+      10 => text.hijriMonth10,
+      11 => text.hijriMonth11,
+      _ => text.hijriMonth12,
+    }} ${date.year}';
+
+/// Such as "18 Shaban 1448".
+String hijriText(AppText text, HijriDate date) =>
+    '${date.day} ${hijriMonthText(text, date)}';
+
+/// Such as "Rajab 1448, Shaban 1448" for one month of the calendar.
+String hijriMonths(AppText text, HijriDate first, HijriDate? last) =>
+    last == null || (last.month == first.month && last.year == first.year)
+    ? hijriMonthText(text, first)
+    : text.timeRange(hijriMonthText(text, first), hijriMonthText(text, last));

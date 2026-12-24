@@ -1,7 +1,15 @@
 import 'package:meta/meta.dart';
 
-/// The six ready reasons.
-enum ReasonKind { busy, unwell, travelling, forgot, resting, other }
+/// The six ready reasons, and the one that only a prayer has (P3).
+enum ReasonKind {
+  busy,
+  unwell,
+  travelling,
+  forgot,
+  resting,
+  other,
+  notRequired,
+}
 
 /// Why something was not done (R6, U3). Private to the person.
 @immutable

@@ -3,6 +3,7 @@ import 'package:daytwine/data/day_log.dart';
 import 'package:daytwine/domain/day_judge.dart';
 import 'package:daytwine/domain/excuse.dart';
 import 'package:daytwine/domain/local_time.dart';
+import 'package:daytwine/domain/prayer.dart';
 import 'package:daytwine/domain/routine_schedule.dart';
 import 'package:daytwine/features/today/today_view.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -20,7 +21,7 @@ class TodayActions {
 
   DayLog get _log => _ref.read(dayLogProvider);
 
-  bool isToday(TodayRow row) => row.key.day == _ref.read(todayProvider);
+  bool isToday(TodayRow row) => row.isStillOpen(_ref.read(todayProvider));
 
   /// Today: done or not done, and one more for an amount.
   /// A past day: done, missed, excused, and around again.
@@ -39,8 +40,14 @@ class TodayActions {
   Future<void> takeOff(TodayRow row, double amount) =>
       _log.takeOff(row.key, amount, later: !isToday(row));
 
-  Future<void> markDone(TodayRow row) =>
-      _log.replace(row.key, _finished(row), later: !isToday(row));
+  Future<void> markDone(TodayRow row, {bool inCongregation = false}) =>
+      _log.replace(
+        row.key,
+        inCongregation
+            ? const [NewLog.done(inCongregation: true)]
+            : _finished(row),
+        later: !isToday(row),
+      );
 
   Future<void> markNotDone(TodayRow row) =>
       _log.replace(row.key, const [], later: !isToday(row));
@@ -60,7 +67,12 @@ class TodayActions {
       row.key.day,
       minutes,
       _ref.read(phoneZoneProvider),
-      clockTarget: row.kind == TrackingKind.clock ? row.version.target : null,
+      clockTarget: switch (row.kind) {
+        TrackingKind.clock => row.version.target,
+        // Isha at half past midnight is the night after that day.
+        _ when row.routine.prayer == Prayer.isha => row.minutes.toDouble(),
+        _ => null,
+      },
       dayEndsAt: _ref.read(dayEndsAtProvider),
     );
     if (at.isAfter(now)) return TimeOutcome.notYet;
@@ -133,7 +145,10 @@ class TodayActions {
 
   /// What makes the row done in one go.
   List<NewLog> _finished(TodayRow row, {DateTime? at}) => switch (row.kind) {
-    TrackingKind.tick => [NewLog.done(at: at)],
+    TrackingKind.tick => [
+      // Another time does not change with whom it was prayed.
+      NewLog.done(at: at, inCongregation: row.result.inCongregation),
+    ],
     // Only the time changes. The answer itself comes from [rate].
     TrackingKind.rating => [NewLog.done(amount: row.result.rating!, at: at)],
     TrackingKind.count ||

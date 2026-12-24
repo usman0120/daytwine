@@ -12,7 +12,6 @@ import 'package:daytwine/app/widgets/note_box.dart';
 import 'package:daytwine/app/widgets/notice.dart';
 import 'package:daytwine/app/widgets/wide_button.dart';
 import 'package:daytwine/app/words.dart';
-import 'package:daytwine/data/day_log.dart';
 import 'package:daytwine/domain/repeat_rule.dart';
 import 'package:daytwine/domain/routine_draft.dart';
 import 'package:daytwine/domain/routine_schedule.dart';
@@ -20,6 +19,7 @@ import 'package:daytwine/features/reminders/allow_reminders.dart';
 import 'package:daytwine/features/reminders/reminder_sheet.dart';
 import 'package:daytwine/features/routine/draft_sentence.dart';
 import 'package:daytwine/features/routine/number_box.dart';
+import 'package:daytwine/features/routine/step_list.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -60,6 +60,10 @@ class _EditRoutineScreenState extends ConsumerState<EditRoutineScreen> {
         .read(routineStoreProvider)
         .read(id, today: ref.read(todayProvider));
     if (!mounted) return;
+    if (saved.draft.isTask) {
+      context.pushReplacement('/today/event?id=$id');
+      return;
+    }
     setState(() {
       _draft = saved.draft;
       _reminderBefore = saved.draft.reminder;
@@ -155,13 +159,14 @@ class _EditRoutineScreenState extends ConsumerState<EditRoutineScreen> {
           style: quiet,
         ),
         if (draft.kind == TrackingKind.steps)
-          _StepList(
+          StepList(
             steps: draft.steps,
             onChanged: (steps) => _change(_draft!.copyWith(steps: steps)),
           ),
         DraftSentence(
           draft: draft,
           today: ref.watch(todayProvider),
+          hasPrayers: ref.watch(prayerPackProvider).value ?? false,
           fixedUnit: _keepsKind,
           onChanged: _change,
         ),
@@ -398,103 +403,6 @@ class _Colours extends StatelessWidget {
                 ),
               ),
             ),
-          ),
-      ],
-    );
-  }
-}
-
-/// The steps in order, each with a button to remove it.
-class _StepList extends StatefulWidget {
-  const _StepList({required this.steps, required this.onChanged});
-
-  final List<DraftStep> steps;
-  final ValueChanged<List<DraftStep>> onChanged;
-
-  @override
-  State<_StepList> createState() => _StepListState();
-}
-
-class _StepListState extends State<_StepList> {
-  late final List<(String, TextEditingController)> _lines = [
-    for (final step in widget.steps)
-      (step.id, TextEditingController(text: step.title)),
-  ];
-
-  @override
-  void initState() {
-    super.initState();
-    if (_lines.isEmpty) _lines.add((newId(), TextEditingController()));
-  }
-
-  @override
-  void dispose() {
-    for (final (_, line) in _lines) {
-      line.dispose();
-    }
-    super.dispose();
-  }
-
-  void _tell() => widget.onChanged([
-    for (final (id, line) in _lines) (id: id, title: line.text),
-  ]);
-
-  @override
-  Widget build(BuildContext context) {
-    final text = AppText.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: Sizes.gap,
-      children: [
-        for (final (i, (id, line)) in _lines.indexed)
-          Row(
-            key: ValueKey(id),
-            crossAxisAlignment: CrossAxisAlignment.end,
-            spacing: 8,
-            children: [
-              Expanded(
-                child: AppField(
-                  label: text.stepNumber(i + 1),
-                  controller: line,
-                  maxLength: RoutineDraft.maxNameLength,
-                  onChanged: (_) => _tell(),
-                ),
-              ),
-              Semantics(
-                button: true,
-                label: text.removeName(text.stepNumber(i + 1)),
-                child: InkResponse(
-                  onTap: _lines.length == 1
-                      ? null
-                      : () {
-                          setState(() => _lines.removeAt(i));
-                          _tell();
-                          // Its text box is still on screen until then.
-                          WidgetsBinding.instance.addPostFrameCallback(
-                            (_) => line.dispose(),
-                          );
-                        },
-                  child: SizedBox.square(
-                    dimension: Sizes.touchMin + 4,
-                    child: Center(
-                      child: AppIconView(
-                        AppIcon.cross,
-                        colour: _lines.length == 1
-                            ? context.palette.empty
-                            : context.palette.quiet,
-                        size: 20,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        if (_lines.length < RoutineDraft.maxSteps)
-          OutlineWideButton(
-            label: text.addAStep,
-            onTap: () =>
-                setState(() => _lines.add((newId(), TextEditingController()))),
           ),
       ],
     );

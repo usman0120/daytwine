@@ -4,19 +4,27 @@ import 'package:material_ui/material_ui.dart';
 
 /// A full-width button with only an outline, for the second choice.
 class OutlineWideButton extends StatelessWidget {
-  const OutlineWideButton({required this.label, this.onTap, super.key});
+  const OutlineWideButton({
+    required this.label,
+    this.onTap,
+    this.outlined = true,
+    super.key,
+  });
 
   final String label;
 
   /// Null while there is nothing to open.
   final VoidCallback? onTap;
 
+  /// Without a line it is the quietest choice of a page.
+  final bool outlined;
+
   @override
   Widget build(BuildContext context) {
     final primary = context.palette.primary;
     final shape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(Sizes.buttonRadius),
-      side: BorderSide(color: primary, width: 2),
+      side: outlined ? BorderSide(color: primary, width: 2) : BorderSide.none,
     );
     return Semantics(
       button: true,

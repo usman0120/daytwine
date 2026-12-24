@@ -25,6 +25,7 @@ class LogEntry {
     this.step,
     this.targetId,
     this.doneAt,
+    this.addedLater = false,
   });
 
   final String id;
@@ -45,4 +46,8 @@ class LogEntry {
 
   /// The moment in UTC. It is shown, and never changes a result.
   final DateTime? doneAt;
+
+  /// Entered some time after it was done. It is shown, and never changes a
+  /// result.
+  final bool addedLater;
 }

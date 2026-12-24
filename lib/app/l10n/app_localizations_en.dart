@@ -2705,4 +2705,78 @@ class AppTextEn extends AppText {
 
   @override
   String get listComma => ', ';
+
+  @override
+  String get addAtAnotherTime => 'Add at another time';
+
+  @override
+  String get thatTimeHasNotComeYet => 'That time has not come yet.';
+
+  @override
+  String get addedLater => 'Added later';
+
+  @override
+  String get removeTheExcuse => 'Remove the excuse';
+
+  @override
+  String takeAmountOff(String amount, String name) {
+    return 'Take $amount off $name';
+  }
+
+  @override
+  String ofGoalMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'of $count minutes',
+      one: 'of $count minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shortMinutes(int count) {
+    return '$count min';
+  }
+
+  @override
+  String timerBeganOn(String date) {
+    return 'Started $date. The minutes are saved on that day.';
+  }
+
+  @override
+  String get clearTheTimer => 'Clear the timer';
+
+  @override
+  String get underAMinuteNothingSaved =>
+      'Under a minute, so nothing was saved.';
+
+  @override
+  String stepsSaved(int count, int total) {
+    return '$count of $total steps saved';
+  }
+
+  @override
+  String get allStepsDone => 'All done!';
+
+  @override
+  String startNamed(String name) {
+    return 'Start $name';
+  }
+
+  @override
+  String continueNamed(String name) {
+    return 'Continue $name';
+  }
+
+  @override
+  String answerNamed(String name) {
+    return 'Answer $name';
+  }
+
+  @override
+  String get timerRunning => 'Timer running';
+
+  @override
+  String get timerPaused => 'Timer paused';
 }

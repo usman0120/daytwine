@@ -5055,6 +5055,108 @@ abstract class AppText {
   /// In en, this message translates to:
   /// **', '**
   String get listComma;
+
+  /// No description provided for @addAtAnotherTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at another time'**
+  String get addAtAnotherTime;
+
+  /// No description provided for @thatTimeHasNotComeYet.
+  ///
+  /// In en, this message translates to:
+  /// **'That time has not come yet.'**
+  String get thatTimeHasNotComeYet;
+
+  /// No description provided for @addedLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Added later'**
+  String get addedLater;
+
+  /// No description provided for @removeTheExcuse.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the excuse'**
+  String get removeTheExcuse;
+
+  /// No description provided for @takeAmountOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Take {amount} off {name}'**
+  String takeAmountOff(String amount, String name);
+
+  /// No description provided for @ofGoalMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{of {count} minute} other{of {count} minutes}}'**
+  String ofGoalMinutes(int count);
+
+  /// No description provided for @shortMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} min'**
+  String shortMinutes(int count);
+
+  /// No description provided for @timerBeganOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Started {date}. The minutes are saved on that day.'**
+  String timerBeganOn(String date);
+
+  /// No description provided for @clearTheTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the timer'**
+  String get clearTheTimer;
+
+  /// No description provided for @underAMinuteNothingSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Under a minute, so nothing was saved.'**
+  String get underAMinuteNothingSaved;
+
+  /// No description provided for @stepsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {total} steps saved'**
+  String stepsSaved(int count, int total);
+
+  /// No description provided for @allStepsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'All done!'**
+  String get allStepsDone;
+
+  /// No description provided for @startNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Start {name}'**
+  String startNamed(String name);
+
+  /// No description provided for @continueNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue {name}'**
+  String continueNamed(String name);
+
+  /// No description provided for @answerNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer {name}'**
+  String answerNamed(String name);
+
+  /// No description provided for @timerRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Timer running'**
+  String get timerRunning;
+
+  /// No description provided for @timerPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Timer paused'**
+  String get timerPaused;
 }
 
 class _AppTextDelegate extends LocalizationsDelegate<AppText> {

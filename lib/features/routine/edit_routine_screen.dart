@@ -5,9 +5,11 @@ import 'package:daytwine/app/providers.dart';
 import 'package:daytwine/app/theme/theme.dart';
 import 'package:daytwine/app/theme/tokens.dart';
 import 'package:daytwine/app/widgets/app_icon.dart';
+import 'package:daytwine/app/widgets/app_page.dart';
 import 'package:daytwine/app/widgets/app_sheet.dart';
 import 'package:daytwine/app/widgets/form_parts.dart';
 import 'package:daytwine/app/widgets/note_box.dart';
+import 'package:daytwine/app/widgets/notice.dart';
 import 'package:daytwine/app/widgets/wide_button.dart';
 import 'package:daytwine/app/words.dart';
 import 'package:daytwine/data/day_log.dart';
@@ -80,23 +82,7 @@ class _EditRoutineScreenState extends ConsumerState<EditRoutineScreen> {
       await store.add(_draft!);
     }
     if (!mounted) return;
-    final palette = context.palette;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        behavior: SnackBarBehavior.floating,
-        // Above the tabs.
-        margin: const EdgeInsets.fromLTRB(20, 0, 20, 92),
-        backgroundColor: palette.text,
-        elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(Sizes.buttonRadius),
-        ),
-        content: Text(
-          AppText.of(context).saved,
-          style: context.sizes.note.copyWith(color: palette.background),
-        ),
-      ),
-    );
+    showNotice(context, AppText.of(context).saved);
     context.pop();
   }
 
@@ -104,42 +90,15 @@ class _EditRoutineScreenState extends ConsumerState<EditRoutineScreen> {
   Widget build(BuildContext context) {
     final text = AppText.of(context);
     final draft = _draft;
-    return Scaffold(
-      body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _Header(
-              title: widget.id == null ? text.newRoutine : text.editRoutine,
-            ),
-            Expanded(
-              child: draft == null
-                  ? const SizedBox.shrink()
-                  : SingleChildScrollView(
-                      padding: const EdgeInsets.fromLTRB(
-                        Sizes.screenEdge,
-                        6,
-                        Sizes.screenEdge,
-                        Sizes.screenEdge,
-                      ),
-                      child: _form(context, draft),
-                    ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                Sizes.screenEdge,
-                10,
-                Sizes.screenEdge,
-                18,
-              ),
-              child: FilledWideButton(
-                label: text.save,
-                onTap: (draft?.isComplete ?? false) && !_saving ? _save : null,
-              ),
-            ),
-          ],
+    return AppPage(
+      title: widget.id == null ? text.newRoutine : text.editRoutine,
+      buttons: [
+        FilledWideButton(
+          label: text.save,
+          onTap: (draft?.isComplete ?? false) && !_saving ? _save : null,
         ),
-      ),
+      ],
+      child: draft == null ? const SizedBox.shrink() : _form(context, draft),
     );
   }
 
@@ -363,49 +322,6 @@ class _EditRoutineScreenState extends ConsumerState<EditRoutineScreen> {
           ],
         );
       },
-    ),
-  );
-}
-
-class _Header extends StatelessWidget {
-  const _Header({required this.title});
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsetsDirectional.fromSTEB(10, 14, Sizes.screenEdge, 6),
-    child: Row(
-      spacing: 8,
-      children: [
-        Semantics(
-          button: true,
-          label: AppText.of(context).back,
-          child: InkResponse(
-            onTap: () => context.pop(),
-            child: SizedBox.square(
-              dimension: Sizes.touchMin,
-              child: Center(
-                child: DirectionalIcon(
-                  AppIcon.back,
-                  colour: context.palette.text,
-                ),
-              ),
-            ),
-          ),
-        ),
-        Expanded(
-          child: Semantics(
-            header: true,
-            child: Text(
-              title,
-              style: context.sizes.sheetTitle.copyWith(
-                color: context.palette.text,
-              ),
-            ),
-          ),
-        ),
-      ],
     ),
   );
 }

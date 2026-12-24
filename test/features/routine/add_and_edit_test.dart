@@ -15,6 +15,12 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  /// Through the sheet that a routine's name opens.
+  Future<void> openEdit(WidgetTester tester, {bool urdu = false}) async {
+    await tap(tester, find.text(urdu ? 'پانی' : 'Water'));
+    await tap(tester, find.text(urdu ? 'تبدیل کریں' : 'Edit'));
+  }
+
   Finder addButton(String language) => find.bySemanticsLabel(
     language == 'ur' ? 'نیا معمول شامل کریں' : 'Add a routine',
   );
@@ -60,7 +66,7 @@ void main() {
           textScale: scale,
           size: Size(390, height),
         );
-        await tap(tester, find.text(language == 'ur' ? 'پانی' : 'Water'));
+        await openEdit(tester, urdu: language == 'ur');
         await expectLater(
           find.byType(DaytwineApp),
           matchesGoldenFile('goldens/edit_$name.png'),
@@ -189,7 +195,7 @@ void main() {
 
   testWidgets('a new target leaves past days alone (R9)', (tester) async {
     final db = await openApp(tester, size: const Size(390, 1400));
-    await tap(tester, find.text('Water'));
+    await openEdit(tester);
     await tap(tester, find.text('10 glasses'));
     await tester.enterText(find.byType(TextField).at(1), '6');
     await tester.pumpAndSettle();
@@ -207,7 +213,7 @@ void main() {
 
   testWidgets('the type is fixed once there is history', (tester) async {
     await openApp(tester);
-    await tap(tester, find.text('Water'));
+    await openEdit(tester);
     await tap(tester, find.text('Timer'));
     expect(find.text('10 glasses'), findsOneWidget);
     expect(find.textContaining('This routine has history'), findsOneWidget);
@@ -238,7 +244,7 @@ void main() {
       await openApp(tester, dark: dark);
       // The day sky on Today needs dark icons in both themes.
       expect(icons(), Brightness.dark);
-      await tap(tester, find.text('Water'));
+      await openEdit(tester);
       expect(icons(), dark ? Brightness.light : Brightness.dark);
       await tester.pumpWidget(const SizedBox());
     }

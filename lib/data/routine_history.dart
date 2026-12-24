@@ -133,6 +133,7 @@ LogEntry _entry(EventRow row, TrackingKind kind) => LogEntry(
   step: kind == TrackingKind.steps ? row.detail : null,
   targetId: row.targetEvent,
   doneAt: DateTime.fromMillisecondsSinceEpoch(row.doneAt * 1000, isUtc: true),
+  addedLater: row.source == 'later',
 );
 
 Day? _dayOrNull(String? text) => text == null ? null : Day.parse(text);

@@ -1374,5 +1374,84 @@
   "listComma": ", ",
   "@listComma": {
     "description": "Between the items of a list"
-  }
+  },
+  "addAtAnotherTime": "Add at another time",
+  "thatTimeHasNotComeYet": "That time has not come yet.",
+  "addedLater": "Added later",
+  "removeTheExcuse": "Remove the excuse",
+  "takeAmountOff": "Take {amount} off {name}",
+  "@takeAmountOff": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ofGoalMinutes": "{count, plural, one{of {count} minute} other{of {count} minutes}}",
+  "@ofGoalMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shortMinutes": "{count} min",
+  "@shortMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timerBeganOn": "Started {date}. The minutes are saved on that day.",
+  "@timerBeganOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "clearTheTimer": "Clear the timer",
+  "underAMinuteNothingSaved": "Under a minute, so nothing was saved.",
+  "stepsSaved": "{count} of {total} steps saved",
+  "@stepsSaved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "allStepsDone": "All done!",
+  "startNamed": "Start {name}",
+  "@startNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "continueNamed": "Continue {name}",
+  "@continueNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "answerNamed": "Answer {name}",
+  "@answerNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "timerRunning": "Timer running",
+  "timerPaused": "Timer paused"
 }

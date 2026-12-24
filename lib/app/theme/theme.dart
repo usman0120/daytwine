@@ -27,6 +27,8 @@ class TextSizes extends ThemeExtension<TextSizes> {
   TextStyle get stripDay => _style(17, 600, _line);
   TextStyle tab({required bool selected}) =>
       _style(13, selected ? 600 : 400, _line);
+  TextStyle get dial => _style(46, 600, _bigLine);
+  TextStyle get stepName => _style(34, 700, _bigLine);
   TextStyle get smallest => _style(12, 400, _line);
 
   static TextStyle _style(double size, int weight, double height) => TextStyle(

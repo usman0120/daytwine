@@ -4,7 +4,9 @@ import 'package:daytwine/core/clock.dart';
 import 'package:daytwine/data/database/app_database.dart';
 import 'package:daytwine/data/day_log.dart';
 import 'package:daytwine/data/routine_store.dart';
+import 'package:daytwine/data/timer_store.dart';
 import 'package:daytwine/domain/day.dart';
+import 'package:daytwine/domain/focus_timer.dart';
 import 'package:daytwine/domain/local_time.dart';
 import 'package:daytwine/platform/phone_zone.dart';
 import 'package:flutter/widgets.dart';
@@ -26,6 +28,19 @@ final dayLogProvider = Provider<DayLog>(
     clock: ref.watch(clockProvider),
     zoneName: ref.watch(phoneZoneProvider).name,
   ),
+);
+
+final timerStoreProvider = Provider<TimerStore>(
+  (ref) => TimerStore(
+    ref.watch(databaseProvider),
+    ref.watch(dayLogProvider),
+    clock: ref.watch(clockProvider),
+  ),
+);
+
+/// Every timer that was started and not finished.
+final timersProvider = StreamProvider<Map<TimerKey, FocusTimer>>(
+  (ref) => ref.watch(timerStoreProvider).watch(),
 );
 
 final routineStoreProvider = Provider<RoutineStore>(

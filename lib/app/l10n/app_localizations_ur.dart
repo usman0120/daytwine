@@ -656,7 +656,7 @@ class AppTextUr extends AppText {
   String get travelling => 'سفر';
 
   @override
-  String get forgot => 'بھول گیا';
+  String get forgot => 'یاد نہیں رہا';
 
   @override
   String get resting => 'آرام';
@@ -2697,4 +2697,77 @@ class AppTextUr extends AppText {
 
   @override
   String get listComma => '، ';
+
+  @override
+  String get addAtAnotherTime => 'کسی اور وقت کا شامل کریں';
+
+  @override
+  String get thatTimeHasNotComeYet => 'یہ وقت ابھی نہیں آیا۔';
+
+  @override
+  String get addedLater => 'بعد میں شامل';
+
+  @override
+  String get removeTheExcuse => 'عذر ہٹائیں';
+
+  @override
+  String takeAmountOff(String amount, String name) {
+    return '$name سے $amount کم کریں';
+  }
+
+  @override
+  String ofGoalMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count منٹ میں سے',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shortMinutes(int count) {
+    return '$count منٹ';
+  }
+
+  @override
+  String timerBeganOn(String date) {
+    return 'آغاز $date۔ منٹ اسی دن میں محفوظ ہوں گے۔';
+  }
+
+  @override
+  String get clearTheTimer => 'ٹائمر صاف کریں';
+
+  @override
+  String get underAMinuteNothingSaved =>
+      'ایک منٹ سے کم تھا، اس لیے کچھ محفوظ نہیں ہوا۔';
+
+  @override
+  String stepsSaved(int count, int total) {
+    return '$total میں سے $count قدم محفوظ';
+  }
+
+  @override
+  String get allStepsDone => 'سب مکمل!';
+
+  @override
+  String startNamed(String name) {
+    return '$name شروع کریں';
+  }
+
+  @override
+  String continueNamed(String name) {
+    return '$name جاری رکھیں';
+  }
+
+  @override
+  String answerNamed(String name) {
+    return '$name کا جواب دیں';
+  }
+
+  @override
+  String get timerRunning => 'ٹائمر چل رہا ہے';
+
+  @override
+  String get timerPaused => 'ٹائمر رکا ہوا ہے';
 }

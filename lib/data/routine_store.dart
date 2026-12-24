@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:daytwine/core/clock.dart';
 import 'package:daytwine/data/database/app_database.dart';
 import 'package:daytwine/data/day_log.dart';
+import 'package:daytwine/data/day_reasons.dart';
+import 'package:daytwine/data/timer_store.dart';
 import 'package:daytwine/domain/day.dart';
 import 'package:daytwine/domain/repeat_rule.dart';
 import 'package:daytwine/domain/routine_draft.dart';
@@ -143,11 +145,10 @@ class RoutineStore {
             (v) => v.fromDay.compareTo('$today') <= 0,
             orElse: () => versions.last,
           );
-          await _moveTodaysLogs(
-            id,
-            today,
-            matchSlots(_slotsOf(old), draft.timesInOrder),
-          );
+          final places = matchSlots(_slotsOf(old), draft.timesInOrder);
+          await _moveTodaysLogs(id, today, places);
+          await moveReasons(_db, id, today, places);
+          await moveTimers(_db, id, places);
         }
         await _queue(routine.spaceId, id);
       });

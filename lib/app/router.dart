@@ -1,5 +1,7 @@
 import 'package:daytwine/domain/routine_draft.dart';
 import 'package:daytwine/features/routine/edit_routine_screen.dart';
+import 'package:daytwine/features/today/steps_screen.dart';
+import 'package:daytwine/features/today/timer_screen.dart';
 import 'package:daytwine/features/today/today_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -22,6 +24,20 @@ final routerProvider = Provider<GoRouter>((ref) {
                   : null,
             ),
           ),
+          GoRoute(
+            path: 'timer',
+            builder: (context, state) => TimerScreen((
+              routineId: state.uri.queryParameters['id'] ?? '',
+              slot: _slotOf(state),
+            )),
+          ),
+          GoRoute(
+            path: 'steps',
+            builder: (context, state) => StepsScreen(
+              routineId: state.uri.queryParameters['id'] ?? '',
+              slot: _slotOf(state),
+            ),
+          ),
         ],
       ),
     ],
@@ -29,3 +45,6 @@ final routerProvider = Provider<GoRouter>((ref) {
   ref.onDispose(router.dispose);
   return router;
 });
+
+int _slotOf(GoRouterState state) =>
+    int.tryParse(state.uri.queryParameters['slot'] ?? '') ?? 0;

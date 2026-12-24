@@ -1,13 +1,15 @@
 import 'package:daytwine/app/l10n/app_localizations.dart';
 import 'package:daytwine/app/words.dart';
 import 'package:daytwine/domain/day_judge.dart';
+import 'package:daytwine/domain/focus_timer.dart';
 import 'package:daytwine/domain/local_time.dart';
 import 'package:daytwine/domain/repeat_rule.dart';
 import 'package:daytwine/domain/routine_schedule.dart';
 import 'package:daytwine/domain/slot_time.dart';
 import 'package:daytwine/features/today/today_view.dart';
 import 'package:intl/intl.dart';
-import 'package:material_ui/material_ui.dart' show MaterialLocalizations;
+import 'package:material_ui/material_ui.dart'
+    show BuildContext, MaterialLocalizations, MediaQuery;
 
 /// The small line under a routine's name.
 class RowText {
@@ -18,13 +20,23 @@ class RowText {
     required this.use24Hours,
   });
 
+  RowText.of(BuildContext context, ZoneRules zone)
+    : this(
+        AppText.of(context),
+        MaterialLocalizations.of(context),
+        zone: zone,
+        use24Hours: MediaQuery.alwaysUse24HourFormatOf(context),
+      );
+
   final AppText _text;
   final MaterialLocalizations _material;
   final ZoneRules zone;
   final bool use24Hours;
 
-  String detail(TodayRow row, {required bool isToday}) =>
+  String detail(TodayRow row, {required bool isToday, FocusTimer? timer}) =>
       switch (row.result.status) {
+        _ when timer != null =>
+          timer.isRunning ? _text.timerRunning : _text.timerPaused,
         DayStatus.done => isToday ? _done(row) : _text.done2,
         DayStatus.excused || DayStatus.skipped => _text.excused,
         DayStatus.paused => _text.paused,
@@ -37,10 +49,31 @@ class RowText {
         DayStatus.open || DayStatus.unknown || DayStatus.notDue => _open(row),
       };
 
+  /// What the log sheet says under the name, if there is something to add to
+  /// its buttons.
+  String? sheetLine(TodayRow row) {
+    final said = switch (row.kind) {
+      _ when row.result.status == DayStatus.excused => _text.excused,
+      TrackingKind.count ||
+      TrackingKind.timer ||
+      TrackingKind.steps => _progress(row),
+      TrackingKind.tick ||
+      TrackingKind.clock ||
+      TrackingKind.rating => row.result.addedLater ? _done(row) : null,
+    };
+    return said != null && row.result.addedLater
+        ? _text.twoDetails(said, _text.addedLater)
+        : said;
+  }
+
   String quickLabel(TodayRow row) => '+${number(row.routine.quickAmount)}';
 
   String _done(TodayRow row) {
-    final at = _clock(row.result.doneAt);
+    final doneAt = row.result.doneAt;
+    // A past day corrected today has no time of its own.
+    final at = doneAt == null || dayAt(doneAt, zone) != row.key.day
+        ? null
+        : _clock(doneAt);
     return switch (row.kind) {
       TrackingKind.count => _progress(row)!,
       TrackingKind.timer => _text.countMinutes(row.result.amount.round()),

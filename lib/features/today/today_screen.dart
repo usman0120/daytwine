@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:daytwine/app/l10n/app_localizations.dart';
 import 'package:daytwine/app/providers.dart';
 import 'package:daytwine/app/theme/theme.dart';
@@ -7,13 +9,17 @@ import 'package:daytwine/app/widgets/app_tabs.dart';
 import 'package:daytwine/app/widgets/note_box.dart';
 import 'package:daytwine/app/widgets/wide_button.dart';
 import 'package:daytwine/data/routine_days.dart';
+import 'package:daytwine/data/timer_store.dart';
 import 'package:daytwine/domain/day.dart';
 import 'package:daytwine/domain/day_judge.dart';
+import 'package:daytwine/domain/focus_timer.dart';
 import 'package:daytwine/domain/routine_schedule.dart';
 import 'package:daytwine/domain/sky.dart';
 import 'package:daytwine/features/routine/quick_add_sheet.dart';
+import 'package:daytwine/features/today/log_sheet.dart';
 import 'package:daytwine/features/today/row_text.dart';
 import 'package:daytwine/features/today/today_actions.dart';
+import 'package:daytwine/features/today/today_providers.dart';
 import 'package:daytwine/features/today/today_view.dart';
 import 'package:daytwine/features/today/widgets/day_bar.dart';
 import 'package:daytwine/features/today/widgets/day_line.dart';
@@ -24,17 +30,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-
-const _daysShown = 7;
-
-final _routinesProvider = StreamProvider<List<RoutineDays>>((ref) {
-  final today = ref.watch(todayProvider);
-  return watchRoutineDays(
-    ref.watch(databaseProvider),
-    from: today.addDays(1 - _daysShown),
-    today: today,
-  );
-});
 
 /// The past day being looked at. Null is today.
 class _PastDay extends Notifier<Day?> {
@@ -61,7 +56,7 @@ class TodayScreen extends ConsumerWidget {
     final text = AppText.of(context);
     final today = ref.watch(todayProvider);
     final day = ref.watch(_pastDayProvider) ?? today;
-    final routines = ref.watch(_routinesProvider).value;
+    final routines = ref.watch(todayRoutinesProvider).value;
     final rows = rowsOn(day, routines ?? const []);
     final count = countOf(rows);
     final sky = Sky.at(ref.watch(minuteOfDayProvider));
@@ -133,7 +128,7 @@ class _Strip extends ConsumerWidget {
     final weekday = DateFormat.E(text.localeName);
     return DayStrip(
       days: [
-        for (var ago = _daysShown - 1; ago >= 0; ago--)
+        for (var ago = daysShown - 1; ago >= 0; ago--)
           () {
             final day = today.addDays(-ago);
             final (:done, :total) = countOf(rowsOn(day, routines));
@@ -175,12 +170,8 @@ class _DayBody extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final text = AppText.of(context);
     final actions = ref.watch(todayActionsProvider);
-    final words = RowText(
-      text,
-      MaterialLocalizations.of(context),
-      zone: ref.watch(phoneZoneProvider),
-      use24Hours: MediaQuery.alwaysUse24HourFormatOf(context),
-    );
+    final words = RowText.of(context, ref.watch(phoneZoneProvider));
+    final timers = ref.watch(timersProvider).value ?? const {};
     const edge = EdgeInsets.symmetric(horizontal: Sizes.screenEdge);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -193,7 +184,7 @@ class _DayBody extends ConsumerWidget {
             parts: [
               for (final row in rows)
                 if (!row.result.status.isNeutral)
-                  (colour: _colourOf(row), fill: row.fill),
+                  (colour: colourOf(row.routine), fill: row.fill),
             ],
           ),
         ),
@@ -211,8 +202,12 @@ class _DayBody extends ConsumerWidget {
               RoutineRow(
                 key: ValueKey(row.key),
                 title: row.routine.title,
-                detail: words.detail(row, isToday: isToday),
-                colour: _colourOf(row),
+                detail: words.detail(
+                  row,
+                  isToday: isToday,
+                  timer: isToday ? timers[_timerOf(row)] : null,
+                ),
+                colour: colourOf(row.routine),
                 mark: switch (row.result.status) {
                   DayStatus.done => RowMark.done,
                   DayStatus.excused ||
@@ -220,27 +215,45 @@ class _DayBody extends ConsumerWidget {
                   DayStatus.paused => RowMark.excused,
                   _ => RowMark.open,
                 },
-                onToggle: actions.canTapCircle(row)
-                    ? () => actions.tapCircle(row)
+                // A rating needs an answer, so its circle asks for one.
+                onToggle: row.kind == TrackingKind.rating
+                    ? () => showLogSheet(context, row)
+                    : () => actions.tapCircle(row),
+                toggleMeaning: row.kind == TrackingKind.rating
+                    ? text.answerNamed(row.routine.title)
                     : null,
-                onOpen: () =>
-                    context.push('/today/edit?id=${row.key.routineId}'),
+                onOpen: () => showLogSheet(context, row),
                 actionLabel: switch (row.kind) {
                   _ when !isToday || row.isDone => null,
                   TrackingKind.count => words.quickLabel(row),
-                  TrackingKind.timer || TrackingKind.steps => text.start,
+                  TrackingKind.timer || TrackingKind.steps =>
+                    _hasBegun(row, timers) ? text.continueLabel : text.start,
                   _ => null,
                 },
-                actionMeaning: row.kind == TrackingKind.count
-                    ? text.addAmountTo(
-                        words.number(row.routine.quickAmount),
-                        row.routine.title,
-                      )
-                    : null,
-                // The timer and the steps screen come later.
-                onAction: row.kind == TrackingKind.count
-                    ? () => actions.addQuick(row)
-                    : null,
+                actionMeaning: switch (row.kind) {
+                  TrackingKind.count => text.addAmountTo(
+                    words.number(row.routine.quickAmount),
+                    row.routine.title,
+                  ),
+                  _ when _hasBegun(row, timers) => text.continueNamed(
+                    row.routine.title,
+                  ),
+                  _ => text.startNamed(row.routine.title),
+                },
+                onAction: () => switch (row.kind) {
+                  TrackingKind.count => unawaited(actions.addQuick(row)),
+                  _ => unawaited(
+                    context.push(
+                      Uri(
+                        path: '/today/${row.kind.name}',
+                        queryParameters: {
+                          'id': row.key.routineId,
+                          'slot': '${row.key.slot}',
+                        },
+                      ).toString(),
+                    ),
+                  ),
+                },
               ),
           ],
         ),
@@ -257,10 +270,11 @@ class _DayBody extends ConsumerWidget {
     );
   }
 
-  /// An unknown colour can only come from a newer version of the app.
-  static RoutineColour _colourOf(TodayRow row) =>
-      RoutineColour.values.asNameMap()[row.routine.colour] ??
-      RoutineColour.indigo;
+  static TimerKey _timerOf(TodayRow row) =>
+      (routineId: row.key.routineId, slot: row.key.slot);
+
+  static bool _hasBegun(TodayRow row, Map<TimerKey, FocusTimer> timers) =>
+      row.result.amount > 0 || timers.containsKey(_timerOf(row));
 }
 
 class _Empty extends StatelessWidget {

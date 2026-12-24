@@ -44,6 +44,9 @@ class SlotResult {
     required this.amount,
     required this.target,
     this.doneAt,
+    this.addedLater = false,
+    this.rating,
+    this.steps = const {},
   });
 
   final DayStatus status;
@@ -52,6 +55,15 @@ class SlotResult {
 
   /// When it was last logged as done, in UTC.
   final DateTime? doneAt;
+
+  /// Whether any part of it was entered some time after it was done.
+  final bool addedLater;
+
+  /// The answer from 1 to 5, for a rating.
+  final double? rating;
+
+  /// The finished steps, for a routine made of steps.
+  final Set<String> steps;
 }
 
 @immutable
@@ -220,12 +232,31 @@ class DayJudge {
     } else {
       status = _withProgress(otherwise, hasProgress: amount > 0);
     }
-    DateTime? doneAt;
+    LogEntry? last;
     for (final entry in done) {
-      final at = entry.doneAt;
-      if (at != null && (doneAt == null || at.isAfter(doneAt))) doneAt = at;
+      if (last == null || _isAfter(entry, last)) last = entry;
     }
-    return SlotResult(status, amount: amount, target: target, doneAt: doneAt);
+    return SlotResult(
+      status,
+      amount: amount,
+      target: target,
+      doneAt: last?.doneAt,
+      addedLater: done.any((e) => e.addedLater),
+      rating: schedule.kind == TrackingKind.rating ? last?.amount : null,
+      steps: {for (final e in done) ?e.step},
+    );
+  }
+
+  /// The ID decides between two entries of the same moment, so that two phones
+  /// agree.
+  static bool _isAfter(LogEntry a, LogEntry b) {
+    final byTime = switch ((a.doneAt, b.doneAt)) {
+      (final x?, final y?) => x.compareTo(y),
+      (null, null) => 0,
+      (null, _) => -1,
+      (_, null) => 1,
+    };
+    return byTime != 0 ? byTime > 0 : a.id.compareTo(b.id) > 0;
   }
 
   /// The amount, the target and whether it was reached.

@@ -2,23 +2,26 @@ import 'dart:convert';
 
 import 'package:daytwine/core/clock.dart';
 import 'package:daytwine/data/database/app_database.dart';
+import 'package:daytwine/data/day_reasons.dart';
 import 'package:daytwine/domain/day.dart';
+import 'package:daytwine/domain/excuse.dart';
 import 'package:drift/drift.dart';
 import 'package:uuid/uuid.dart';
 
 /// One of a routine's times on one day. It is what a circle stands for.
 typedef DaySlot = ({String routineId, Day day, int slot});
 
-/// Something to save for a [DaySlot].
+/// Something done for a [DaySlot].
 class NewLog {
-  const NewLog.done({this.amount = 1, this.step}) : _action = 'done';
-  const NewLog.excuse() : _action = 'excuse', amount = 1, step = null;
+  const NewLog.done({this.amount = 1, this.step, this.at});
 
-  final String _action;
   final double amount;
 
   /// The finished step, for a routine made of steps.
   final String? step;
+
+  /// When it was done, in UTC. Null is now.
+  final DateTime? at;
 }
 
 /// Saves what the person did (R5, R6, R7).
@@ -28,74 +31,173 @@ class NewLog {
 class DayLog {
   DayLog(this._db, {required this._clock, required this._zoneName});
 
+  /// An entry made longer than this after it was done is "Added later".
+  static const late = Duration(minutes: 15);
+
   final AppDatabase _db;
   final Clock _clock;
   final Future<String> Function() _zoneName;
 
-  /// Adds to what was already logged.
-  Future<void> add(DaySlot slot, List<NewLog> logs, {bool later = false}) =>
-      _save(slot, logs, later: later, takeBack: false);
-
-  /// Takes back everything logged for [slot], then saves [logs].
+  /// Adds to what was already logged. Doing it ends an excuse.
   ///
   /// [later] marks a correction of a past day as "Added later".
-  Future<void> replace(DaySlot slot, List<NewLog> logs, {bool later = false}) =>
-      _save(slot, logs, later: later, takeBack: true);
+  Future<void> add(DaySlot slot, List<NewLog> logs, {bool later = false}) =>
+      _write(slot, later: later, (writer) async {
+        await writer.takeBack((e) => e.action != 'done');
+        await writer.allDone(logs);
+      });
 
-  Future<void> _save(
+  /// Takes back everything logged for [slot], then saves [logs].
+  Future<void> replace(DaySlot slot, List<NewLog> logs, {bool later = false}) =>
+      _write(slot, later: later, (writer) async {
+        await writer.takeBack((_) => true);
+        await writer.allDone(logs);
+      });
+
+  /// Takes [amount] off, starting with what was logged last.
+  Future<void> takeOff(DaySlot slot, double amount, {bool later = false}) =>
+      _write(slot, later: later, (writer) async {
+        var left = amount;
+        for (final event in (await writer.live()).reversed) {
+          if (event.action != 'done' || left <= 0) continue;
+          await writer.takeBack((e) => e.id == event.id);
+          if (event.amount > left) {
+            await writer.done(
+              NewLog.done(
+                amount: event.amount - left,
+                at: DateTime.fromMillisecondsSinceEpoch(
+                  event.doneAt * 1000,
+                  isUtc: true,
+                ),
+              ),
+            );
+          }
+          left -= event.amount;
+        }
+      });
+
+  /// Excuses [slot] and keeps the private [reason] on the phone.
+  ///
+  /// A part that was done stays, unless [takeBack] says it was a mistake.
+  Future<void> excuse(
+    DaySlot slot, {
+    Reason? reason,
+    bool takeBack = false,
+    bool later = false,
+  }) => _write(slot, later: later, (writer) async {
+    await writer.takeBack((e) => takeBack || e.action != 'done');
+    await writer.excuse(reason);
+  });
+
+  Future<void> removeExcuse(DaySlot slot) => _write(
+    slot,
+    later: false,
+    (writer) => writer.takeBack((e) => e.action != 'done'),
+  );
+
+  Stream<Reason?> watchReason(DaySlot slot) =>
+      (_db.select(
+        _db.dayNotes,
+      )..where((n) => n.day.equals('${slot.day}'))).watch().asyncMap(
+        (_) => readReason(_db, slot.routineId, slot.day, slot.slot),
+      );
+
+  Future<void> _write(
     DaySlot slot,
-    List<NewLog> logs, {
+    Future<void> Function(_Writer writer) change, {
     required bool later,
-    required bool takeBack,
   }) async {
-    final now = _clock.nowUtc().millisecondsSinceEpoch ~/ 1000;
+    final now = _clock.nowUtc();
     final zone = await _zoneName();
     await _db.transaction(() async {
       final routine = await (_db.select(
         _db.routines,
       )..where((r) => r.id.equals(slot.routineId))).getSingle();
-
-      Future<void> save(
-        String action, {
-        double amount = 1,
-        String? step,
-        String? target,
-      }) async {
-        await addEvent(
-          _db,
-          EventsCompanion.insert(
-            id: newId(),
-            spaceId: routine.spaceId,
-            routineId: slot.routineId,
-            day: '${slot.day}',
-            slot: Value(slot.slot),
-            action: action,
-            amount: Value(amount),
-            detail: Value(step),
-            targetEvent: Value(target),
-            doneAt: now,
-            loggedAt: now,
-            zone: zone,
-            source: later ? 'later' : 'app',
-          ),
-        );
-      }
-
-      if (takeBack) {
-        for (final event in await _stillCounting(slot)) {
-          await save('void', target: event.id);
-        }
-      }
-      for (final log in logs) {
-        await save(log._action, amount: log.amount, step: log.step);
-      }
+      await change(
+        _Writer(_db, slot, routine.spaceId, now, zone, later: later),
+      );
     });
   }
+}
 
-  Future<List<EventRow>> _stillCounting(DaySlot slot) async => [
-    for (final event in await liveEvents(_db, slot.routineId, slot.day))
-      if (event.slot == slot.slot) event,
+/// Adds the events of one change. All share its moment and zone.
+class _Writer {
+  _Writer(
+    this._db,
+    this._slot,
+    this._space,
+    this._now,
+    this._zone, {
+    required this.later,
+  });
+
+  final AppDatabase _db;
+  final DaySlot _slot;
+  final String _space;
+  final DateTime _now;
+  final String _zone;
+  final bool later;
+
+  /// What still counts for this slot, oldest first.
+  Future<List<EventRow>> live() async => [
+    for (final event in await liveEvents(_db, _slot.routineId, _slot.day))
+      if (event.slot == _slot.slot) event,
   ];
+
+  Future<void> takeBack(bool Function(EventRow event) which) async {
+    for (final event in (await live()).where(which)) {
+      await _save('void', target: event.id);
+      // The reason belonged to that excuse.
+      if (event.action != 'done') await _reason(null);
+    }
+  }
+
+  Future<void> done(NewLog log) async {
+    final at = log.at ?? _now;
+    if (at.isAfter(_now)) throw ArgumentError('That time has not come yet');
+    await _save('done', amount: log.amount, step: log.step, at: at);
+  }
+
+  Future<void> allDone(List<NewLog> logs) async {
+    for (final log in logs) {
+      await done(log);
+    }
+  }
+
+  Future<void> excuse(Reason? reason) async {
+    await _save('excuse');
+    await _reason(reason);
+  }
+
+  Future<void> _reason(Reason? reason) =>
+      writeReason(_db, _slot.routineId, _slot.day, _slot.slot, reason);
+
+  Future<void> _save(
+    String action, {
+    double amount = 1,
+    String? step,
+    String? target,
+    DateTime? at,
+  }) => addEvent(
+    _db,
+    EventsCompanion.insert(
+      id: newId(),
+      spaceId: _space,
+      routineId: _slot.routineId,
+      day: '${_slot.day}',
+      slot: Value(_slot.slot),
+      action: action,
+      amount: Value(amount),
+      detail: Value(step),
+      targetEvent: Value(target),
+      doneAt: (at ?? _now).millisecondsSinceEpoch ~/ 1000,
+      loggedAt: _now.millisecondsSinceEpoch ~/ 1000,
+      zone: _zone,
+      source: later || (at != null && _now.difference(at) > DayLog.late)
+          ? 'later'
+          : 'app',
+    ),
+  );
 }
 
 /// Version 7 IDs sort by time and never clash between phones.
@@ -115,15 +217,20 @@ Future<void> addEvent(AppDatabase db, EventsCompanion event) async {
       );
 }
 
-/// What was logged on [day] and not taken back.
+/// What was logged on [day] and not taken back, in the order it was done.
 Future<List<EventRow>> liveEvents(
   AppDatabase db,
   String routineId,
   Day day,
 ) async {
-  final events = await (db.select(
-    db.events,
-  )..where((e) => e.routineId.equals(routineId) & e.day.equals('$day'))).get();
+  final events =
+      await (db.select(db.events)
+            ..where((e) => e.routineId.equals(routineId) & e.day.equals('$day'))
+            ..orderBy([
+              (e) => OrderingTerm(expression: e.doneAt),
+              (e) => OrderingTerm(expression: e.id),
+            ]))
+          .get();
   final undone = {for (final e in events) e.targetEvent};
   return [
     for (final e in events)

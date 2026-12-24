@@ -130,4 +130,32 @@ void main() {
       expect(minutesInto(Day(2027, 1, 6), halfPastMidnight, karachi), 30);
     });
   });
+
+  group('a picked time', () {
+    final zone = _OneChange(
+      DateTime.utc(2000),
+      before: const Duration(hours: 5),
+      after: const Duration(hours: 5),
+    );
+    final day = Day(2027, 1, 25);
+
+    test('is on that day', () {
+      expect(momentPicked(day, 30, zone), DateTime.utc(2027, 1, 24, 19, 30));
+    });
+
+    test('after midnight belongs to the night of a late bedtime', () {
+      expect(
+        momentPicked(day, 30, zone, clockTarget: 23 * 60),
+        DateTime.utc(2027, 1, 25, 19, 30),
+      );
+      expect(
+        momentPicked(day, 22 * 60, zone, clockTarget: 23 * 60),
+        DateTime.utc(2027, 1, 25, 17),
+      );
+      expect(
+        momentPicked(day, 30, zone, clockTarget: 6 * 60),
+        DateTime.utc(2027, 1, 24, 19, 30),
+      );
+    });
+  });
 }

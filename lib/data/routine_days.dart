@@ -16,7 +16,8 @@ class RoutineDays {
     required this.judge,
     this.unit,
     this.isPrayer = false,
-    this.quickAmount = 1,
+    this.quickAmounts = const [1],
+    this.stepTitles = const {},
   });
 
   final String id;
@@ -32,8 +33,14 @@ class RoutineDays {
   final String? unit;
   final bool isPrayer;
 
-  /// What the quick button adds.
-  final double quickAmount;
+  /// What the quick buttons add, in the person's order.
+  final List<double> quickAmounts;
+
+  /// What each step is called, by its ID.
+  final Map<String, String> stepTitles;
+
+  /// What the button on the day line adds.
+  double get quickAmount => quickAmounts.first;
 }
 
 /// The active routines this person does, again after every change.
@@ -80,7 +87,7 @@ Future<List<RoutineDays>> _read(AppDatabase db, Day from, Day today) =>
         from: from,
         to: today,
       );
-      final quick = await _quickAmounts(db, routines);
+      final (:quick, :steps) = await _extras(db, routines);
       return [
         for (final routine in routines)
           if (histories[routine.id] case final history?)
@@ -91,28 +98,41 @@ Future<List<RoutineDays>> _read(AppDatabase db, Day from, Day today) =>
               judge: history.judge(today: today),
               unit: routine.unit,
               isPrayer: routine.prayer != null,
-              quickAmount:
+              quickAmounts:
                   quick[routine.id] ??
-                  defaultQuickAmounts(history.schedule.versions.last.target)
-                      .first,
+                  defaultQuickAmounts(history.schedule.versions.last.target),
+              stepTitles: steps[routine.id] ?? const {},
             ),
       ];
     });
 
-/// The first quick button of each routine's newest version.
-Future<Map<String, double>> _quickAmounts(
-  AppDatabase db,
-  List<RoutineRow> routines,
-) async {
+/// The quick buttons of each routine's newest version, and the name of every
+/// step it ever had.
+Future<
+  ({Map<String, List<double>> quick, Map<String, Map<String, String>> steps})
+>
+_extras(AppDatabase db, List<RoutineRow> routines) async {
   final versions =
       await (db.select(db.routineVersions)
             ..where((v) => v.routineId.isIn(routines.map((r) => r.id)))
             ..orderBy([(v) => OrderingTerm(expression: v.fromDay)]))
           .get();
-  return {
-    for (final version in versions)
-      if (version.quickAdd case final amounts?)
-        version.routineId: ((jsonDecode(amounts) as List).first as num)
-            .toDouble(),
-  };
+  final quick = <String, List<double>>{};
+  final steps = <String, Map<String, String>>{};
+  for (final version in versions) {
+    if (version.quickAdd case final amounts?) {
+      quick[version.routineId] = [
+        for (final amount in jsonDecode(amounts) as List)
+          (amount as num).toDouble(),
+      ];
+    }
+    if (version.steps case final list?) {
+      for (final step in jsonDecode(list) as List) {
+        final {'id': id as String, 'title': title as String} =
+            step as Map<String, Object?>;
+        (steps[version.routineId] ??= {})[id] = title;
+      }
+    }
+  }
+  return (quick: quick, steps: steps);
 }

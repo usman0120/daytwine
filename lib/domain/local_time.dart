@@ -53,3 +53,18 @@ int minutesInto(Day day, DateTime utc, ZoneRules zone) => utc
     .add(zone.offsetAt(utc))
     .difference(DateTime.utc(day.year, day.month, day.day))
     .inMinutes;
+
+/// The moment meant by picking the clock time [minutes] for [day].
+///
+/// For "asleep by 11 PM", half past midnight is the night after [day], not
+/// the morning before. [clockTarget] is that routine's target, if it has one.
+DateTime momentPicked(
+  Day day,
+  int minutes,
+  ZoneRules zone, {
+  double? clockTarget,
+}) {
+  const halfDay = 12 * 60;
+  final nextMorning = clockTarget != null && clockTarget - minutes > halfDay;
+  return momentOf(day, nextMorning ? minutes + 2 * halfDay : minutes, zone);
+}

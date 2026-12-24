@@ -16,6 +16,7 @@ class RoutineRow extends StatelessWidget {
     required this.mark,
     required this.onToggle,
     required this.onOpen,
+    this.toggleMeaning,
     this.actionLabel,
     this.actionMeaning,
     this.onAction,
@@ -27,9 +28,11 @@ class RoutineRow extends StatelessWidget {
   final RoutineColour colour;
   final RowMark mark;
 
-  /// Null while there is nothing a tap could do.
-  final VoidCallback? onToggle;
-  final VoidCallback? onOpen;
+  final VoidCallback onToggle;
+
+  /// What TalkBack says for the circle, when it is not "mark as done".
+  final String? toggleMeaning;
+  final VoidCallback onOpen;
   final String? actionLabel;
 
   /// What TalkBack says for the quick button.
@@ -49,7 +52,9 @@ class RoutineRow extends StatelessWidget {
           Semantics(
             button: true,
             checked: done,
-            label: done ? text.done(title) : text.markAsDone(title),
+            label:
+                toggleMeaning ??
+                (done ? text.done(title) : text.markAsDone(title)),
             child: InkResponse(
               onTap: onToggle,
               radius: Sizes.touchMin / 2,
@@ -64,7 +69,7 @@ class RoutineRow extends StatelessWidget {
           const SizedBox(width: 10),
           Expanded(
             child: Semantics(
-              button: onOpen != null,
+              button: true,
               child: InkWell(
                 onTap: onOpen,
                 // The padding shows only when large text fills the row.
@@ -139,6 +144,8 @@ class _QuickButton extends StatelessWidget {
               heightFactor: 1,
               child: Text(
                 label,
+                // Keeps "+1" from turning into "1+" in Urdu.
+                textDirection: TextDirection.ltr,
                 semanticsLabel: meaning,
                 style: context.sizes.smallButton.copyWith(color: colour.onFill),
               ),

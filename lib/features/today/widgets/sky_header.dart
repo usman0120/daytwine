@@ -36,6 +36,7 @@ class SkyHeader extends StatelessWidget {
     required this.sentence,
     this.onNotifications,
     this.hasBell = true,
+    this.news = 0,
     this.atTop = true,
     super.key,
   });
@@ -50,6 +51,9 @@ class SkyHeader extends StatelessWidget {
   /// Null while there is nothing to open.
   final VoidCallback? onNotifications;
   final bool hasBell;
+
+  /// How many notifications were not read.
+  final int news;
 
   /// It also fills the space behind the phone's clock.
   final bool atTop;
@@ -108,7 +112,7 @@ class SkyHeader extends StatelessWidget {
               ),
               if (hasBell) ...[
                 const SizedBox(width: 8),
-                _Bell(colours: colours, onTap: onNotifications),
+                _Bell(colours: colours, news: news, onTap: onNotifications),
               ],
             ],
           ),
@@ -119,16 +123,21 @@ class SkyHeader extends StatelessWidget {
 }
 
 class _Bell extends StatelessWidget {
-  const _Bell({required this.colours, required this.onTap});
+  const _Bell({required this.colours, required this.news, required this.onTap});
 
   final SkyColours colours;
+  final int news;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) => Semantics(
+    // Its own stop for TalkBack, not a part of the date.
+    container: true,
     button: true,
     enabled: onTap != null,
-    label: AppText.of(context).notifications,
+    label: news == 0
+        ? AppText.of(context).notifications
+        : AppText.of(context).notificationsNew(news),
     child: Material(
       color: colours.chip,
       shape: const CircleBorder(),
@@ -137,8 +146,25 @@ class _Bell extends StatelessWidget {
         onTap: onTap,
         child: SizedBox.square(
           dimension: Sizes.touchMin,
-          child: Center(
-            child: AppIconView(AppIcon.bell, colour: colours.ink, size: 22),
+          child: Stack(
+            children: [
+              Center(
+                child: AppIconView(AppIcon.bell, colour: colours.ink, size: 22),
+              ),
+              if (news > 0)
+                PositionedDirectional(
+                  top: 11,
+                  end: 12,
+                  child: Container(
+                    width: 10,
+                    height: 10,
+                    decoration: BoxDecoration(
+                      color: RoutineColour.rose.fill,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                ),
+            ],
           ),
         ),
       ),

@@ -3476,4 +3476,226 @@ class AppTextUr extends AppText {
 
   @override
   String get deleteTask => 'ہٹا دیں';
+
+  @override
+  String get everythingIsDoneLovely => 'سب مکمل ہو گیا۔ بہت خوب۔';
+
+  @override
+  String doneNamed(String name) {
+    return '$name، مکمل';
+  }
+
+  @override
+  String get sevenDays => '7 دن';
+
+  @override
+  String get thirtyDays => '30 دن';
+
+  @override
+  String get ninetyDays => '90 دن';
+
+  @override
+  String get oneYear => '1 سال';
+
+  @override
+  String get vsLastWeek => 'گزشتہ ہفتے سے';
+
+  @override
+  String vsPeriodBefore(int days) {
+    return 'پچھلے $days دن سے';
+  }
+
+  @override
+  String get vsLastYear => 'گزشتہ سال سے';
+
+  @override
+  String percentDoneOn(String day, String percent) {
+    return '$day: $percent مکمل';
+  }
+
+  @override
+  String slipsMostlyOn(String name, String weekday) {
+    return 'زیادہ تر $weekday کو ناغہ: $name';
+  }
+
+  @override
+  String missesOnThatDay(int misses, int all) {
+    return '$all میں سے $misses ناغے اسی دن ہوئے';
+  }
+
+  @override
+  String isBetterBefore(String name, String time) {
+    return '$name: $time سے پہلے بہتر';
+  }
+
+  @override
+  String earlyAndLate(int early, int earlyAll, int late, int lateAll) {
+    return 'جلدی: $earlyAll میں سے $early، دیر سے: $lateAll میں سے $late';
+  }
+
+  @override
+  String isImproving(String name) {
+    return '$name میں بہتری';
+  }
+
+  @override
+  String fromToADay(String before, String now) {
+    return 'روزانہ $before سے $now تک';
+  }
+
+  @override
+  String fromToOfDays(String before, String now) {
+    return '$before سے $now دنوں تک';
+  }
+
+  @override
+  String get nothingStandsOut => 'اس عرصے میں کوئی خاص بات نہیں۔';
+
+  @override
+  String get moreToSeeSoon => 'جلد مزید نظر آئے گا';
+
+  @override
+  String get moreToSeeSoonWhy =>
+      'آپ کے تقریباً 4 ہفتوں کے ریکارڈ کے بعد یہاں معمول کے رجحان نظر آئیں گے۔';
+
+  @override
+  String basedOnlyOnYourRecords(String from, String to) {
+    return 'صرف آپ کے اپنے ریکارڈ پر مبنی، $from سے $to تک۔';
+  }
+
+  @override
+  String countActive(int count) {
+    return '$count جاری';
+  }
+
+  @override
+  String countReached(int count) {
+    return '$count حاصل';
+  }
+
+  @override
+  String countReachedNew(int count, int fresh) {
+    return '$count حاصل، $fresh نئے';
+  }
+
+  @override
+  String get compareTwoMonths => 'دو مہینوں کا موازنہ';
+
+  @override
+  String get chooseAMonth => 'مہینہ چنیں';
+
+  @override
+  String percentAndFullDays(String percent, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مکمل دن',
+    );
+    return '$percent مکمل، $_temp0';
+  }
+
+  @override
+  String get nothingPlannedThen => 'اس وقت کچھ طے نہیں تھا';
+
+  @override
+  String daysLogged(int count) {
+    return '$count دن درج';
+  }
+
+  @override
+  String prayersCount(int count) {
+    return '$count نمازیں';
+  }
+
+  @override
+  String hoursOf(int count, String name) {
+    return '$name: $count گھنٹے';
+  }
+
+  @override
+  String sentUpdates(int count) {
+    return '$count روزانہ کے احوال بھیجے';
+  }
+
+  @override
+  String togetherForDays(String name, int count) {
+    return '$name: $count دن ساتھ';
+  }
+
+  @override
+  String ofPrayers(int have, int count) {
+    return '$count میں سے $have نمازیں';
+  }
+
+  @override
+  String ofUpdates(int have, int count) {
+    return '$count میں سے $have احوال';
+  }
+
+  @override
+  String get addsUpByItself => 'آپ کے اندراج سے خود جمع ہوتا ہے';
+
+  @override
+  String get noMilestonesYet =>
+      'آپ کا پہلا سنگِ میل پہلے مکمل دن کے ساتھ آئے گا۔';
+
+  @override
+  String nameOfTotal(String name, int done, int total) {
+    return '$name، $total میں سے $done';
+  }
+
+  @override
+  String nameBefore(String name, String time) {
+    return '$name: $time سے پہلے';
+  }
+
+  @override
+  String reminderFor(String name) {
+    return '$name کے لیے یاد دہانی';
+  }
+
+  @override
+  String get goodYouCanSetItUp => 'ٹھیک ہے۔ اسے ابھی ترتیب دے سکتے ہیں۔';
+
+  @override
+  String get niceWeek => 'بہت خوب۔ ہفتہ سکون سے گزرے۔';
+
+  @override
+  String get nothingThatWeek => 'اس ہفتے کچھ طے نہیں تھا۔';
+
+  @override
+  String get noNamesInThePicture => 'تصویر میں صرف گنتی ہے، کوئی نام نہیں۔';
+
+  @override
+  String get couldNotShare => 'تصویر شیئر نہیں ہو سکی۔';
+
+  @override
+  String get nothingNew => 'کچھ نیا نہیں';
+
+  @override
+  String get nothingNewWhy =>
+      'آپ کا ہفتہ اور جن لوگوں سے آپ شیئر کرتے ہیں ان کی خبریں یہاں آتی ہیں۔';
+
+  @override
+  String get newOnes => 'نیا';
+
+  @override
+  String minutesAgo(int count) {
+    return '$count منٹ';
+  }
+
+  @override
+  String hoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count گھنٹے',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notificationsNew(int count) {
+    return 'اطلاعات، $count نئی';
+  }
 }

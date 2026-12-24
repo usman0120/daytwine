@@ -37,6 +37,7 @@ class ReminderWork {
   Future<String> pageOf(ReminderTarget target) async {
     final today = _ref.read(todayProvider);
     if (target.day != today) return '/today';
+    if (target.owner == finishOwner) return '/updates/review';
     final routine = (await readRoutineDays(
       _ref.read(databaseProvider),
       only: target.owner,

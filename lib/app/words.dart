@@ -39,6 +39,14 @@ String dateText(AppText text, Day day, {bool withYear = true}) => DateFormat(
   text.localeName,
 ).format(DateTime.utc(day.year, day.month, day.day));
 
+/// Such as "18 to 24 January".
+String daysText(AppText text, Day from, Day to) => text.twoDays(
+  from.month == to.month
+      ? '${from.day}'
+      : dateText(text, from, withYear: false),
+  dateText(text, to, withYear: false),
+);
+
 String numberText(AppText text, double value) =>
     NumberFormat.decimalPattern(text.localeName).format(value);
 

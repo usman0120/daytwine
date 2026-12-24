@@ -5,6 +5,7 @@ import 'package:daytwine/app/l10n/app_localizations.dart';
 import 'package:daytwine/app/words.dart';
 import 'package:daytwine/core/clock.dart';
 import 'package:daytwine/data/database/app_database.dart' hide Alarms;
+import 'package:daytwine/data/day_note_store.dart';
 import 'package:daytwine/data/prayer_store.dart';
 import 'package:daytwine/data/reminder_store.dart';
 import 'package:daytwine/data/routine_days.dart';
@@ -26,7 +27,7 @@ import 'package:material_ui/material_ui.dart'
 /// Where a tap on a reminder leads.
 typedef ReminderTarget = ({String owner, Day day, int slot});
 
-const _finish = 'finish';
+const finishOwner = 'finish';
 const _group = 'group';
 const _later = 'later/';
 const _timer = 'timer/';
@@ -133,6 +134,8 @@ class ReminderSync {
       dayEndsAt: settings.dayEndsAt,
       prayers: prayers.times,
       finishAt: settings.finishReminder ? settings.finishAt : null,
+      finishedToday: (await DayNoteStore(_db, clock: _clock).read(today))
+          .isClosed,
       grouped: settings.groupReminders,
     );
     final words = await _words(settings);
@@ -155,7 +158,7 @@ class ReminderSync {
 
     /// Whether a reminder that already came may stay on the screen.
     bool mayStay(SetAlarm alarm) => switch (alarm.owner) {
-      _finish || _group => alarm.day == today,
+      finishOwner || _group => alarm.day == today,
       final owner when owner.startsWith(_timer) => timers.containsKey((
         routineId: owner.substring(_timer.length),
         slot: alarm.slot,
@@ -268,7 +271,7 @@ class ReminderSync {
 
   static ReminderTarget _targetOf(PlannedReminder reminder) =>
       switch (reminder.slots) {
-        [] => (owner: _finish, day: reminder.day, slot: 0),
+        [] => (owner: finishOwner, day: reminder.day, slot: 0),
         [final slot] => (
           owner: slot.routineId,
           day: slot.day,

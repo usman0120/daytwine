@@ -6177,6 +6177,312 @@ abstract class AppText {
   /// In en, this message translates to:
   /// **'Remove it'**
   String get deleteTask;
+
+  /// No description provided for @everythingIsDoneLovely.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is done. Lovely.'**
+  String get everythingIsDoneLovely;
+
+  /// No description provided for @doneNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, done'**
+  String doneNamed(String name);
+
+  /// No description provided for @sevenDays.
+  ///
+  /// In en, this message translates to:
+  /// **'7 days'**
+  String get sevenDays;
+
+  /// No description provided for @thirtyDays.
+  ///
+  /// In en, this message translates to:
+  /// **'30 days'**
+  String get thirtyDays;
+
+  /// No description provided for @ninetyDays.
+  ///
+  /// In en, this message translates to:
+  /// **'90 days'**
+  String get ninetyDays;
+
+  /// No description provided for @oneYear.
+  ///
+  /// In en, this message translates to:
+  /// **'1 year'**
+  String get oneYear;
+
+  /// No description provided for @vsLastWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'vs last week'**
+  String get vsLastWeek;
+
+  /// No description provided for @vsPeriodBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'vs {days} days before'**
+  String vsPeriodBefore(int days);
+
+  /// No description provided for @vsLastYear.
+  ///
+  /// In en, this message translates to:
+  /// **'vs last year'**
+  String get vsLastYear;
+
+  /// No description provided for @percentDoneOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}: {percent} done'**
+  String percentDoneOn(String day, String percent);
+
+  /// No description provided for @slipsMostlyOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} slips mostly on {weekday}'**
+  String slipsMostlyOn(String name, String weekday);
+
+  /// No description provided for @missesOnThatDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{misses} of {all} misses were on that day'**
+  String missesOnThatDay(int misses, int all);
+
+  /// No description provided for @isBetterBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is better before {time}'**
+  String isBetterBefore(String name, String time);
+
+  /// No description provided for @earlyAndLate.
+  ///
+  /// In en, this message translates to:
+  /// **'{early} of {earlyAll} early, {late} of {lateAll} late'**
+  String earlyAndLate(int early, int earlyAll, int late, int lateAll);
+
+  /// No description provided for @isImproving.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is improving'**
+  String isImproving(String name);
+
+  /// No description provided for @fromToADay.
+  ///
+  /// In en, this message translates to:
+  /// **'From {before} to {now} a day'**
+  String fromToADay(String before, String now);
+
+  /// No description provided for @fromToOfDays.
+  ///
+  /// In en, this message translates to:
+  /// **'From {before} to {now} of days'**
+  String fromToOfDays(String before, String now);
+
+  /// No description provided for @nothingStandsOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing stands out in this time.'**
+  String get nothingStandsOut;
+
+  /// No description provided for @moreToSeeSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'More to see soon'**
+  String get moreToSeeSoon;
+
+  /// No description provided for @moreToSeeSoonWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'After about 4 weeks of your own records, patterns show here.'**
+  String get moreToSeeSoonWhy;
+
+  /// No description provided for @basedOnlyOnYourRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Based only on your own records, from {from} to {to}.'**
+  String basedOnlyOnYourRecords(String from, String to);
+
+  /// No description provided for @countActive.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} active'**
+  String countActive(int count);
+
+  /// No description provided for @countReached.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} reached'**
+  String countReached(int count);
+
+  /// No description provided for @countReachedNew.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} reached, {fresh} new'**
+  String countReachedNew(int count, int fresh);
+
+  /// No description provided for @compareTwoMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare two months'**
+  String get compareTwoMonths;
+
+  /// No description provided for @chooseAMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a month'**
+  String get chooseAMonth;
+
+  /// No description provided for @percentAndFullDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} done, {count, plural, one{{count} full day} other{{count} full days}}'**
+  String percentAndFullDays(String percent, int count);
+
+  /// No description provided for @nothingPlannedThen.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing planned then'**
+  String get nothingPlannedThen;
+
+  /// No description provided for @daysLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} days logged'**
+  String daysLogged(int count);
+
+  /// No description provided for @prayersCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} prayers'**
+  String prayersCount(int count);
+
+  /// No description provided for @hoursOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} hours of {name}'**
+  String hoursOf(int count, String name);
+
+  /// No description provided for @sentUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent {count} daily updates'**
+  String sentUpdates(int count);
+
+  /// No description provided for @togetherForDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} together for {count} days'**
+  String togetherForDays(String name, int count);
+
+  /// No description provided for @ofPrayers.
+  ///
+  /// In en, this message translates to:
+  /// **'{have} of {count} prayers'**
+  String ofPrayers(int have, int count);
+
+  /// No description provided for @ofUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'{have} of {count} updates'**
+  String ofUpdates(int have, int count);
+
+  /// No description provided for @addsUpByItself.
+  ///
+  /// In en, this message translates to:
+  /// **'It adds up by itself from what you log'**
+  String get addsUpByItself;
+
+  /// No description provided for @noMilestonesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first milestone comes with your first full day.'**
+  String get noMilestonesYet;
+
+  /// No description provided for @nameOfTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {done} of {total}'**
+  String nameOfTotal(String name, int done, int total);
+
+  /// No description provided for @nameBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} before {time}'**
+  String nameBefore(String name, String time);
+
+  /// No description provided for @reminderFor.
+  ///
+  /// In en, this message translates to:
+  /// **'A reminder for {name}'**
+  String reminderFor(String name);
+
+  /// No description provided for @goodYouCanSetItUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Good. You can set it up now.'**
+  String get goodYouCanSetItUp;
+
+  /// No description provided for @niceWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Nice. Have a calm week.'**
+  String get niceWeek;
+
+  /// No description provided for @nothingThatWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was planned that week.'**
+  String get nothingThatWeek;
+
+  /// No description provided for @noNamesInThePicture.
+  ///
+  /// In en, this message translates to:
+  /// **'The picture shows only numbers, no names.'**
+  String get noNamesInThePicture;
+
+  /// No description provided for @couldNotShare.
+  ///
+  /// In en, this message translates to:
+  /// **'The picture could not be shared.'**
+  String get couldNotShare;
+
+  /// No description provided for @nothingNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing new'**
+  String get nothingNew;
+
+  /// No description provided for @nothingNewWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Your week and news from people you share with appear here.'**
+  String get nothingNewWhy;
+
+  /// No description provided for @newOnes.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get newOnes;
+
+  /// No description provided for @minutesAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} min'**
+  String minutesAgo(int count);
+
+  /// No description provided for @hoursAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} hour} other{{count} hours}}'**
+  String hoursAgo(int count);
+
+  /// No description provided for @notificationsNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications, {count} new'**
+  String notificationsNew(int count);
 }
 
 class _AppTextDelegate extends LocalizationsDelegate<AppText> {

@@ -148,6 +148,8 @@ Stream<void> reminderChanges(AppDatabase db) => db.tableUpdates(
     db.routineVersions,
     db.routines,
     db.kv,
+    // A finished day needs no evening reminder.
+    db.dayNotes,
   ]),
 );
 

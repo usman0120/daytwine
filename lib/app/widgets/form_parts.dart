@@ -120,9 +120,12 @@ typedef ChipChoice = ({String label, bool selected, VoidCallback? onTap});
 
 /// Round choices that wrap onto more lines.
 class ChipRow extends StatelessWidget {
-  const ChipRow(this.choices, {super.key});
+  const ChipRow(this.choices, {this.onCard = false, super.key});
 
   final List<ChipChoice> choices;
+
+  /// They stand on a card, which already has the usual colour of a chip.
+  final bool onCard;
 
   @override
   Widget build(BuildContext context) {
@@ -137,7 +140,11 @@ class ChipRow extends StatelessWidget {
             selected: choice.selected,
             enabled: choice.onTap != null,
             child: Material(
-              color: choice.selected ? palette.primary : palette.surface,
+              color: choice.selected
+                  ? palette.primary
+                  : onCard
+                  ? palette.background
+                  : palette.surface,
               borderRadius: BorderRadius.circular(24),
               clipBehavior: Clip.antiAlias,
               child: InkWell(
@@ -338,16 +345,16 @@ class _Row extends StatelessWidget {
                   ),
                   child: value,
                 ),
-              switch (row.isOn) {
-                _ when row.isInfo => const SizedBox.shrink(),
-                null => DirectionalIcon(
-                  AppIcon.forward,
-                  colour: palette.quiet,
-                  size: 20,
-                ),
-                final on when row._isSwitch => _Switch(isOn: on),
-                final on => _Check(isOn: on),
-              },
+              if (!row.isInfo)
+                switch (row.isOn) {
+                  null => DirectionalIcon(
+                    AppIcon.forward,
+                    colour: palette.quiet,
+                    size: 20,
+                  ),
+                  final on when row._isSwitch => _Switch(isOn: on),
+                  final on => _Check(isOn: on),
+                },
             ],
           ),
         ),
@@ -467,11 +474,17 @@ class SegmentRow<T> extends StatelessWidget {
                         borderRadius: BorderRadius.circular(11),
                       ),
                       // Words wrap, and a single long word becomes smaller.
-                      child: label.contains(' ')
+                      child: label.contains(' ') && !_isShort(context, label)
                           ? _label(context, value, label)
                           : FittedBox(
                               fit: BoxFit.scaleDown,
-                              child: _label(context, value, label),
+                              child: _label(
+                                context,
+                                value,
+                                _isShort(context, label)
+                                    ? label.replaceAll(' ', '\n')
+                                    : label,
+                              ),
                             ),
                     ),
                   ),
@@ -482,6 +495,10 @@ class SegmentRow<T> extends StatelessWidget {
       ),
     );
   }
+
+  /// "30 days" gets one line for each word when the text is large.
+  static bool _isShort(BuildContext context, String label) =>
+      label.length <= 8 && MediaQuery.textScalerOf(context).scale(1) > 1.4;
 
   Widget _label(BuildContext context, T value, String label) => Text(
     label,

@@ -4,12 +4,18 @@ import 'package:material_ui/material_ui.dart';
 
 /// One part of the bar for each routine, filled from the start (J1).
 class DayBar extends StatelessWidget {
-  const DayBar({required this.parts, required this.label, super.key});
+  const DayBar({
+    required this.parts,
+    required this.label,
+    this.height = 14,
+    super.key,
+  });
 
   final List<({RoutineColour colour, double fill})> parts;
 
   /// What TalkBack says, such as "3 of 8 done".
   final String label;
+  final double height;
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +27,7 @@ class DayBar extends StatelessWidget {
       image: true,
       label: label,
       child: SizedBox(
-        height: 14,
+        height: height,
         child: Row(
           spacing: 4,
           children: [

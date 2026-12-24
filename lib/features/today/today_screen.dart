@@ -7,8 +7,10 @@ import 'package:daytwine/app/theme/tokens.dart';
 import 'package:daytwine/app/widgets/app_icon.dart';
 import 'package:daytwine/app/widgets/form_parts.dart';
 import 'package:daytwine/app/widgets/note_box.dart';
+import 'package:daytwine/app/widgets/notice.dart';
 import 'package:daytwine/app/widgets/wide_button.dart';
 import 'package:daytwine/app/words.dart';
+import 'package:daytwine/data/inbox_store.dart';
 import 'package:daytwine/data/routine_days.dart';
 import 'package:daytwine/data/timer_store.dart';
 import 'package:daytwine/domain/day.dart';
@@ -45,6 +47,23 @@ class _PastDay extends Notifier<Day?> {
   void look(Day? day) => state = day;
 }
 
+/// Whether all of today is done, or null while nothing is known.
+// The generated type is long and says nothing new.
+// ignore: specify_nonobvious_property_types
+final _allDoneProvider = Provider.autoDispose<bool?>((ref) {
+  final routines = ref.watch(todayRoutinesProvider).value;
+  if (routines == null) return null;
+  final count = countOf(rowsOn(ref.watch(todayProvider), routines));
+  return count.total > 0 && count.done == count.total;
+});
+
+/// The day whose end was already told, so it is told once.
+class _Told {
+  Day? day;
+}
+
+final _toldProvider = Provider<_Told>((ref) => _Told());
+
 final _pastDayProvider = NotifierProvider<_PastDay, Day?>(_PastDay.new);
 
 /// Today (`today`): the sky, seven days, the day bar and the day line.
@@ -60,6 +79,20 @@ class TodayScreen extends ConsumerWidget {
     final rows = rowsOn(day, routines ?? const []);
     final count = countOf(rows);
     final sky = ref.watch(skyProvider);
+    ref.listen(_allDoneProvider, (before, now) {
+      // Only the last log of the day, not opening the app.
+      final told = ref.read(_toldProvider);
+      if (before != false || now != true || told.day == today) return;
+      told.day = today;
+      showNotice(
+        context,
+        text.everythingIsDoneLovely,
+        action: (
+          label: text.finishMyDay,
+          onTap: () => context.push('/updates/review'),
+        ),
+      );
+    });
     final hijri = watchHijri(ref, day);
     final night = day == today
         ? lastNightsIsha(today, routines ?? const [])
@@ -71,6 +104,12 @@ class TodayScreen extends ConsumerWidget {
           children: [
             SkyHeader(
               sky: sky,
+              news: [
+                for (final entry
+                    in ref.watch(inboxProvider).value ?? const <InboxEntry>[])
+                  if (entry.isNew) entry,
+              ].length,
+              onNotifications: () => context.push('/today/inbox'),
               date: hijri == null
                   ? longDateText(text, day)
                   : text.twoDetails(
@@ -371,7 +410,10 @@ class _DayBody extends ConsumerWidget {
         Padding(
           padding: edge,
           child: isToday
-              ? OutlineWideButton(label: text.finishMyDay)
+              ? OutlineWideButton(
+                  label: text.finishMyDay,
+                  onTap: () => context.push('/updates/review'),
+                )
               : OutlineWideButton(
                   label: text.backToToday,
                   onTap: () => ref.read(_pastDayProvider.notifier).look(null),

@@ -31,23 +31,37 @@ import 'package:material_ui/material_ui.dart';
 
 /// The past in colour, by day, week, month and year (H1, H2, H8, J2).
 class CalendarScreen extends ConsumerStatefulWidget {
-  const CalendarScreen({super.key});
+  const CalendarScreen({this.day, super.key});
+
+  /// A day that another page asked to see.
+  final Day? day;
 
   @override
   ConsumerState<CalendarScreen> createState() => _CalendarScreenState();
 }
 
 class _CalendarScreenState extends ConsumerState<CalendarScreen> {
-  CalendarView _view = CalendarView.month;
+  late CalendarView _view = widget.day == null
+      ? CalendarView.month
+      : CalendarView.day;
 
   /// Null follows today.
-  Day? _picked;
+  late Day? _picked = widget.day;
 
   /// The routine the month shows alone. Null shows all.
   String? _only;
 
   /// Shown until the next days are read, so nothing jumps.
   List<RoutineDays> _last = const [];
+
+  @override
+  void didUpdateWidget(CalendarScreen old) {
+    super.didUpdateWidget(old);
+    if (widget.day case final day? when day != old.day) {
+      _view = CalendarView.day;
+      _picked = day;
+    }
+  }
 
   void _show(CalendarView view, Day day) => setState(() {
     _view = view;
@@ -111,7 +125,11 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
             label: text.laterPeriod,
             onTap: canGoOn ? () => go(1) : null,
           ),
-          (icon: AppIcon.chart, label: text.insights, onTap: null),
+          (
+            icon: AppIcon.chart,
+            label: text.insights,
+            onTap: () => context.push('/calendar/insights'),
+          ),
           (
             icon: AppIcon.more,
             label: text.more,
@@ -349,8 +367,16 @@ Future<void> _showMore(BuildContext context, {required bool hasPrayers}) =>
             title: text.goals,
             onTap: () => open('/calendar/goals'),
           ),
-          RowEntry(icon: AppIcon.star, title: text.milestones),
-          RowEntry(icon: AppIcon.chart, title: text.weekRecap),
+          RowEntry(
+            icon: AppIcon.star,
+            title: text.milestones,
+            onTap: () => open('/calendar/milestones'),
+          ),
+          RowEntry(
+            icon: AppIcon.chart,
+            title: text.weekRecap,
+            onTap: () => open('/calendar/recap'),
+          ),
           if (hasPrayers) ...[
             RowEntry(
               icon: AppIcon.moon,

@@ -152,10 +152,7 @@ class _RoutineScreenState extends ConsumerState<RoutineScreen> {
         label: switch (_view) {
           CalendarView.year => '${day.year}',
           CalendarView.month => monthText(text, day),
-          _ => text.twoDays(
-            dateText(text, range.from, withYear: false),
-            dateText(text, range.to, withYear: false),
-          ),
+          _ => daysText(text, range.from, range.to),
         },
         onEarlier: range.from > start ? () => go(-1) : null,
         onLater: range.to < today ? () => go(1) : null,

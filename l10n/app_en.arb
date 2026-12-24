@@ -2111,5 +2111,309 @@
     }
   },
   "editTask": "Edit task or date",
-  "deleteTask": "Remove it"
+  "deleteTask": "Remove it",
+  "everythingIsDoneLovely": "Everything is done. Lovely.",
+  "doneNamed": "{name}, done",
+  "@doneNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sevenDays": "7 days",
+  "thirtyDays": "30 days",
+  "ninetyDays": "90 days",
+  "oneYear": "1 year",
+  "vsLastWeek": "vs last week",
+  "vsPeriodBefore": "vs {days} days before",
+  "@vsPeriodBefore": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "vsLastYear": "vs last year",
+  "percentDoneOn": "{day}: {percent} done",
+  "@percentDoneOn": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "slipsMostlyOn": "{name} slips mostly on {weekday}",
+  "@slipsMostlyOn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "missesOnThatDay": "{misses} of {all} misses were on that day",
+  "@missesOnThatDay": {
+    "placeholders": {
+      "misses": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
+  "isBetterBefore": "{name} is better before {time}",
+  "@isBetterBefore": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "earlyAndLate": "{early} of {earlyAll} early, {late} of {lateAll} late",
+  "@earlyAndLate": {
+    "placeholders": {
+      "early": {
+        "type": "int"
+      },
+      "earlyAll": {
+        "type": "int"
+      },
+      "late": {
+        "type": "int"
+      },
+      "lateAll": {
+        "type": "int"
+      }
+    }
+  },
+  "isImproving": "{name} is improving",
+  "@isImproving": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "fromToADay": "From {before} to {now} a day",
+  "@fromToADay": {
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "now": {
+        "type": "String"
+      }
+    }
+  },
+  "fromToOfDays": "From {before} to {now} of days",
+  "@fromToOfDays": {
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "now": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingStandsOut": "Nothing stands out in this time.",
+  "moreToSeeSoon": "More to see soon",
+  "moreToSeeSoonWhy": "After about 4 weeks of your own records, patterns show here.",
+  "basedOnlyOnYourRecords": "Based only on your own records, from {from} to {to}.",
+  "@basedOnlyOnYourRecords": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "countActive": "{count} active",
+  "@countActive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "countReached": "{count} reached",
+  "@countReached": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "countReachedNew": "{count} reached, {fresh} new",
+  "@countReachedNew": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "fresh": {
+        "type": "int"
+      }
+    }
+  },
+  "compareTwoMonths": "Compare two months",
+  "chooseAMonth": "Choose a month",
+  "percentAndFullDays": "{percent} done, {count, plural, one{{count} full day} other{{count} full days}}",
+  "@percentAndFullDays": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nothingPlannedThen": "Nothing planned then",
+  "daysLogged": "{count} days logged",
+  "@daysLogged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "prayersCount": "{count} prayers",
+  "@prayersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursOf": "{count} hours of {name}",
+  "@hoursOf": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sentUpdates": "Sent {count} daily updates",
+  "@sentUpdates": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "togetherForDays": "{name} together for {count} days",
+  "@togetherForDays": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ofPrayers": "{have} of {count} prayers",
+  "@ofPrayers": {
+    "placeholders": {
+      "have": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ofUpdates": "{have} of {count} updates",
+  "@ofUpdates": {
+    "placeholders": {
+      "have": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addsUpByItself": "It adds up by itself from what you log",
+  "noMilestonesYet": "Your first milestone comes with your first full day.",
+  "nameOfTotal": "{name}, {done} of {total}",
+  "@nameOfTotal": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "nameBefore": "{name} before {time}",
+  "@nameBefore": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderFor": "A reminder for {name}",
+  "@reminderFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "goodYouCanSetItUp": "Good. You can set it up now.",
+  "niceWeek": "Nice. Have a calm week.",
+  "nothingThatWeek": "Nothing was planned that week.",
+  "noNamesInThePicture": "The picture shows only numbers, no names.",
+  "couldNotShare": "The picture could not be shared.",
+  "nothingNew": "Nothing new",
+  "nothingNewWhy": "Your week and news from people you share with appear here.",
+  "newOnes": "New",
+  "minutesAgo": "{count} min",
+  "@minutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursAgo": "{count, plural, one{{count} hour} other{{count} hours}}",
+  "@hoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsNew": "Notifications, {count} new",
+  "@notificationsNew": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

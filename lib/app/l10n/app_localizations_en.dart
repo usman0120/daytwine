@@ -3499,4 +3499,228 @@ class AppTextEn extends AppText {
 
   @override
   String get deleteTask => 'Remove it';
+
+  @override
+  String get everythingIsDoneLovely => 'Everything is done. Lovely.';
+
+  @override
+  String doneNamed(String name) {
+    return '$name, done';
+  }
+
+  @override
+  String get sevenDays => '7 days';
+
+  @override
+  String get thirtyDays => '30 days';
+
+  @override
+  String get ninetyDays => '90 days';
+
+  @override
+  String get oneYear => '1 year';
+
+  @override
+  String get vsLastWeek => 'vs last week';
+
+  @override
+  String vsPeriodBefore(int days) {
+    return 'vs $days days before';
+  }
+
+  @override
+  String get vsLastYear => 'vs last year';
+
+  @override
+  String percentDoneOn(String day, String percent) {
+    return '$day: $percent done';
+  }
+
+  @override
+  String slipsMostlyOn(String name, String weekday) {
+    return '$name slips mostly on $weekday';
+  }
+
+  @override
+  String missesOnThatDay(int misses, int all) {
+    return '$misses of $all misses were on that day';
+  }
+
+  @override
+  String isBetterBefore(String name, String time) {
+    return '$name is better before $time';
+  }
+
+  @override
+  String earlyAndLate(int early, int earlyAll, int late, int lateAll) {
+    return '$early of $earlyAll early, $late of $lateAll late';
+  }
+
+  @override
+  String isImproving(String name) {
+    return '$name is improving';
+  }
+
+  @override
+  String fromToADay(String before, String now) {
+    return 'From $before to $now a day';
+  }
+
+  @override
+  String fromToOfDays(String before, String now) {
+    return 'From $before to $now of days';
+  }
+
+  @override
+  String get nothingStandsOut => 'Nothing stands out in this time.';
+
+  @override
+  String get moreToSeeSoon => 'More to see soon';
+
+  @override
+  String get moreToSeeSoonWhy =>
+      'After about 4 weeks of your own records, patterns show here.';
+
+  @override
+  String basedOnlyOnYourRecords(String from, String to) {
+    return 'Based only on your own records, from $from to $to.';
+  }
+
+  @override
+  String countActive(int count) {
+    return '$count active';
+  }
+
+  @override
+  String countReached(int count) {
+    return '$count reached';
+  }
+
+  @override
+  String countReachedNew(int count, int fresh) {
+    return '$count reached, $fresh new';
+  }
+
+  @override
+  String get compareTwoMonths => 'Compare two months';
+
+  @override
+  String get chooseAMonth => 'Choose a month';
+
+  @override
+  String percentAndFullDays(String percent, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count full days',
+      one: '$count full day',
+    );
+    return '$percent done, $_temp0';
+  }
+
+  @override
+  String get nothingPlannedThen => 'Nothing planned then';
+
+  @override
+  String daysLogged(int count) {
+    return '$count days logged';
+  }
+
+  @override
+  String prayersCount(int count) {
+    return '$count prayers';
+  }
+
+  @override
+  String hoursOf(int count, String name) {
+    return '$count hours of $name';
+  }
+
+  @override
+  String sentUpdates(int count) {
+    return 'Sent $count daily updates';
+  }
+
+  @override
+  String togetherForDays(String name, int count) {
+    return '$name together for $count days';
+  }
+
+  @override
+  String ofPrayers(int have, int count) {
+    return '$have of $count prayers';
+  }
+
+  @override
+  String ofUpdates(int have, int count) {
+    return '$have of $count updates';
+  }
+
+  @override
+  String get addsUpByItself => 'It adds up by itself from what you log';
+
+  @override
+  String get noMilestonesYet =>
+      'Your first milestone comes with your first full day.';
+
+  @override
+  String nameOfTotal(String name, int done, int total) {
+    return '$name, $done of $total';
+  }
+
+  @override
+  String nameBefore(String name, String time) {
+    return '$name before $time';
+  }
+
+  @override
+  String reminderFor(String name) {
+    return 'A reminder for $name';
+  }
+
+  @override
+  String get goodYouCanSetItUp => 'Good. You can set it up now.';
+
+  @override
+  String get niceWeek => 'Nice. Have a calm week.';
+
+  @override
+  String get nothingThatWeek => 'Nothing was planned that week.';
+
+  @override
+  String get noNamesInThePicture => 'The picture shows only numbers, no names.';
+
+  @override
+  String get couldNotShare => 'The picture could not be shared.';
+
+  @override
+  String get nothingNew => 'Nothing new';
+
+  @override
+  String get nothingNewWhy =>
+      'Your week and news from people you share with appear here.';
+
+  @override
+  String get newOnes => 'New';
+
+  @override
+  String minutesAgo(int count) {
+    return '$count min';
+  }
+
+  @override
+  String hoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours',
+      one: '$count hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notificationsNew(int count) {
+    return 'Notifications, $count new';
+  }
 }

@@ -1,9 +1,13 @@
 import 'package:daytwine/app/providers.dart';
 import 'package:daytwine/app/widgets/app_tabs.dart';
+import 'package:daytwine/domain/day.dart';
 import 'package:daytwine/domain/routine_draft.dart';
 import 'package:daytwine/features/history/calendar_screen.dart';
 import 'package:daytwine/features/history/fill_screen.dart';
 import 'package:daytwine/features/history/goals_screen.dart';
+import 'package:daytwine/features/history/insights_screen.dart';
+import 'package:daytwine/features/history/milestones_screen.dart';
+import 'package:daytwine/features/history/recap_screen.dart';
 import 'package:daytwine/features/packs/pack_screen.dart';
 import 'package:daytwine/features/packs/templates_screen.dart';
 import 'package:daytwine/features/prayer/makeup_screen.dart';
@@ -29,6 +33,8 @@ import 'package:daytwine/features/start/ask_reminders_screen.dart';
 import 'package:daytwine/features/start/choose_packs_screen.dart';
 import 'package:daytwine/features/start/restore_screen.dart';
 import 'package:daytwine/features/start/welcome_screen.dart';
+import 'package:daytwine/features/today/inbox_screen.dart';
+import 'package:daytwine/features/today/review_screen.dart';
 import 'package:daytwine/features/today/steps_screen.dart';
 import 'package:daytwine/features/today/timer_screen.dart';
 import 'package:daytwine/features/today/today_screen.dart';
@@ -60,6 +66,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         '/start/prayset',
         (context, state) => const PrayerTimesScreen(isFirstUse: true),
       ),
+      page('/updates/review', (context, state) => const ReviewScreen()),
       page('/start/remask', (context, state) => const AskRemindersScreen()),
       page('/start/restore', (context, state) => const RestoreScreen()),
       StatefulShellRoute.indexedStack(
@@ -91,6 +98,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                           : null,
                     ),
                   ),
+                  page('inbox', (context, state) => const InboxScreen()),
                   page(
                     'event',
                     (context, state) =>
@@ -132,10 +140,23 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/calendar',
-                builder: (context, state) => const CalendarScreen(),
+                builder: (context, state) => CalendarScreen(
+                  day: Day.tryParse(state.uri.queryParameters['day']),
+                ),
                 routes: [
                   page('fill', (context, state) => const FillScreen()),
                   page('goals', (context, state) => const GoalsScreen()),
+                  page('insights', (context, state) => const InsightsScreen()),
+                  page(
+                    'milestones',
+                    (context, state) => const MilestonesScreen(),
+                  ),
+                  page(
+                    'recap',
+                    (context, state) => RecapScreen(
+                      from: Day.tryParse(state.uri.queryParameters['from']),
+                    ),
+                  ),
                   page('makeup', (context, state) => const MakeupScreen()),
                   page('ramadan', (context, state) => const RamadanScreen()),
                 ],

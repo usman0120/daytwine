@@ -26,6 +26,14 @@ class FakePhone implements Phone {
     return canOpenLinks;
   }
 
+  final shared = <Uint8List>[];
+
+  @override
+  Future<bool> sharePicture(Uint8List png) async {
+    shared.add(png);
+    return canOpenLinks;
+  }
+
   RoughPlace? place;
 
   @override

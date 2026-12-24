@@ -27,6 +27,16 @@ class Day implements Comparable<Day> {
 
   const Day._(this._date);
 
+  /// Reads a date, or gives null for anything else.
+  static Day? tryParse(String? text) {
+    if (text == null) return null;
+    try {
+      return Day.parse(text);
+    } on FormatException {
+      return null;
+    }
+  }
+
   static final _pattern = RegExp(r'^(\d{4})-(\d{2})-(\d{2})$');
 
   final DateTime _date;

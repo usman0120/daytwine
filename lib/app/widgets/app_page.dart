@@ -18,12 +18,16 @@ class AppPage extends StatelessWidget {
     this.banner,
     this.actions = const [],
     this.buttons = const [],
+    this.home,
     super.key,
   });
 
   final String title;
   final String? subtitle;
   final List<PageAction> actions;
+
+  /// Where the arrow leads when a reminder opened this page.
+  final String? home;
 
   /// Goes from edge to edge above [child].
   final Widget? banner;
@@ -40,11 +44,12 @@ class AppPage extends StatelessWidget {
             padding: const EdgeInsetsDirectional.fromSTEB(10, 14, 10, 6),
             child: Row(
               children: [
-                if (context.canPop())
+                if (context.canPop() || home != null)
                   _IconButton(
                     icon: AppIcon.back,
                     label: AppText.of(context).back,
-                    onTap: () => context.pop(),
+                    onTap: () =>
+                        context.canPop() ? context.pop() : context.go(home!),
                   )
                 else
                   const SizedBox(width: 10),

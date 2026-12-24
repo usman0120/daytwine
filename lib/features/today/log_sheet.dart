@@ -205,7 +205,7 @@ class _LogSheetState extends ConsumerState<_LogSheet> {
             icon: AppIcon.edit,
             title: text.excuseIt,
             detail: excused && reason != null
-                ? _reasonText(text, reason)
+                ? reasonText(text, reason)
                 : text.itWillNotCountAsMissed,
             onTap: () => Navigator.of(context).pop(_Next.excuse),
           ),
@@ -326,7 +326,7 @@ final _reasonProvider = StreamProvider.autoDispose.family<Reason?, DaySlot>(
   (ref, slot) => ref.watch(dayLogProvider).watchReason(slot),
 );
 
-String _kindText(AppText text, ReasonKind kind) => switch (kind) {
+String reasonName(AppText text, ReasonKind kind) => switch (kind) {
   ReasonKind.busy => text.busy,
   ReasonKind.unwell => text.unwell,
   ReasonKind.travelling => text.travelling,
@@ -336,10 +336,10 @@ String _kindText(AppText text, ReasonKind kind) => switch (kind) {
   ReasonKind.notRequired => text.notRequired,
 };
 
-String _reasonText(AppText text, Reason reason) => switch (reason.kind) {
+String reasonText(AppText text, Reason reason) => switch (reason.kind) {
   null => reason.words,
-  final kind when reason.words.isEmpty => _kindText(text, kind),
-  final kind => text.twoDetails(_kindText(text, kind), reason.words),
+  final kind when reason.words.isEmpty => reasonName(text, kind),
+  final kind => text.twoDetails(reasonName(text, kind), reason.words),
 };
 
 /// Write an excuse (`excuse`). Six reasons or a few words, all optional.
@@ -419,7 +419,7 @@ class _ExcuseSheetState extends ConsumerState<_ExcuseSheet> {
             // A prayer has its own row for that.
             if (kind != ReasonKind.notRequired)
               (
-                label: _kindText(text, kind),
+                label: reasonName(text, kind),
                 selected: kind == _kind,
                 // A second tap takes it away, since a reason is optional.
                 onTap: () =>

@@ -4,6 +4,7 @@ import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.ActivityNotFoundException
+import android.content.ClipData
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.location.Location
@@ -16,10 +17,12 @@ import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
 import android.provider.Settings
+import androidx.core.content.FileProvider
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
+import java.io.File
 import java.io.IOException
 import kotlin.concurrent.thread
 
@@ -67,6 +70,7 @@ class MainActivity : FlutterActivity() {
                     result,
                 )
             }
+            "sharePicture" -> result.success(sharePicture(call.arguments as ByteArray))
             "roughPlace" -> askForPlace(result)
             "openFile" -> pick(Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*"), OPEN, result)
             else -> result.notImplemented()
@@ -125,6 +129,25 @@ class MainActivity : FlutterActivity() {
             out.write(part, 0, count)
             if (out.size() > limit) throw IOException()
         }
+    }
+
+    /** Only the chosen app may read the one picture, and only until it closes. */
+    private fun sharePicture(png: ByteArray): Boolean = try {
+        val folder = File(cacheDir, "shared").apply { mkdirs() }
+        val file = File(folder, "daytwine.png").apply { writeBytes(png) }
+        val link = FileProvider.getUriForFile(this, "$packageName.pictures", file)
+        val send = Intent(Intent.ACTION_SEND)
+            .setType("image/png")
+            .putExtra(Intent.EXTRA_STREAM, link)
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        // The menu shows a small preview when it may read the file too.
+        send.clipData = ClipData.newRawUri(null, link)
+        startActivity(Intent.createChooser(send, null))
+        true
+    } catch (_: IOException) {
+        false
+    } catch (_: ActivityNotFoundException) {
+        false
     }
 
     /** The nearest city for prayer times. It is asked for once and never kept. */

@@ -5,8 +5,11 @@ import 'package:daytwine/core/clock.dart';
 import 'package:daytwine/data/backup.dart';
 import 'package:daytwine/data/database/app_database.dart' hide Alarms;
 import 'package:daytwine/data/day_log.dart';
+import 'package:daytwine/data/day_note_store.dart';
 import 'package:daytwine/data/goal_store.dart';
+import 'package:daytwine/data/inbox_store.dart';
 import 'package:daytwine/data/makeup_store.dart';
+import 'package:daytwine/data/milestone_store.dart';
 import 'package:daytwine/data/pause_store.dart';
 import 'package:daytwine/data/prayer_store.dart';
 import 'package:daytwine/data/ramadan_store.dart';
@@ -197,6 +200,26 @@ final ramadanStoreProvider = Provider<RamadanStore>(
     ref.watch(databaseProvider),
     ref.watch(routineStoreProvider),
   ),
+);
+
+final dayNoteStoreProvider = Provider<DayNoteStore>(
+  (ref) => DayNoteStore(
+    ref.watch(databaseProvider),
+    clock: ref.watch(clockProvider),
+  ),
+);
+
+final milestoneStoreProvider = Provider<MilestoneStore>(
+  (ref) => MilestoneStore(ref.watch(databaseProvider)),
+);
+
+final inboxStoreProvider = Provider<InboxStore>(
+  (ref) =>
+      InboxStore(ref.watch(databaseProvider), clock: ref.watch(clockProvider)),
+);
+
+final inboxProvider = StreamProvider<List<InboxEntry>>(
+  (ref) => ref.watch(inboxStoreProvider).watch(),
 );
 
 /// The private pause of prayers and fasts that runs now (P7).

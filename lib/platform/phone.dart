@@ -13,6 +13,9 @@ abstract interface class Phone {
   /// Opens a web page, or the email app for a `mailto:` link.
   Future<bool> openLink(Uri link);
 
+  /// Opens the share menu with a picture. False when nothing can take it.
+  Future<bool> sharePicture(Uint8List png);
+
   /// Where the phone roughly is, asked for once and never kept. Null when
   /// the person refused or the phone does not know.
   Future<RoughPlace?> roughPlace();
@@ -41,6 +44,10 @@ class AndroidPhone implements Phone {
   @override
   Future<bool> openLink(Uri link) async =>
       await _phone.invokeMethod<bool>('openLink', '$link') ?? false;
+
+  @override
+  Future<bool> sharePicture(Uint8List png) async =>
+      await _phone.invokeMethod<bool>('sharePicture', png) ?? false;
 
   @override
   Future<RoughPlace?> roughPlace() async =>

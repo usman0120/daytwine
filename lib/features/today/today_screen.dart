@@ -321,7 +321,10 @@ class _Empty extends StatelessWidget {
             text.tapThePlusButton,
             style: context.sizes.body.copyWith(color: context.palette.quiet),
           ),
-          OutlineWideButton(label: text.browseReadyRoutines),
+          OutlineWideButton(
+            label: text.browseReadyRoutines,
+            onTap: () => context.push('/today/templates'),
+          ),
         ],
       ),
     );

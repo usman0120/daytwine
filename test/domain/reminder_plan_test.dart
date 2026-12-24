@@ -266,13 +266,14 @@ void main() {
 
     test('follows the time', () {
       final reminded = draft.copyWith(
-        reminder: () => (minutes: 17 * 60 + 30, isImportant: true),
+        reminder: () =>
+            const DraftReminder(minutes: 17 * 60 + 30, isImportant: true),
       );
       expect(reminded.copyWith(name: 'Run').reminder?.minutes, 17 * 60 + 30);
-      expect(reminded.copyWith(slots: [ExactTime(19 * 60)]).reminder, (
-        minutes: 18 * 60 + 30,
-        isImportant: true,
-      ));
+      expect(
+        reminded.copyWith(slots: [ExactTime(19 * 60)]).reminder,
+        const DraftReminder(minutes: 18 * 60 + 30, isImportant: true),
+      );
       expect(
         reminded
             .copyWith(slots: [ExactTime(60), ExactTime(120)])
@@ -295,7 +296,7 @@ void main() {
 
     test('can be taken away', () {
       final reminded = draft.copyWith(
-        reminder: () => (minutes: 60, isImportant: false),
+        reminder: () => const DraftReminder(minutes: 60),
       );
       expect(reminded.copyWith(reminder: () => null).reminder, isNull);
     });

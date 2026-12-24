@@ -9,7 +9,29 @@ typedef DraftStep = ({String id, String title});
 
 /// When to remind. The minutes are after midnight, or null for a routine with
 /// several times, which reminds at each of them (R13).
-typedef DraftReminder = ({int? minutes, bool isImportant});
+///
+/// With [every] it comes again after that many minutes until the evening.
+@immutable
+class DraftReminder {
+  const DraftReminder({this.minutes, this.isImportant = false, this.every});
+
+  /// Every two hours from nine, for water and the like.
+  static const twoHourly = DraftReminder(minutes: 9 * 60, every: 120);
+
+  final int? minutes;
+  final bool isImportant;
+  final int? every;
+
+  @override
+  bool operator ==(Object other) =>
+      other is DraftReminder &&
+      other.minutes == minutes &&
+      other.isImportant == isImportant &&
+      other.every == every;
+
+  @override
+  int get hashCode => Object.hash(minutes, isImportant, every);
+}
 
 /// A routine while it is being written (R1, R2, R3, R4).
 @immutable
@@ -138,16 +160,19 @@ class RoutineDraft {
     final (was, times) = (before.timesInOrder, timesInOrder);
     if (_sameTimes(was, times)) return this;
     final minutes = now.minutes;
-    return _withReminder((
-      minutes: times.length > 1
-          ? null
-          : minutes != null &&
-                was.single is ExactTime &&
-                times.single is ExactTime
-          ? (minutes + times.single.order - was.single.order) % (24 * 60)
-          : usualReminderMinutes,
-      isImportant: now.isImportant,
-    ));
+    return _withReminder(
+      DraftReminder(
+        minutes: times.length > 1
+            ? null
+            : minutes != null &&
+                  was.single is ExactTime &&
+                  times.single is ExactTime
+            ? (minutes + times.single.order - was.single.order) % (24 * 60)
+            : usualReminderMinutes,
+        isImportant: now.isImportant,
+        every: times.length > 1 ? null : now.every,
+      ),
+    );
   }
 
   RoutineDraft _withReminder(DraftReminder? next) => RoutineDraft(

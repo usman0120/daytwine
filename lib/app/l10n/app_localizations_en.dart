@@ -3097,4 +3097,22 @@ class AppTextEn extends AppText {
   @override
   String get soundsDuringQuietHoursOff =>
       'Reminders still arrive, without a sound.';
+
+  @override
+  String get aReminderEveryTwoHours => 'a reminder every 2 hours';
+
+  @override
+  String get everyTwoHours => 'Every 2 hours';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get languageUrdu => 'اردو';
+
+  @override
+  String get exceptWhatYouHave => 'What you already have is not ticked.';
+
+  @override
+  String get waterEvery2Hours => 'Water, every 2 hours';
 }

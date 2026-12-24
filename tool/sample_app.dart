@@ -24,7 +24,9 @@ Future<void> main() async {
         databaseProvider.overrideWithValue(db),
         clockProvider.overrideWithValue(_SampleDayClock()),
         if (const bool.fromEnvironment('light'))
-          appearanceProvider.overrideWith(_LightAppearance.new),
+          appearanceProvider.overrideWithValue(
+            const Appearance(mode: ThemeMode.light),
+          ),
       ],
       child: const DaytwineApp(),
     ),
@@ -38,9 +40,4 @@ class _SampleDayClock implements Clock {
     final now = const SystemClock().nowUtc();
     return DateTime.utc(2027, 1, 26, now.hour, now.minute, now.second);
   }
-}
-
-class _LightAppearance extends AppearanceNotifier {
-  @override
-  Appearance build() => const Appearance(mode: ThemeMode.light);
 }

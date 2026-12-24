@@ -45,6 +45,10 @@ class ReminderSync {
        _settings = SettingsStore(_db);
 
   static const laterBy = Duration(minutes: 15);
+
+  /// Two reminders for one time of a day differ by this in their number.
+  static const partSize = 1000;
+
   static const _textsKey = 'alarm_texts';
   static const _speechKey = 'alarm_speech';
 
@@ -116,7 +120,7 @@ class ReminderSync {
       now: now,
       today: today,
       zone: _zone,
-      firstWeekday: DateTime.sunday,
+      firstWeekday: settings.firstWeekday,
       quiet: settings.quietHours,
       finishAt: settings.finishReminder ? settings.finishAt : null,
       grouped: settings.groupReminders,
@@ -149,7 +153,7 @@ class ReminderSync {
       final owner => isOpen(
         owner.startsWith(_later) ? owner.substring(_later.length) : owner,
         alarm.day,
-        alarm.slot,
+        alarm.slot % partSize,
       ),
     };
 
@@ -253,7 +257,11 @@ class ReminderSync {
   static ReminderTarget _targetOf(PlannedReminder reminder) =>
       switch (reminder.slots) {
         [] => (owner: _finish, day: reminder.day, slot: 0),
-        [final slot] => (owner: slot.routineId, day: slot.day, slot: slot.slot),
+        [final slot] => (
+          owner: slot.routineId,
+          day: slot.day,
+          slot: slot.slot + reminder.part * partSize,
+        ),
         _ => (
           owner: _group,
           day: reminder.day,
@@ -315,7 +323,11 @@ ReminderTarget? targetOfPayload(String payload) {
       'day': final String day,
       'slot': final int slot,
     }) {
-      return (owner: owner, day: Day.parse(day), slot: slot);
+      return (
+        owner: owner,
+        day: Day.parse(day),
+        slot: slot % ReminderSync.partSize,
+      );
     }
   } on FormatException {
     // It was not ours, or came from another version.

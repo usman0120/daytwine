@@ -1,0 +1,300 @@
+{
+  "care": {
+    "colour": "leaf",
+    "routines": [
+      {
+        "id": "brush",
+        "title": "Brush teeth",
+        "detail": "Morning and night",
+        "slots": [
+          "morning",
+          "evening"
+        ]
+      },
+      {
+        "id": "bath",
+        "title": "Bath",
+        "detail": "Every day"
+      },
+      {
+        "id": "water",
+        "title": "Drink water",
+        "detail": "8 glasses a day",
+        "kind": "count",
+        "target": 8,
+        "unit": "glasses"
+      },
+      {
+        "id": "meals",
+        "title": "Meals",
+        "detail": "3 times a day",
+        "kind": "count",
+        "target": 3,
+        "unit": "meals"
+      },
+      {
+        "id": "tidy",
+        "title": "Tidy up",
+        "detail": "10 minutes",
+        "kind": "timer",
+        "target": 10
+      }
+    ]
+  },
+  "move": {
+    "colour": "rose",
+    "routines": [
+      {
+        "id": "walk",
+        "title": "Walk",
+        "detail": "20 minutes",
+        "kind": "timer",
+        "target": 20
+      },
+      {
+        "id": "exercise",
+        "title": "Exercise",
+        "detail": "30 minutes, 3 times a week",
+        "kind": "timer",
+        "target": 30,
+        "repeat": "week:3"
+      },
+      {
+        "id": "stretch",
+        "title": "Stretch",
+        "detail": "5 minutes",
+        "kind": "timer",
+        "target": 5
+      },
+      {
+        "id": "sleep",
+        "title": "Sleep by 11",
+        "detail": "Every night",
+        "kind": "clock",
+        "target": 1380
+      },
+      {
+        "id": "wake",
+        "title": "Wake up by 7",
+        "detail": "Every morning",
+        "kind": "clock",
+        "target": 420
+      }
+    ]
+  },
+  "study": {
+    "colour": "plum",
+    "routines": [
+      {
+        "id": "study",
+        "title": "Study",
+        "detail": "30 minutes",
+        "kind": "timer",
+        "target": 30
+      },
+      {
+        "id": "revision",
+        "title": "Revision",
+        "detail": "3 times a week",
+        "repeat": "week:3"
+      },
+      {
+        "id": "read",
+        "title": "Read",
+        "detail": "15 pages",
+        "kind": "count",
+        "target": 15,
+        "unit": "pages"
+      }
+    ]
+  },
+  "reflect": {
+    "colour": "sky",
+    "routines": [
+      {
+        "id": "morning",
+        "title": "Morning prayer",
+        "detail": "In the morning",
+        "slots": [
+          "morning"
+        ]
+      },
+      {
+        "id": "reading",
+        "title": "Reading from my faith",
+        "detail": "10 minutes",
+        "kind": "timer",
+        "target": 10
+      },
+      {
+        "id": "quiet",
+        "title": "Quiet time",
+        "detail": "10 minutes",
+        "kind": "timer",
+        "target": 10
+      },
+      {
+        "id": "worship",
+        "title": "Worship together",
+        "detail": "Once a week",
+        "repeat": "week:1"
+      }
+    ]
+  },
+  "child": {
+    "colour": "gold",
+    "routines": [
+      {
+        "id": "morning",
+        "title": "Morning steps",
+        "detail": "4 steps",
+        "kind": "steps",
+        "slots": [
+          "morning"
+        ],
+        "steps": [
+          {
+            "id": "brush",
+            "title": "Brush teeth"
+          },
+          {
+            "id": "wash",
+            "title": "Wash your face"
+          },
+          {
+            "id": "dress",
+            "title": "Get dressed"
+          },
+          {
+            "id": "eat",
+            "title": "Eat breakfast"
+          }
+        ]
+      },
+      {
+        "id": "bedtime",
+        "title": "Bedtime steps",
+        "detail": "4 steps",
+        "kind": "steps",
+        "slots": [
+          "evening"
+        ],
+        "steps": [
+          {
+            "id": "tidy",
+            "title": "Put toys away"
+          },
+          {
+            "id": "brush",
+            "title": "Brush teeth"
+          },
+          {
+            "id": "clothes",
+            "title": "Put on night clothes"
+          },
+          {
+            "id": "story",
+            "title": "Listen to a story"
+          }
+        ]
+      }
+    ]
+  },
+  "parent": {
+    "colour": "clay",
+    "routines": [
+      {
+        "id": "water",
+        "title": "Drink water",
+        "detail": "8 glasses a day",
+        "kind": "count",
+        "target": 8,
+        "unit": "glasses",
+        "colour": "sky"
+      },
+      {
+        "id": "meals",
+        "title": "Meals",
+        "detail": "3 times a day",
+        "kind": "count",
+        "target": 3,
+        "unit": "meals",
+        "colour": "gold"
+      },
+      {
+        "id": "medicine",
+        "title": "Medicine",
+        "detail": "8:30 AM and 8:30 PM",
+        "slots": [
+          "08:30",
+          "20:30"
+        ],
+        "colour": "rose"
+      },
+      {
+        "id": "walk",
+        "title": "Walk",
+        "detail": "20 minutes, late afternoon",
+        "kind": "timer",
+        "target": 20,
+        "slots": [
+          "afternoon"
+        ],
+        "colour": "leaf"
+      },
+      {
+        "id": "feel",
+        "title": "How are you today?",
+        "detail": "A 1 to 5 answer",
+        "kind": "rating",
+        "colour": "plum"
+      },
+      {
+        "id": "read",
+        "title": "Read together",
+        "detail": "10 minutes",
+        "kind": "timer",
+        "target": 10,
+        "colour": "indigo"
+      },
+      {
+        "id": "call",
+        "title": "Call home",
+        "detail": "Friday at 8 PM",
+        "repeat": "weekdays:5",
+        "slots": [
+          "20:00"
+        ]
+      }
+    ]
+  },
+  "exam": {
+    "colour": "plum",
+    "routines": [
+      {
+        "id": "blocks",
+        "title": "Revision blocks",
+        "detail": "4 a day, for 2 weeks",
+        "kind": "count",
+        "target": 4,
+        "days": 14
+      },
+      {
+        "id": "breaks",
+        "title": "Breaks away from the desk",
+        "detail": "4 a day, for 2 weeks",
+        "kind": "count",
+        "target": 4,
+        "days": 14
+      },
+      {
+        "id": "sleep",
+        "title": "Sleep by 11",
+        "detail": "Every night, for 2 weeks",
+        "kind": "clock",
+        "target": 1380,
+        "days": 14
+      }
+    ]
+  }
+}

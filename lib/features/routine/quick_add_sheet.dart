@@ -15,14 +15,17 @@ import 'package:material_ui/material_ui.dart';
 
 /// Quick add (`add`): a name and one sentence (R1).
 Future<void> showQuickAdd(BuildContext context) async {
-  final more = await showAppSheet<RoutineDraft>(
+  final more = await showAppSheet<Object>(
     context,
     title: AppText.of(context).whatWouldYouLikeToKeepUp,
     builder: (context) => const _QuickAdd(),
   );
   // "More settings" carries on with what was already chosen.
-  if (more != null && context.mounted) {
+  if (!context.mounted) return;
+  if (more is RoutineDraft) {
     unawaited(context.push('/today/edit', extra: more));
+  } else if (more is String) {
+    unawaited(context.push(more));
   }
 }
 
@@ -109,6 +112,7 @@ class _QuickAddState extends ConsumerState<_QuickAdd> {
             icon: AppIcon.grid,
             title: text.readyRoutines,
             detail: text.sevenPacks,
+            onTap: () => Navigator.of(context).pop('/today/templates'),
           ),
           RowEntry(
             icon: AppIcon.calendar,

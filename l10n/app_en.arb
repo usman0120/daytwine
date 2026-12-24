@@ -1761,5 +1761,11 @@
       }
     }
   },
-  "soundsDuringQuietHoursOff": "Reminders still arrive, without a sound."
+  "soundsDuringQuietHoursOff": "Reminders still arrive, without a sound.",
+  "aReminderEveryTwoHours": "a reminder every 2 hours",
+  "everyTwoHours": "Every 2 hours",
+  "languageEnglish": "English",
+  "languageUrdu": "اردو",
+  "exceptWhatYouHave": "What you already have is not ticked.",
+  "waterEvery2Hours": "Water, every 2 hours"
 }

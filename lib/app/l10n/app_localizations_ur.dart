@@ -3076,4 +3076,22 @@ class AppTextUr extends AppText {
   @override
   String get soundsDuringQuietHoursOff =>
       'یاد دہانیاں آتی رہیں گی، مگر بغیر آواز۔';
+
+  @override
+  String get aReminderEveryTwoHours => 'ہر 2 گھنٹے بعد یاد دہانی';
+
+  @override
+  String get everyTwoHours => 'ہر 2 گھنٹے بعد';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get languageUrdu => 'اردو';
+
+  @override
+  String get exceptWhatYouHave => 'جو آپ کے پاس پہلے سے ہے اس پر نشان نہیں۔';
+
+  @override
+  String get waterEvery2Hours => 'پانی، ہر 2 گھنٹے';
 }

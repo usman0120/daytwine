@@ -1,6 +1,8 @@
 import 'package:daytwine/domain/reminder_plan.dart';
 import 'package:meta/meta.dart';
 
+enum ThemeChoice { system, light, dark }
+
 /// Choices about the app itself. They stay on this phone.
 @immutable
 class AppSettings {
@@ -15,6 +17,13 @@ class AppSettings {
     this.finishAt = 21 * 60,
     this.hideReminderText = false,
     this.askedForExactTime = false,
+    this.started = false,
+    this.language,
+    this.theme = ThemeChoice.system,
+    this.accent = 'petrol',
+    this.largerText = false,
+    this.lessMotion = false,
+    this.firstWeekday = DateTime.sunday,
   });
 
   /// What is missing or damaged gets its usual value, so an older or newer
@@ -41,6 +50,25 @@ class AppSettings {
       finishAt: minutes('finishAt', usual.finishAt),
       hideReminderText: read('hideReminderText', usual.hideReminderText),
       askedForExactTime: read('askedForExactTime', usual.askedForExactTime),
+      started: read('started', usual.started),
+      language: switch (json['language']) {
+        final String code => code,
+        _ => null,
+      },
+      theme: ThemeChoice.values.asNameMap()[json['theme']] ?? usual.theme,
+      accent: read('accent', usual.accent),
+      largerText: read('largerText', usual.largerText),
+      lessMotion: read('lessMotion', usual.lessMotion),
+      firstWeekday: switch (read('firstWeekday', usual.firstWeekday)) {
+        final day
+            when const {
+              DateTime.monday,
+              DateTime.saturday,
+              DateTime.sunday,
+            }.contains(day) =>
+          day,
+        _ => usual.firstWeekday,
+      },
     );
   }
 
@@ -63,6 +91,21 @@ class AppSettings {
   /// The question about exact times is asked only once.
   final bool askedForExactTime;
 
+  /// The first-use screens are behind.
+  final bool started;
+
+  /// Such as `ur`. Null follows the phone.
+  final String? language;
+  final ThemeChoice theme;
+
+  /// A name from the accents in `design/tokens.json`.
+  final String accent;
+  final bool largerText;
+  final bool lessMotion;
+
+  /// Monday is 1. A week starts on Saturday, Sunday or Monday.
+  final int firstWeekday;
+
   QuietHours? get quietHours =>
       quietAtNight ? (from: quietFrom, to: quietTo) : null;
 
@@ -77,6 +120,13 @@ class AppSettings {
     'finishAt': finishAt,
     'hideReminderText': hideReminderText,
     'askedForExactTime': askedForExactTime,
+    'started': started,
+    'language': language,
+    'theme': theme.name,
+    'accent': accent,
+    'largerText': largerText,
+    'lessMotion': lessMotion,
+    'firstWeekday': firstWeekday,
   };
 
   AppSettings copyWith({
@@ -90,6 +140,13 @@ class AppSettings {
     int? finishAt,
     bool? hideReminderText,
     bool? askedForExactTime,
+    bool? started,
+    String? language,
+    ThemeChoice? theme,
+    String? accent,
+    bool? largerText,
+    bool? lessMotion,
+    int? firstWeekday,
   }) => AppSettings(
     sound: sound ?? this.sound,
     vibration: vibration ?? this.vibration,
@@ -101,6 +158,13 @@ class AppSettings {
     finishAt: finishAt ?? this.finishAt,
     hideReminderText: hideReminderText ?? this.hideReminderText,
     askedForExactTime: askedForExactTime ?? this.askedForExactTime,
+    started: started ?? this.started,
+    language: language ?? this.language,
+    theme: theme ?? this.theme,
+    accent: accent ?? this.accent,
+    largerText: largerText ?? this.largerText,
+    lessMotion: lessMotion ?? this.lessMotion,
+    firstWeekday: firstWeekday ?? this.firstWeekday,
   );
 
   @override

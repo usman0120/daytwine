@@ -111,7 +111,7 @@ void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
   final verifier = SchemaVerifier(GeneratedHelper());
 
-  test('version 1 becomes version 2 and keeps every row', () async {
+  test('version 1 becomes version 3 and keeps every row', () async {
     final schema = await verifier.schemaAt(1);
     final raw = schema.rawDatabase;
     for (final MapEntry(key: table, value: row) in _version1.entries) {
@@ -137,16 +137,22 @@ void main() {
 
     final db = AppDatabase(schema.newConnection());
     addTearDown(db.close);
-    // Also compares every table with the real version 2.
-    await verifier.migrateAndValidate(db, 2);
+    // Also compares every table with the real version 3.
+    await verifier.migrateAndValidate(db, 3);
 
     const added = {
       'routines': {'colour': 'indigo', 'time_zone': null},
       'pauses': {'routine_id': null, 'only_prayers': 0},
-      'reminders': {'important': 0},
+      'reminders': {'important': 0, 'every_min': null},
     };
     for (final table in tables) {
       expect(rowOf(table), {...?before[table], ...?added[table]});
     }
+  });
+
+  test('version 2 becomes version 3', () async {
+    final db = AppDatabase(await verifier.startAt(2));
+    addTearDown(db.close);
+    await verifier.migrateAndValidate(db, 3);
   });
 }

@@ -5088,6 +5088,17 @@ class Reminders extends Table with TableInfo<Reminders, ReminderRow> {
     $customConstraints: 'NOT NULL DEFAULT 0',
     defaultValue: const CustomExpression('0'),
   );
+  static const VerificationMeta _everyMinMeta = const VerificationMeta(
+    'everyMin',
+  );
+  late final GeneratedColumn<int> everyMin = GeneratedColumn<int>(
+    'every_min',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    $customConstraints: '',
+  );
   @override
   List<GeneratedColumn> get $columns => [
     routineId,
@@ -5095,6 +5106,7 @@ class Reminders extends Table with TableInfo<Reminders, ReminderRow> {
     offsetMin,
     enabled,
     important,
+    everyMin,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -5142,6 +5154,12 @@ class Reminders extends Table with TableInfo<Reminders, ReminderRow> {
         important.isAcceptableOrUnknown(data['important']!, _importantMeta),
       );
     }
+    if (data.containsKey('every_min')) {
+      context.handle(
+        _everyMinMeta,
+        everyMin.isAcceptableOrUnknown(data['every_min']!, _everyMinMeta),
+      );
+    }
     return context;
   }
 
@@ -5171,6 +5189,10 @@ class Reminders extends Table with TableInfo<Reminders, ReminderRow> {
         DriftSqlType.int,
         data['${effectivePrefix}important'],
       )!,
+      everyMin: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}every_min'],
+      ),
     );
   }
 
@@ -5193,12 +5215,16 @@ class ReminderRow extends DataClass implements Insertable<ReminderRow> {
   final int offsetMin;
   final int enabled;
   final int important;
+
+  /// Minutes between reminders that go on until the evening. Null is once.
+  final int? everyMin;
   const ReminderRow({
     required this.routineId,
     required this.slot,
     required this.offsetMin,
     required this.enabled,
     required this.important,
+    this.everyMin,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -5208,6 +5234,9 @@ class ReminderRow extends DataClass implements Insertable<ReminderRow> {
     map['offset_min'] = Variable<int>(offsetMin);
     map['enabled'] = Variable<int>(enabled);
     map['important'] = Variable<int>(important);
+    if (!nullToAbsent || everyMin != null) {
+      map['every_min'] = Variable<int>(everyMin);
+    }
     return map;
   }
 
@@ -5218,6 +5247,9 @@ class ReminderRow extends DataClass implements Insertable<ReminderRow> {
       offsetMin: Value(offsetMin),
       enabled: Value(enabled),
       important: Value(important),
+      everyMin: everyMin == null && nullToAbsent
+          ? const Value.absent()
+          : Value(everyMin),
     );
   }
 
@@ -5232,6 +5264,7 @@ class ReminderRow extends DataClass implements Insertable<ReminderRow> {
       offsetMin: serializer.fromJson<int>(json['offset_min']),
       enabled: serializer.fromJson<int>(json['enabled']),
       important: serializer.fromJson<int>(json['important']),
+      everyMin: serializer.fromJson<int?>(json['every_min']),
     );
   }
   @override
@@ -5243,6 +5276,7 @@ class ReminderRow extends DataClass implements Insertable<ReminderRow> {
       'offset_min': serializer.toJson<int>(offsetMin),
       'enabled': serializer.toJson<int>(enabled),
       'important': serializer.toJson<int>(important),
+      'every_min': serializer.toJson<int?>(everyMin),
     };
   }
 
@@ -5252,12 +5286,14 @@ class ReminderRow extends DataClass implements Insertable<ReminderRow> {
     int? offsetMin,
     int? enabled,
     int? important,
+    Value<int?> everyMin = const Value.absent(),
   }) => ReminderRow(
     routineId: routineId ?? this.routineId,
     slot: slot ?? this.slot,
     offsetMin: offsetMin ?? this.offsetMin,
     enabled: enabled ?? this.enabled,
     important: important ?? this.important,
+    everyMin: everyMin.present ? everyMin.value : this.everyMin,
   );
   ReminderRow copyWithCompanion(RemindersCompanion data) {
     return ReminderRow(
@@ -5266,6 +5302,7 @@ class ReminderRow extends DataClass implements Insertable<ReminderRow> {
       offsetMin: data.offsetMin.present ? data.offsetMin.value : this.offsetMin,
       enabled: data.enabled.present ? data.enabled.value : this.enabled,
       important: data.important.present ? data.important.value : this.important,
+      everyMin: data.everyMin.present ? data.everyMin.value : this.everyMin,
     );
   }
 
@@ -5276,14 +5313,15 @@ class ReminderRow extends DataClass implements Insertable<ReminderRow> {
           ..write('slot: $slot, ')
           ..write('offsetMin: $offsetMin, ')
           ..write('enabled: $enabled, ')
-          ..write('important: $important')
+          ..write('important: $important, ')
+          ..write('everyMin: $everyMin')
           ..write(')'))
         .toString();
   }
 
   @override
   int get hashCode =>
-      Object.hash(routineId, slot, offsetMin, enabled, important);
+      Object.hash(routineId, slot, offsetMin, enabled, important, everyMin);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -5292,7 +5330,8 @@ class ReminderRow extends DataClass implements Insertable<ReminderRow> {
           other.slot == this.slot &&
           other.offsetMin == this.offsetMin &&
           other.enabled == this.enabled &&
-          other.important == this.important);
+          other.important == this.important &&
+          other.everyMin == this.everyMin);
 }
 
 class RemindersCompanion extends UpdateCompanion<ReminderRow> {
@@ -5301,6 +5340,7 @@ class RemindersCompanion extends UpdateCompanion<ReminderRow> {
   final Value<int> offsetMin;
   final Value<int> enabled;
   final Value<int> important;
+  final Value<int?> everyMin;
   final Value<int> rowid;
   const RemindersCompanion({
     this.routineId = const Value.absent(),
@@ -5308,6 +5348,7 @@ class RemindersCompanion extends UpdateCompanion<ReminderRow> {
     this.offsetMin = const Value.absent(),
     this.enabled = const Value.absent(),
     this.important = const Value.absent(),
+    this.everyMin = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   RemindersCompanion.insert({
@@ -5316,6 +5357,7 @@ class RemindersCompanion extends UpdateCompanion<ReminderRow> {
     this.offsetMin = const Value.absent(),
     this.enabled = const Value.absent(),
     this.important = const Value.absent(),
+    this.everyMin = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : routineId = Value(routineId),
        slot = Value(slot);
@@ -5325,6 +5367,7 @@ class RemindersCompanion extends UpdateCompanion<ReminderRow> {
     Expression<int>? offsetMin,
     Expression<int>? enabled,
     Expression<int>? important,
+    Expression<int>? everyMin,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -5333,6 +5376,7 @@ class RemindersCompanion extends UpdateCompanion<ReminderRow> {
       if (offsetMin != null) 'offset_min': offsetMin,
       if (enabled != null) 'enabled': enabled,
       if (important != null) 'important': important,
+      if (everyMin != null) 'every_min': everyMin,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -5343,6 +5387,7 @@ class RemindersCompanion extends UpdateCompanion<ReminderRow> {
     Value<int>? offsetMin,
     Value<int>? enabled,
     Value<int>? important,
+    Value<int?>? everyMin,
     Value<int>? rowid,
   }) {
     return RemindersCompanion(
@@ -5351,6 +5396,7 @@ class RemindersCompanion extends UpdateCompanion<ReminderRow> {
       offsetMin: offsetMin ?? this.offsetMin,
       enabled: enabled ?? this.enabled,
       important: important ?? this.important,
+      everyMin: everyMin ?? this.everyMin,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -5373,6 +5419,9 @@ class RemindersCompanion extends UpdateCompanion<ReminderRow> {
     if (important.present) {
       map['important'] = Variable<int>(important.value);
     }
+    if (everyMin.present) {
+      map['every_min'] = Variable<int>(everyMin.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -5387,6 +5436,7 @@ class RemindersCompanion extends UpdateCompanion<ReminderRow> {
           ..write('offsetMin: $offsetMin, ')
           ..write('enabled: $enabled, ')
           ..write('important: $important, ')
+          ..write('everyMin: $everyMin, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -13594,6 +13644,7 @@ typedef $RemindersCreateCompanionBuilder = RemindersCompanion Function({
   Value<int> offsetMin,
   Value<int> enabled,
   Value<int> important,
+  Value<int?> everyMin,
   Value<int> rowid,
 });
 typedef $RemindersUpdateCompanionBuilder = RemindersCompanion Function({
@@ -13602,6 +13653,7 @@ typedef $RemindersUpdateCompanionBuilder = RemindersCompanion Function({
   Value<int> offsetMin,
   Value<int> enabled,
   Value<int> important,
+  Value<int?> everyMin,
   Value<int> rowid,
 });
 
@@ -13652,6 +13704,11 @@ class $RemindersFilterComposer extends Composer<_$AppDatabase, Reminders> {
 
   ColumnFilters<int> get important => $composableBuilder(
     column: $table.important,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get everyMin => $composableBuilder(
+    column: $table.everyMin,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -13707,6 +13764,11 @@ class $RemindersOrderingComposer extends Composer<_$AppDatabase, Reminders> {
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get everyMin => $composableBuilder(
+    column: $table.everyMin,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $RoutinesOrderingComposer get routineId {
     final $RoutinesOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -13750,6 +13812,9 @@ class $RemindersAnnotationComposer extends Composer<_$AppDatabase, Reminders> {
 
   GeneratedColumn<int> get important =>
       $composableBuilder(column: $table.important, builder: (column) => column);
+
+  GeneratedColumn<int> get everyMin =>
+      $composableBuilder(column: $table.everyMin, builder: (column) => column);
 
   $RoutinesAnnotationComposer get routineId {
     final $RoutinesAnnotationComposer composer = $composerBuilder(
@@ -13808,6 +13873,7 @@ class $RemindersTableManager
                 Value<int> offsetMin = const Value.absent(),
                 Value<int> enabled = const Value.absent(),
                 Value<int> important = const Value.absent(),
+                Value<int?> everyMin = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => RemindersCompanion(
                 routineId: routineId,
@@ -13815,6 +13881,7 @@ class $RemindersTableManager
                 offsetMin: offsetMin,
                 enabled: enabled,
                 important: important,
+                everyMin: everyMin,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -13824,6 +13891,7 @@ class $RemindersTableManager
                 Value<int> offsetMin = const Value.absent(),
                 Value<int> enabled = const Value.absent(),
                 Value<int> important = const Value.absent(),
+                Value<int?> everyMin = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => RemindersCompanion.insert(
                 routineId: routineId,
@@ -13831,6 +13899,7 @@ class $RemindersTableManager
                 offsetMin: offsetMin,
                 enabled: enabled,
                 important: important,
+                everyMin: everyMin,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

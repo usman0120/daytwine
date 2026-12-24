@@ -8,6 +8,7 @@ import 'package:daytwine/data/own_space.dart';
 import 'package:daytwine/data/reminder_store.dart';
 import 'package:daytwine/data/timer_store.dart';
 import 'package:daytwine/domain/day.dart';
+import 'package:daytwine/domain/pack.dart';
 import 'package:daytwine/domain/repeat_rule.dart';
 import 'package:daytwine/domain/routine_draft.dart';
 import 'package:daytwine/domain/routine_schedule.dart';
@@ -35,35 +36,62 @@ class RoutineStore {
   int get _now => _clock.nowUtc().millisecondsSinceEpoch ~/ 1000;
 
   /// Adds a routine to the person's own day. It never creates a reminder (R13).
-  Future<String> add(RoutineDraft draft) => _db.transaction(() async {
-    final id = newId();
-    final space = await ownSpace(_db);
-    final last = _db.routines.sortOrder.max();
-    final order = await (_db.selectOnly(
-      _db.routines,
-    )..addColumns([last])).map((row) => row.read(last)).getSingle();
-    await _db
-        .into(_db.routines)
-        .insert(
-          RoutinesCompanion.insert(
-            id: id,
-            spaceId: space,
-            title: draft.name.trim(),
-            icon: draft.kind.name,
-            kind: draft.kind.name,
-            unit: Value(draft.unit),
-            colour: Value(draft.colour),
-            status: 'active',
-            sortOrder: Value((order ?? -1) + 1),
-            createdAt: _now,
-            updatedAt: _now,
-          ),
-        );
-    await _addVersion(id, draft, draft.start);
-    if (draft.reminder != null) await writeReminder(_db, id, draft);
-    await _queue(space, id);
-    return id;
+  Future<String> add(RoutineDraft draft, {String? pack}) =>
+      _db.transaction(() async {
+        final id = newId();
+        final space = await ownSpace(_db);
+        final last = _db.routines.sortOrder.max();
+        final order = await (_db.selectOnly(
+          _db.routines,
+        )..addColumns([last])).map((row) => row.read(last)).getSingle();
+        await _db
+            .into(_db.routines)
+            .insert(
+              RoutinesCompanion.insert(
+                id: id,
+                spaceId: space,
+                title: draft.name.trim(),
+                icon: draft.kind.name,
+                kind: draft.kind.name,
+                unit: Value(draft.unit),
+                colour: Value(draft.colour),
+                pack: Value(pack),
+                status: 'active',
+                sortOrder: Value((order ?? -1) + 1),
+                createdAt: _now,
+                updatedAt: _now,
+              ),
+            );
+        await _addVersion(id, draft, draft.start);
+        if (draft.reminder != null) await writeReminder(_db, id, draft);
+        await _queue(space, id);
+        return id;
+      });
+
+  /// Adds what was chosen from a pack, all or nothing (R1). A reminder comes
+  /// only with one of [reminders], which the person switched on.
+  Future<void> addFromPack(
+    Iterable<PackRoutine> routines, {
+    required Day today,
+    Map<String, DraftReminder> reminders = const {},
+  }) => _db.transaction(() async {
+    for (final routine in routines) {
+      await add(
+        routine.draft(today).copyWith(reminder: () => reminders[routine.key]),
+        pack: routine.key,
+      );
+    }
   });
+
+  /// The pack routines that are still done, as in [PackRoutine.key].
+  Stream<Set<String>> watchPackKeys() =>
+      (_db.select(_db.routines)
+            ..where((r) => r.pack.isNotNull() & r.status.equals('active')))
+          .watch()
+          .map((rows) => {for (final row in rows) row.pack!});
+
+  Future<bool> hasAny() async =>
+      await (_db.select(_db.routines)..limit(1)).getSingleOrNull() != null;
 
   Future<EditableRoutine> read(String id, {required Day today}) =>
       _db.transaction(() async {

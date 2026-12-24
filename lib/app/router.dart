@@ -1,13 +1,19 @@
+import 'package:daytwine/app/providers.dart';
 import 'package:daytwine/app/widgets/app_tabs.dart';
 import 'package:daytwine/domain/routine_draft.dart';
 import 'package:daytwine/features/history/calendar_screen.dart';
 import 'package:daytwine/features/history/fill_screen.dart';
 import 'package:daytwine/features/history/goals_screen.dart';
+import 'package:daytwine/features/packs/pack_screen.dart';
+import 'package:daytwine/features/packs/templates_screen.dart';
 import 'package:daytwine/features/reminders/reminder_check_screen.dart';
 import 'package:daytwine/features/reminders/reminders_screen.dart';
 import 'package:daytwine/features/routine/edit_routine_screen.dart';
 import 'package:daytwine/features/routine/quick_add_sheet.dart';
 import 'package:daytwine/features/routine/routine_screen.dart';
+import 'package:daytwine/features/start/ask_reminders_screen.dart';
+import 'package:daytwine/features/start/choose_packs_screen.dart';
+import 'package:daytwine/features/start/welcome_screen.dart';
 import 'package:daytwine/features/today/steps_screen.dart';
 import 'package:daytwine/features/today/timer_screen.dart';
 import 'package:daytwine/features/today/today_screen.dart';
@@ -23,8 +29,16 @@ final routerProvider = Provider<GoRouter>((ref) {
 
   final router = GoRouter(
     navigatorKey: root,
-    initialLocation: '/today',
+    initialLocation: ref.read(startProvider).isNew
+        ? '/start/welcome'
+        : '/today',
     routes: [
+      GoRoute(
+        path: '/start/welcome',
+        builder: (context, state) => const WelcomeScreen(),
+      ),
+      page('/start/packs', (context, state) => const ChoosePacksScreen()),
+      page('/start/remask', (context, state) => const AskRemindersScreen()),
       page('/settings/rems', (context, state) => const RemindersScreen()),
       page(
         '/settings/remcheck',
@@ -58,6 +72,15 @@ final routerProvider = Provider<GoRouter>((ref) {
                           ? state.extra! as RoutineDraft
                           : null,
                     ),
+                  ),
+                  page(
+                    'templates',
+                    (context, state) => const TemplatesScreen(),
+                  ),
+                  page(
+                    'pack',
+                    (context, state) =>
+                        PackScreen(state.uri.queryParameters['id'] ?? ''),
                   ),
                   page(
                     'routine',

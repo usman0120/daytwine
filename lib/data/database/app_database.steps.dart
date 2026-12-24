@@ -1566,8 +1566,402 @@ i1.GeneratedColumn<String> _column_101(String aliasedName) =>
       type: i1.DriftSqlType.string,
       $customConstraints: 'NOT NULL',
     );
+
+final class Schema3 extends i0.VersionedSchema {
+  Schema3({required super.database}) : super(version: 3);
+  @override
+  late final List<i1.DatabaseSchemaEntity> entities = [
+    profiles,
+    spaces,
+    spaceMembers,
+    routines,
+    routineVersions,
+    events,
+    eventsByRoutine,
+    eventsBySpace,
+    pauses,
+    goals,
+    makeupOpening,
+    dayResults,
+    reminders,
+    alarms,
+    dailyUpdates,
+    updateReplies,
+    dayNotes,
+    milestones,
+    inbox,
+    blocked,
+    outbox,
+    kv,
+  ];
+  late final Shape0 profiles = Shape0(
+    source: i0.VersionedTable(
+      entityName: 'profiles',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_4,
+        _column_5,
+        _column_6,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape1 spaces = Shape1(
+    source: i0.VersionedTable(
+      entityName: 'spaces',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [
+        _column_0,
+        _column_7,
+        _column_8,
+        _column_9,
+        _column_10,
+        _column_11,
+        _column_12,
+        _column_13,
+        _column_14,
+        _column_15,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape2 spaceMembers = Shape2(
+    source: i0.VersionedTable(
+      entityName: 'space_members',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY (space_id, uid)'],
+      columns: [_column_16, _column_17, _column_18, _column_19, _column_20],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape3 routines = Shape3(
+    source: i0.VersionedTable(
+      entityName: 'routines',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [
+        _column_0,
+        _column_16,
+        _column_11,
+        _column_21,
+        _column_22,
+        _column_23,
+        _column_24,
+        _column_25,
+        _column_26,
+        _column_27,
+        _column_28,
+        _column_6,
+        _column_29,
+        _column_30,
+        _column_31,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape4 routineVersions = Shape4(
+    source: i0.VersionedTable(
+      entityName: 'routine_versions',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY (routine_id, from_day)'],
+      columns: [
+        _column_32,
+        _column_33,
+        _column_34,
+        _column_35,
+        _column_36,
+        _column_37,
+        _column_38,
+        _column_39,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape5 events = Shape5(
+    source: i0.VersionedTable(
+      entityName: 'events',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [
+        _column_0,
+        _column_16,
+        _column_32,
+        _column_40,
+        _column_41,
+        _column_42,
+        _column_43,
+        _column_44,
+        _column_45,
+        _column_46,
+        _column_47,
+        _column_48,
+        _column_49,
+        _column_50,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  final i1.Index eventsByRoutine = i1.Index(
+    'events_by_routine',
+    'CREATE INDEX events_by_routine ON events (routine_id, day)',
+  );
+  final i1.Index eventsBySpace = i1.Index(
+    'events_by_space',
+    'CREATE INDEX events_by_space ON events (space_id, day)',
+  );
+  late final Shape6 pauses = Shape6(
+    source: i0.VersionedTable(
+      entityName: 'pauses',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [
+        _column_0,
+        _column_16,
+        _column_33,
+        _column_51,
+        _column_52,
+        _column_53,
+        _column_54,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape7 goals = Shape7(
+    source: i0.VersionedTable(
+      entityName: 'goals',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [_column_0, _column_32, _column_55, _column_33, _column_56],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape8 makeupOpening = Shape8(
+    source: i0.VersionedTable(
+      entityName: 'makeup_opening',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [_column_57, _column_58, _column_59],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape9 dayResults = Shape9(
+    source: i0.VersionedTable(
+      entityName: 'day_results',
+      withoutRowId: true,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY (routine_id, day)'],
+      columns: [_column_32, _column_40, _column_60, _column_55, _column_61],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape20 reminders = Shape20(
+    source: i0.VersionedTable(
+      entityName: 'reminders',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY (routine_id, slot)'],
+      columns: [
+        _column_32,
+        _column_62,
+        _column_63,
+        _column_64,
+        _column_65,
+        _column_102,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape11 alarms = Shape11(
+    source: i0.VersionedTable(
+      entityName: 'alarms',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [_column_66, _column_67, _column_40, _column_62, _column_68],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape12 dailyUpdates = Shape12(
+    source: i0.VersionedTable(
+      entityName: 'daily_updates',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY (space_id, day)'],
+      columns: [
+        _column_16,
+        _column_40,
+        _column_69,
+        _column_70,
+        _column_71,
+        _column_72,
+        _column_73,
+        _column_74,
+        _column_75,
+        _column_76,
+        _column_29,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape13 updateReplies = Shape13(
+    source: i0.VersionedTable(
+      entityName: 'update_replies',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [
+        'PRIMARY KEY (space_id, day, uid)',
+        'FOREIGN KEY (space_id, day) REFERENCES daily_updates(space_id, day) ON DELETE CASCADE',
+      ],
+      columns: [
+        _column_77,
+        _column_40,
+        _column_17,
+        _column_78,
+        _column_79,
+        _column_80,
+        _column_81,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape14 dayNotes = Shape14(
+    source: i0.VersionedTable(
+      entityName: 'day_notes',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [_column_82, _column_71, _column_72, _column_83, _column_84],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape15 milestones = Shape15(
+    source: i0.VersionedTable(
+      entityName: 'milestones',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [_column_85, _column_86, _column_87],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape16 inbox = Shape16(
+    source: i0.VersionedTable(
+      entityName: 'inbox',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [
+        _column_0,
+        _column_88,
+        _column_89,
+        _column_90,
+        _column_91,
+        _column_92,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape17 blocked = Shape17(
+    source: i0.VersionedTable(
+      entityName: 'blocked',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [_column_93, _column_94, _column_91],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape18 outbox = Shape18(
+    source: i0.VersionedTable(
+      entityName: 'outbox',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [
+        _column_95,
+        _column_96,
+        _column_97,
+        _column_98,
+        _column_99,
+        _column_100,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape19 kv = Shape19(
+    source: i0.VersionedTable(
+      entityName: 'kv',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [_column_85, _column_101],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+}
+
+class Shape20 extends i0.VersionedTable {
+  Shape20({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get routineId =>
+      columnsByName['routine_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get slot =>
+      columnsByName['slot']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get offsetMin =>
+      columnsByName['offset_min']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get enabled =>
+      columnsByName['enabled']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get important =>
+      columnsByName['important']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get everyMin =>
+      columnsByName['every_min']! as i1.GeneratedColumn<int>;
+}
+
+i1.GeneratedColumn<int> _column_102(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'every_min',
+      aliasedName,
+      true,
+      type: i1.DriftSqlType.int,
+      $customConstraints: '',
+    );
 i0.MigrationStepWithVersion migrationSteps({
   required Future<void> Function(i1.Migrator m, Schema2 schema) from1To2,
+  required Future<void> Function(i1.Migrator m, Schema3 schema) from2To3,
 }) {
   return (currentVersion, database) async {
     switch (currentVersion) {
@@ -1576,6 +1970,11 @@ i0.MigrationStepWithVersion migrationSteps({
         final migrator = i1.Migrator(database, schema);
         await from1To2(migrator, schema);
         return 2;
+      case 2:
+        final schema = Schema3(database: database);
+        final migrator = i1.Migrator(database, schema);
+        await from2To3(migrator, schema);
+        return 3;
       default:
         throw ArgumentError.value('Unknown migration from $currentVersion');
     }
@@ -1584,6 +1983,7 @@ i0.MigrationStepWithVersion migrationSteps({
 
 i1.OnUpgrade stepByStep({
   required Future<void> Function(i1.Migrator m, Schema2 schema) from1To2,
+  required Future<void> Function(i1.Migrator m, Schema3 schema) from2To3,
 }) => i0.VersionedSchema.stepByStepHelper(
-  step: migrationSteps(from1To2: from1To2),
+  step: migrationSteps(from1To2: from1To2, from2To3: from2To3),
 );

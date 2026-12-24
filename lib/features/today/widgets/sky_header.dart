@@ -35,6 +35,7 @@ class SkyHeader extends StatelessWidget {
     required this.date,
     required this.sentence,
     this.onNotifications,
+    this.hasBell = true,
     super.key,
   });
 
@@ -47,6 +48,7 @@ class SkyHeader extends StatelessWidget {
 
   /// Null while there is nothing to open.
   final VoidCallback? onNotifications;
+  final bool hasBell;
 
   @override
   Widget build(BuildContext context) {
@@ -100,8 +102,10 @@ class SkyHeader extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(width: 8),
-              _Bell(colours: colours, onTap: onNotifications),
+              if (hasBell) ...[
+                const SizedBox(width: 8),
+                _Bell(colours: colours, onTap: onNotifications),
+              ],
             ],
           ),
         ),

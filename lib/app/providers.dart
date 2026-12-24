@@ -67,6 +67,38 @@ final settingsProvider = StreamProvider<AppSettings>(
   (ref) => ref.watch(settingsStoreProvider).watch(),
 );
 
+/// What was read before the first picture: the settings, and whether the
+/// person is new here.
+class StartNotifier extends Notifier<({AppSettings settings, bool isNew})> {
+  @override
+  ({AppSettings settings, bool isNew}) build() =>
+      (settings: const AppSettings(started: true), isNew: false);
+
+  Future<void> read() async {
+    final settings = await ref.read(settingsStoreProvider).read();
+    state = (
+      settings: settings,
+      // Someone who has routines was here before these screens were.
+      isNew:
+          !settings.started && !await ref.read(routineStoreProvider).hasAny(),
+    );
+  }
+}
+
+final startProvider =
+    NotifierProvider<StartNotifier, ({AppSettings settings, bool isNew})>(
+      StartNotifier.new,
+    );
+
+Future<void> readStart(ProviderContainer container) =>
+    container.read(startProvider.notifier).read();
+
+/// The settings now. It is never empty, not even in the first picture.
+final currentSettingsProvider = Provider<AppSettings>(
+  (ref) =>
+      ref.watch(settingsProvider).value ?? ref.watch(startProvider).settings,
+);
+
 final alarmsProvider = Provider<Alarms>((ref) => PhoneAlarms());
 
 /// Whether any reminder was asked for.
@@ -115,7 +147,9 @@ final todayProvider = Provider<Day>(
 );
 
 /// The first day of a week: Monday is 1 and Sunday is 7.
-final firstWeekdayProvider = Provider<int>((ref) => DateTime.sunday);
+final firstWeekdayProvider = Provider<int>(
+  (ref) => ref.watch(currentSettingsProvider.select((s) => s.firstWeekday)),
+);
 
 /// Minutes after midnight on the person's clock.
 final minuteOfDayProvider = Provider<int>((ref) {

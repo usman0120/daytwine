@@ -4,7 +4,9 @@ import 'package:daytwine/app/widgets/app_icon.dart';
 import 'package:daytwine/app/widgets/app_sheet.dart';
 import 'package:daytwine/app/widgets/form_parts.dart';
 import 'package:daytwine/app/widgets/wide_button.dart';
+import 'package:daytwine/domain/reminder_plan.dart';
 import 'package:daytwine/domain/routine_draft.dart';
+import 'package:daytwine/domain/routine_schedule.dart';
 import 'package:daytwine/features/routine/draft_sentence.dart';
 import 'package:daytwine/features/routine/draft_words.dart';
 import 'package:material_ui/material_ui.dart';
@@ -14,10 +16,11 @@ String reminderText(BuildContext context, RoutineDraft draft) {
   final text = AppText.of(context);
   return switch (draft.reminder) {
     null => text.noReminder,
-    (minutes: null, isImportant: _) => text.aReminderEachTime,
-    (minutes: final minutes?, isImportant: _) => text.aReminderAt(
+    DraftReminder(every: _?) => text.aReminderEveryTwoHours,
+    DraftReminder(:final minutes?) => text.aReminderAt(
       DraftWords.of(context).clock(minutes),
     ),
+    _ => text.aReminderEachTime,
   };
 }
 
@@ -26,69 +29,103 @@ Future<void> showReminderSheet(
   BuildContext context, {
   required RoutineDraft draft,
   required ValueChanged<DraftReminder?> onChanged,
-}) {
-  var chosen = draft.reminder;
-  return showAppSheet<void>(
-    context,
-    title: AppText.of(context).reminder,
-    builder: (context) => StatefulBuilder(
-      builder: (context, redraw) {
-        final text = AppText.of(context);
-        final usual = draft.usualReminderMinutes;
-        final now = chosen;
-        void choose(DraftReminder? next) {
-          redraw(() => chosen = next);
-          onChanged(next);
-        }
+}) => showAppSheet<void>(
+  context,
+  title: AppText.of(context).reminder,
+  builder: (_) => _ReminderSheet(draft, onChanged),
+);
 
-        Future<void> pick() async {
-          final minutes = await pickTime(context, now?.minutes ?? usual!);
-          if (minutes == null || !context.mounted) return;
-          choose((minutes: minutes, isImportant: chosen?.isImportant ?? false));
-        }
+class _ReminderSheet extends StatefulWidget {
+  const _ReminderSheet(this.draft, this.onChanged);
 
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: Sizes.gap,
-          children: [
-            RowGroup([
-              RowEntry.check(
-                title: text.noReminderChoice,
-                isOn: now == null,
-                onTap: () => choose(null),
+  final RoutineDraft draft;
+  final ValueChanged<DraftReminder?> onChanged;
+
+  @override
+  State<_ReminderSheet> createState() => _ReminderSheetState();
+}
+
+class _ReminderSheetState extends State<_ReminderSheet> {
+  late DraftReminder? _chosen = widget.draft.reminder;
+
+  void _choose(DraftReminder? next) {
+    setState(() => _chosen = next);
+    widget.onChanged(next);
+  }
+
+  Future<void> _pick(int shown) async {
+    final minutes = await pickTime(context, shown);
+    if (minutes == null || !mounted) return;
+    _choose(
+      DraftReminder(
+        minutes: minutes,
+        isImportant: _chosen?.isImportant ?? false,
+        every: _chosen?.every,
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final text = AppText.of(context);
+    final clock = DraftWords.of(context).clock;
+    final usual = widget.draft.usualReminderMinutes;
+    final chosen = _chosen;
+    final once = chosen?.every == null ? chosen : null;
+    final again = chosen?.every == null ? null : chosen;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: Sizes.gap,
+      children: [
+        RowGroup([
+          RowEntry.check(
+            title: text.noReminderChoice,
+            isOn: chosen == null,
+            onTap: () => _choose(null),
+          ),
+          RowEntry.check(
+            title: usual == null
+                ? text.eachTime
+                : text.reminderAtTime(clock(once?.minutes ?? usual)),
+            isOn: once != null,
+            onTap: () => _choose(once ?? DraftReminder(minutes: usual)),
+          ),
+          if (widget.draft.kind == TrackingKind.count && usual != null)
+            RowEntry.check(
+              title: text.everyTwoHours,
+              detail: text.timeRange(
+                clock((again ?? DraftReminder.twoHourly).minutes!),
+                clock(ReminderRule.lastRepeat),
               ),
-              RowEntry.check(
-                title: usual == null
-                    ? text.eachTime
-                    : text.reminderAtTime(
-                        DraftWords.of(context).clock(now?.minutes ?? usual),
-                      ),
-                isOn: now != null,
-                onTap: () =>
-                    choose(now ?? (minutes: usual, isImportant: false)),
-              ),
-            ]),
-            if (now != null && usual != null)
-              OutlineWideButton(label: text.anotherTime, onTap: pick),
-            if (now != null)
-              RowGroup([
-                RowEntry.toggle(
-                  icon: AppIcon.moon,
-                  title: text.soundInQuietHours,
-                  isOn: now.isImportant,
-                  onTap: () => choose((
-                    minutes: now.minutes,
-                    isImportant: !now.isImportant,
-                  )),
-                ),
-              ]),
-            FilledWideButton(
-              label: text.ok,
-              onTap: () => Navigator.of(context).pop(),
+              isOn: again != null,
+              onTap: () => _choose(again ?? DraftReminder.twoHourly),
             ),
-          ],
-        );
-      },
-    ),
-  );
+        ]),
+        if (chosen != null && usual != null)
+          OutlineWideButton(
+            label: text.anotherTime,
+            onTap: () => _pick(chosen.minutes ?? usual),
+          ),
+        if (chosen != null)
+          RowGroup([
+            RowEntry.toggle(
+              icon: AppIcon.moon,
+              title: text.soundInQuietHours,
+              isOn: chosen.isImportant,
+              onTap: () => _choose(
+                DraftReminder(
+                  minutes: chosen.minutes,
+                  isImportant: !chosen.isImportant,
+                  every: chosen.every,
+                ),
+              ),
+            ),
+          ]),
+        FilledWideButton(
+          label: text.ok,
+          onTap: () => Navigator.of(context).pop(),
+        ),
+      ],
+    );
+  }
 }

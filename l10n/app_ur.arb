@@ -906,5 +906,11 @@
   "timeRange": "{from} سے {to}",
   "quietFromTime": "{time} سے",
   "quietToTime": "{time} تک",
-  "soundsDuringQuietHoursOff": "یاد دہانیاں آتی رہیں گی، مگر بغیر آواز۔"
+  "soundsDuringQuietHoursOff": "یاد دہانیاں آتی رہیں گی، مگر بغیر آواز۔",
+  "aReminderEveryTwoHours": "ہر 2 گھنٹے بعد یاد دہانی",
+  "everyTwoHours": "ہر 2 گھنٹے بعد",
+  "languageEnglish": "English",
+  "languageUrdu": "اردو",
+  "exceptWhatYouHave": "جو آپ کے پاس پہلے سے ہے اس پر نشان نہیں۔",
+  "waterEvery2Hours": "پانی، ہر 2 گھنٹے"
 }

@@ -71,6 +71,7 @@ ReminderRule _rule(ReminderRow row) => ReminderRule(
   slot: row.slot,
   offset: row.offsetMin,
   isImportant: row.important != 0,
+  every: row.everyMin,
 );
 
 /// The reminder of a routine as it is edited. Null when there is none.
@@ -86,11 +87,12 @@ Future<DraftReminder?> readReminder(
           .get();
   if (rows.isEmpty) return null;
   final first = _rule(rows.first);
-  return (
+  return DraftReminder(
     minutes: slots.length == 1
         ? (slots.single.order + first.offset) % (24 * 60)
         : null,
     isImportant: first.isImportant,
+    every: first.every,
   );
 }
 
@@ -116,6 +118,7 @@ Future<void> writeReminder(
               slot: slot,
               offsetMin: Value(minutes == null ? 0 : minutes - time.order),
               important: Value(reminder.isImportant ? 1 : 0),
+              everyMin: Value(minutes == null ? null : reminder.every),
             ),
           );
     }

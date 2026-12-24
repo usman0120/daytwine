@@ -56,6 +56,8 @@ CREATE TABLE reminders (
   routine_id TEXT NOT NULL REFERENCES routines(id) ON DELETE CASCADE,
   slot INTEGER NOT NULL, offset_min INTEGER NOT NULL DEFAULT 0,
   enabled INTEGER NOT NULL DEFAULT 1, important INTEGER NOT NULL DEFAULT 0,
+  -- Minutes between reminders that go on until the evening. Null is once.
+  every_min INTEGER,
   PRIMARY KEY (routine_id, slot)) AS ReminderRow;
 CREATE TABLE alarms (notification_id INTEGER PRIMARY KEY, routine_id TEXT NOT NULL,
   day TEXT NOT NULL, slot INTEGER NOT NULL, fire_at INTEGER NOT NULL) AS AlarmRow;

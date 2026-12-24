@@ -70,7 +70,7 @@ void main() {
           unit: unit,
           slots: [ExactTime(at)],
           steps: steps,
-          reminder: reminded ? (minutes: at, isImportant: false) : null,
+          reminder: reminded ? DraftReminder(minutes: at) : null,
         ),
       );
 
@@ -152,7 +152,7 @@ void main() {
       await sync.run();
       final store = app.read(routineStoreProvider);
       final saved = await store.read(id, today: today);
-      expect(saved.draft.reminder, (minutes: 20 * 60, isImportant: false));
+      expect(saved.draft.reminder, const DraftReminder(minutes: 20 * 60));
       await store.save(
         id,
         saved.draft.copyWith(slots: [ExactTime(21 * 60)]),

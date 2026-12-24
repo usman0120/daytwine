@@ -30,7 +30,7 @@ class AppDatabase extends _$AppDatabase {
       );
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -43,6 +43,8 @@ class AppDatabase extends _$AppDatabase {
           await m.addColumn(schema.pauses, schema.pauses.onlyPrayers);
           await m.addColumn(schema.reminders, schema.reminders.important);
         },
+        from2To3: (m, schema) =>
+            m.addColumn(schema.reminders, schema.reminders.everyMin),
       )(m, from, to),
     ),
     beforeOpen: (_) => customStatement('PRAGMA foreign_keys = ON'),

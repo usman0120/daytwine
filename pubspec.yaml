@@ -36,6 +36,8 @@ flutter:
   uses-material-design: true
   generate: true
   assets:
+    - assets/packs/packs_en.json
+    - assets/packs/packs_ur.json
     - assets/fonts/ReadexPro-OFL.txt
     - assets/fonts/NotoSansArabic-OFL.txt
   fonts:

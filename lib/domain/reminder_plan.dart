@@ -12,7 +12,11 @@ class ReminderRule {
     required this.slot,
     this.offset = 0,
     this.isImportant = false,
+    this.every,
   });
+
+  /// The last moment for a reminder that comes again and again.
+  static const int lastRepeat = 21 * 60;
 
   final int slot;
 
@@ -22,15 +26,19 @@ class ReminderRule {
   /// It makes a sound in quiet hours too.
   final bool isImportant;
 
+  /// Minutes between reminders that go on until [lastRepeat]. Null is once.
+  final int? every;
+
   @override
   bool operator ==(Object other) =>
       other is ReminderRule &&
       other.slot == slot &&
       other.offset == offset &&
-      other.isImportant == isImportant;
+      other.isImportant == isImportant &&
+      other.every == every;
 
   @override
-  int get hashCode => Object.hash(slot, offset, isImportant);
+  int get hashCode => Object.hash(slot, offset, isImportant, every);
 }
 
 /// A part of the day, which may run past midnight.
@@ -55,7 +63,11 @@ class PlannedReminder {
     required this.slots,
     this.isExact = false,
     this.isSilent = false,
+    this.part = 0,
   });
+
+  /// Which one it is of a reminder that comes several times a day.
+  final int part;
 
   /// In UTC.
   final DateTime at;
@@ -115,19 +127,35 @@ List<PlannedReminder> planReminders({
         if (rule.slot >= results.length) continue;
         if (results[rule.slot].status != DayStatus.open) continue;
         final time = version.slots[rule.slot];
-        final minutes = time.order + rule.offset;
-        final at = momentOf(day, minutes, zone);
-        if (!at.isAfter(now)) continue;
-        single.add(
-          PlannedReminder(
-            at: at,
-            day: day,
-            slots: [(routineId: routine.id, day: day, slot: rule.slot)],
-            // "In the morning" may come some minutes later.
-            isExact: time is! PartOfDay || rule.offset != 0,
-            isSilent: !rule.isImportant && isQuiet(quiet, minutes % (24 * 60)),
-          ),
-        );
+        final first = time.order + rule.offset;
+        for (final (part, minutes) in [
+          first,
+          if (rule.every case final every? when every > 0)
+            for (
+              var next = first + every;
+              next <= ReminderRule.lastRepeat;
+              next += every
+            )
+              next,
+        ].indexed) {
+          final at = momentOf(day, minutes, zone);
+          if (!at.isAfter(now)) continue;
+          single.add(
+            PlannedReminder(
+              at: at,
+              day: day,
+              slots: [(routineId: routine.id, day: day, slot: rule.slot)],
+              part: part,
+              // "In the morning" may come some minutes later, and so may the
+              // next glass of water.
+              isExact:
+                  rule.every == null &&
+                  (time is! PartOfDay || rule.offset != 0),
+              isSilent:
+                  !rule.isImportant && isQuiet(quiet, minutes % (24 * 60)),
+            ),
+          );
+        }
       }
     }
     if (finishAt != null && !(finishedToday && i == 0)) {

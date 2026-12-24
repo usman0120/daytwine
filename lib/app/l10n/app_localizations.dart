@@ -5535,6 +5535,42 @@ abstract class AppText {
   /// In en, this message translates to:
   /// **'Reminders still arrive, without a sound.'**
   String get soundsDuringQuietHoursOff;
+
+  /// No description provided for @aReminderEveryTwoHours.
+  ///
+  /// In en, this message translates to:
+  /// **'a reminder every 2 hours'**
+  String get aReminderEveryTwoHours;
+
+  /// No description provided for @everyTwoHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Every 2 hours'**
+  String get everyTwoHours;
+
+  /// No description provided for @languageEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
+  /// No description provided for @languageUrdu.
+  ///
+  /// In en, this message translates to:
+  /// **'اردو'**
+  String get languageUrdu;
+
+  /// No description provided for @exceptWhatYouHave.
+  ///
+  /// In en, this message translates to:
+  /// **'What you already have is not ticked.'**
+  String get exceptWhatYouHave;
+
+  /// No description provided for @waterEvery2Hours.
+  ///
+  /// In en, this message translates to:
+  /// **'Water, every 2 hours'**
+  String get waterEvery2Hours;
 }
 
 class _AppTextDelegate extends LocalizationsDelegate<AppText> {

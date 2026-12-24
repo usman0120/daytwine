@@ -3,6 +3,7 @@ import 'package:daytwine/domain/day_judge.dart';
 import 'package:daytwine/domain/log_entry.dart';
 import 'package:daytwine/domain/repeat_rule.dart';
 import 'package:daytwine/domain/routine_schedule.dart';
+import 'package:daytwine/domain/slot_time.dart';
 
 Day d(String text) => Day.parse(text);
 
@@ -50,7 +51,7 @@ RoutineVersion from(
   until: until == null ? null : d(until),
   repeat: repeat,
   target: target.toDouble(),
-  slots: slots,
+  slots: List.filled(slots, const AnyTime()),
   steps: steps,
 );
 

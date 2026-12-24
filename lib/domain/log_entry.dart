@@ -24,6 +24,7 @@ class LogEntry {
     this.amount = 1,
     this.step,
     this.targetId,
+    this.doneAt,
   });
 
   final String id;
@@ -41,4 +42,7 @@ class LogEntry {
 
   /// The entry an undo or a confirmation is about.
   final String? targetId;
+
+  /// The moment in UTC. It is shown, and never changes a result.
+  final DateTime? doneAt;
 }

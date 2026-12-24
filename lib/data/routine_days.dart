@@ -1,0 +1,114 @@
+import 'dart:convert';
+
+import 'package:daytwine/data/database/app_database.dart';
+import 'package:daytwine/data/routine_history.dart';
+import 'package:daytwine/domain/day.dart';
+import 'package:daytwine/domain/day_judge.dart';
+import 'package:drift/drift.dart';
+
+/// A routine with its results for a few days.
+class RoutineDays {
+  const RoutineDays({
+    required this.id,
+    required this.title,
+    required this.colour,
+    required this.judge,
+    this.unit,
+    this.isPrayer = false,
+    this.quickAmount = 1,
+  });
+
+  final String id;
+
+  /// What the person typed. Never translated.
+  final String title;
+
+  /// A name from the routine colours in `design/tokens.json`.
+  final String colour;
+
+  /// Covers only the days that were asked for.
+  final DayJudge judge;
+  final String? unit;
+  final bool isPrayer;
+
+  /// What the quick button adds.
+  final double quickAmount;
+}
+
+/// The active routines this person does, again after every change.
+Stream<List<RoutineDays>> watchRoutineDays(
+  AppDatabase db, {
+  required Day from,
+  required Day today,
+}) => db
+    .customSelect(
+      'SELECT 1',
+      readsFrom: {
+        db.spaces,
+        db.routines,
+        db.routineVersions,
+        db.events,
+        db.pauses,
+      },
+    )
+    .watch()
+    .asyncMap((_) => _read(db, from, today));
+
+Future<List<RoutineDays>> _read(AppDatabase db, Day from, Day today) =>
+    db.transaction(() async {
+      final mine =
+          db.select(db.routines).join([
+              innerJoin(db.spaces, db.spaces.id.equalsExp(db.routines.spaceId)),
+            ])
+            ..where(
+              db.routines.status.equals('active') &
+                  db.spaces.myRole.equals('doer') &
+                  db.spaces.endedAt.isNull(),
+            )
+            ..orderBy([
+              OrderingTerm(expression: db.routines.sortOrder),
+              OrderingTerm(expression: db.routines.createdAt),
+              OrderingTerm(expression: db.routines.id),
+            ]);
+      final routines = [
+        for (final row in await mine.get()) row.readTable(db.routines),
+      ];
+      final histories = await readHistories(
+        db,
+        routines,
+        from: from,
+        to: today,
+      );
+      final quick = await _quickAmounts(db, routines);
+      return [
+        for (final routine in routines)
+          if (histories[routine.id] case final history?)
+            RoutineDays(
+              id: routine.id,
+              title: routine.title,
+              colour: routine.colour,
+              judge: history.judge(today: today),
+              unit: routine.unit,
+              isPrayer: routine.prayer != null,
+              quickAmount: quick[routine.id] ?? 1,
+            ),
+      ];
+    });
+
+/// The first quick button of each routine's newest version.
+Future<Map<String, double>> _quickAmounts(
+  AppDatabase db,
+  List<RoutineRow> routines,
+) async {
+  final versions =
+      await (db.select(db.routineVersions)
+            ..where((v) => v.routineId.isIn(routines.map((r) => r.id)))
+            ..orderBy([(v) => OrderingTerm(expression: v.fromDay)]))
+          .get();
+  return {
+    for (final version in versions)
+      if (version.quickAdd case final amounts?)
+        version.routineId: ((jsonDecode(amounts) as List).first as num)
+            .toDouble(),
+  };
+}

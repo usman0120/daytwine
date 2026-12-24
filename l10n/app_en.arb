@@ -32,14 +32,14 @@
     }
   },
   "meals": "Meals",
-  "ofMeals": "{v0} of {v1} meals",
+  "ofMeals": "{count} of {target} meals",
   "@ofMeals": {
     "placeholders": {
-      "v0": {
-        "type": "Object"
+      "count": {
+        "type": "String"
       },
-      "v1": {
-        "type": "Object"
+      "target": {
+        "type": "String"
       }
     }
   },
@@ -850,25 +850,25 @@
       }
     }
   },
-  "ofHours": "{v0} of {v1} hours",
+  "ofHours": "{count} of {target} hours",
   "@ofHours": {
     "placeholders": {
-      "v0": {
-        "type": "Object"
+      "count": {
+        "type": "String"
       },
-      "v1": {
-        "type": "Object"
+      "target": {
+        "type": "String"
       }
     }
   },
-  "ofPages": "{v0} of {v1} pages",
+  "ofPages": "{count} of {target} pages",
   "@ofPages": {
     "placeholders": {
-      "v0": {
-        "type": "Object"
+      "count": {
+        "type": "String"
       },
-      "v1": {
-        "type": "Object"
+      "target": {
+        "type": "String"
       }
     }
   },
@@ -881,5 +881,154 @@
       }
     }
   },
-  "prayersAreIncludedBecauseYouChoseIt": "Prayers are included, because you chose it."
+  "prayersAreIncludedBecauseYouChoseIt": "Prayers are included, because you chose it.",
+  "aFreshStart": "A fresh start",
+  "@aFreshStart": {
+    "description": "today"
+  },
+  "addYourFirstRoutine": "Add your first routine",
+  "@addYourFirstRoutine": {
+    "description": "today"
+  },
+  "tapThePlusButton": "Tap the plus button, or start from a ready pack.",
+  "@tapThePlusButton": {
+    "description": "today"
+  },
+  "browseReadyRoutines": "Browse ready routines",
+  "@browseReadyRoutines": {
+    "description": "today"
+  },
+  "paused": "Paused",
+  "@paused": {
+    "description": "today"
+  },
+  "prayedAt": "Prayed at {time}",
+  "@prayedAt": {
+    "description": "today",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "doneAtTime": "Done at {time}",
+  "@doneAtTime": {
+    "description": "today",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "byTime": "By {time}",
+  "@byTime": {
+    "description": "today",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "countSteps": "{count, plural, one{{count} step} other{{count} steps}}",
+  "@countSteps": {
+    "description": "today",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ofSteps": "{count} of {target} steps",
+  "@ofSteps": {
+    "description": "today",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "countMinutes": "{count, plural, one{{count} minute} other{{count} minutes}}",
+  "@countMinutes": {
+    "description": "today",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ofMinutes": "{count} of {target} minutes",
+  "@ofMinutes": {
+    "description": "today",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "ofAmount": "{count} of {target}",
+  "@ofAmount": {
+    "description": "today",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "ofUnit": "{count} of {target} {unit}",
+  "@ofUnit": {
+    "description": "today",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "timesAWeek": "{count, plural, one{Once a week} other{{count} times a week}}",
+  "@timesAWeek": {
+    "description": "today",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "twoDetails": "{first}, {second}",
+  "@twoDetails": {
+    "description": "today",
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "addAmountTo": "Add {amount} to {name}",
+  "@addAmountTo": {
+    "description": "today",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

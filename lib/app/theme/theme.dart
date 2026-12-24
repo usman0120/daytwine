@@ -19,6 +19,11 @@ class TextSizes extends ThemeExtension<TextSizes> {
   TextStyle get body => _style(16, 400, _line);
   TextStyle get smallButton => _style(15, 600, _line);
   TextStyle get detail => _style(14, 400, _line);
+  TextStyle get note => _style(15, 400, _line);
+  TextStyle get bigSentence => _style(26, 600, _bigLine);
+  TextStyle get stripDay => _style(17, 600, _line);
+  TextStyle tab({required bool selected}) =>
+      _style(13, selected ? 600 : 400, _line);
   TextStyle get smallest => _style(12, 400, _line);
 
   static TextStyle _style(double size, int weight, double height) => TextStyle(

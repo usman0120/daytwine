@@ -39,11 +39,19 @@ enum DayStatus {
 /// The result for one of the day's times.
 @immutable
 class SlotResult {
-  const SlotResult(this.status, {required this.amount, required this.target});
+  const SlotResult(
+    this.status, {
+    required this.amount,
+    required this.target,
+    this.doneAt,
+  });
 
   final DayStatus status;
   final double amount;
   final double target;
+
+  /// When it was last logged as done, in UTC.
+  final DateTime? doneAt;
 }
 
 @immutable
@@ -139,7 +147,7 @@ class DayJudge {
     }
     final otherwise = _statusWithoutLogs(day, version);
     final slots = [
-      for (var slot = 0; slot < version.slots; slot++)
+      for (var slot = 0; slot < version.slots.length; slot++)
         _judgeSlot(_entries[(day, slot)] ?? const [], version, otherwise),
     ];
 
@@ -212,7 +220,12 @@ class DayJudge {
     } else {
       status = _withProgress(otherwise, hasProgress: amount > 0);
     }
-    return SlotResult(status, amount: amount, target: target);
+    DateTime? doneAt;
+    for (final entry in done) {
+      final at = entry.doneAt;
+      if (at != null && (doneAt == null || at.isAfter(doneAt))) doneAt = at;
+    }
+    return SlotResult(status, amount: amount, target: target, doneAt: doneAt);
   }
 
   /// The amount, the target and whether it was reached.

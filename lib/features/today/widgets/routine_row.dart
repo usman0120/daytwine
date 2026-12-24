@@ -17,6 +17,7 @@ class RoutineRow extends StatelessWidget {
     required this.onToggle,
     required this.onOpen,
     this.actionLabel,
+    this.actionMeaning,
     this.onAction,
     super.key,
   });
@@ -25,9 +26,14 @@ class RoutineRow extends StatelessWidget {
   final String detail;
   final RoutineColour colour;
   final RowMark mark;
-  final VoidCallback onToggle;
-  final VoidCallback onOpen;
+
+  /// Null while there is nothing a tap could do.
+  final VoidCallback? onToggle;
+  final VoidCallback? onOpen;
   final String? actionLabel;
+
+  /// What TalkBack says for the quick button.
+  final String? actionMeaning;
   final VoidCallback? onAction;
 
   @override
@@ -58,7 +64,7 @@ class RoutineRow extends StatelessWidget {
           const SizedBox(width: 10),
           Expanded(
             child: Semantics(
-              button: true,
+              button: onOpen != null,
               child: InkWell(
                 onTap: onOpen,
                 // The padding shows only when large text fills the row.
@@ -86,7 +92,12 @@ class RoutineRow extends StatelessWidget {
           ),
           if (actionLabel case final label?) ...[
             const SizedBox(width: 10),
-            _QuickButton(label: label, colour: colour, onTap: onAction),
+            _QuickButton(
+              label: label,
+              meaning: actionMeaning,
+              colour: colour,
+              onTap: onAction,
+            ),
           ],
         ],
       ),
@@ -97,11 +108,13 @@ class RoutineRow extends StatelessWidget {
 class _QuickButton extends StatelessWidget {
   const _QuickButton({
     required this.label,
+    required this.meaning,
     required this.colour,
     required this.onTap,
   });
 
   final String label;
+  final String? meaning;
   final RoutineColour colour;
   final VoidCallback? onTap;
 
@@ -126,6 +139,7 @@ class _QuickButton extends StatelessWidget {
               heightFactor: 1,
               child: Text(
                 label,
+                semanticsLabel: meaning,
                 style: context.sizes.smallButton.copyWith(color: colour.onFill),
               ),
             ),

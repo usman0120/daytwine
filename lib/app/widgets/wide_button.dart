@@ -1,0 +1,48 @@
+import 'package:daytwine/app/theme/theme.dart';
+import 'package:daytwine/app/theme/tokens.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// A full-width button with only an outline, for the second choice.
+class OutlineWideButton extends StatelessWidget {
+  const OutlineWideButton({required this.label, this.onTap, super.key});
+
+  final String label;
+
+  /// Null while there is nothing to open.
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final primary = context.palette.primary;
+    final shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(Sizes.buttonRadius),
+      side: BorderSide(color: primary, width: 2),
+    );
+    return Semantics(
+      button: true,
+      enabled: onTap != null,
+      child: Material(
+        type: MaterialType.transparency,
+        shape: shape,
+        child: InkWell(
+          onTap: onTap,
+          customBorder: shape,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 54),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              child: Center(
+                heightFactor: 1,
+                child: Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  style: context.sizes.button.copyWith(color: primary),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

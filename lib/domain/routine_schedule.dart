@@ -1,5 +1,6 @@
 import 'package:daytwine/domain/day.dart';
 import 'package:daytwine/domain/repeat_rule.dart';
+import 'package:daytwine/domain/slot_time.dart';
 import 'package:meta/meta.dart';
 
 enum TrackingKind { tick, count, timer, clock, steps, rating }
@@ -12,16 +13,17 @@ class RoutineVersion {
     required this.repeat,
     this.until,
     this.target = 1,
-    this.slots = 1,
+    List<SlotTime> slots = const [AnyTime()],
     List<String> steps = const [],
-  }) : steps = List.unmodifiable(steps) {
+  }) : slots = List.unmodifiable(slots),
+       steps = List.unmodifiable(steps) {
     if (until != null && until! < from) {
       throw ArgumentError('A routine cannot end before it starts');
     }
     if (!target.isFinite || target <= 0) {
       throw ArgumentError.value(target, 'target');
     }
-    if (slots < 1) throw ArgumentError.value(slots, 'slots');
+    if (slots.isEmpty) throw ArgumentError('At least one time is needed');
   }
 
   final Day from;
@@ -33,8 +35,8 @@ class RoutineVersion {
   /// What each time needs. For a clock time, the latest minute of the day.
   final double target;
 
-  /// How many times a day.
-  final int slots;
+  /// The times of the day, one or more.
+  final List<SlotTime> slots;
   final List<String> steps;
 }
 
@@ -53,7 +55,7 @@ class RoutineSchedule {
       if (kind == TrackingKind.steps && version.steps.isEmpty) {
         throw ArgumentError('At least one step is needed');
       }
-      if (kind == TrackingKind.clock && version.slots > 1) {
+      if (kind == TrackingKind.clock && version.slots.length > 1) {
         throw ArgumentError('A clock time happens once a day');
       }
     }

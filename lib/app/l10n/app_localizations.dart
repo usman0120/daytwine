@@ -145,8 +145,8 @@ abstract class AppText {
   /// No description provided for @ofMeals.
   ///
   /// In en, this message translates to:
-  /// **'{v0} of {v1} meals'**
-  String ofMeals(Object v0, Object v1);
+  /// **'{count} of {target} meals'**
+  String ofMeals(String count, String target);
 
   /// No description provided for @asr.
   ///
@@ -4543,14 +4543,14 @@ abstract class AppText {
   /// No description provided for @ofHours.
   ///
   /// In en, this message translates to:
-  /// **'{v0} of {v1} hours'**
-  String ofHours(Object v0, Object v1);
+  /// **'{count} of {target} hours'**
+  String ofHours(String count, String target);
 
   /// No description provided for @ofPages.
   ///
   /// In en, this message translates to:
-  /// **'{v0} of {v1} pages'**
-  String ofPages(Object v0, Object v1);
+  /// **'{count} of {target} pages'**
+  String ofPages(String count, String target);
 
   /// No description provided for @aRingMarksADayWhenEverything.
   ///
@@ -4569,6 +4569,108 @@ abstract class AppText {
   /// In en, this message translates to:
   /// **'Prayers are included, because you chose it.'**
   String get prayersAreIncludedBecauseYouChoseIt;
+
+  /// today
+  ///
+  /// In en, this message translates to:
+  /// **'A fresh start'**
+  String get aFreshStart;
+
+  /// today
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first routine'**
+  String get addYourFirstRoutine;
+
+  /// today
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the plus button, or start from a ready pack.'**
+  String get tapThePlusButton;
+
+  /// today
+  ///
+  /// In en, this message translates to:
+  /// **'Browse ready routines'**
+  String get browseReadyRoutines;
+
+  /// today
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get paused;
+
+  /// today
+  ///
+  /// In en, this message translates to:
+  /// **'Prayed at {time}'**
+  String prayedAt(String time);
+
+  /// today
+  ///
+  /// In en, this message translates to:
+  /// **'Done at {time}'**
+  String doneAtTime(String time);
+
+  /// today
+  ///
+  /// In en, this message translates to:
+  /// **'By {time}'**
+  String byTime(String time);
+
+  /// today
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} step} other{{count} steps}}'**
+  String countSteps(int count);
+
+  /// today
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {target} steps'**
+  String ofSteps(String count, String target);
+
+  /// today
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} minute} other{{count} minutes}}'**
+  String countMinutes(int count);
+
+  /// today
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {target} minutes'**
+  String ofMinutes(String count, String target);
+
+  /// today
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {target}'**
+  String ofAmount(String count, String target);
+
+  /// today
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {target} {unit}'**
+  String ofUnit(String count, String target, String unit);
+
+  /// today
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Once a week} other{{count} times a week}}'**
+  String timesAWeek(int count);
+
+  /// today
+  ///
+  /// In en, this message translates to:
+  /// **'{first}, {second}'**
+  String twoDetails(String first, String second);
+
+  /// today
+  ///
+  /// In en, this message translates to:
+  /// **'Add {amount} to {name}'**
+  String addAmountTo(String amount, String name);
 }
 
 class _AppTextDelegate extends LocalizationsDelegate<AppText> {

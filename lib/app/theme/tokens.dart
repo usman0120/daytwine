@@ -46,12 +46,77 @@ enum RoutineColour {
       brightness == Brightness.dark ? _openDark : _openLight ?? fill;
 }
 
+/// The flat colours of one sky. The same in light and dark theme.
+enum SkyColours {
+  dawn(
+    air: Color(0xFFF6CDBE),
+    ink: Color(0xFF3A1F2B),
+    sun: Color(0xFFEE7F57),
+    far: Color(0xFFD98F96),
+    near: Color(0xFF8E5A7A),
+    chip: Color(0xFFFBE4DB),
+  ),
+  day(
+    air: Color(0xFFA9DAEC),
+    ink: Color(0xFF0F2C3D),
+    sun: Color(0xFFF7C93F),
+    far: Color(0xFF6FB58C),
+    near: Color(0xFF2F7F62),
+    chip: Color(0xFFD3EEF7),
+  ),
+  dusk(
+    air: Color(0xFFF0A184),
+    ink: Color(0xFF33182A),
+    sun: Color(0xFFFBE08A),
+    far: Color(0xFFB4577A),
+    near: Color(0xFF5B3468),
+    chip: Color(0xFFF8C9B5),
+  ),
+  night(
+    air: Color(0xFF1C2C57),
+    ink: Color(0xFFF4F2E6),
+    sun: Color(0xFFF3EFD8),
+    far: Color(0xFF2C4378),
+    near: Color(0xFF122043),
+    chip: Color(0xFF34487D),
+  );
+
+  SkyColours({
+    required this.air,
+    required this.ink,
+    required this.sun,
+    required this.far,
+    required this.near,
+    required this.chip,
+  });
+
+  final Color air;
+  final Color ink;
+
+  /// The sun, or the moon at night.
+  final Color sun;
+
+  /// The hills behind and in front.
+  final Color far;
+  final Color near;
+
+  /// Behind a button on the sky.
+  final Color chip;
+}
+
 abstract final class Sizes {
   static const double screenEdge = 20;
   static const double routineRowMin = 60;
   static const double touchMin = 48;
   static const double buttonRadius = 14;
   static const double circle = 32;
+  static const double addButton = 56;
+
+  /// Space after a list, so the Add button never hides its last item.
+  static const double listEnd = 72;
+
+  /// Between the parts of a screen.
+  static const double gap = 14;
 }
 
 abstract final class Motion {

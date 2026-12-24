@@ -46,8 +46,8 @@ class AppTextEn extends AppText {
   String get meals => 'Meals';
 
   @override
-  String ofMeals(Object v0, Object v1) {
-    return '$v0 of $v1 meals';
+  String ofMeals(String count, String target) {
+    return '$count of $target meals';
   }
 
   @override
@@ -2338,13 +2338,13 @@ class AppTextEn extends AppText {
   }
 
   @override
-  String ofHours(Object v0, Object v1) {
-    return '$v0 of $v1 hours';
+  String ofHours(String count, String target) {
+    return '$count of $target hours';
   }
 
   @override
-  String ofPages(Object v0, Object v1) {
-    return '$v0 of $v1 pages';
+  String ofPages(String count, String target) {
+    return '$count of $target pages';
   }
 
   @override
@@ -2359,4 +2359,98 @@ class AppTextEn extends AppText {
   @override
   String get prayersAreIncludedBecauseYouChoseIt =>
       'Prayers are included, because you chose it.';
+
+  @override
+  String get aFreshStart => 'A fresh start';
+
+  @override
+  String get addYourFirstRoutine => 'Add your first routine';
+
+  @override
+  String get tapThePlusButton =>
+      'Tap the plus button, or start from a ready pack.';
+
+  @override
+  String get browseReadyRoutines => 'Browse ready routines';
+
+  @override
+  String get paused => 'Paused';
+
+  @override
+  String prayedAt(String time) {
+    return 'Prayed at $time';
+  }
+
+  @override
+  String doneAtTime(String time) {
+    return 'Done at $time';
+  }
+
+  @override
+  String byTime(String time) {
+    return 'By $time';
+  }
+
+  @override
+  String countSteps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count steps',
+      one: '$count step',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ofSteps(String count, String target) {
+    return '$count of $target steps';
+  }
+
+  @override
+  String countMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes',
+      one: '$count minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ofMinutes(String count, String target) {
+    return '$count of $target minutes';
+  }
+
+  @override
+  String ofAmount(String count, String target) {
+    return '$count of $target';
+  }
+
+  @override
+  String ofUnit(String count, String target, String unit) {
+    return '$count of $target $unit';
+  }
+
+  @override
+  String timesAWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count times a week',
+      one: 'Once a week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String twoDetails(String first, String second) {
+    return '$first, $second';
+  }
+
+  @override
+  String addAmountTo(String amount, String name) {
+    return 'Add $amount to $name';
+  }
 }

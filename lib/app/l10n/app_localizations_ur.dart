@@ -45,8 +45,8 @@ class AppTextUr extends AppText {
   String get meals => 'کھانا';
 
   @override
-  String ofMeals(Object v0, Object v1) {
-    return '$v1 میں سے $v0 کھانے';
+  String ofMeals(String count, String target) {
+    return '$target میں سے $count کھانے';
   }
 
   @override
@@ -2335,13 +2335,13 @@ class AppTextUr extends AppText {
   }
 
   @override
-  String ofHours(Object v0, Object v1) {
-    return '$v1 میں سے $v0 گھنٹے';
+  String ofHours(String count, String target) {
+    return '$target میں سے $count گھنٹے';
   }
 
   @override
-  String ofPages(Object v0, Object v1) {
-    return '$v1 میں سے $v0 صفحات';
+  String ofPages(String count, String target) {
+    return '$target میں سے $count صفحات';
   }
 
   @override
@@ -2356,4 +2356,95 @@ class AppTextUr extends AppText {
   @override
   String get prayersAreIncludedBecauseYouChoseIt =>
       'نمازیں شامل ہیں، کیونکہ آپ نے یہ چنا ہے۔';
+
+  @override
+  String get aFreshStart => 'ایک نئی شروعات';
+
+  @override
+  String get addYourFirstRoutine => 'اپنا پہلا معمول شامل کریں';
+
+  @override
+  String get tapThePlusButton =>
+      'جمع کا بٹن دبائیں، یا کسی تیار پیک سے شروع کریں۔';
+
+  @override
+  String get browseReadyRoutines => 'تیار معمولات دیکھیں';
+
+  @override
+  String get paused => 'وقفہ';
+
+  @override
+  String prayedAt(String time) {
+    return '$time پر ادا کی';
+  }
+
+  @override
+  String doneAtTime(String time) {
+    return '$time پر مکمل';
+  }
+
+  @override
+  String byTime(String time) {
+    return '$time تک';
+  }
+
+  @override
+  String countSteps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count قدم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ofSteps(String count, String target) {
+    return '$target میں سے $count قدم';
+  }
+
+  @override
+  String countMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count منٹ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ofMinutes(String count, String target) {
+    return '$target میں سے $count منٹ';
+  }
+
+  @override
+  String ofAmount(String count, String target) {
+    return '$target میں سے $count';
+  }
+
+  @override
+  String ofUnit(String count, String target, String unit) {
+    return '$target میں سے $count $unit';
+  }
+
+  @override
+  String timesAWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ہفتے میں $count بار',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String twoDetails(String first, String second) {
+    return '$first، $second';
+  }
+
+  @override
+  String addAmountTo(String amount, String name) {
+    return '$name میں $amount شامل کریں';
+  }
 }

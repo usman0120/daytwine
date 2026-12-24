@@ -61,41 +61,29 @@ class DayLog {
         String? step,
         String? target,
       }) async {
-        // Version 7 IDs sort by time and never clash between phones.
-        final id = const Uuid().v7();
-        await _db
-            .into(_db.events)
-            .insert(
-              EventsCompanion.insert(
-                id: id,
-                spaceId: routine.spaceId,
-                routineId: slot.routineId,
-                day: '${slot.day}',
-                slot: Value(slot.slot),
-                action: action,
-                amount: Value(amount),
-                detail: Value(step),
-                targetEvent: Value(target),
-                doneAt: now,
-                loggedAt: now,
-                zone: zone,
-                source: later ? 'later' : 'app',
-              ),
-            );
-        // Sync reads the event itself, so nothing private is copied here.
-        await _db
-            .into(_db.outbox)
-            .insert(
-              OutboxCompanion.insert(
-                path: 'spaces/${routine.spaceId}/days/${slot.day}',
-                payload: jsonEncode({'event': id}),
-              ),
-            );
+        await addEvent(
+          _db,
+          EventsCompanion.insert(
+            id: newId(),
+            spaceId: routine.spaceId,
+            routineId: slot.routineId,
+            day: '${slot.day}',
+            slot: Value(slot.slot),
+            action: action,
+            amount: Value(amount),
+            detail: Value(step),
+            targetEvent: Value(target),
+            doneAt: now,
+            loggedAt: now,
+            zone: zone,
+            source: later ? 'later' : 'app',
+          ),
+        );
       }
 
       if (takeBack) {
-        for (final id in await _stillCounting(slot)) {
-          await save('void', target: id);
+        for (final event in await _stillCounting(slot)) {
+          await save('void', target: event.id);
         }
       }
       for (final log in logs) {
@@ -104,21 +92,43 @@ class DayLog {
     });
   }
 
-  Future<List<String>> _stillCounting(DaySlot slot) async {
-    final events =
-        await (_db.select(_db.events)..where(
-              (e) =>
-                  e.routineId.equals(slot.routineId) &
-                  e.day.equals('${slot.day}') &
-                  e.slot.equals(slot.slot),
-            ))
-            .get();
-    final undone = {for (final e in events) e.targetEvent};
-    return [
-      for (final e in events)
-        if (const {'done', 'skip', 'excuse'}.contains(e.action) &&
-            !undone.contains(e.id))
-          e.id,
-    ];
-  }
+  Future<List<EventRow>> _stillCounting(DaySlot slot) async => [
+    for (final event in await liveEvents(_db, slot.routineId, slot.day))
+      if (event.slot == slot.slot) event,
+  ];
+}
+
+/// Version 7 IDs sort by time and never clash between phones.
+String newId() => const Uuid().v7();
+
+/// Saves an event and its outbox row. Call it in a transaction.
+Future<void> addEvent(AppDatabase db, EventsCompanion event) async {
+  await db.into(db.events).insert(event);
+  // Sync reads the event itself, so nothing private is copied here.
+  await db
+      .into(db.outbox)
+      .insert(
+        OutboxCompanion.insert(
+          path: 'spaces/${event.spaceId.value}/days/${event.day.value}',
+          payload: jsonEncode({'event': event.id.value}),
+        ),
+      );
+}
+
+/// What was logged on [day] and not taken back.
+Future<List<EventRow>> liveEvents(
+  AppDatabase db,
+  String routineId,
+  Day day,
+) async {
+  final events = await (db.select(
+    db.events,
+  )..where((e) => e.routineId.equals(routineId) & e.day.equals('$day'))).get();
+  final undone = {for (final e in events) e.targetEvent};
+  return [
+    for (final e in events)
+      if (const {'done', 'skip', 'excuse'}.contains(e.action) &&
+          !undone.contains(e.id))
+        e,
+  ];
 }

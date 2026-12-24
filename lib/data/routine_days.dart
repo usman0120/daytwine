@@ -4,6 +4,7 @@ import 'package:daytwine/data/database/app_database.dart';
 import 'package:daytwine/data/routine_history.dart';
 import 'package:daytwine/domain/day.dart';
 import 'package:daytwine/domain/day_judge.dart';
+import 'package:daytwine/domain/routine_draft.dart';
 import 'package:drift/drift.dart';
 
 /// A routine with its results for a few days.
@@ -90,7 +91,10 @@ Future<List<RoutineDays>> _read(AppDatabase db, Day from, Day today) =>
               judge: history.judge(today: today),
               unit: routine.unit,
               isPrayer: routine.prayer != null,
-              quickAmount: quick[routine.id] ?? 1,
+              quickAmount:
+                  quick[routine.id] ??
+                  defaultQuickAmounts(history.schedule.versions.last.target)
+                      .first,
             ),
       ];
     });

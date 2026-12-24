@@ -2453,4 +2453,256 @@ class AppTextEn extends AppText {
   String addAmountTo(String amount, String name) {
     return 'Add $amount to $name';
   }
+
+  @override
+  String amountTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count times',
+      one: 'once',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String forMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'for $count minutes',
+      one: 'for $count minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String amountWithUnit(String amount, String unit) {
+    return '$amount $unit';
+  }
+
+  @override
+  String untilTime(String time) {
+    return 'by $time';
+  }
+
+  @override
+  String get withRating => 'with a 1 to 5 answer';
+
+  @override
+  String repeatTimesAWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count times a week',
+      one: 'once a week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'every $count days',
+      one: 'every day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatMonthly(int day) {
+    return 'on day $day of each month';
+  }
+
+  @override
+  String repeatYearly(String date) {
+    return 'every year on $date';
+  }
+
+  @override
+  String repeatOnce(String date) {
+    return 'only on $date';
+  }
+
+  @override
+  String repeatOnDays(String days) {
+    return 'on $days';
+  }
+
+  @override
+  String get anyTimeInSentence => 'any time';
+
+  @override
+  String get inTheMorning => 'in the morning';
+
+  @override
+  String get atNoon => 'at noon';
+
+  @override
+  String get inTheAfternoon => 'in the afternoon';
+
+  @override
+  String get inTheEvening => 'in the evening';
+
+  @override
+  String atTime(String time) {
+    return 'at $time';
+  }
+
+  @override
+  String get chosenDays => 'Chosen days';
+
+  @override
+  String get timesAWeekChoice => 'Times a week';
+
+  @override
+  String get everyFewDays => 'Every few days';
+
+  @override
+  String get onceAMonthChoice => 'Once a month';
+
+  @override
+  String get onceAYear => 'Once a year';
+
+  @override
+  String get justOnce => 'Just once';
+
+  @override
+  String get timesWeek => 'Times in a week';
+
+  @override
+  String get daysBetween => 'Every how many days?';
+
+  @override
+  String get dayOfTheMonth => 'Day of the month';
+
+  @override
+  String get shortMonthsUseTheirLastDay => 'Shorter months use their last day.';
+
+  @override
+  String get target => 'Target';
+
+  @override
+  String get minutesLabel => 'Minutes';
+
+  @override
+  String get unitLabel => 'Unit';
+
+  @override
+  String get unitTimes => 'times';
+
+  @override
+  String get unitGlasses => 'glasses';
+
+  @override
+  String get unitMl => 'ml';
+
+  @override
+  String get unitPages => 'pages';
+
+  @override
+  String get unitMeals => 'meals';
+
+  @override
+  String get unitHours => 'hours';
+
+  @override
+  String get anotherUnit => 'Another unit';
+
+  @override
+  String get oneLess => 'Less';
+
+  @override
+  String get oneMore => 'More';
+
+  @override
+  String get addAStep => 'Add a step';
+
+  @override
+  String stepNumber(int number) {
+    return 'Step $number';
+  }
+
+  @override
+  String removeName(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String get endDate => 'End date';
+
+  @override
+  String get noEndDate => 'No end';
+
+  @override
+  String startsOn(String date) {
+    return 'Starts $date';
+  }
+
+  @override
+  String startedOn(String date) {
+    return 'Started $date';
+  }
+
+  @override
+  String endsOn(String date) {
+    return 'ends $date';
+  }
+
+  @override
+  String get noEndInDetail => 'no end';
+
+  @override
+  String get howYouTrackItStays =>
+      'This routine has history, so the way you track it stays the same. To track it another way, add a new routine.';
+
+  @override
+  String get nothingPlanned => 'Nothing planned';
+
+  @override
+  String get newRoutine => 'New routine';
+
+  @override
+  String quickAmountNumber(int number) {
+    return 'Button $number';
+  }
+
+  @override
+  String get skyBlue => 'Sky blue';
+
+  @override
+  String get leafGreen => 'Leaf green';
+
+  @override
+  String get goldColour => 'Gold';
+
+  @override
+  String get roseColour => 'Rose';
+
+  @override
+  String get plumColour => 'Plum';
+
+  @override
+  String get clayColour => 'Clay';
+
+  @override
+  String get sleepBy11 => 'Sleep by 11';
+
+  @override
+  String get oneToFive => '1 to 5';
+
+  @override
+  String get addAmountsUntil =>
+      'Add amounts until you reach a target, like 8 glasses or 2,000 ml.';
+
+  @override
+  String get countMinutesLike => 'Count minutes, like 30 minutes of study.';
+
+  @override
+  String get doItByATime => 'Do it by a time, like in bed by 11 PM.';
+
+  @override
+  String get listComma => ', ';
 }

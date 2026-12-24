@@ -1,4 +1,5 @@
 import 'package:daytwine/app/l10n/app_localizations.dart';
+import 'package:daytwine/app/words.dart';
 import 'package:daytwine/domain/day_judge.dart';
 import 'package:daytwine/domain/local_time.dart';
 import 'package:daytwine/domain/repeat_rule.dart';
@@ -6,8 +7,7 @@ import 'package:daytwine/domain/routine_schedule.dart';
 import 'package:daytwine/domain/slot_time.dart';
 import 'package:daytwine/features/today/today_view.dart';
 import 'package:intl/intl.dart';
-import 'package:material_ui/material_ui.dart'
-    show MaterialLocalizations, TimeOfDay;
+import 'package:material_ui/material_ui.dart' show MaterialLocalizations;
 
 /// The small line under a routine's name.
 class RowText {
@@ -97,7 +97,7 @@ class RowText {
           'meals' => _text.ofMeals(done, target),
           'pages' => _text.ofPages(done, target),
           'hours' => _text.ofHours(done, target),
-          _ => _text.ofUnit(done, target, unit),
+          _ => _text.ofUnit(done, target, unitName(_text, unit)),
         };
       case TrackingKind.timer:
         return amount > 0 ? _text.ofMinutes(done, target) : null;
@@ -117,12 +117,6 @@ class RowText {
     return _minutes(wall.hour * 60 + wall.minute);
   }
 
-  // Not from `intl`, which writes Urdu times with a bare "a" and "p".
-  String _minutes(int minutes) => _material
-      .formatTimeOfDay(
-        TimeOfDay(hour: minutes ~/ 60 % 24, minute: minutes % 60),
-        alwaysUse24HourFormat: use24Hours,
-      )
-      // One kind of space, which keeps "6:00 PM" together on one line.
-      .replaceAll(RegExp('[ \u202f]'), '\u00a0');
+  String _minutes(int minutes) =>
+      clockText(_material, minutes, use24Hours: use24Hours);
 }

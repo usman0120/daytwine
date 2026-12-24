@@ -4671,6 +4671,390 @@ abstract class AppText {
   /// In en, this message translates to:
   /// **'Add {amount} to {name}'**
   String addAmountTo(String amount, String name);
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{once} other{{count} times}}'**
+  String amountTimes(int count);
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{for {count} minute} other{for {count} minutes}}'**
+  String forMinutes(int count);
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} {unit}'**
+  String amountWithUnit(String amount, String unit);
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'by {time}'**
+  String untilTime(String time);
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'with a 1 to 5 answer'**
+  String get withRating;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{once a week} other{{count} times a week}}'**
+  String repeatTimesAWeek(int count);
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{every day} other{every {count} days}}'**
+  String repeatEveryDays(int count);
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'on day {day} of each month'**
+  String repeatMonthly(int day);
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'every year on {date}'**
+  String repeatYearly(String date);
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'only on {date}'**
+  String repeatOnce(String date);
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'on {days}'**
+  String repeatOnDays(String days);
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'any time'**
+  String get anyTimeInSentence;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'in the morning'**
+  String get inTheMorning;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'at noon'**
+  String get atNoon;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'in the afternoon'**
+  String get inTheAfternoon;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'in the evening'**
+  String get inTheEvening;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'at {time}'**
+  String atTime(String time);
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen days'**
+  String get chosenDays;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'Times a week'**
+  String get timesAWeekChoice;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'Every few days'**
+  String get everyFewDays;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'Once a month'**
+  String get onceAMonthChoice;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'Once a year'**
+  String get onceAYear;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'Just once'**
+  String get justOnce;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'Times in a week'**
+  String get timesWeek;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'Every how many days?'**
+  String get daysBetween;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'Day of the month'**
+  String get dayOfTheMonth;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'Shorter months use their last day.'**
+  String get shortMonthsUseTheirLastDay;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'Target'**
+  String get target;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes'**
+  String get minutesLabel;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get unitLabel;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'times'**
+  String get unitTimes;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'glasses'**
+  String get unitGlasses;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'ml'**
+  String get unitMl;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'pages'**
+  String get unitPages;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'meals'**
+  String get unitMeals;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'hours'**
+  String get unitHours;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'Another unit'**
+  String get anotherUnit;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'Less'**
+  String get oneLess;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get oneMore;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'Add a step'**
+  String get addAStep;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'Step {number}'**
+  String stepNumber(int number);
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}'**
+  String removeName(String name);
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'End date'**
+  String get endDate;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'No end'**
+  String get noEndDate;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'Starts {date}'**
+  String startsOn(String date);
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'Started {date}'**
+  String startedOn(String date);
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'ends {date}'**
+  String endsOn(String date);
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'no end'**
+  String get noEndInDetail;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'This routine has history, so the way you track it stays the same. To track it another way, add a new routine.'**
+  String get howYouTrackItStays;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing planned'**
+  String get nothingPlanned;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'New routine'**
+  String get newRoutine;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'Button {number}'**
+  String quickAmountNumber(int number);
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'Sky blue'**
+  String get skyBlue;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'Leaf green'**
+  String get leafGreen;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'Gold'**
+  String get goldColour;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'Rose'**
+  String get roseColour;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'Plum'**
+  String get plumColour;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'Clay'**
+  String get clayColour;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep by 11'**
+  String get sleepBy11;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'1 to 5'**
+  String get oneToFive;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'Add amounts until you reach a target, like 8 glasses or 2,000 ml.'**
+  String get addAmountsUntil;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'Count minutes, like 30 minutes of study.'**
+  String get countMinutesLike;
+
+  /// add, edit
+  ///
+  /// In en, this message translates to:
+  /// **'Do it by a time, like in bed by 11 PM.'**
+  String get doItByATime;
+
+  /// Between the items of a list
+  ///
+  /// In en, this message translates to:
+  /// **', '**
+  String get listComma;
 }
 
 class _AppTextDelegate extends LocalizationsDelegate<AppText> {

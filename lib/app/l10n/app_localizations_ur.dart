@@ -182,7 +182,7 @@ class AppTextUr extends AppText {
   String get excused => 'عذر';
 
   @override
-  String get illDoIt => 'میں یہ کروں گا';
+  String get illDoIt => 'مجھے یہ کرنا ہے';
 
   @override
   String get once => 'ایک بار';
@@ -2447,4 +2447,254 @@ class AppTextUr extends AppText {
   String addAmountTo(String amount, String name) {
     return '$name میں $amount شامل کریں';
   }
+
+  @override
+  String amountTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count بار',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String forMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count منٹ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String amountWithUnit(String amount, String unit) {
+    return '$amount $unit';
+  }
+
+  @override
+  String untilTime(String time) {
+    return '$time تک';
+  }
+
+  @override
+  String get withRating => '1 سے 5 کے جواب کے ساتھ';
+
+  @override
+  String repeatTimesAWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ہفتے میں $count بار',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ہر $count دن بعد',
+      one: 'ہر روز',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatMonthly(int day) {
+    return 'ہر مہینے کی $day تاریخ کو';
+  }
+
+  @override
+  String repeatYearly(String date) {
+    return 'ہر سال $date کو';
+  }
+
+  @override
+  String repeatOnce(String date) {
+    return 'صرف $date کو';
+  }
+
+  @override
+  String repeatOnDays(String days) {
+    return '$days کو';
+  }
+
+  @override
+  String get anyTimeInSentence => 'کسی بھی وقت';
+
+  @override
+  String get inTheMorning => 'صبح کو';
+
+  @override
+  String get atNoon => 'دوپہر کو';
+
+  @override
+  String get inTheAfternoon => 'سہ پہر کو';
+
+  @override
+  String get inTheEvening => 'شام کو';
+
+  @override
+  String atTime(String time) {
+    return '$time پر';
+  }
+
+  @override
+  String get chosenDays => 'چنے ہوئے دن';
+
+  @override
+  String get timesAWeekChoice => 'ہفتے میں چند بار';
+
+  @override
+  String get everyFewDays => 'ہر چند دن بعد';
+
+  @override
+  String get onceAMonthChoice => 'مہینے میں ایک بار';
+
+  @override
+  String get onceAYear => 'سال میں ایک بار';
+
+  @override
+  String get justOnce => 'صرف ایک بار';
+
+  @override
+  String get timesWeek => 'ہفتے میں کتنی بار';
+
+  @override
+  String get daysBetween => 'کتنے دن بعد؟';
+
+  @override
+  String get dayOfTheMonth => 'مہینے کی تاریخ';
+
+  @override
+  String get shortMonthsUseTheirLastDay =>
+      'چھوٹے مہینوں میں آخری دن شمار ہو گا۔';
+
+  @override
+  String get target => 'ہدف';
+
+  @override
+  String get minutesLabel => 'منٹ';
+
+  @override
+  String get unitLabel => 'اکائی';
+
+  @override
+  String get unitTimes => 'بار';
+
+  @override
+  String get unitGlasses => 'گلاس';
+
+  @override
+  String get unitMl => 'ملی لیٹر';
+
+  @override
+  String get unitPages => 'صفحات';
+
+  @override
+  String get unitMeals => 'کھانے';
+
+  @override
+  String get unitHours => 'گھنٹے';
+
+  @override
+  String get anotherUnit => 'کوئی اور اکائی';
+
+  @override
+  String get oneLess => 'کم';
+
+  @override
+  String get oneMore => 'زیادہ';
+
+  @override
+  String get addAStep => 'قدم شامل کریں';
+
+  @override
+  String stepNumber(int number) {
+    return 'قدم $number';
+  }
+
+  @override
+  String removeName(String name) {
+    return '$name ہٹائیں';
+  }
+
+  @override
+  String get endDate => 'اختتام کی تاریخ';
+
+  @override
+  String get noEndDate => 'کوئی اختتام نہیں';
+
+  @override
+  String startsOn(String date) {
+    return 'آغاز $date';
+  }
+
+  @override
+  String startedOn(String date) {
+    return 'آغاز $date';
+  }
+
+  @override
+  String endsOn(String date) {
+    return 'اختتام $date';
+  }
+
+  @override
+  String get noEndInDetail => 'کوئی اختتام نہیں';
+
+  @override
+  String get howYouTrackItStays =>
+      'اس معمول کی تاریخ موجود ہے، اس لیے ناپنے کا طریقہ وہی رہے گا۔ دوسرے طریقے کے لیے نیا معمول شامل کریں۔';
+
+  @override
+  String get nothingPlanned => 'کچھ طے نہیں';
+
+  @override
+  String get newRoutine => 'نیا معمول';
+
+  @override
+  String quickAmountNumber(int number) {
+    return 'بٹن $number';
+  }
+
+  @override
+  String get skyBlue => 'آسمانی';
+
+  @override
+  String get leafGreen => 'سبز';
+
+  @override
+  String get goldColour => 'سنہرا';
+
+  @override
+  String get roseColour => 'گلابی';
+
+  @override
+  String get plumColour => 'جامنی';
+
+  @override
+  String get clayColour => 'مٹیالا';
+
+  @override
+  String get sleepBy11 => '11 بجے تک سونا';
+
+  @override
+  String get oneToFive => '1 سے 5';
+
+  @override
+  String get addAmountsUntil =>
+      'ہدف تک مقدار جمع کریں، جیسے 8 گلاس یا 2,000 ملی لیٹر۔';
+
+  @override
+  String get countMinutesLike => 'منٹ گنیں، جیسے 30 منٹ پڑھائی۔';
+
+  @override
+  String get doItByATime => 'مقررہ وقت تک کریں، جیسے 11 PM تک بستر میں۔';
+
+  @override
+  String get listComma => '، ';
 }

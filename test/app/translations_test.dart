@@ -14,7 +14,7 @@ Map<String, String> _load(String language) {
 }
 
 Set<String> _placeholders(String s) =>
-    RegExp(r'\{(\w+)[,}]').allMatches(s).map((m) => m[1]!).toSet();
+    RegExp(r'(?<!\w)\{(\w+)[,}]').allMatches(s).map((m) => m[1]!).toSet();
 
 void main() {
   final english = _load('en');

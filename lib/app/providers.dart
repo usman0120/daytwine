@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:daytwine/core/clock.dart';
 import 'package:daytwine/data/database/app_database.dart';
 import 'package:daytwine/data/day_log.dart';
+import 'package:daytwine/data/routine_store.dart';
 import 'package:daytwine/domain/day.dart';
 import 'package:daytwine/domain/local_time.dart';
 import 'package:daytwine/platform/phone_zone.dart';
@@ -24,6 +25,13 @@ final dayLogProvider = Provider<DayLog>(
     ref.watch(databaseProvider),
     clock: ref.watch(clockProvider),
     zoneName: ref.watch(phoneZoneProvider).name,
+  ),
+);
+
+final routineStoreProvider = Provider<RoutineStore>(
+  (ref) => RoutineStore(
+    ref.watch(databaseProvider),
+    clock: ref.watch(clockProvider),
   ),
 );
 

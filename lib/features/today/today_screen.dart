@@ -11,6 +11,7 @@ import 'package:daytwine/domain/day.dart';
 import 'package:daytwine/domain/day_judge.dart';
 import 'package:daytwine/domain/routine_schedule.dart';
 import 'package:daytwine/domain/sky.dart';
+import 'package:daytwine/features/routine/quick_add_sheet.dart';
 import 'package:daytwine/features/today/row_text.dart';
 import 'package:daytwine/features/today/today_actions.dart';
 import 'package:daytwine/features/today/today_view.dart';
@@ -20,6 +21,7 @@ import 'package:daytwine/features/today/widgets/day_strip.dart';
 import 'package:daytwine/features/today/widgets/routine_row.dart';
 import 'package:daytwine/features/today/widgets/sky_header.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -65,6 +67,7 @@ class TodayScreen extends ConsumerWidget {
     final sky = Sky.at(ref.watch(minuteOfDayProvider));
     return AppTabs(
       current: AppTab.today,
+      onAdd: () => showQuickAdd(context),
       child: Stack(
         children: [
           ListView(
@@ -80,6 +83,7 @@ class TodayScreen extends ConsumerWidget {
                   (:final done, :final total)
                       when day == today && done > 0 && done == total =>
                     text.allDoneToday,
+                  (done: _, total: 0) => text.nothingPlanned,
                   (:final done, :final total) => text.ofDone(done, total),
                 },
               ),
@@ -219,7 +223,8 @@ class _DayBody extends ConsumerWidget {
                 onToggle: actions.canTapCircle(row)
                     ? () => actions.tapCircle(row)
                     : null,
-                onOpen: null,
+                onOpen: () =>
+                    context.push('/today/edit?id=${row.key.routineId}'),
                 actionLabel: switch (row.kind) {
                   _ when !isToday || row.isDone => null,
                   TrackingKind.count => words.quickLabel(row),

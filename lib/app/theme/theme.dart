@@ -15,6 +15,9 @@ class TextSizes extends ThemeExtension<TextSizes> {
   TextStyle get screenTitle => _style(28, 600, _bigLine);
   TextStyle get sheetTitle => _style(22, 600, _bigLine);
   TextStyle get routine => _style(17, 500, _line);
+  TextStyle get section => _style(18, 600, _line);
+  TextStyle get input => _style(17, 400, _line);
+  TextStyle get chip => _style(15, 500, _line);
   TextStyle get button => _style(17, 600, _line);
   TextStyle get body => _style(16, 400, _line);
   TextStyle get smallButton => _style(15, 600, _line);

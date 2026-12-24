@@ -14,6 +14,21 @@ enum AppIcon {
   ),
   bell('M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 22h4'),
   edit('M4 20l1-4L16 5l3 3L8 19z'),
+  grid('M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'),
+  globe(
+    'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18 '
+    'M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18',
+  ),
+  download('M12 4v11M7.5 10.5L12 15l4.5-4.5M4 20h16'),
+  info('M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7.5h.01'),
+  minus('M3.7 12h16.6'),
+  cross('M6 6l12 12M18 6L6 18'),
+
+  /// Towards the end side. Mirrored in right-to-left languages.
+  forward('M9 5l7 7-7 7'),
+
+  /// Towards the start side. Mirrored in right-to-left languages.
+  back('M15 5l-7 7 7 7'),
   plus('M12 3.7v16.6M3.7 12h16.6');
 
   AppIcon(this._data);

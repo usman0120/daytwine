@@ -1030,5 +1030,349 @@
         "type": "String"
       }
     }
+  },
+  "amountTimes": "{count, plural, one{once} other{{count} times}}",
+  "@amountTimes": {
+    "description": "add, edit",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "forMinutes": "{count, plural, one{for {count} minute} other{for {count} minutes}}",
+  "@forMinutes": {
+    "description": "add, edit",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "amountWithUnit": "{amount} {unit}",
+  "@amountWithUnit": {
+    "description": "add, edit",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "untilTime": "by {time}",
+  "@untilTime": {
+    "description": "add, edit",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "withRating": "with a 1 to 5 answer",
+  "@withRating": {
+    "description": "add, edit"
+  },
+  "repeatTimesAWeek": "{count, plural, one{once a week} other{{count} times a week}}",
+  "@repeatTimesAWeek": {
+    "description": "add, edit",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "repeatEveryDays": "{count, plural, one{every day} other{every {count} days}}",
+  "@repeatEveryDays": {
+    "description": "add, edit",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "repeatMonthly": "on day {day} of each month",
+  "@repeatMonthly": {
+    "description": "add, edit",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "repeatYearly": "every year on {date}",
+  "@repeatYearly": {
+    "description": "add, edit",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "repeatOnce": "only on {date}",
+  "@repeatOnce": {
+    "description": "add, edit",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "repeatOnDays": "on {days}",
+  "@repeatOnDays": {
+    "description": "add, edit",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "anyTimeInSentence": "any time",
+  "@anyTimeInSentence": {
+    "description": "add, edit"
+  },
+  "inTheMorning": "in the morning",
+  "@inTheMorning": {
+    "description": "add, edit"
+  },
+  "atNoon": "at noon",
+  "@atNoon": {
+    "description": "add, edit"
+  },
+  "inTheAfternoon": "in the afternoon",
+  "@inTheAfternoon": {
+    "description": "add, edit"
+  },
+  "inTheEvening": "in the evening",
+  "@inTheEvening": {
+    "description": "add, edit"
+  },
+  "atTime": "at {time}",
+  "@atTime": {
+    "description": "add, edit",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "chosenDays": "Chosen days",
+  "@chosenDays": {
+    "description": "add, edit"
+  },
+  "timesAWeekChoice": "Times a week",
+  "@timesAWeekChoice": {
+    "description": "add, edit"
+  },
+  "everyFewDays": "Every few days",
+  "@everyFewDays": {
+    "description": "add, edit"
+  },
+  "onceAMonthChoice": "Once a month",
+  "@onceAMonthChoice": {
+    "description": "add, edit"
+  },
+  "onceAYear": "Once a year",
+  "@onceAYear": {
+    "description": "add, edit"
+  },
+  "justOnce": "Just once",
+  "@justOnce": {
+    "description": "add, edit"
+  },
+  "timesWeek": "Times in a week",
+  "@timesWeek": {
+    "description": "add, edit"
+  },
+  "daysBetween": "Every how many days?",
+  "@daysBetween": {
+    "description": "add, edit"
+  },
+  "dayOfTheMonth": "Day of the month",
+  "@dayOfTheMonth": {
+    "description": "add, edit"
+  },
+  "shortMonthsUseTheirLastDay": "Shorter months use their last day.",
+  "@shortMonthsUseTheirLastDay": {
+    "description": "add, edit"
+  },
+  "target": "Target",
+  "@target": {
+    "description": "add, edit"
+  },
+  "minutesLabel": "Minutes",
+  "@minutesLabel": {
+    "description": "add, edit"
+  },
+  "unitLabel": "Unit",
+  "@unitLabel": {
+    "description": "add, edit"
+  },
+  "unitTimes": "times",
+  "@unitTimes": {
+    "description": "add, edit"
+  },
+  "unitGlasses": "glasses",
+  "@unitGlasses": {
+    "description": "add, edit"
+  },
+  "unitMl": "ml",
+  "@unitMl": {
+    "description": "add, edit"
+  },
+  "unitPages": "pages",
+  "@unitPages": {
+    "description": "add, edit"
+  },
+  "unitMeals": "meals",
+  "@unitMeals": {
+    "description": "add, edit"
+  },
+  "unitHours": "hours",
+  "@unitHours": {
+    "description": "add, edit"
+  },
+  "anotherUnit": "Another unit",
+  "@anotherUnit": {
+    "description": "add, edit"
+  },
+  "oneLess": "Less",
+  "@oneLess": {
+    "description": "add, edit"
+  },
+  "oneMore": "More",
+  "@oneMore": {
+    "description": "add, edit"
+  },
+  "addAStep": "Add a step",
+  "@addAStep": {
+    "description": "add, edit"
+  },
+  "stepNumber": "Step {number}",
+  "@stepNumber": {
+    "description": "add, edit",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "removeName": "Remove {name}",
+  "@removeName": {
+    "description": "add, edit",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "endDate": "End date",
+  "@endDate": {
+    "description": "add, edit"
+  },
+  "noEndDate": "No end",
+  "@noEndDate": {
+    "description": "add, edit"
+  },
+  "startsOn": "Starts {date}",
+  "@startsOn": {
+    "description": "add, edit",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "startedOn": "Started {date}",
+  "@startedOn": {
+    "description": "add, edit",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "endsOn": "ends {date}",
+  "@endsOn": {
+    "description": "add, edit",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "noEndInDetail": "no end",
+  "@noEndInDetail": {
+    "description": "add, edit"
+  },
+  "howYouTrackItStays": "This routine has history, so the way you track it stays the same. To track it another way, add a new routine.",
+  "@howYouTrackItStays": {
+    "description": "add, edit"
+  },
+  "nothingPlanned": "Nothing planned",
+  "@nothingPlanned": {
+    "description": "add, edit"
+  },
+  "newRoutine": "New routine",
+  "@newRoutine": {
+    "description": "add, edit"
+  },
+  "quickAmountNumber": "Button {number}",
+  "@quickAmountNumber": {
+    "description": "add, edit",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "skyBlue": "Sky blue",
+  "@skyBlue": {
+    "description": "add, edit"
+  },
+  "leafGreen": "Leaf green",
+  "@leafGreen": {
+    "description": "add, edit"
+  },
+  "goldColour": "Gold",
+  "@goldColour": {
+    "description": "add, edit"
+  },
+  "roseColour": "Rose",
+  "@roseColour": {
+    "description": "add, edit"
+  },
+  "plumColour": "Plum",
+  "@plumColour": {
+    "description": "add, edit"
+  },
+  "clayColour": "Clay",
+  "@clayColour": {
+    "description": "add, edit"
+  },
+  "sleepBy11": "Sleep by 11",
+  "@sleepBy11": {
+    "description": "add, edit"
+  },
+  "oneToFive": "1 to 5",
+  "@oneToFive": {
+    "description": "add, edit"
+  },
+  "addAmountsUntil": "Add amounts until you reach a target, like 8 glasses or 2,000 ml.",
+  "@addAmountsUntil": {
+    "description": "add, edit"
+  },
+  "countMinutesLike": "Count minutes, like 30 minutes of study.",
+  "@countMinutesLike": {
+    "description": "add, edit"
+  },
+  "doItByATime": "Do it by a time, like in bed by 11 PM.",
+  "@doItByATime": {
+    "description": "add, edit"
+  },
+  "listComma": ", ",
+  "@listComma": {
+    "description": "Between the items of a list"
   }
 }

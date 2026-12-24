@@ -1,6 +1,7 @@
 import 'package:daytwine/app/app.dart';
 import 'package:daytwine/app/appearance.dart';
 import 'package:daytwine/app/providers.dart';
+import 'package:daytwine/app/widgets/wide_button.dart';
 import 'package:daytwine/data/database/app_database.dart';
 import 'package:daytwine/features/today/widgets/sky_header.dart';
 import 'package:daytwine/platform/phone_zone.dart';
@@ -207,6 +208,22 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Wednesday 27 January'), findsOneWidget);
     expect(find.text('0 of 8 done'), findsOneWidget);
+  });
+
+  testWidgets('scrolling keeps the sky behind the status bar', (tester) async {
+    tester.view.padding = const FakeViewPadding(top: 40);
+    await open(tester);
+    await tester.drag(find.byType(ListView), const Offset(0, -900));
+    await tester.pumpAndSettle();
+    expect(
+      tester.getRect(find.byType(SkyStatusBar)),
+      const Rect.fromLTWH(0, 0, 390, 40),
+    );
+    // The last button stays clear of the Add button.
+    expect(
+      tester.getRect(find.byType(OutlineWideButton)).bottom,
+      lessThan(tester.getRect(find.bySemanticsLabel('Add a routine')).top),
+    );
   });
 
   testWidgets('times follow the 24-hour setting of the phone', (tester) async {

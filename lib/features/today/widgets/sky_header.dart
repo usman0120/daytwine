@@ -6,6 +6,28 @@ import 'package:daytwine/domain/sky.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// Keeps the sky's colour behind the phone's clock and battery, so they stay
+/// readable when the day line scrolls under them.
+class SkyStatusBar extends StatelessWidget {
+  const SkyStatusBar({required this.sky, super.key});
+
+  final Sky sky;
+
+  @override
+  Widget build(BuildContext context) => AnnotatedRegion(
+    value: sky.phase == SkyPhase.night
+        ? SystemUiOverlayStyle.light
+        : SystemUiOverlayStyle.dark,
+    child: AnimatedContainer(
+      duration: MediaQuery.disableAnimationsOf(context)
+          ? Duration.zero
+          : Motion.sky,
+      height: MediaQuery.paddingOf(context).top,
+      color: SkyColours.values.byName(sky.phase.name).air,
+    ),
+  );
+}
+
 /// The sky is now: it opens Today and carries the day's one sentence (J5).
 class SkyHeader extends StatelessWidget {
   const SkyHeader({
@@ -31,63 +53,56 @@ class SkyHeader extends StatelessWidget {
     final colours = SkyColours.values.byName(sky.phase.name);
     final statusBar = MediaQuery.paddingOf(context).top;
     final flip = Directionality.of(context) == TextDirection.rtl;
-    return AnnotatedRegion(
-      value: sky.phase == SkyPhase.night
-          ? SystemUiOverlayStyle.light
-          : SystemUiOverlayStyle.dark,
-      child: TweenAnimationBuilder<Color?>(
-        tween: ColorTween(end: colours.air),
-        duration: MediaQuery.disableAnimationsOf(context)
-            ? Duration.zero
-            : Motion.sky,
-        builder: (context, air, child) => CustomPaint(
-          painter: SkyPainter(
-            air: air ?? colours.air,
-            colours: colours,
-            along: sky.along,
-            flip: flip,
-          ),
-          child: child,
+    return TweenAnimationBuilder<Color?>(
+      tween: ColorTween(end: colours.air),
+      duration: MediaQuery.disableAnimationsOf(context)
+          ? Duration.zero
+          : Motion.sky,
+      builder: (context, air, child) => CustomPaint(
+        painter: SkyPainter(
+          air: air ?? colours.air,
+          colours: colours,
+          along: sky.along,
+          flip: flip,
         ),
-        child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: 206 + statusBar),
-          child: Padding(
-            padding: EdgeInsetsDirectional.fromSTEB(
-              Sizes.screenEdge,
-              22 + statusBar,
-              Sizes.screenEdge,
-              _hills,
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        date,
-                        style: context.sizes.detail.copyWith(
+        child: child,
+      ),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(minHeight: 206 + statusBar),
+        child: Padding(
+          padding: EdgeInsetsDirectional.fromSTEB(
+            Sizes.screenEdge,
+            22 + statusBar,
+            Sizes.screenEdge,
+            _hills,
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      date,
+                      style: context.sizes.detail.copyWith(color: colours.ink),
+                    ),
+                    const SizedBox(height: 2),
+                    Semantics(
+                      header: true,
+                      child: Text(
+                        sentence,
+                        style: context.sizes.daySentence.copyWith(
                           color: colours.ink,
                         ),
                       ),
-                      const SizedBox(height: 2),
-                      Semantics(
-                        header: true,
-                        child: Text(
-                          sentence,
-                          style: context.sizes.daySentence.copyWith(
-                            color: colours.ink,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-                const SizedBox(width: 8),
-                _Bell(colours: colours, onTap: onNotifications),
-              ],
-            ),
+              ),
+              const SizedBox(width: 8),
+              _Bell(colours: colours, onTap: onNotifications),
+            ],
           ),
         ),
       ),

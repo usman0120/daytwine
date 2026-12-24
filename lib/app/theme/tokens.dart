@@ -113,7 +113,7 @@ abstract final class Sizes {
   static const double addButton = 56;
 
   /// Space after a list, so the Add button never hides its last item.
-  static const double listEnd = 72;
+  static const double listEnd = 90;
 
   /// Between the parts of a screen.
   static const double gap = 14;

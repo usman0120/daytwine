@@ -62,32 +62,45 @@ class TodayScreen extends ConsumerWidget {
     final routines = ref.watch(_routinesProvider).value;
     final rows = rowsOn(day, routines ?? const []);
     final count = countOf(rows);
+    final sky = Sky.at(ref.watch(minuteOfDayProvider));
     return AppTabs(
       current: AppTab.today,
-      child: ListView(
-        padding: EdgeInsets.zero,
+      child: Stack(
         children: [
-          SkyHeader(
-            sky: Sky.at(ref.watch(minuteOfDayProvider)),
-            date: _longDate(text, day),
-            sentence: switch (count) {
-              // Nothing is known for a moment while the phone reads.
-              _ when routines == null => '',
-              _ when routines.isEmpty => text.aFreshStart,
-              (:final done, :final total)
-                  when day == today && done > 0 && done == total =>
-                text.allDoneToday,
-              (:final done, :final total) => text.ofDone(done, total),
-            },
+          ListView(
+            padding: EdgeInsets.zero,
+            children: [
+              SkyHeader(
+                sky: sky,
+                date: _longDate(text, day),
+                sentence: switch (count) {
+                  // Nothing is known for a moment while the phone reads.
+                  _ when routines == null => '',
+                  _ when routines.isEmpty => text.aFreshStart,
+                  (:final done, :final total)
+                      when day == today && done > 0 && done == total =>
+                    text.allDoneToday,
+                  (:final done, :final total) => text.ofDone(done, total),
+                },
+              ),
+              const SizedBox(height: Sizes.gap),
+              _Strip(
+                routines: routines ?? const [],
+                today: today,
+                selected: day,
+              ),
+              const SizedBox(height: Sizes.gap),
+              if (routines != null && routines.isEmpty)
+                const _Empty()
+              else if (rows.isNotEmpty)
+                _DayBody(rows: rows, count: count, isToday: day == today),
+              const SizedBox(height: Sizes.listEnd),
+            ],
           ),
-          const SizedBox(height: Sizes.gap),
-          _Strip(routines: routines ?? const [], today: today, selected: day),
-          const SizedBox(height: Sizes.gap),
-          if (routines != null && routines.isEmpty)
-            const _Empty()
-          else if (rows.isNotEmpty)
-            _DayBody(rows: rows, count: count, isToday: day == today),
-          const SizedBox(height: Sizes.listEnd),
+          Align(
+            alignment: Alignment.topCenter,
+            child: SkyStatusBar(sky: sky),
+          ),
         ],
       ),
     );

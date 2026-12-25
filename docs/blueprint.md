@@ -694,7 +694,7 @@ Android may delay the alarm on some phones, and a phone that is switched off can
 1. A tap saves the event and an outbox row together. The screen updates at once.
 2. After 20 seconds without another tap, or when the app closes, the outbox joins entries for the same day into one write.
 3. The write merges new entries into the day document by ID. Sending it twice changes nothing.
-4. On opening, and about every 6 hours in the background, the app asks for spaces changed since the last sync. It then fetches changed days, and routines only when the space itself changed.
+4. On opening (at most once an hour), on coming to People or Daily updates (at most every 5 minutes), and about every 6 hours in the background, the app asks for spaces changed since the last sync. It then fetches changed days, and routines only when the space itself changed.
 5. A live connection runs only while a shared person’s page is open.
 6. Failed sends retry after 1, 5, 15 and 60 minutes, then with each normal sync. A refused write is kept, reported to the user and never dropped silently.
 
@@ -722,6 +722,8 @@ Android decides exactly when background work runs, so 6 hours is a request, not 
 | Safety margin of 15% on reads | 6 | 0 |
 | Daily updates: read cards, send or reply | 4 | 2 |
 | **Total** | **50** | **16** |
+
+Looking for news on People and Daily updates is not in this table: with 2 shared spaces each look costs about 7 reads, at most once in 5 minutes. The owner chose this on 25 December 2026 for quicker news. Three such looks a day add about 21 reads, so the free plan then carries about 700 active people instead of 1,000.
 
 Add a debug screen that counts real reads and writes. Any change that raises this budget needs a stated reason.
 

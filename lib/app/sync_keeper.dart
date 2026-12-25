@@ -1,10 +1,12 @@
 import 'dart:async';
 
 import 'package:daytwine/app/providers.dart';
+import 'package:daytwine/app/router.dart';
 import 'package:daytwine/data/remote/account_store.dart';
 import 'package:daytwine/data/remote/sync.dart';
 import 'package:daytwine/platform/alarms.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Decides when to sync while the app is open. A guest has nothing to sync.
@@ -23,10 +25,16 @@ class _SyncKeeperState extends ConsumerState<SyncKeeper> {
   static const _again = Duration(minutes: 1);
   static const _old = Duration(hours: 1);
 
+  /// On pages about other people, where news is what one came for.
+  static const _oldNews = Duration(minutes: 5);
+
   late final AppLifecycleListener _lifecycle;
   late final Alarms _alarms;
+  late final GoRouter _router;
   Timer? _send;
   bool _isOn = false;
+  bool _isLooking = false;
+  bool _wasNews = false;
 
   @override
   void initState() {
@@ -36,6 +44,7 @@ class _SyncKeeperState extends ConsumerState<SyncKeeper> {
       onResume: () => unawaited(_look()),
       onPause: () => unawaited(_leave()),
     );
+    _router = ref.read(routerProvider)..routerDelegate.addListener(_moved);
     ref
       ..listenManual(accountProvider, (_, next) {
         if (next.hasValue) unawaited(_setOn(next.value));
@@ -54,6 +63,7 @@ class _SyncKeeperState extends ConsumerState<SyncKeeper> {
   void dispose() {
     _send?.cancel();
     _lifecycle.dispose();
+    _router.routerDelegate.removeListener(_moved);
     super.dispose();
   }
 
@@ -93,11 +103,34 @@ class _SyncKeeperState extends ConsumerState<SyncKeeper> {
 
   /// Reads what changed elsewhere, but not on every glance at the app.
   Future<void> _look() async {
-    if (!_isOn || !mounted) return;
-    final now = ref.read(clockProvider).nowUtc();
-    final sync = ref.read(syncProvider);
-    final last = (await ref.read(syncStateProvider.future)).at;
-    if (last == null || now.difference(last) > _old) await sync.run();
+    if (!_isOn || !mounted || _isLooking) return;
+    _isLooking = true;
+    try {
+      final now = ref.read(clockProvider).nowUtc();
+      final sync = ref.read(syncProvider);
+      final old = _isNews ? _oldNews : _old;
+      final last = (await ref.read(syncStateProvider.future)).at;
+      if (last == null || now.difference(last) > old) await sync.run();
+    } finally {
+      _isLooking = false;
+    }
+  }
+
+  /// Whether the page on top is about other people.
+  bool get _isNews {
+    final top = _router.routerDelegate.currentConfiguration.matches.lastOrNull;
+    final path = switch (top) {
+      final ImperativeRouteMatch page => page.matches.uri.path,
+      _ => _router.routerDelegate.currentConfiguration.uri.path,
+    };
+    return path.startsWith('/people') || path.startsWith('/updates');
+  }
+
+  /// Coming to those pages looks for news. Moving between them does not.
+  void _moved() {
+    final isNews = _isNews;
+    if (isNews && !_wasNews) unawaited(_look());
+    _wasNews = isNews;
   }
 
   Future<void> _leave() async {

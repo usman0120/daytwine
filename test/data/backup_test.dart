@@ -22,8 +22,13 @@ Future<List<String>> _totals(AppDatabase db) async => [
   for (final routine in await readRoutineDays(db, to: _today, today: _today))
     for (var i = 0; i < 60; i++)
       if (routine.judge.resultOn(_today.addDays(-i)) case final result)
-        '${routine.title} ${_today.addDays(-i)} ${result.status.name} '
-            '${result.amount} ${result.target}',
+        [
+          routine.title,
+          _today.addDays(-i),
+          result.status.name,
+          result.amount,
+          result.target,
+        ].join(' '),
 ];
 
 Matcher _fails(BackupProblem problem) => throwsA(

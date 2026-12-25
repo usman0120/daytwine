@@ -6,9 +6,8 @@ import 'package:daytwine/data/remote/usage.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-final _usageProvider = FutureProvider.autoDispose(
-  (ref) => readUsage(ref.watch(databaseProvider)),
-);
+final FutureProvider<Map<String, ({int reads, int writes})>> _usageProvider =
+    FutureProvider.autoDispose((ref) => readUsage(ref.watch(databaseProvider)));
 
 /// What each day cost in the cloud. Only debug builds lead here.
 class UsageScreen extends ConsumerWidget {

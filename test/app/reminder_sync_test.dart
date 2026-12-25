@@ -3,8 +3,12 @@ import 'dart:convert';
 import 'package:daytwine/app/providers.dart';
 import 'package:daytwine/app/reminders/reminder_sync.dart';
 import 'package:daytwine/app/reminders/reminder_work.dart';
+import 'package:daytwine/app/update_work.dart';
 import 'package:daytwine/data/database/app_database.dart' hide Alarms;
 import 'package:daytwine/data/day_log.dart';
+import 'package:daytwine/data/remote/account_store.dart';
+import 'package:daytwine/data/remote/accounts.dart';
+import 'package:daytwine/domain/daily_card.dart';
 import 'package:daytwine/domain/day.dart';
 import 'package:daytwine/domain/focus_timer.dart';
 import 'package:daytwine/domain/routine_draft.dart';
@@ -18,6 +22,7 @@ import '../data/helpers.dart';
 import '../support/fake_alarms.dart';
 import '../support/open_app.dart';
 import '../support/sample_day.dart';
+import '../support/sample_people.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -317,6 +322,74 @@ void main() {
       await work.press(AlarmButton.done, '{"owner":1}');
       await work.press(AlarmButton.done, payload('gone'));
       expect(await db.select(db.events).get(), isEmpty);
+    });
+  });
+
+  group('people', () {
+    setUp(() async {
+      await addSamplePeople(db);
+      await takeAccount(db, (
+        uid: 'me',
+        email: '',
+        name: 'Usman',
+        way: SignInWay.email,
+      ));
+    });
+
+    test('nothing comes until it is chosen', () async {
+      await sync.run();
+      expect(alarms.waiting, isEmpty);
+    });
+
+    test('a summary in the evening says how the day went (S5)', () async {
+      await app.read(peopleStoreProvider).setSummaryAt('baba', 21 * 60);
+      await sync.run();
+      expect(alarms.waiting, hasLength(7));
+      expect(alarms.times.first, DateTime.utc(2027, 1, 26, 18));
+      final (_, first) = alarms.waiting.values.first;
+      expect(first.title, contains('Baba'));
+      expect(first.body, contains('4 of 5'));
+      // Later days are not known yet.
+      final (_, last) = alarms.waiting.values.last;
+      expect(last.body, isNot(contains('of 5')));
+    });
+
+    test('an update that arrived is told once, when chosen', () async {
+      await app.read(peopleStoreProvider).setTellsUpdates('baba', isOn: true);
+      await sync.run();
+      expect(alarms.titles.where((t) => t.contains('Baba')), hasLength(1));
+      final sets = alarms.sets;
+      await sync.run();
+      expect(alarms.sets, sets);
+      await db.customStatement('UPDATE inbox SET read_at = 1');
+      await sync.run();
+      expect(alarms.waiting, isEmpty);
+    });
+
+    test('"show me first" comes before the update goes (U4)', () async {
+      final store = app.read(updateStoreProvider);
+      await store.setAuto(isOn: true, today: today);
+      await sync.run();
+      expect(alarms.waiting, isEmpty);
+      await store.change((c) => c.copyWith(showFirst: true));
+      await sync.run();
+      expect(alarms.times.first, DateTime.utc(2027, 1, 26, 18));
+      await app.read(updateWorkProvider).run();
+      expect(alarms.updateJob, DateTime.utc(2027, 1, 26, 18, 30));
+      // Once it is sent there is nothing to look at today.
+      final card = await store.build(
+        today,
+        today: today,
+        choices: const CardChoices(),
+      );
+      await store.send(today, card, spaces: ['ammi']);
+      await sync.run();
+      expect(alarms.times.first, DateTime.utc(2027, 1, 27, 18));
+      await store.setAuto(isOn: false, today: today);
+      await app.read(updateWorkProvider).run();
+      await sync.run();
+      expect(alarms.updateJob, isNull);
+      expect(alarms.waiting, isEmpty);
     });
   });
 }

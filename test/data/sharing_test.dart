@@ -345,10 +345,7 @@ void _stories({
     await sara.log.add(slot, const [NewLog.done()]);
     await ali.routines.saveForOther(
       water.id,
-      draft(
-        'Water',
-        kind: TrackingKind.tick,
-      ).copyWith(name: 'More water', target: 1),
+      draft('Water').copyWith(name: 'More water', target: 1),
       theirToday: today,
     );
     await syncAll([ali, sara]);
@@ -432,6 +429,44 @@ void _stories({
       (await ali.people.read()).where((p) => p.members.isNotEmpty),
       isEmpty,
     );
+  });
+
+  test('a waiting plan for both changes on both sides (S11, S12)', () async {
+    final ali = await phone('ali', 'Ali');
+    final space = await ali.sharing.makePlan(
+      name: 'Sara',
+      isForBoth: true,
+      routines: [planned('Water'), planned('Walk')],
+    );
+    final own = (await planOf(ali, PlanRole.helper)).pairId!;
+    final code = (await planOf(ali, PlanRole.helper)).invite!.code;
+    final water = (await rows(
+      ali,
+      space,
+    )).firstWhere((r) => r.title == 'Water');
+    await ali.sharing.changePlan(space, [
+      (
+        id: water.id,
+        routine: (
+          draft: draft('Water').copyWith(name: 'More water'),
+          pack: null,
+          faith: null,
+        ),
+      ),
+      (id: null, routine: planned('Read')),
+    ], today: today);
+    List<String> open(List<RoutineRow> rows) => [
+      for (final row in rows)
+        if (row.status != 'archived') row.title,
+    ];
+    expect(open(await rows(ali, space)), ['More water', 'Read']);
+    expect(open(await rows(ali, own)), ['More water', 'Read']);
+    // The link that was sent shows the new plan.
+    final sara = await phone('sara', 'Sara');
+    expect((await sara.sharing.look(code)).routines.map((r) => r.title), [
+      'More water',
+      'Read',
+    ]);
   });
 
   test('someone gets only the daily update (U8)', () async {

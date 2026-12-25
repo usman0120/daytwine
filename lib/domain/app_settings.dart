@@ -124,6 +124,10 @@ class AppSettings {
 
   static const int latestDayEnd = 5 * 60;
 
+  /// When the evening ends: the start of the quiet hours. Whoever sleeps
+  /// after midnight gets the last hour of the day.
+  int get bedtime => quietFrom >= 18 * 60 ? quietFrom : 23 * 60;
+
   QuietHours? get quietHours =>
       quietAtNight ? (from: quietFrom, to: quietTo) : null;
 

@@ -150,6 +150,10 @@ Stream<void> reminderChanges(AppDatabase db) => db.tableUpdates(
     db.kv,
     // A finished day needs no evening reminder.
     db.dayNotes,
+    // What others send may be told, and the own update may be gone.
+    db.dailyUpdates,
+    db.inbox,
+    db.spaces,
   ]),
 );
 

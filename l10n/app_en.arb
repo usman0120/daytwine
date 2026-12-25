@@ -204,7 +204,6 @@
   "weSentAResetLinkToYour": "We sent a reset link to your email",
   "dusk": "Dusk",
   "newLabel": "New",
-  "aRoseAndAShortLine": "A rose and a short line",
   "earlier": "Earlier",
   "yesterday": "Yesterday",
   "yourWeekIsReady": "Your week is ready",
@@ -236,8 +235,6 @@
   "theTimerKeepsCountingIfYouLeave": "The timer keeps counting if you leave the app.",
   "finishAndSave": "Finish and save",
   "walk": "Walk",
-  "itWasRaining": "It was raining",
-  "kneeFeelsBetterToday": "Knee feels better today.",
   "putAStampOnIt": "Put a stamp on it",
   "love": "Love",
   "clap": "Clap",
@@ -285,14 +282,11 @@
       }
     }
   },
-  "youSoGladToHearIt": "You: So glad to hear it!",
   "changeMyReply": "Change my reply",
   "backToPeople": "Back to People",
   "myDay": "My day",
-  "aGoodDayISleptBetterToo": "A good day. I slept better too.",
   "changeMyUpdate": "Change my update",
   "takeItBack": "Take it back",
-  "everyEveningItHelpedMyBackA": "Every evening. \"It helped my back a lot!\"",
   "time": "Time",
   "whoSeesIt": "Who sees it",
   "addToMyDay": "Add to my day",
@@ -502,7 +496,6 @@
   "here": "Here",
   "peopleWhoCareForMe": "People who care for me",
   "getsMyDailyUpdate": "Gets my daily update",
-  "weReadTogether": "We read together",
   "makeAPlanForSomeone": "Make a plan for someone",
   "everyoneUnderTheirOwnSky": "Everyone under their own sky",
   "enterACode": "Enter a code",
@@ -527,10 +520,8 @@
   "sees": "Sees",
   "dailyUpdateOnly": "Daily update only",
   "since": "Since",
-  "changeWhatSheSees": "Change what she sees",
   "pauseSharing": "Pause sharing",
   "nothingNewIsSent": "Nothing new is sent",
-  "sheLosesAccessAtOnceWhenOnline": "She loses access at once when online",
   "safety": "Safety",
   "reportOrBlockSomeone": "Report or block someone",
   "weNeverTellThem": "We never tell them",
@@ -538,10 +529,7 @@
   "whoCanSeeMyDay": "Who can see my day",
   "fromOthers": "From others",
   "fromMe": "From me",
-  "examWentWell": "Exam went well!",
-  "youSoProudOfYou": "You: So proud of you!",
   "oneUpdateADayAndOneReply": "One update a day and one reply each. This is not a chat.",
-  "walksAreMissedMostlyOnRainyDays": "Walks are missed mostly on rainy days, from his notes.",
   "seeAllUpdates": "See all updates",
   "aGentleReminder": "A gentle reminder",
   "routine": "Routine",
@@ -552,7 +540,6 @@
   "sendSuggestion": "Send suggestion",
   "routines": "Routines",
   "suggestAnother": "Suggest another",
-  "tellMeWhenHisUpdateArrives": "Tell me when his update arrives",
   "myEveningSummary": "My evening summary",
   "inviteAnotherHelper": "Invite another helper",
   "leaveThisPlan": "Leave this plan",
@@ -642,7 +629,6 @@
   "youCanPauseOrLeaveAtAny": "You can pause or leave at any time.",
   "acceptThese": "Accept these",
   "noThanks": "No thanks",
-  "busyAtWork": "Busy at work.",
   "whatIsWrong": "What is wrong?",
   "unkindOrThreateningWords": "Unkind or threatening words",
   "pressureToShareOrLogThings": "Pressure to share or log things",
@@ -2515,5 +2501,528 @@
         "type": "int"
       }
     }
-  }
+  },
+  "placeAndTime": "{place}, {time}",
+  "@placeAndTime": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "nobodyHereYet": "Nobody here yet",
+  "nobodyHereYetWhy": "Make a plan for someone you love, or enter the code they sent you.",
+  "letSomeoneSeeMyDay": "Let someone see my day",
+  "suggestedForYou": "Suggested for you",
+  "nothingArrivedYet": "Nothing has arrived yet",
+  "updatedAgo": "Updated {ago}",
+  "@updatedAgo": {
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "timeForYou": "{theirs}, {yours} for you",
+  "@timeForYou": {
+    "placeholders": {
+      "theirs": {
+        "type": "String"
+      },
+      "yours": {
+        "type": "String"
+      }
+    }
+  },
+  "theyPausedSharing": "{name} has paused sharing for now.",
+  "@theyPausedSharing": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "youBoth": "You both: {routine}",
+  "@youBoth": {
+    "placeholders": {
+      "routine": {
+        "type": "String"
+      }
+    }
+  },
+  "daysTogether": "{count, plural, one{{count} day together} other{{count} days together}}",
+  "@daysTogether": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "yourTurn": "{name} is done for today. Your turn.",
+  "@yourTurn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "theirTurn": "You are done for today. {name} can still do it.",
+  "@theirTurn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bothDoneToday": "Both done for today.",
+  "noneDoneToday": "Today is still open for both of you.",
+  "noUpdatesYet": "No updates yet",
+  "kindWordFor": "A kind word for {name}",
+  "@kindWordFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "kindWordSent": "Sent. {name} sees it when their phone connects.",
+  "@kindWordSent": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nameAcceptsFirst": "{name} accepts it first",
+  "@nameAcceptsFirst": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tellMeWhenUpdateArrives": "Tell me when an update arrives",
+  "onlyNameCanDoThis": "Only {name} can do this",
+  "@onlyNameCanDoThis": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nameCanInviteHelpers": "{name} can invite helpers from their own phone.",
+  "@nameCanInviteHelpers": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nameKeepsTheHistory": "{name} keeps the history",
+  "@nameKeepsTheHistory": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "myTimeAt": "{time} my time",
+  "@myTimeAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "eveningSummaryWhy": "One reminder with how the day went, as far as this phone knows by then.",
+  "helperChangeNote": "{name} will see that you changed it, and can change it back. It counts from their next day.",
+  "@helperChangeNote": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOutOfThePlan": "Take it out of the plan",
+  "takenOutOfThePlan": "Taken out of the plan",
+  "planEnded": "Ended",
+  "planIsGone": "This plan has ended.",
+  "inviteName": "Invite {name}",
+  "@inviteName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "worksOnceEndsIn": "{count, plural, one{Works once. Ends in {count} day.} other{Works once. Ends in {count} days.}}",
+  "@worksOnceEndsIn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "endsInDays": "{count, plural, one{Ends in {count} day} other{Ends in {count} days}}",
+  "@endsInDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "theInviteEnded": "The last invite has ended",
+  "makeANewInvite": "Make a new invite",
+  "inviteWithCode": "{link}\nCode: {code}",
+  "@inviteWithCode": {
+    "placeholders": {
+      "link": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "suggestedLabel": "Suggested",
+  "whatShouldPeopleCallYou": "What should people call you?",
+  "shareOffline": "This needs the internet. Try again when you are connected.",
+  "shareNeedsSignIn": "Sign in again first. Then try once more.",
+  "shareNeedsSync": "Sharing needs sync. Turn it on in Data and backup.",
+  "shareUnknownCode": "We do not know this code. Check it, or ask for a new one.",
+  "shareUsedCode": "This invite was used or has ended. Ask for a new one.",
+  "shareOwnCode": "This is your own invite. Send it to someone else.",
+  "shareTooMany": "You have {count} plans already. End one first.",
+  "@shareTooMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shareRefused": "This did not work. Try again later.",
+  "madeAPlanForYou": "{name} made a plan for you",
+  "@madeAPlanForYou": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wantsToShareWithYou": "{name} wants to share with you",
+  "@wantsToShareWithYou": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nameWillSee": "{name} will see",
+  "@nameWillSee": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nameWillNotSee": "{name} will not see",
+  "@nameWillNotSee": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bothSeeEachOther": "{name} does the same routines, and you see each other.",
+  "@bothSeeEachOther": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addedNameCanSee": "Added to your day. {name} can now see these routines.",
+  "@addedNameCanSee": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "joinedName": "Done. {name} is now in People.",
+  "@joinedName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "theirUpdateIfSent": "Their daily update, if they send it",
+  "accept": "Accept",
+  "nameDecides": "{name} decides",
+  "@nameDecides": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "suggestionSent": "Sent. It starts when {name} accepts.",
+  "@suggestionSent": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nameSuggested": "{name} suggested",
+  "@nameSuggested": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "onlyYouAndName": "Only you and {name}",
+  "@onlyYouAndName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "suggestionIsGone": "This suggestion is not there any more.",
+  "quoted": "“{words}”",
+  "@quoted": {
+    "placeholders": {
+      "words": {
+        "type": "String"
+      }
+    }
+  },
+  "changeWhatTheySee": "Change what they see",
+  "heldUntilYouShareAgain": "Nothing new is sent. What you log meanwhile goes when you share again.",
+  "shareAgain": "Share again",
+  "sharingIsOnAgain": "Sharing is on again",
+  "theyLoseAccess": "Access ends at once when online",
+  "nobodySeesMyDay": "Nobody can see your day.",
+  "blockedPeople": "Blocked people",
+  "unblock": "Unblock",
+  "unblocked": "Unblocked. Sharing does not start again by itself.",
+  "whoIsItAbout": "Who is it about?",
+  "nobodyToReport": "You do not share with anyone now.",
+  "whatShouldTheySee": "What should they see?",
+  "dailyUpdateWhenYouSend": "Your daily update, when you send it",
+  "alsoTheseRoutines": "Also these routines",
+  "sharedFromTodayOn": "They see a routine from today on. The days before stay yours.",
+  "sharedWith": "Shared with {name}",
+  "@sharedWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "countPeople": "{count, plural, one{{count} person} other{{count} people}}",
+  "@countPeople": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nobody": "Nobody",
+  "changedByName": "Changed by {name}",
+  "@changedByName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "changeItBack": "Change it back",
+  "keepTheChange": "Keep the change",
+  "changedBack": "Changed back",
+  "onlyWhatNamesSee": "This is exactly what {name} will see",
+  "@onlyWhatNamesSee": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sendToName": "Send to {name}",
+  "@sendToName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "updateSent": "Sent. It arrives when their phone connects.",
+  "sentToName": "Sent to {name}",
+  "@sentToName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seenByName": "Seen by {name}",
+  "@seenByName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dayOfName": "{name}'s day",
+  "@dayOfName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "theySeeYourStamp": "{name} sees your stamp the next time their phone connects.",
+  "@theySeeYourStamp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "youCanCorrectFor24Hours": "You can correct or take back an update for 24 hours.",
+  "the24HoursAreOver": "An update can be corrected for 24 hours. You can still take it back.",
+  "goesWhenOnline": "It goes out when this phone is online",
+  "sentByItselfAt": "Sent by itself, {time}",
+  "@sentByItselfAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "replyLine": "{name}: {words}",
+  "@replyLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "words": {
+        "type": "String"
+      }
+    }
+  },
+  "atTimeFromThisPhone": "At {time}, from this phone",
+  "@atTimeFromThisPhone": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "nobodyGetsUpdatesYet": "Nobody can get your updates yet.",
+  "nothingToSendYet": "There is nothing to send yet.",
+  "chooseWhoGetsIt": "Choose who gets it.",
+  "updateGoesLater": "The update follows 30 minutes after the reminder.",
+  "updateIsGone": "This update was taken back.",
+  "sentTheirDay": "{name} sent their day",
+  "@sentTheirDay": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "withANote": "with a note",
+  "nameReplied": "{name} replied to your update",
+  "@nameReplied": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "suggestedARoutine": "{name} suggested a routine",
+  "@suggestedARoutine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nameChangedRoutine": "{name} changed “{routine}”",
+  "@nameChangedRoutine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "routine": {
+        "type": "String"
+      }
+    }
+  },
+  "seeOrChangeBack": "See it, or change it back",
+  "nameAccepted": "{name} accepted",
+  "@nameAccepted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "youAreConnected": "You are connected now",
+  "kindWordFrom": "A kind word from {name}",
+  "@kindWordFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seeTheUpdateYouSent": "See the update you sent",
+  "updateGoesAt": "Your update goes to {name} at {time}",
+  "@updateGoesAt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "ofDoneAddAStamp": "{done} of {total} done. Tap to add a stamp.",
+  "@ofDoneAddAStamp": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "summaryAsOf": "As of {time}",
+  "@summaryAsOf": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "nameToday": "{name} today",
+  "@nameToday": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "together": "Together",
+  "prayerStamp": "Prayer"
 }

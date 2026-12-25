@@ -79,7 +79,7 @@ class FirebaseSignIn implements SignIn {
     final google = await _ask(_askGoogle);
     return google == null
         ? null
-        : _ask(
+        : await _ask(
             () async => _person(
               await _auth.signInWithCredential(google),
               SignInWay.google,
@@ -131,5 +131,7 @@ class FirebaseSignIn implements SignIn {
   });
 
   @override
-  Future<void> delete() => _ask(() async => _auth.currentUser?.delete());
+  Future<void> delete() => _ask(() async {
+    await _auth.currentUser?.delete();
+  });
 }

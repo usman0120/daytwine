@@ -12,9 +12,11 @@ import 'package:daytwine/app/widgets/note_box.dart';
 import 'package:daytwine/app/widgets/notice.dart';
 import 'package:daytwine/app/widgets/wide_button.dart';
 import 'package:daytwine/app/words.dart';
+import 'package:daytwine/domain/day.dart';
 import 'package:daytwine/domain/repeat_rule.dart';
 import 'package:daytwine/domain/routine_draft.dart';
 import 'package:daytwine/domain/routine_schedule.dart';
+import 'package:daytwine/features/people/people_providers.dart';
 import 'package:daytwine/features/reminders/allow_reminders.dart';
 import 'package:daytwine/features/reminders/reminder_sheet.dart';
 import 'package:daytwine/features/routine/draft_sentence.dart';
@@ -26,11 +28,23 @@ import 'package:material_ui/material_ui.dart';
 
 /// Edit routine (`edit`), also used to add one with every setting (R1, R9).
 class EditRoutineScreen extends ConsumerStatefulWidget {
-  const EditRoutineScreen({this.id, this.begun, super.key});
+  const EditRoutineScreen({
+    this.id,
+    this.begun,
+    this.plan,
+    this.isSuggested = false,
+    super.key,
+  });
 
   /// Null for a new routine.
   final String? id;
   final RoutineDraft? begun;
+
+  /// The plan of someone else, whose routine this is (S4).
+  final String? plan;
+
+  /// Saving it accepts it (S3).
+  final bool isSuggested;
 
   @override
   ConsumerState<EditRoutineScreen> createState() => _EditRoutineScreenState();
@@ -56,9 +70,7 @@ class _EditRoutineScreenState extends ConsumerState<EditRoutineScreen> {
   }
 
   Future<void> _load(String id) async {
-    final saved = await ref
-        .read(routineStoreProvider)
-        .read(id, today: ref.read(todayProvider));
+    final saved = await ref.read(routineStoreProvider).read(id, today: _today);
     if (!mounted) return;
     if (saved.draft.isTask) {
       context.pushReplacement('/today/event?id=$id');
@@ -79,12 +91,33 @@ class _EditRoutineScreenState extends ConsumerState<EditRoutineScreen> {
     super.dispose();
   }
 
+  /// The day where the one lives who does it.
+  Day get _today => widget.plan == null
+      ? ref.read(todayProvider)
+      : ref.read(theirClockProvider(widget.plan!)).today;
+
   void _change(RoutineDraft next) => setState(() => _draft = next);
+
+  Future<void> _takeOut() async {
+    final text = AppText.of(context);
+    await ref.read(routineStoreProvider).withdraw(widget.id!);
+    if (!mounted) return;
+    showNotice(context, text.takenOutOfThePlan);
+    context.pop();
+  }
 
   Future<void> _save() async {
     setState(() => _saving = true);
     final store = ref.read(routineStoreProvider);
-    if (widget.id case final id?) {
+    if (widget.plan != null) {
+      await store.saveForOther(widget.id!, _draft!, theirToday: _today);
+      if (!mounted) return;
+      showNotice(context, AppText.of(context).saved);
+      return context.pop();
+    }
+    if (widget.isSuggested) {
+      await store.accept(widget.id!, today: _today, draft: _draft);
+    } else if (widget.id case final id?) {
       await store.save(id, _draft!, today: ref.read(todayProvider));
     } else {
       await store.add(_draft!);
@@ -96,7 +129,7 @@ class _EditRoutineScreenState extends ConsumerState<EditRoutineScreen> {
       if (!mounted) return;
     }
     showNotice(context, AppText.of(context).saved);
-    context.pop();
+    widget.isSuggested ? context.go('/today') : context.pop();
   }
 
   @override
@@ -110,6 +143,13 @@ class _EditRoutineScreenState extends ConsumerState<EditRoutineScreen> {
           label: text.save,
           onTap: (draft?.isComplete ?? false) && !_saving ? _save : null,
         ),
+        if (widget.plan != null)
+          OutlineWideButton(
+            label: text.takeOutOfThePlan,
+            danger: true,
+            outlined: false,
+            onTap: _takeOut,
+          ),
       ],
       child: draft == null ? const SizedBox.shrink() : _form(context, draft),
     );
@@ -118,10 +158,14 @@ class _EditRoutineScreenState extends ConsumerState<EditRoutineScreen> {
   Widget _form(BuildContext context, RoutineDraft draft) {
     final text = AppText.of(context);
     final quiet = context.sizes.body.copyWith(color: context.palette.quiet);
+    final isTheirs = widget.plan != null;
+    final plan = isTheirs ? ref.watch(planProvider(widget.plan!)) : null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: Sizes.gap,
       children: [
+        if (plan != null)
+          NoteBox(icon: AppIcon.info, text: text.helperChangeNote(plan.name)),
         AppField(
           label: text.name,
           controller: _name,
@@ -166,7 +210,8 @@ class _EditRoutineScreenState extends ConsumerState<EditRoutineScreen> {
         DraftSentence(
           draft: draft,
           today: ref.watch(todayProvider),
-          hasPrayers: ref.watch(prayerPackProvider).value ?? false,
+          hasPrayers:
+              !isTheirs && (ref.watch(prayerPackProvider).value ?? false),
           fixedUnit: _keepsKind,
           onChanged: _change,
         ),
@@ -177,28 +222,31 @@ class _EditRoutineScreenState extends ConsumerState<EditRoutineScreen> {
         ),
         SectionTitle(text.more),
         RowGroup([
-          RowEntry(
-            icon: AppIcon.bell,
-            title: text.reminder,
-            detail: reminderText(context, draft),
-            onTap: () => showReminderSheet(
-              context,
-              draft: draft,
-              onChanged: (reminder) =>
-                  _change(_draft!.copyWith(reminder: () => reminder)),
+          // Only the person decides about sounds on their phone.
+          if (!isTheirs)
+            RowEntry(
+              icon: AppIcon.bell,
+              title: text.reminder,
+              detail: reminderText(context, draft),
+              onTap: () => showReminderSheet(
+                context,
+                draft: draft,
+                onChanged: (reminder) =>
+                    _change(_draft!.copyWith(reminder: () => reminder)),
+              ),
             ),
-          ),
           RowEntry(
             icon: AppIcon.calendar,
             title: text.startAndEndDates,
             detail: _dates(text, draft),
             onTap: _openDates,
           ),
-          RowEntry(
-            icon: AppIcon.globe,
-            title: text.timeZone,
-            detail: text.followsMeWhenITravel,
-          ),
+          if (!isTheirs)
+            RowEntry(
+              icon: AppIcon.globe,
+              title: text.timeZone,
+              detail: text.followsMeWhenITravel,
+            ),
           if (draft.kind == TrackingKind.count)
             RowEntry(
               icon: AppIcon.download,
@@ -209,7 +257,7 @@ class _EditRoutineScreenState extends ConsumerState<EditRoutineScreen> {
               onTap: _openQuickAmounts,
             ),
         ]),
-        if (_hasStarted)
+        if (_hasStarted && !isTheirs)
           NoteBox(
             icon: AppIcon.info,
             text: text.changesStartTodayPastDaysKeepTheir,

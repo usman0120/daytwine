@@ -4,6 +4,7 @@ import 'package:daytwine/app/l10n/app_localizations.dart';
 import 'package:daytwine/app/providers.dart';
 import 'package:daytwine/app/theme/theme.dart';
 import 'package:daytwine/app/theme/tokens.dart';
+import 'package:daytwine/app/widgets/app_icon.dart';
 import 'package:daytwine/app/widgets/app_page.dart';
 import 'package:daytwine/app/widgets/emoji_row.dart';
 import 'package:daytwine/app/widgets/form_parts.dart';
@@ -22,6 +23,7 @@ import 'package:daytwine/features/today/today_actions.dart';
 import 'package:daytwine/features/today/today_providers.dart';
 import 'package:daytwine/features/today/today_view.dart';
 import 'package:daytwine/features/today/widgets/day_bar.dart';
+import 'package:daytwine/features/updates/my_update_screens.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -38,7 +40,10 @@ List<(String, String)> moods(AppText text) => [
 /// Open routines, reasons, a mood and a note (`review`, U1). Every part is
 /// optional.
 class ReviewScreen extends ConsumerStatefulWidget {
-  const ReviewScreen({super.key});
+  const ReviewScreen({this.day, super.key});
+
+  /// An earlier day, to correct its update. Null is today.
+  final Day? day;
 
   @override
   ConsumerState<ReviewScreen> createState() => _ReviewScreenState();
@@ -46,7 +51,7 @@ class ReviewScreen extends ConsumerStatefulWidget {
 
 class _ReviewScreenState extends ConsumerState<ReviewScreen> {
   /// It stays the same day when midnight passes meanwhile.
-  late final Day _day = ref.read(todayProvider);
+  late final Day _day = widget.day ?? ref.read(todayProvider);
   final _note = TextEditingController();
   final _kinds = <DaySlot, ReasonKind?>{};
   final _words = <DaySlot, TextEditingController>{};
@@ -114,11 +119,24 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     context.go('/today');
   }
 
+  Future<void> _preview(List<TodayRow> open) async {
+    await _save(open);
+    if (!mounted) return;
+    setState(() => _saving = false);
+    await context.push('/updates/preview?day=$_day');
+  }
+
   @override
   Widget build(BuildContext context) {
     final text = AppText.of(context);
     final routines =
-        ref.watch(todayRoutinesProvider).value ?? const <RoutineDays>[];
+        (_day == ref.watch(todayProvider)
+                ? ref.watch(todayRoutinesProvider)
+                : ref.watch(routineDaysProvider((from: _day, to: _day))))
+            .value ??
+        const <RoutineDays>[];
+    final readers = canReceive(ref.watch(plansProvider).value ?? const []);
+    final updates = ref.watch(updateChoicesProvider).value;
     final rows = rowsOn(_day, routines);
     final count = countOf(rows);
     final open = [
@@ -133,10 +151,22 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
       home: '/today',
       subtitle: longDateText(text, _day),
       buttons: [
-        FilledWideButton(
-          label: text.saveOnlyForMe,
-          onTap: _saving ? null : () => _saveForMe(open),
-        ),
+        if (readers.isEmpty)
+          FilledWideButton(
+            label: text.saveOnlyForMe,
+            onTap: _saving ? null : () => _saveForMe(open),
+          )
+        else ...[
+          FilledWideButton(
+            label: text.previewAndSend,
+            onTap: _saving ? null : () => _preview(open),
+          ),
+          OutlineWideButton(
+            label: text.saveOnlyForMe,
+            outlined: false,
+            onTap: _saving ? null : () => _saveForMe(open),
+          ),
+        ],
       ],
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -185,6 +215,29 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
             lines: null,
             onChanged: (_) {},
           ),
+          if (readers.isNotEmpty && updates != null) ...[
+            SectionTitle(text.sendTo),
+            const SendTo(),
+            RowGroup([
+              RowEntry(
+                icon: AppIcon.settings,
+                title: text.whatTheyWillSee,
+                detail: text.doneMissedReasonsMoodAndNote,
+                onTap: () => context.push('/updates/auto'),
+              ),
+              RowEntry.toggle(
+                icon: AppIcon.send,
+                title: text.sendByItselfEveryDay,
+                isOn: updates.isAuto,
+                onTap: () => ref
+                    .read(updateStoreProvider)
+                    .setAuto(
+                      isOn: !updates.isAuto,
+                      today: ref.read(todayProvider),
+                    ),
+              ),
+            ]),
+          ],
         ],
       ),
     );

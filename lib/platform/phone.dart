@@ -16,6 +16,9 @@ abstract interface class Phone {
   /// Opens the share menu with a picture. False when nothing can take it.
   Future<bool> sharePicture(Uint8List png);
 
+  /// Opens the share menu with some words, such as an invite.
+  Future<bool> shareText(String text);
+
   /// Where the phone roughly is, asked for once and never kept. Null when
   /// the person refused or the phone does not know.
   Future<RoughPlace?> roughPlace();
@@ -48,6 +51,10 @@ class AndroidPhone implements Phone {
   @override
   Future<bool> sharePicture(Uint8List png) async =>
       await _phone.invokeMethod<bool>('sharePicture', png) ?? false;
+
+  @override
+  Future<bool> shareText(String text) async =>
+      await _phone.invokeMethod<bool>('shareText', text) ?? false;
 
   @override
   Future<RoughPlace?> roughPlace() async =>

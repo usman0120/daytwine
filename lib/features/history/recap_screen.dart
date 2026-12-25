@@ -260,65 +260,34 @@ class _SmallThing extends ConsumerWidget {
   }
 }
 
-/// Shows exactly what would be shared: numbers and no names.
-class _ShareSheet extends ConsumerStatefulWidget {
+/// Exactly what would be shared: numbers and no names.
+class _ShareSheet extends ConsumerWidget {
   const _ShareSheet(this.week, this.dates);
 
   final WeekRecap week;
   final String dates;
 
   @override
-  ConsumerState<_ShareSheet> createState() => _ShareSheetState();
-}
-
-class _ShareSheetState extends ConsumerState<_ShareSheet> {
-  final GlobalKey _picture = GlobalKey();
-
-  Future<void> _share() async {
-    final text = AppText.of(context);
-    final shared = await sharePicture(ref.read(phoneProvider), _picture);
-    if (!mounted) return;
-    if (shared) {
-      Navigator.of(context).pop();
-    } else {
-      showNotice(context, text.couldNotShare);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final text = AppText.of(context);
     final sizes = context.sizes;
     final palette = context.palette;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: Sizes.gap,
-      children: [
-        Picture(
-          pictureKey: _picture,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
-            spacing: Sizes.gap,
-            children: [
-              Text(
-                widget.dates,
-                style: sizes.body.copyWith(color: palette.quiet),
-              ),
-              Text(
-                text.ofDone(widget.week.all.done, widget.week.all.total),
-                style: sizes.bigSentence.copyWith(color: palette.text),
-              ),
-              _WeekBars(widget.week),
-            ],
+    return PictureSheet(
+      phone: ref.read(phoneProvider),
+      note: text.noNamesInThePicture,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        spacing: Sizes.gap,
+        children: [
+          Text(dates, style: sizes.body.copyWith(color: palette.quiet)),
+          Text(
+            text.ofDone(week.all.done, week.all.total),
+            style: sizes.bigSentence.copyWith(color: palette.text),
           ),
-        ),
-        Text(
-          text.noNamesInThePicture,
-          style: sizes.body.copyWith(color: palette.quiet),
-        ),
-        FilledWideButton(label: text.shareAsAPicture, onTap: _share),
-      ],
+          _WeekBars(week),
+        ],
+      ),
     );
   }
 }

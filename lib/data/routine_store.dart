@@ -335,6 +335,10 @@ class RoutineStore {
   static String beforeKey(String id) => 'before/$id';
 
   /// Whether what someone else changed can be changed back.
+  Stream<RoutineRow?> watchRow(String id) => (_db.select(
+    _db.routines,
+  )..where((r) => r.id.equals(id))).watchSingleOrNull();
+
   Stream<bool> watchCanUndo(String id) =>
       (_db.select(_db.kv)..where((k) => k.key.equals(beforeKey(id))))
           .watchSingleOrNull()
@@ -452,6 +456,21 @@ class RoutineStore {
     int uses(String colour) => active.where((r) => r.colour == colour).length;
     return colours.reduce((a, b) => uses(b) < uses(a) ? b : a);
   }
+
+  /// The routines of someone's plan, in their order.
+  Future<List<String>> ofPlan(String space, {required String status}) async => [
+    for (final row
+        in await (_db.select(_db.routines)
+              ..where((r) => r.spaceId.equals(space) & r.status.equals(status))
+              ..orderBy([
+                (r) => OrderingTerm(expression: r.sortOrder),
+                (r) => OrderingTerm(expression: r.id),
+              ]))
+            .get())
+      row.id,
+  ];
+
+  Future<RoutineRow> row(String id) => _routine(id);
 
   Future<RoutineRow> _routine(String id) =>
       (_db.select(_db.routines)..where((r) => r.id.equals(id))).getSingle();

@@ -260,7 +260,7 @@ class PlanRows {
               pause.id: {
                 'f': pause.fromDay,
                 't': pause.toDay,
-                if (pause.routineId case final routine?) 'r': routine,
+                'r': ?pause.routineId,
               },
         },
       },

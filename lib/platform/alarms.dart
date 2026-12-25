@@ -54,6 +54,9 @@ abstract interface class Alarms {
   /// Sends what waits as soon as there is a connection.
   Future<void> sendWhenOnline();
 
+  /// Wakes the app at [at] to send the daily update, or never.
+  Future<void> setUpdateJob(DateTime? at);
+
   Future<void> set(int id, DateTime at, AlarmContent content, AlarmStyle style);
 
   /// Takes away a reminder that waits, or one that is on the screen.

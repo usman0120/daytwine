@@ -11,9 +11,13 @@ import 'package:material_ui/material_ui.dart';
 
 /// Everything planned for one day, with the time each thing was done (H8).
 class DayTimes extends ConsumerWidget {
-  const DayTimes(this.rows, {super.key});
+  const DayTimes(this.rows, {this.wordsOf, super.key});
 
   final List<TodayRow> rows;
+
+  /// For someone else's day: the line under a name. Nothing can be tapped,
+  /// because only they log their day.
+  final String Function(TodayRow row)? wordsOf;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -36,9 +40,9 @@ class DayTimes extends ConsumerWidget {
           children: [
             for (final row in rows)
               Semantics(
-                button: row.key.day <= today,
+                button: wordsOf == null && row.key.day <= today,
                 child: InkWell(
-                  onTap: row.key.day > today
+                  onTap: wordsOf != null || row.key.day > today
                       ? null
                       : () => showLogSheet(context, row),
                   child: ConstrainedBox(
@@ -54,7 +58,9 @@ class DayTimes extends ConsumerWidget {
                               SizedBox(
                                 width: 62,
                                 child: Text(
-                                  words.doneTime(row) ?? '',
+                                  wordsOf == null
+                                      ? words.doneTime(row) ?? ''
+                                      : '',
                                   style: quiet,
                                 ),
                               ),
@@ -85,13 +91,14 @@ class DayTimes extends ConsumerWidget {
                                       ),
                                     ),
                                     Text(
-                                      _stateOf(
-                                        context,
-                                        row,
-                                        words,
-                                        large: large,
-                                        isFuture: row.key.day > today,
-                                      ),
+                                      wordsOf?.call(row) ??
+                                          _stateOf(
+                                            context,
+                                            row,
+                                            words,
+                                            large: large,
+                                            isFuture: row.key.day > today,
+                                          ),
                                       style: quiet,
                                     ),
                                   ],

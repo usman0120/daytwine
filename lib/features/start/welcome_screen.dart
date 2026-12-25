@@ -84,7 +84,10 @@ class WelcomeScreen extends ConsumerWidget {
                       label: text.start,
                       onTap: () => context.push('/start/packs'),
                     ),
-                    OutlineWideButton(label: text.iHaveAnInvite),
+                    OutlineWideButton(
+                      label: text.iHaveAnInvite,
+                      onTap: () => context.push('/start/code'),
+                    ),
                     OutlineWideButton(
                       label: text.restoreABackup,
                       onTap: () => context.push('/start/restore'),

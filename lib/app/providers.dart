@@ -12,6 +12,7 @@ import 'package:daytwine/data/inbox_store.dart';
 import 'package:daytwine/data/makeup_store.dart';
 import 'package:daytwine/data/milestone_store.dart';
 import 'package:daytwine/data/pause_store.dart';
+import 'package:daytwine/data/people_store.dart';
 import 'package:daytwine/data/prayer_store.dart';
 import 'package:daytwine/data/ramadan_store.dart';
 import 'package:daytwine/data/reminder_store.dart';
@@ -21,11 +22,13 @@ import 'package:daytwine/data/remote/accounts.dart';
 import 'package:daytwine/data/remote/cloud.dart';
 import 'package:daytwine/data/remote/firebase_sign_in.dart';
 import 'package:daytwine/data/remote/firestore_cloud.dart';
+import 'package:daytwine/data/remote/sharing.dart';
 import 'package:daytwine/data/remote/sync.dart';
 import 'package:daytwine/data/remote/usage.dart';
 import 'package:daytwine/data/routine_store.dart';
 import 'package:daytwine/data/settings_store.dart';
 import 'package:daytwine/data/timer_store.dart';
+import 'package:daytwine/data/update_store.dart';
 import 'package:daytwine/domain/app_settings.dart';
 import 'package:daytwine/domain/day.dart';
 import 'package:daytwine/domain/focus_timer.dart';
@@ -154,6 +157,39 @@ final accountWorkProvider = Provider<AccountWork>(
     signIn: ref.watch(signInProvider),
     sync: ref.watch(syncProvider),
   ),
+);
+
+final peopleStoreProvider = Provider<PeopleStore>(
+  (ref) =>
+      PeopleStore(ref.watch(databaseProvider), clock: ref.watch(clockProvider)),
+);
+
+/// Every plan with other people in it.
+final plansProvider = StreamProvider<List<Plan>>(
+  (ref) => ref.watch(peopleStoreProvider).watch(),
+);
+
+final sharingProvider = Provider<Sharing>(
+  (ref) => Sharing(
+    ref.watch(databaseProvider),
+    cloud: ref.watch(cloudProvider),
+    sync: ref.watch(syncProvider),
+    clock: ref.watch(clockProvider),
+  ),
+);
+
+final updateStoreProvider = Provider<UpdateStore>(
+  (ref) =>
+      UpdateStore(ref.watch(databaseProvider), clock: ref.watch(clockProvider)),
+);
+
+/// The daily updates of everyone, the newest day first.
+final updatesProvider = StreamProvider<List<DailyUpdate>>(
+  (ref) => ref.watch(updateStoreProvider).watch(),
+);
+
+final updateChoicesProvider = StreamProvider<UpdateChoices>(
+  (ref) => ref.watch(updateStoreProvider).watchChoices(),
 );
 
 /// Who is signed in, or null for a guest.

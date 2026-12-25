@@ -39,6 +39,7 @@ class SignInScreen extends ConsumerStatefulWidget {
   final bool restores;
 
   /// Where to go afterwards, when something else needed the account.
+  /// `back` returns to the page that asked for it.
   final String? next;
 
   @override
@@ -80,6 +81,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     }
     if (!mounted) return;
     final router = GoRouter.of(context);
+    if (widget.next == 'back') return router.pop(true);
     if (!widget.restores) {
       return router
           .pushReplacement<void>(widget.next ?? '/settings/profile')

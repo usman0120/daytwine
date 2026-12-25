@@ -11,13 +11,17 @@ import 'package:daytwine/app/widgets/notice.dart';
 import 'package:daytwine/app/widgets/wide_button.dart';
 import 'package:daytwine/app/words.dart';
 import 'package:daytwine/data/inbox_store.dart';
+import 'package:daytwine/data/people_store.dart';
 import 'package:daytwine/data/routine_days.dart';
 import 'package:daytwine/data/timer_store.dart';
+import 'package:daytwine/data/update_store.dart';
 import 'package:daytwine/domain/day.dart';
 import 'package:daytwine/domain/day_judge.dart';
 import 'package:daytwine/domain/focus_timer.dart';
 import 'package:daytwine/domain/routine_schedule.dart';
+import 'package:daytwine/features/people/people_providers.dart';
 import 'package:daytwine/features/reminders/allow_reminders.dart';
+import 'package:daytwine/features/routine/draft_words.dart';
 import 'package:daytwine/features/today/log_sheet.dart';
 import 'package:daytwine/features/today/row_text.dart';
 import 'package:daytwine/features/today/today_actions.dart';
@@ -28,6 +32,7 @@ import 'package:daytwine/features/today/widgets/day_line.dart';
 import 'package:daytwine/features/today/widgets/day_strip.dart';
 import 'package:daytwine/features/today/widgets/routine_row.dart';
 import 'package:daytwine/features/today/widgets/sky_header.dart';
+import 'package:daytwine/features/updates/my_update_screens.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -132,6 +137,7 @@ class TodayScreen extends ConsumerWidget {
             const SizedBox(height: Sizes.gap),
             const _RemindersOff(),
             if (day == today) const _RamadanNear(),
+            if (day == today) const _FromPeople(),
             if (night != null) _LastNight(night),
             if (routines != null &&
                 rows.isEmpty &&
@@ -188,6 +194,75 @@ class _RamadanNear extends ConsumerWidget {
         dateText(text, settings.expectedRamadan(today)!, withYear: false),
       ),
       onTap: () => context.push('/calendar/ramadan'),
+    );
+  }
+}
+
+/// Updates that were not answered yet, and the own one before it goes.
+class _FromPeople extends ConsumerWidget {
+  const _FromPeople();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final text = AppText.of(context);
+    final today = ref.watch(todayProvider);
+    final plans = ref.watch(plansProvider).value ?? const <Plan>[];
+    if (plans.isEmpty) return const SizedBox.shrink();
+    final updates = ref.watch(updatesProvider).value ?? const <DailyUpdate>[];
+    final me = ref.watch(accountProvider).value?.uid;
+    final choices = ref.watch(updateChoicesProvider).value;
+    final minute = ref.watch(minuteOfDayProvider);
+    final bedtime = ref.watch(currentSettingsProvider).bedtime;
+    final to = [
+      for (final plan in canReceive(plans))
+        if (choices?.to.contains(plan.id) ?? false) helpersOf(text, plan),
+    ];
+    final goesSoon =
+        choices != null &&
+        choices.isAuto &&
+        choices.showFirst &&
+        to.isNotEmpty &&
+        minute >= choices.remindsAt(bedtime) &&
+        minute < choices.sendsAt(bedtime) &&
+        !updates.any((u) => u.isMine && u.day == today);
+    final rows = [
+      if (goesSoon)
+        RowEntry(
+          icon: AppIcon.send,
+          title: text.updateGoesAt(
+            to.join(text.listComma),
+            DraftWords.of(context).clock(choices.sendsAt(bedtime)),
+          ),
+          detail: text.tapToCheckItFirst,
+          onTap: () => context.push('/updates/preview'),
+        ),
+      for (final update in updates)
+        // An older one is still in Daily updates.
+        if (!update.isMine &&
+            today.daysSince(update.day) <= 1 &&
+            update.replyOf(me)?.emoji == null)
+          RowEntry(
+            icon: AppIcon.heart,
+            title: text.sentTheirDay(
+              plans.where((p) => p.id == update.space).firstOrNull?.name ?? '',
+            ),
+            detail: update.card.total > 0
+                ? text.ofDoneAddAStamp(update.card.done, update.card.total)
+                : text.tapToReadAndReply,
+            onTap: () => context.push(
+              '/updates/card?space=${update.space}&day=${update.day}',
+            ),
+          ),
+    ];
+    if (rows.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        Sizes.screenEdge,
+        0,
+        Sizes.screenEdge,
+        Sizes.gap,
+      ),
+      child: RowGroup(rows),
     );
   }
 }
@@ -322,6 +397,11 @@ class _DayBody extends ConsumerWidget {
       now: ref.watch(nowProvider),
     );
     final timers = ref.watch(timersProvider).value ?? const {};
+    final isSent =
+        isToday &&
+        (ref.watch(updatesProvider).value ?? const []).any(
+          (u) => u.isMine && u.day == rows.first.key.day,
+        );
     const edge = EdgeInsets.symmetric(horizontal: Sizes.screenEdge);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -411,8 +491,12 @@ class _DayBody extends ConsumerWidget {
           padding: edge,
           child: isToday
               ? OutlineWideButton(
-                  label: text.finishMyDay,
-                  onTap: () => context.push('/updates/review'),
+                  label: isSent ? text.seeTheUpdateYouSent : text.finishMyDay,
+                  onTap: () => context.push(
+                    isSent
+                        ? '/updates/cardmine?day=${rows.first.key.day}'
+                        : '/updates/review',
+                  ),
                 )
               : OutlineWideButton(
                   label: text.backToToday,

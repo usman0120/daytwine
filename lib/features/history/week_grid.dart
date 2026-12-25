@@ -14,14 +14,16 @@ class WeekGrid extends StatelessWidget {
     required this.from,
     required this.routines,
     required this.squareOf,
-    required this.onTap,
+    this.onTap,
     super.key,
   });
 
   final Day from;
   final List<RoutineDays> routines;
   final Square Function(RoutineDays routine, Day day) squareOf;
-  final void Function(RoutineDays routine, Day day) onTap;
+
+  /// Null for someone else's week, which only they can change.
+  final void Function(RoutineDays routine, Day day)? onTap;
 
   static const double _column = 36;
 
@@ -108,7 +110,7 @@ class WeekGrid extends StatelessWidget {
                         dateText(text, day, withYear: false),
                         state,
                       ),
-                      onTap: () => onTap(routine, day),
+                      onTap: onTap == null ? null : () => onTap!(routine, day),
                     ),
                 ],
               ),
@@ -130,7 +132,7 @@ class _SquareButton extends StatelessWidget {
   final Square square;
   final RoutineColour colour;
   final String Function(String state) label;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -147,7 +149,7 @@ class _SquareButton extends StatelessWidget {
       Square.toCome => text.toCome2,
     };
     if (state == null) return SizedBox.fromSize(size: size);
-    final canTap = square != Square.toCome;
+    final canTap = onTap != null && square != Square.toCome;
     return Semantics(
       button: canTap,
       label: label(state),

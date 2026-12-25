@@ -522,9 +522,6 @@ class AppTextEn extends AppText {
   String get newLabel => 'New';
 
   @override
-  String get aRoseAndAShortLine => 'A rose and a short line';
-
-  @override
   String get earlier => 'Earlier';
 
   @override
@@ -590,12 +587,6 @@ class AppTextEn extends AppText {
 
   @override
   String get walk => 'Walk';
-
-  @override
-  String get itWasRaining => 'It was raining';
-
-  @override
-  String get kneeFeelsBetterToday => 'Knee feels better today.';
 
   @override
   String get putAStampOnIt => 'Put a stamp on it';
@@ -722,9 +713,6 @@ class AppTextEn extends AppText {
   }
 
   @override
-  String get youSoGladToHearIt => 'You: So glad to hear it!';
-
-  @override
   String get changeMyReply => 'Change my reply';
 
   @override
@@ -734,17 +722,10 @@ class AppTextEn extends AppText {
   String get myDay => 'My day';
 
   @override
-  String get aGoodDayISleptBetterToo => 'A good day. I slept better too.';
-
-  @override
   String get changeMyUpdate => 'Change my update';
 
   @override
   String get takeItBack => 'Take it back';
-
-  @override
-  String get everyEveningItHelpedMyBackA =>
-      'Every evening. \"It helped my back a lot!\"';
 
   @override
   String get time => 'Time';
@@ -1344,9 +1325,6 @@ class AppTextEn extends AppText {
   String get getsMyDailyUpdate => 'Gets my daily update';
 
   @override
-  String get weReadTogether => 'We read together';
-
-  @override
   String get makeAPlanForSomeone => 'Make a plan for someone';
 
   @override
@@ -1419,17 +1397,10 @@ class AppTextEn extends AppText {
   String get since => 'Since';
 
   @override
-  String get changeWhatSheSees => 'Change what she sees';
-
-  @override
   String get pauseSharing => 'Pause sharing';
 
   @override
   String get nothingNewIsSent => 'Nothing new is sent';
-
-  @override
-  String get sheLosesAccessAtOnceWhenOnline =>
-      'She loses access at once when online';
 
   @override
   String get safety => 'Safety';
@@ -1454,18 +1425,8 @@ class AppTextEn extends AppText {
   String get fromMe => 'From me';
 
   @override
-  String get examWentWell => 'Exam went well!';
-
-  @override
-  String get youSoProudOfYou => 'You: So proud of you!';
-
-  @override
   String get oneUpdateADayAndOneReply =>
       'One update a day and one reply each. This is not a chat.';
-
-  @override
-  String get walksAreMissedMostlyOnRainyDays =>
-      'Walks are missed mostly on rainy days, from his notes.';
 
   @override
   String get seeAllUpdates => 'See all updates';
@@ -1496,9 +1457,6 @@ class AppTextEn extends AppText {
 
   @override
   String get suggestAnother => 'Suggest another';
-
-  @override
-  String get tellMeWhenHisUpdateArrives => 'Tell me when his update arrives';
 
   @override
   String get myEveningSummary => 'My evening summary';
@@ -1714,9 +1672,6 @@ class AppTextEn extends AppText {
 
   @override
   String get noThanks => 'No thanks';
-
-  @override
-  String get busyAtWork => 'Busy at work.';
 
   @override
   String get whatIsWrong => 'What is wrong?';
@@ -3871,4 +3826,501 @@ class AppTextEn extends AppText {
   String usageOfDay(int reads, int writes) {
     return '$reads of 50 reads, $writes of 16 writes';
   }
+
+  @override
+  String placeAndTime(String place, String time) {
+    return '$place, $time';
+  }
+
+  @override
+  String get nobodyHereYet => 'Nobody here yet';
+
+  @override
+  String get nobodyHereYetWhy =>
+      'Make a plan for someone you love, or enter the code they sent you.';
+
+  @override
+  String get letSomeoneSeeMyDay => 'Let someone see my day';
+
+  @override
+  String get suggestedForYou => 'Suggested for you';
+
+  @override
+  String get nothingArrivedYet => 'Nothing has arrived yet';
+
+  @override
+  String updatedAgo(String ago) {
+    return 'Updated $ago';
+  }
+
+  @override
+  String timeForYou(String theirs, String yours) {
+    return '$theirs, $yours for you';
+  }
+
+  @override
+  String theyPausedSharing(String name) {
+    return '$name has paused sharing for now.';
+  }
+
+  @override
+  String youBoth(String routine) {
+    return 'You both: $routine';
+  }
+
+  @override
+  String daysTogether(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days together',
+      one: '$count day together',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String yourTurn(String name) {
+    return '$name is done for today. Your turn.';
+  }
+
+  @override
+  String theirTurn(String name) {
+    return 'You are done for today. $name can still do it.';
+  }
+
+  @override
+  String get bothDoneToday => 'Both done for today.';
+
+  @override
+  String get noneDoneToday => 'Today is still open for both of you.';
+
+  @override
+  String get noUpdatesYet => 'No updates yet';
+
+  @override
+  String kindWordFor(String name) {
+    return 'A kind word for $name';
+  }
+
+  @override
+  String kindWordSent(String name) {
+    return 'Sent. $name sees it when their phone connects.';
+  }
+
+  @override
+  String nameAcceptsFirst(String name) {
+    return '$name accepts it first';
+  }
+
+  @override
+  String get tellMeWhenUpdateArrives => 'Tell me when an update arrives';
+
+  @override
+  String onlyNameCanDoThis(String name) {
+    return 'Only $name can do this';
+  }
+
+  @override
+  String nameCanInviteHelpers(String name) {
+    return '$name can invite helpers from their own phone.';
+  }
+
+  @override
+  String nameKeepsTheHistory(String name) {
+    return '$name keeps the history';
+  }
+
+  @override
+  String myTimeAt(String time) {
+    return '$time my time';
+  }
+
+  @override
+  String get eveningSummaryWhy =>
+      'One reminder with how the day went, as far as this phone knows by then.';
+
+  @override
+  String helperChangeNote(String name) {
+    return '$name will see that you changed it, and can change it back. It counts from their next day.';
+  }
+
+  @override
+  String get takeOutOfThePlan => 'Take it out of the plan';
+
+  @override
+  String get takenOutOfThePlan => 'Taken out of the plan';
+
+  @override
+  String get planEnded => 'Ended';
+
+  @override
+  String get planIsGone => 'This plan has ended.';
+
+  @override
+  String inviteName(String name) {
+    return 'Invite $name';
+  }
+
+  @override
+  String worksOnceEndsIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Works once. Ends in $count days.',
+      one: 'Works once. Ends in $count day.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String endsInDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ends in $count days',
+      one: 'Ends in $count day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get theInviteEnded => 'The last invite has ended';
+
+  @override
+  String get makeANewInvite => 'Make a new invite';
+
+  @override
+  String inviteWithCode(String link, String code) {
+    return '$link\nCode: $code';
+  }
+
+  @override
+  String get suggestedLabel => 'Suggested';
+
+  @override
+  String get whatShouldPeopleCallYou => 'What should people call you?';
+
+  @override
+  String get shareOffline =>
+      'This needs the internet. Try again when you are connected.';
+
+  @override
+  String get shareNeedsSignIn => 'Sign in again first. Then try once more.';
+
+  @override
+  String get shareNeedsSync =>
+      'Sharing needs sync. Turn it on in Data and backup.';
+
+  @override
+  String get shareUnknownCode =>
+      'We do not know this code. Check it, or ask for a new one.';
+
+  @override
+  String get shareUsedCode =>
+      'This invite was used or has ended. Ask for a new one.';
+
+  @override
+  String get shareOwnCode =>
+      'This is your own invite. Send it to someone else.';
+
+  @override
+  String shareTooMany(int count) {
+    return 'You have $count plans already. End one first.';
+  }
+
+  @override
+  String get shareRefused => 'This did not work. Try again later.';
+
+  @override
+  String madeAPlanForYou(String name) {
+    return '$name made a plan for you';
+  }
+
+  @override
+  String wantsToShareWithYou(String name) {
+    return '$name wants to share with you';
+  }
+
+  @override
+  String nameWillSee(String name) {
+    return '$name will see';
+  }
+
+  @override
+  String nameWillNotSee(String name) {
+    return '$name will not see';
+  }
+
+  @override
+  String bothSeeEachOther(String name) {
+    return '$name does the same routines, and you see each other.';
+  }
+
+  @override
+  String addedNameCanSee(String name) {
+    return 'Added to your day. $name can now see these routines.';
+  }
+
+  @override
+  String joinedName(String name) {
+    return 'Done. $name is now in People.';
+  }
+
+  @override
+  String get theirUpdateIfSent => 'Their daily update, if they send it';
+
+  @override
+  String get accept => 'Accept';
+
+  @override
+  String nameDecides(String name) {
+    return '$name decides';
+  }
+
+  @override
+  String suggestionSent(String name) {
+    return 'Sent. It starts when $name accepts.';
+  }
+
+  @override
+  String nameSuggested(String name) {
+    return '$name suggested';
+  }
+
+  @override
+  String onlyYouAndName(String name) {
+    return 'Only you and $name';
+  }
+
+  @override
+  String get suggestionIsGone => 'This suggestion is not there any more.';
+
+  @override
+  String quoted(String words) {
+    return '“$words”';
+  }
+
+  @override
+  String get changeWhatTheySee => 'Change what they see';
+
+  @override
+  String get heldUntilYouShareAgain =>
+      'Nothing new is sent. What you log meanwhile goes when you share again.';
+
+  @override
+  String get shareAgain => 'Share again';
+
+  @override
+  String get sharingIsOnAgain => 'Sharing is on again';
+
+  @override
+  String get theyLoseAccess => 'Access ends at once when online';
+
+  @override
+  String get nobodySeesMyDay => 'Nobody can see your day.';
+
+  @override
+  String get blockedPeople => 'Blocked people';
+
+  @override
+  String get unblock => 'Unblock';
+
+  @override
+  String get unblocked => 'Unblocked. Sharing does not start again by itself.';
+
+  @override
+  String get whoIsItAbout => 'Who is it about?';
+
+  @override
+  String get nobodyToReport => 'You do not share with anyone now.';
+
+  @override
+  String get whatShouldTheySee => 'What should they see?';
+
+  @override
+  String get dailyUpdateWhenYouSend => 'Your daily update, when you send it';
+
+  @override
+  String get alsoTheseRoutines => 'Also these routines';
+
+  @override
+  String get sharedFromTodayOn =>
+      'They see a routine from today on. The days before stay yours.';
+
+  @override
+  String sharedWith(String name) {
+    return 'Shared with $name';
+  }
+
+  @override
+  String countPeople(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people',
+      one: '$count person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get nobody => 'Nobody';
+
+  @override
+  String changedByName(String name) {
+    return 'Changed by $name';
+  }
+
+  @override
+  String get changeItBack => 'Change it back';
+
+  @override
+  String get keepTheChange => 'Keep the change';
+
+  @override
+  String get changedBack => 'Changed back';
+
+  @override
+  String onlyWhatNamesSee(String name) {
+    return 'This is exactly what $name will see';
+  }
+
+  @override
+  String sendToName(String name) {
+    return 'Send to $name';
+  }
+
+  @override
+  String get updateSent => 'Sent. It arrives when their phone connects.';
+
+  @override
+  String sentToName(String name) {
+    return 'Sent to $name';
+  }
+
+  @override
+  String seenByName(String name) {
+    return 'Seen by $name';
+  }
+
+  @override
+  String dayOfName(String name) {
+    return '$name\'s day';
+  }
+
+  @override
+  String theySeeYourStamp(String name) {
+    return '$name sees your stamp the next time their phone connects.';
+  }
+
+  @override
+  String get youCanCorrectFor24Hours =>
+      'You can correct or take back an update for 24 hours.';
+
+  @override
+  String get the24HoursAreOver =>
+      'An update can be corrected for 24 hours. You can still take it back.';
+
+  @override
+  String get goesWhenOnline => 'It goes out when this phone is online';
+
+  @override
+  String sentByItselfAt(String time) {
+    return 'Sent by itself, $time';
+  }
+
+  @override
+  String replyLine(String name, String words) {
+    return '$name: $words';
+  }
+
+  @override
+  String atTimeFromThisPhone(String time) {
+    return 'At $time, from this phone';
+  }
+
+  @override
+  String get nobodyGetsUpdatesYet => 'Nobody can get your updates yet.';
+
+  @override
+  String get nothingToSendYet => 'There is nothing to send yet.';
+
+  @override
+  String get chooseWhoGetsIt => 'Choose who gets it.';
+
+  @override
+  String get updateGoesLater =>
+      'The update follows 30 minutes after the reminder.';
+
+  @override
+  String get updateIsGone => 'This update was taken back.';
+
+  @override
+  String sentTheirDay(String name) {
+    return '$name sent their day';
+  }
+
+  @override
+  String get withANote => 'with a note';
+
+  @override
+  String nameReplied(String name) {
+    return '$name replied to your update';
+  }
+
+  @override
+  String suggestedARoutine(String name) {
+    return '$name suggested a routine';
+  }
+
+  @override
+  String nameChangedRoutine(String name, String routine) {
+    return '$name changed “$routine”';
+  }
+
+  @override
+  String get seeOrChangeBack => 'See it, or change it back';
+
+  @override
+  String nameAccepted(String name) {
+    return '$name accepted';
+  }
+
+  @override
+  String get youAreConnected => 'You are connected now';
+
+  @override
+  String kindWordFrom(String name) {
+    return 'A kind word from $name';
+  }
+
+  @override
+  String get seeTheUpdateYouSent => 'See the update you sent';
+
+  @override
+  String updateGoesAt(String name, String time) {
+    return 'Your update goes to $name at $time';
+  }
+
+  @override
+  String ofDoneAddAStamp(int done, int total) {
+    return '$done of $total done. Tap to add a stamp.';
+  }
+
+  @override
+  String summaryAsOf(String time) {
+    return 'As of $time';
+  }
+
+  @override
+  String nameToday(String name) {
+    return '$name today';
+  }
+
+  @override
+  String get together => 'Together';
+
+  @override
+  String get prayerStamp => 'Prayer';
 }

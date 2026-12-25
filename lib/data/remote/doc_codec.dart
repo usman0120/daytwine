@@ -256,6 +256,7 @@ bool _isSound(String kind, List<RoutineVersionsCompanion> versions) {
         ),
     ]);
     return true;
+    // What another phone sent is not trusted: any damage means no.
     // ignore: avoid_catches_without_on_clauses
   } catch (_) {
     return false;

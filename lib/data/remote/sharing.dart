@@ -224,6 +224,71 @@ class Sharing {
     return theirs;
   }
 
+  /// Changes a plan before it is accepted. A routine with an ID was in it, and
+  /// one that is missing now goes away. In "both of us" new ones join the
+  /// person's own half too.
+  Future<void> changePlan(
+    String space,
+    List<({String? id, PlannedRoutine routine})> routines, {
+    required Day today,
+  }) async {
+    final plan = (await _people.read()).firstWhere((p) => p.id == space);
+    final before =
+        await (_db.select(_db.routines)..where(
+              (r) => r.spaceId.equals(space) & r.status.equals('proposed'),
+            ))
+            .get();
+    final mine = plan.pairId;
+    // The same routine in my own half of a plan for both.
+    Future<RoutineRow?> ownOf(RoutineRow row) async => mine == null
+        ? null
+        : await (_db.select(_db.routines)
+                ..where(
+                  (r) =>
+                      r.spaceId.equals(mine) &
+                      r.title.equals(row.title) &
+                      r.status.equals('active'),
+                )
+                ..limit(1))
+              .getSingleOrNull();
+    await _db.transaction(() async {
+      final kept = {for (final (:id, routine: _) in routines) ?id};
+      for (final row in before.where((r) => !kept.contains(r.id))) {
+        await _routines.withdraw(row.id);
+        if (await ownOf(row) case final own?) {
+          await _routines.archive(own.id, today: today);
+        }
+      }
+      for (final (:id, :routine) in routines) {
+        if (id != null) {
+          final row = before.where((r) => r.id == id).firstOrNull;
+          if (row == null) continue;
+          if (await ownOf(row) case final own?) {
+            final now = await _routines.read(own.id, today: today);
+            await _routines.save(
+              own.id,
+              // The reminder is my own choice.
+              routine.draft.copyWith(reminder: () => now.draft.reminder),
+              today: today,
+            );
+          }
+          await _routines.saveForOther(id, routine.draft, theirToday: today);
+          continue;
+        }
+        for (final to in [space, ?mine]) {
+          await _routines.add(
+            routine.draft.copyWith(reminder: () => null),
+            pack: routine.pack,
+            faith: routine.faith,
+            space: to,
+            isProposed: to == space,
+          );
+        }
+      }
+    });
+    await renewInvite(space);
+  }
+
   /// Lets someone see the person's day or some of their routines. They get a
   /// plan of their own, so each can be told something else (U8).
   Future<String> makeWatchers({

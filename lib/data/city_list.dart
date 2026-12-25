@@ -29,6 +29,17 @@ class CityList {
     zone: row[6],
   );
 
+  /// The city a time zone is named after, such as Karachi for `Asia/Karachi`.
+  City? ofZone(String zone) {
+    final name = zone.split('/').last.replaceAll('_', ' ');
+    for (final row in _rows) {
+      if (row[6] == zone && (row[0] == name || row[1] == name)) {
+        return _city(row);
+      }
+    }
+    return null;
+  }
+
   /// Cities that start with [text], and then those that only contain it.
   List<City> search(String text, {int limit = 8}) {
     final wanted = _plain(text);

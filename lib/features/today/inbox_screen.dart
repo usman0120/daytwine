@@ -8,11 +8,24 @@ import 'package:daytwine/app/widgets/app_icon.dart';
 import 'package:daytwine/app/widgets/app_page.dart';
 import 'package:daytwine/app/widgets/form_parts.dart';
 import 'package:daytwine/app/words.dart';
+import 'package:daytwine/data/database/app_database.dart' show RoutineRow;
 import 'package:daytwine/data/inbox_store.dart';
+import 'package:daytwine/data/people_store.dart';
+import 'package:daytwine/data/update_store.dart';
+import 'package:daytwine/domain/kind_word.dart';
 import 'package:daytwine/domain/local_time.dart';
+import 'package:daytwine/features/people/kind_sheet.dart';
+import 'package:daytwine/features/people/people_providers.dart';
+import 'package:daytwine/features/people/people_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+
+// The type of a family is long and says nothing new.
+// ignore: specify_nonobvious_property_types
+final _routineProvider = StreamProvider.autoDispose.family<RoutineRow?, String>(
+  (ref, id) => ref.watch(routineStoreProvider).watchRow(id),
+);
 
 /// Updates, replies, suggestions and the week (`inbox`).
 class InboxScreen extends ConsumerStatefulWidget {
@@ -95,8 +108,99 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
       value: _when(text, entry.at),
       onTap: () => context.push('/calendar/recap?from=${entry.ref}'),
     ),
-    _ => null,
+    InboxKind.confirm => null,
+    _ => _fromPeople(text, entry),
   };
+
+  /// What came from someone else. Null when the plan has ended since.
+  RowEntry? _fromPeople(AppText text, InboxEntry entry) {
+    final plans = ref.watch(plansProvider).value ?? const <Plan>[];
+    final plan = plans.where((p) => p.id == entry.spaceId).firstOrNull;
+    final about = entry.ref;
+    if (plan == null || about == null) return null;
+    final value = _when(text, entry.at);
+    RowEntry row(AppIcon icon, String title, String detail, String page) =>
+        RowEntry(
+          icon: icon,
+          title: title,
+          detail: detail,
+          value: value,
+          onTap: () => context.push(page),
+        );
+    switch (entry.kind) {
+      case InboxKind.update:
+        final update = _update(plan.id, about);
+        if (update == null) return null;
+        final card = update.card;
+        final done = card.total > 0
+            ? text.ofDone(card.done, card.total)
+            : text.done5(numberText(text, card.done.toDouble()));
+        return row(
+          AppIcon.heart,
+          text.sentTheirDay(plan.name),
+          card.note.isEmpty ? done : text.twoDetails(done, text.withANote),
+          '/updates/card?space=${plan.id}&day=$about',
+        );
+      case InboxKind.reply:
+        final uid = entry.id.split('/').last;
+        final reply = _update(plan.id, about)?.replyOf(uid);
+        if (reply == null) return null;
+        return row(
+          AppIcon.star,
+          text.nameReplied(nameOf(plans, plan.id, uid)),
+          [?reply.emoji, if (reply.words.isNotEmpty) reply.words].join(' '),
+          '/updates/cardmine?day=$about',
+        );
+      case InboxKind.suggestion:
+        final routine = (ref.watch(suggestedProvider).value ?? const [])
+            .where((r) => r.id == about)
+            .firstOrNull;
+        if (routine == null) return null;
+        return row(
+          AppIcon.send,
+          text.suggestedARoutine(nameOf(plans, plan.id, routine.createdBy)),
+          routine.title,
+          '/people/suggested?id=$about',
+        );
+      case InboxKind.changed:
+        final routine = ref.watch(_routineProvider(about)).value;
+        final by = routine?.changedBy;
+        if (routine == null || by == null) return null;
+        return row(
+          AppIcon.edit,
+          text.nameChangedRoutine(nameOf(plans, plan.id, by), routine.title),
+          text.seeOrChangeBack,
+          '/today/routine?id=$about',
+        );
+      case InboxKind.joined:
+        return row(
+          AppIcon.people,
+          text.nameAccepted(nameOf(plans, plan.id, about)),
+          text.youAreConnected,
+          plan.role == PlanRole.doer
+              ? '/people/safe'
+              : '/people/person?id=${plan.id}',
+        );
+      case InboxKind.cheer:
+        final member = plan.members.where((m) => m.uid == about).firstOrNull;
+        final word = member?.word;
+        if (word == null) return null;
+        return RowEntry(
+          icon: AppIcon.heart,
+          title: text.kindWordFrom(member!.name),
+          detail: '${stamps[word.stamp]} ${phraseText(text, word.phrase)}',
+          value: value,
+          isInfo: true,
+        );
+      case InboxKind.recap || InboxKind.confirm:
+        return null;
+    }
+  }
+
+  DailyUpdate? _update(String space, String day) =>
+      (ref.watch(updatesProvider).value ?? const <DailyUpdate>[])
+          .where((u) => u.space == space && '${u.day}' == day)
+          .firstOrNull;
 
   /// Such as "2 min", "3 hours", "Yesterday", "Sunday" or a date.
   String _when(AppText text, DateTime at) {

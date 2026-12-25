@@ -1054,12 +1054,6 @@ abstract class AppText {
   /// **'New'**
   String get newLabel;
 
-  /// No description provided for @aRoseAndAShortLine.
-  ///
-  /// In en, this message translates to:
-  /// **'A rose and a short line'**
-  String get aRoseAndAShortLine;
-
   /// No description provided for @earlier.
   ///
   /// In en, this message translates to:
@@ -1185,18 +1179,6 @@ abstract class AppText {
   /// In en, this message translates to:
   /// **'Walk'**
   String get walk;
-
-  /// No description provided for @itWasRaining.
-  ///
-  /// In en, this message translates to:
-  /// **'It was raining'**
-  String get itWasRaining;
-
-  /// No description provided for @kneeFeelsBetterToday.
-  ///
-  /// In en, this message translates to:
-  /// **'Knee feels better today.'**
-  String get kneeFeelsBetterToday;
 
   /// No description provided for @putAStampOnIt.
   ///
@@ -1438,12 +1420,6 @@ abstract class AppText {
   /// **'You: {v0}'**
   String you(Object v0);
 
-  /// No description provided for @youSoGladToHearIt.
-  ///
-  /// In en, this message translates to:
-  /// **'You: So glad to hear it!'**
-  String get youSoGladToHearIt;
-
   /// No description provided for @changeMyReply.
   ///
   /// In en, this message translates to:
@@ -1462,12 +1438,6 @@ abstract class AppText {
   /// **'My day'**
   String get myDay;
 
-  /// No description provided for @aGoodDayISleptBetterToo.
-  ///
-  /// In en, this message translates to:
-  /// **'A good day. I slept better too.'**
-  String get aGoodDayISleptBetterToo;
-
   /// No description provided for @changeMyUpdate.
   ///
   /// In en, this message translates to:
@@ -1479,12 +1449,6 @@ abstract class AppText {
   /// In en, this message translates to:
   /// **'Take it back'**
   String get takeItBack;
-
-  /// No description provided for @everyEveningItHelpedMyBackA.
-  ///
-  /// In en, this message translates to:
-  /// **'Every evening. \"It helped my back a lot!\"'**
-  String get everyEveningItHelpedMyBackA;
 
   /// No description provided for @time.
   ///
@@ -2638,12 +2602,6 @@ abstract class AppText {
   /// **'Gets my daily update'**
   String get getsMyDailyUpdate;
 
-  /// No description provided for @weReadTogether.
-  ///
-  /// In en, this message translates to:
-  /// **'We read together'**
-  String get weReadTogether;
-
   /// No description provided for @makeAPlanForSomeone.
   ///
   /// In en, this message translates to:
@@ -2788,12 +2746,6 @@ abstract class AppText {
   /// **'Since'**
   String get since;
 
-  /// No description provided for @changeWhatSheSees.
-  ///
-  /// In en, this message translates to:
-  /// **'Change what she sees'**
-  String get changeWhatSheSees;
-
   /// No description provided for @pauseSharing.
   ///
   /// In en, this message translates to:
@@ -2805,12 +2757,6 @@ abstract class AppText {
   /// In en, this message translates to:
   /// **'Nothing new is sent'**
   String get nothingNewIsSent;
-
-  /// No description provided for @sheLosesAccessAtOnceWhenOnline.
-  ///
-  /// In en, this message translates to:
-  /// **'She loses access at once when online'**
-  String get sheLosesAccessAtOnceWhenOnline;
 
   /// No description provided for @safety.
   ///
@@ -2854,29 +2800,11 @@ abstract class AppText {
   /// **'From me'**
   String get fromMe;
 
-  /// No description provided for @examWentWell.
-  ///
-  /// In en, this message translates to:
-  /// **'Exam went well!'**
-  String get examWentWell;
-
-  /// No description provided for @youSoProudOfYou.
-  ///
-  /// In en, this message translates to:
-  /// **'You: So proud of you!'**
-  String get youSoProudOfYou;
-
   /// No description provided for @oneUpdateADayAndOneReply.
   ///
   /// In en, this message translates to:
   /// **'One update a day and one reply each. This is not a chat.'**
   String get oneUpdateADayAndOneReply;
-
-  /// No description provided for @walksAreMissedMostlyOnRainyDays.
-  ///
-  /// In en, this message translates to:
-  /// **'Walks are missed mostly on rainy days, from his notes.'**
-  String get walksAreMissedMostlyOnRainyDays;
 
   /// No description provided for @seeAllUpdates.
   ///
@@ -2937,12 +2865,6 @@ abstract class AppText {
   /// In en, this message translates to:
   /// **'Suggest another'**
   String get suggestAnother;
-
-  /// No description provided for @tellMeWhenHisUpdateArrives.
-  ///
-  /// In en, this message translates to:
-  /// **'Tell me when his update arrives'**
-  String get tellMeWhenHisUpdateArrives;
 
   /// No description provided for @myEveningSummary.
   ///
@@ -3351,12 +3273,6 @@ abstract class AppText {
   /// In en, this message translates to:
   /// **'No thanks'**
   String get noThanks;
-
-  /// No description provided for @busyAtWork.
-  ///
-  /// In en, this message translates to:
-  /// **'Busy at work.'**
-  String get busyAtWork;
 
   /// No description provided for @whatIsWrong.
   ///
@@ -6687,6 +6603,708 @@ abstract class AppText {
   /// In en, this message translates to:
   /// **'{reads} of 50 reads, {writes} of 16 writes'**
   String usageOfDay(int reads, int writes);
+
+  /// No description provided for @placeAndTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{place}, {time}'**
+  String placeAndTime(String place, String time);
+
+  /// No description provided for @nobodyHereYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody here yet'**
+  String get nobodyHereYet;
+
+  /// No description provided for @nobodyHereYetWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a plan for someone you love, or enter the code they sent you.'**
+  String get nobodyHereYetWhy;
+
+  /// No description provided for @letSomeoneSeeMyDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Let someone see my day'**
+  String get letSomeoneSeeMyDay;
+
+  /// No description provided for @suggestedForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested for you'**
+  String get suggestedForYou;
+
+  /// No description provided for @nothingArrivedYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing has arrived yet'**
+  String get nothingArrivedYet;
+
+  /// No description provided for @updatedAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {ago}'**
+  String updatedAgo(String ago);
+
+  /// No description provided for @timeForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'{theirs}, {yours} for you'**
+  String timeForYou(String theirs, String yours);
+
+  /// No description provided for @theyPausedSharing.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has paused sharing for now.'**
+  String theyPausedSharing(String name);
+
+  /// No description provided for @youBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'You both: {routine}'**
+  String youBoth(String routine);
+
+  /// No description provided for @daysTogether.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} day together} other{{count} days together}}'**
+  String daysTogether(int count);
+
+  /// No description provided for @yourTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is done for today. Your turn.'**
+  String yourTurn(String name);
+
+  /// No description provided for @theirTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'You are done for today. {name} can still do it.'**
+  String theirTurn(String name);
+
+  /// No description provided for @bothDoneToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Both done for today.'**
+  String get bothDoneToday;
+
+  /// No description provided for @noneDoneToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today is still open for both of you.'**
+  String get noneDoneToday;
+
+  /// No description provided for @noUpdatesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No updates yet'**
+  String get noUpdatesYet;
+
+  /// No description provided for @kindWordFor.
+  ///
+  /// In en, this message translates to:
+  /// **'A kind word for {name}'**
+  String kindWordFor(String name);
+
+  /// No description provided for @kindWordSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent. {name} sees it when their phone connects.'**
+  String kindWordSent(String name);
+
+  /// No description provided for @nameAcceptsFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} accepts it first'**
+  String nameAcceptsFirst(String name);
+
+  /// No description provided for @tellMeWhenUpdateArrives.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell me when an update arrives'**
+  String get tellMeWhenUpdateArrives;
+
+  /// No description provided for @onlyNameCanDoThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {name} can do this'**
+  String onlyNameCanDoThis(String name);
+
+  /// No description provided for @nameCanInviteHelpers.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can invite helpers from their own phone.'**
+  String nameCanInviteHelpers(String name);
+
+  /// No description provided for @nameKeepsTheHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} keeps the history'**
+  String nameKeepsTheHistory(String name);
+
+  /// No description provided for @myTimeAt.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} my time'**
+  String myTimeAt(String time);
+
+  /// No description provided for @eveningSummaryWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'One reminder with how the day went, as far as this phone knows by then.'**
+  String get eveningSummaryWhy;
+
+  /// No description provided for @helperChangeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} will see that you changed it, and can change it back. It counts from their next day.'**
+  String helperChangeNote(String name);
+
+  /// No description provided for @takeOutOfThePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Take it out of the plan'**
+  String get takeOutOfThePlan;
+
+  /// No description provided for @takenOutOfThePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken out of the plan'**
+  String get takenOutOfThePlan;
+
+  /// No description provided for @planEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get planEnded;
+
+  /// No description provided for @planIsGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This plan has ended.'**
+  String get planIsGone;
+
+  /// No description provided for @inviteName.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite {name}'**
+  String inviteName(String name);
+
+  /// No description provided for @worksOnceEndsIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Works once. Ends in {count} day.} other{Works once. Ends in {count} days.}}'**
+  String worksOnceEndsIn(int count);
+
+  /// No description provided for @endsInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Ends in {count} day} other{Ends in {count} days}}'**
+  String endsInDays(int count);
+
+  /// No description provided for @theInviteEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'The last invite has ended'**
+  String get theInviteEnded;
+
+  /// No description provided for @makeANewInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a new invite'**
+  String get makeANewInvite;
+
+  /// No description provided for @inviteWithCode.
+  ///
+  /// In en, this message translates to:
+  /// **'{link}\nCode: {code}'**
+  String inviteWithCode(String link, String code);
+
+  /// No description provided for @suggestedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested'**
+  String get suggestedLabel;
+
+  /// No description provided for @whatShouldPeopleCallYou.
+  ///
+  /// In en, this message translates to:
+  /// **'What should people call you?'**
+  String get whatShouldPeopleCallYou;
+
+  /// No description provided for @shareOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'This needs the internet. Try again when you are connected.'**
+  String get shareOffline;
+
+  /// No description provided for @shareNeedsSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again first. Then try once more.'**
+  String get shareNeedsSignIn;
+
+  /// No description provided for @shareNeedsSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing needs sync. Turn it on in Data and backup.'**
+  String get shareNeedsSync;
+
+  /// No description provided for @shareUnknownCode.
+  ///
+  /// In en, this message translates to:
+  /// **'We do not know this code. Check it, or ask for a new one.'**
+  String get shareUnknownCode;
+
+  /// No description provided for @shareUsedCode.
+  ///
+  /// In en, this message translates to:
+  /// **'This invite was used or has ended. Ask for a new one.'**
+  String get shareUsedCode;
+
+  /// No description provided for @shareOwnCode.
+  ///
+  /// In en, this message translates to:
+  /// **'This is your own invite. Send it to someone else.'**
+  String get shareOwnCode;
+
+  /// No description provided for @shareTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'You have {count} plans already. End one first.'**
+  String shareTooMany(int count);
+
+  /// No description provided for @shareRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'This did not work. Try again later.'**
+  String get shareRefused;
+
+  /// No description provided for @madeAPlanForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} made a plan for you'**
+  String madeAPlanForYou(String name);
+
+  /// No description provided for @wantsToShareWithYou.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} wants to share with you'**
+  String wantsToShareWithYou(String name);
+
+  /// No description provided for @nameWillSee.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} will see'**
+  String nameWillSee(String name);
+
+  /// No description provided for @nameWillNotSee.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} will not see'**
+  String nameWillNotSee(String name);
+
+  /// No description provided for @bothSeeEachOther.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} does the same routines, and you see each other.'**
+  String bothSeeEachOther(String name);
+
+  /// No description provided for @addedNameCanSee.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to your day. {name} can now see these routines.'**
+  String addedNameCanSee(String name);
+
+  /// No description provided for @joinedName.
+  ///
+  /// In en, this message translates to:
+  /// **'Done. {name} is now in People.'**
+  String joinedName(String name);
+
+  /// No description provided for @theirUpdateIfSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Their daily update, if they send it'**
+  String get theirUpdateIfSent;
+
+  /// No description provided for @accept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get accept;
+
+  /// No description provided for @nameDecides.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} decides'**
+  String nameDecides(String name);
+
+  /// No description provided for @suggestionSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent. It starts when {name} accepts.'**
+  String suggestionSent(String name);
+
+  /// No description provided for @nameSuggested.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} suggested'**
+  String nameSuggested(String name);
+
+  /// No description provided for @onlyYouAndName.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you and {name}'**
+  String onlyYouAndName(String name);
+
+  /// No description provided for @suggestionIsGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This suggestion is not there any more.'**
+  String get suggestionIsGone;
+
+  /// No description provided for @quoted.
+  ///
+  /// In en, this message translates to:
+  /// **'“{words}”'**
+  String quoted(String words);
+
+  /// No description provided for @changeWhatTheySee.
+  ///
+  /// In en, this message translates to:
+  /// **'Change what they see'**
+  String get changeWhatTheySee;
+
+  /// No description provided for @heldUntilYouShareAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing new is sent. What you log meanwhile goes when you share again.'**
+  String get heldUntilYouShareAgain;
+
+  /// No description provided for @shareAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Share again'**
+  String get shareAgain;
+
+  /// No description provided for @sharingIsOnAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing is on again'**
+  String get sharingIsOnAgain;
+
+  /// No description provided for @theyLoseAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Access ends at once when online'**
+  String get theyLoseAccess;
+
+  /// No description provided for @nobodySeesMyDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody can see your day.'**
+  String get nobodySeesMyDay;
+
+  /// No description provided for @blockedPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked people'**
+  String get blockedPeople;
+
+  /// No description provided for @unblock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock'**
+  String get unblock;
+
+  /// No description provided for @unblocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblocked. Sharing does not start again by itself.'**
+  String get unblocked;
+
+  /// No description provided for @whoIsItAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is it about?'**
+  String get whoIsItAbout;
+
+  /// No description provided for @nobodyToReport.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not share with anyone now.'**
+  String get nobodyToReport;
+
+  /// No description provided for @whatShouldTheySee.
+  ///
+  /// In en, this message translates to:
+  /// **'What should they see?'**
+  String get whatShouldTheySee;
+
+  /// No description provided for @dailyUpdateWhenYouSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Your daily update, when you send it'**
+  String get dailyUpdateWhenYouSend;
+
+  /// No description provided for @alsoTheseRoutines.
+  ///
+  /// In en, this message translates to:
+  /// **'Also these routines'**
+  String get alsoTheseRoutines;
+
+  /// No description provided for @sharedFromTodayOn.
+  ///
+  /// In en, this message translates to:
+  /// **'They see a routine from today on. The days before stay yours.'**
+  String get sharedFromTodayOn;
+
+  /// No description provided for @sharedWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared with {name}'**
+  String sharedWith(String name);
+
+  /// No description provided for @countPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} person} other{{count} people}}'**
+  String countPeople(int count);
+
+  /// No description provided for @nobody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody'**
+  String get nobody;
+
+  /// No description provided for @changedByName.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed by {name}'**
+  String changedByName(String name);
+
+  /// No description provided for @changeItBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Change it back'**
+  String get changeItBack;
+
+  /// No description provided for @keepTheChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the change'**
+  String get keepTheChange;
+
+  /// No description provided for @changedBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed back'**
+  String get changedBack;
+
+  /// No description provided for @onlyWhatNamesSee.
+  ///
+  /// In en, this message translates to:
+  /// **'This is exactly what {name} will see'**
+  String onlyWhatNamesSee(String name);
+
+  /// No description provided for @sendToName.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to {name}'**
+  String sendToName(String name);
+
+  /// No description provided for @updateSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent. It arrives when their phone connects.'**
+  String get updateSent;
+
+  /// No description provided for @sentToName.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to {name}'**
+  String sentToName(String name);
+
+  /// No description provided for @seenByName.
+  ///
+  /// In en, this message translates to:
+  /// **'Seen by {name}'**
+  String seenByName(String name);
+
+  /// No description provided for @dayOfName.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s day'**
+  String dayOfName(String name);
+
+  /// No description provided for @theySeeYourStamp.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} sees your stamp the next time their phone connects.'**
+  String theySeeYourStamp(String name);
+
+  /// No description provided for @youCanCorrectFor24Hours.
+  ///
+  /// In en, this message translates to:
+  /// **'You can correct or take back an update for 24 hours.'**
+  String get youCanCorrectFor24Hours;
+
+  /// No description provided for @the24HoursAreOver.
+  ///
+  /// In en, this message translates to:
+  /// **'An update can be corrected for 24 hours. You can still take it back.'**
+  String get the24HoursAreOver;
+
+  /// No description provided for @goesWhenOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'It goes out when this phone is online'**
+  String get goesWhenOnline;
+
+  /// No description provided for @sentByItselfAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent by itself, {time}'**
+  String sentByItselfAt(String time);
+
+  /// No description provided for @replyLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {words}'**
+  String replyLine(String name, String words);
+
+  /// No description provided for @atTimeFromThisPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'At {time}, from this phone'**
+  String atTimeFromThisPhone(String time);
+
+  /// No description provided for @nobodyGetsUpdatesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody can get your updates yet.'**
+  String get nobodyGetsUpdatesYet;
+
+  /// No description provided for @nothingToSendYet.
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing to send yet.'**
+  String get nothingToSendYet;
+
+  /// No description provided for @chooseWhoGetsIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose who gets it.'**
+  String get chooseWhoGetsIt;
+
+  /// No description provided for @updateGoesLater.
+  ///
+  /// In en, this message translates to:
+  /// **'The update follows 30 minutes after the reminder.'**
+  String get updateGoesLater;
+
+  /// No description provided for @updateIsGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This update was taken back.'**
+  String get updateIsGone;
+
+  /// No description provided for @sentTheirDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} sent their day'**
+  String sentTheirDay(String name);
+
+  /// No description provided for @withANote.
+  ///
+  /// In en, this message translates to:
+  /// **'with a note'**
+  String get withANote;
+
+  /// No description provided for @nameReplied.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} replied to your update'**
+  String nameReplied(String name);
+
+  /// No description provided for @suggestedARoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} suggested a routine'**
+  String suggestedARoutine(String name);
+
+  /// No description provided for @nameChangedRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} changed “{routine}”'**
+  String nameChangedRoutine(String name, String routine);
+
+  /// No description provided for @seeOrChangeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'See it, or change it back'**
+  String get seeOrChangeBack;
+
+  /// No description provided for @nameAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} accepted'**
+  String nameAccepted(String name);
+
+  /// No description provided for @youAreConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'You are connected now'**
+  String get youAreConnected;
+
+  /// No description provided for @kindWordFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'A kind word from {name}'**
+  String kindWordFrom(String name);
+
+  /// No description provided for @seeTheUpdateYouSent.
+  ///
+  /// In en, this message translates to:
+  /// **'See the update you sent'**
+  String get seeTheUpdateYouSent;
+
+  /// No description provided for @updateGoesAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Your update goes to {name} at {time}'**
+  String updateGoesAt(String name, String time);
+
+  /// No description provided for @ofDoneAddAStamp.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done. Tap to add a stamp.'**
+  String ofDoneAddAStamp(int done, int total);
+
+  /// No description provided for @summaryAsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'As of {time}'**
+  String summaryAsOf(String time);
+
+  /// No description provided for @nameToday.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} today'**
+  String nameToday(String name);
+
+  /// No description provided for @together.
+  ///
+  /// In en, this message translates to:
+  /// **'Together'**
+  String get together;
+
+  /// No description provided for @prayerStamp.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer'**
+  String get prayerStamp;
 }
 
 class _AppTextDelegate extends LocalizationsDelegate<AppText> {

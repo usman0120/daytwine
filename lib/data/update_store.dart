@@ -313,7 +313,7 @@ class UpdateStore {
       if (minute >= choices.sendsAt(bedtime)) today,
     ]) {
       if (day < since) continue;
-      final open = await _openSpaces(day, choices.to);
+      final open = await openSpaces(day, choices.to);
       if (open.isEmpty) continue;
       final card = await build(
         day,
@@ -338,7 +338,7 @@ class UpdateStore {
       });
 
   /// The chosen plans that have someone in them and no card for [day] yet.
-  Future<List<String>> _openSpaces(Day day, Set<String> chosen) async => [
+  Future<List<String>> openSpaces(Day day, Set<String> chosen) async => [
     for (final row
         in await _db
             .customSelect(

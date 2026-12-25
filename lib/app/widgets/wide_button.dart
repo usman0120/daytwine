@@ -8,6 +8,7 @@ class OutlineWideButton extends StatelessWidget {
     required this.label,
     this.onTap,
     this.outlined = true,
+    this.danger = false,
     super.key,
   });
 
@@ -19,9 +20,12 @@ class OutlineWideButton extends StatelessWidget {
   /// Without a line it is the quietest choice of a page.
   final bool outlined;
 
+  /// For what takes something away.
+  final bool danger;
+
   @override
   Widget build(BuildContext context) {
-    final primary = context.palette.primary;
+    final primary = danger ? context.palette.danger : context.palette.primary;
     final shape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(Sizes.buttonRadius),
       side: outlined ? BorderSide(color: primary, width: 2) : BorderSide.none,

@@ -1,5 +1,6 @@
 import 'package:daytwine/app/providers.dart';
 import 'package:daytwine/app/widgets/app_tabs.dart';
+import 'package:daytwine/data/remote/sharing.dart';
 import 'package:daytwine/domain/day.dart';
 import 'package:daytwine/domain/routine_draft.dart';
 import 'package:daytwine/features/history/calendar_screen.dart';
@@ -10,6 +11,15 @@ import 'package:daytwine/features/history/milestones_screen.dart';
 import 'package:daytwine/features/history/recap_screen.dart';
 import 'package:daytwine/features/packs/pack_screen.dart';
 import 'package:daytwine/features/packs/templates_screen.dart';
+import 'package:daytwine/features/people/accept_screens.dart';
+import 'package:daytwine/features/people/invite_screens.dart';
+import 'package:daytwine/features/people/make_plan_screens.dart';
+import 'package:daytwine/features/people/people_screen.dart';
+import 'package:daytwine/features/people/person_screen.dart';
+import 'package:daytwine/features/people/plan_settings_screen.dart';
+import 'package:daytwine/features/people/safe_screens.dart';
+import 'package:daytwine/features/people/share_screen.dart';
+import 'package:daytwine/features/people/suggest_screen.dart';
 import 'package:daytwine/features/prayer/makeup_screen.dart';
 import 'package:daytwine/features/prayer/prayer_settings_screen.dart';
 import 'package:daytwine/features/prayer/prayer_times_screen.dart';
@@ -42,13 +52,16 @@ import 'package:daytwine/features/today/review_screen.dart';
 import 'package:daytwine/features/today/steps_screen.dart';
 import 'package:daytwine/features/today/timer_screen.dart';
 import 'package:daytwine/features/today/today_screen.dart';
+import 'package:daytwine/features/updates/card_screen.dart';
+import 'package:daytwine/features/updates/my_update_screens.dart';
+import 'package:daytwine/features/updates/updates_screens.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 /// The tabs that are built, in the order of the branches below.
-const List<AppTab> _tabs = [AppTab.today, AppTab.calendar, AppTab.settings];
+const List<AppTab> _tabs = AppTab.values;
 
 final routerProvider = Provider<GoRouter>((ref) {
   final root = GlobalKey<NavigatorState>();
@@ -71,7 +84,33 @@ final routerProvider = Provider<GoRouter>((ref) {
         '/start/prayset',
         (context, state) => const PrayerTimesScreen(isFirstUse: true),
       ),
-      page('/updates/review', (context, state) => const ReviewScreen()),
+      page('/start/code', (context, state) => const CodeScreen()),
+      // The link of an invite opens this.
+      page(
+        '/i/:code',
+        (context, state) => CodeScreen(code: state.pathParameters['code']),
+      ),
+      page(
+        '/updates/review',
+        (context, state) => ReviewScreen(day: _dayOf(state)),
+      ),
+      page(
+        '/updates/preview',
+        (context, state) => PreviewScreen(day: _dayOf(state)),
+      ),
+      page(
+        '/updates/cardmine',
+        (context, state) => SentUpdateScreen(_dayOf(state) ?? _never),
+      ),
+      page(
+        '/updates/card',
+        (context, state) => CardScreen(
+          space: state.uri.queryParameters['space'] ?? '',
+          day: _dayOf(state) ?? _never,
+        ),
+      ),
+      page('/updates/cards', (context, state) => const CardsScreen()),
+      page('/updates/auto', (context, state) => const UpdateSettingsScreen()),
       page('/start/remask', (context, state) => const AskRemindersScreen()),
       page('/start/restore', (context, state) => const RestoreScreen()),
       page(
@@ -91,7 +130,6 @@ final routerProvider = Provider<GoRouter>((ref) {
             _tabs.indexOf(tab),
             initialLocation: _tabs.indexOf(tab) == shell.currentIndex,
           ),
-          built: _tabs,
           child: shell,
         ),
         branches: [
@@ -105,6 +143,9 @@ final routerProvider = Provider<GoRouter>((ref) {
                     'edit',
                     (context, state) => EditRoutineScreen(
                       id: state.uri.queryParameters['id'],
+                      plan: state.uri.queryParameters['plan'],
+                      isSuggested:
+                          state.uri.queryParameters['suggested'] == '1',
                       // What was already chosen in Quick add.
                       begun: state.extra is RoutineDraft
                           ? state.extra! as RoutineDraft
@@ -179,6 +220,60 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(
+                path: '/people',
+                builder: (context, state) => const PeopleScreen(),
+                routes: [
+                  for (final (path, screen)
+                      in <(String, Widget Function(String))>[
+                        ('person', PersonScreen.new),
+                        ('pmanage', PlanSettingsScreen.new),
+                        ('planinvite', PlanInviteScreen.new),
+                        ('planpending', PlanPendingScreen.new),
+                        ('suggest', SuggestScreen.new),
+                        ('suggested', SuggestedScreen.new),
+                      ])
+                    page(
+                      path,
+                      (context, state) =>
+                          screen(state.uri.queryParameters['id'] ?? ''),
+                    ),
+                  page('planwho', (context, state) => const PlanWhoScreen()),
+                  page('planpick', (context, state) => const PlanPickScreen()),
+                  page(
+                    'plantimes',
+                    (context, state) => const PlanTimesScreen(),
+                  ),
+                  page('code', (context, state) => const CodeScreen()),
+                  page(
+                    'accept',
+                    (context, state) => switch (state.extra) {
+                      final Invitation invitation => AcceptScreen(invitation),
+                      // Android closed the app meanwhile.
+                      _ => const CodeScreen(),
+                    },
+                  ),
+                  page('safe', (context, state) => const WhoSeesScreen()),
+                  page(
+                    'safereport',
+                    (context, state) => ReportScreen(
+                      space: state.uri.queryParameters['space'],
+                      uid: state.uri.queryParameters['uid'],
+                    ),
+                  ),
+                  page(
+                    'share',
+                    (context, state) => ShareScreen(
+                      id: state.uri.queryParameters['id'],
+                      routine: state.uri.queryParameters['routine'],
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
                 path: '/settings',
                 builder: (context, state) => const SettingsScreen(),
                 routes: [
@@ -221,6 +316,12 @@ final routerProvider = Provider<GoRouter>((ref) {
   ref.onDispose(router.dispose);
   return router;
 });
+
+/// No update was ever sent for this day.
+final _never = Day(1970, 1, 1);
+
+Day? _dayOf(GoRouterState state) =>
+    Day.tryParse(state.uri.queryParameters['day']);
 
 int _slotOf(GoRouterState state) =>
     int.tryParse(state.uri.queryParameters['slot'] ?? '') ?? 0;

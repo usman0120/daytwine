@@ -3,7 +3,9 @@ import 'package:daytwine/app/providers.dart';
 import 'package:daytwine/app/widgets/app_icon.dart';
 import 'package:daytwine/app/widgets/app_page.dart';
 import 'package:daytwine/app/widgets/form_parts.dart';
+import 'package:daytwine/data/people_store.dart';
 import 'package:daytwine/domain/app_settings.dart';
+import 'package:daytwine/features/people/people_providers.dart';
 import 'package:daytwine/features/settings/account_rows.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -18,6 +20,11 @@ class SettingsScreen extends ConsumerWidget {
     final text = AppText.of(context);
     final settings = ref.watch(currentSettingsProvider);
     final account = ref.watch(accountProvider).value;
+    final watchers = {
+      for (final plan
+          in ref.watch(plansProvider).value?.readers ?? const <Plan>[])
+        for (final helper in plan.helpers) helper.uid,
+    }.length;
     final isSignedOut = ref.watch(
       syncStateProvider.select((s) => s.value?.isSignedOut ?? false),
     );
@@ -85,8 +92,14 @@ class SettingsScreen extends ConsumerWidget {
             icon: AppIcon.send,
             title: text.dailyUpdates,
             detail: text.sendYourDayByHandOrBy,
+            onTap: () => context.push('/updates/auto'),
           ),
-          RowEntry(icon: AppIcon.people, title: text.whoCanSeeMyDay),
+          RowEntry(
+            icon: AppIcon.people,
+            title: text.whoCanSeeMyDay,
+            value: watchers == 0 ? text.nobody : text.countPeople(watchers),
+            onTap: () => context.push('/people/safe'),
+          ),
           RowEntry(
             icon: AppIcon.lock,
             title: text.privacyAndSecurity,

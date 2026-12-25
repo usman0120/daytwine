@@ -3,6 +3,7 @@ import 'package:daytwine/data/routine_days.dart';
 import 'package:daytwine/domain/day.dart';
 import 'package:daytwine/domain/day_tally.dart';
 import 'package:daytwine/domain/milestones.dart';
+import 'package:daytwine/domain/together.dart';
 import 'package:drift/drift.dart';
 
 typedef ReachedMilestone = ({Milestone milestone, Day on, bool isNew});
@@ -10,6 +11,31 @@ typedef ReachedMilestone = ({Milestone milestone, Day on, bool isNew});
 extension RecordOfRoutine on RoutineDays {
   RoutineRecord get record => (id: id, judge: judge, prayer: prayer);
 }
+
+/// What two people both do, from their two plans.
+Future<List<Together>> readTogether(
+  AppDatabase db, {
+  required String mine,
+  required String theirs,
+  required Day myToday,
+  required Day theirToday,
+}) => db.transaction(() async {
+  Future<List<SharedRoutine>> of(String space, Day today) async => [
+    for (final routine in await readRoutineDays(
+      db,
+      space: space,
+      to: today,
+      today: today,
+    ))
+      (title: routine.title, pack: routine.pack, judge: routine.judge),
+  ];
+  return Together.of(
+    await of(mine, myToday),
+    await of(theirs, theirToday),
+    myToday: myToday,
+    theirToday: theirToday,
+  );
+});
 
 /// Keeps what was reached for good (J3).
 class MilestoneStore {
@@ -33,6 +59,7 @@ class MilestoneStore {
           updates: [
             for (final row in sent) Day.parse(row.read(_db.dailyUpdates.day)!),
           ],
+          together: await _together(today),
         );
         await _db.batch((batch) {
           for (final MapEntry(key: milestone, value: day)
@@ -46,6 +73,30 @@ class MilestoneStore {
         });
         return found.next;
       });
+
+  /// The days with each person who does the same routines (S12), by the ID
+  /// of their plan.
+  Future<Map<String, List<Day>>> _together(Day today) async {
+    final pairs = await (_db.select(
+      _db.spaces,
+    )..where((s) => s.pairId.isNotNull() & s.endedAt.isNull())).get();
+    final days = <String, List<Day>>{};
+    for (final theirs in pairs.where((s) => s.myRole == 'helper')) {
+      final mine = pairs
+          .where((s) => s.pairId == theirs.pairId && s.myRole == 'doer')
+          .firstOrNull;
+      if (mine == null) continue;
+      final both = await readTogether(
+        _db,
+        mine: mine.id,
+        theirs: theirs.id,
+        myToday: today,
+        theirToday: today,
+      );
+      days[theirs.id] = {for (final one in both) ...one.days}.toList()..sort();
+    }
+    return days;
+  }
 
   /// Updates of other people are in the same table.
   Expression<bool> get _mine => _db.dailyUpdates.spaceId.isInQuery(

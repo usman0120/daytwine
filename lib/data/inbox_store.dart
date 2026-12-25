@@ -94,24 +94,29 @@ class InboxStore {
             (i) => OrderingTerm(expression: i.id),
           ]))
           .watch()
-          .map(
-            (rows) => [
-              for (final row in rows)
-                // A newer version of the app may know more kinds.
-                if (InboxKind.values.asNameMap()[row.kind] case final kind?)
-                  InboxEntry(
-                    id: row.id,
-                    kind: kind,
-                    at: DateTime.fromMillisecondsSinceEpoch(
-                      row.at * 1000,
-                      isUtc: true,
-                    ),
-                    isNew: row.readAt == null,
-                    spaceId: row.spaceId,
-                    ref: row.ref,
-                  ),
-            ],
-          );
+          .map((rows) => [for (final row in rows) ?_entry(row)]);
+
+  /// Null for a kind that only a newer version of the app knows.
+  static InboxEntry? _entry(InboxRow row) {
+    final kind = InboxKind.values.asNameMap()[row.kind];
+    if (kind == null) return null;
+    return InboxEntry(
+      id: row.id,
+      kind: kind,
+      at: DateTime.fromMillisecondsSinceEpoch(row.at * 1000, isUtc: true),
+      isNew: row.readAt == null,
+      spaceId: row.spaceId,
+      ref: row.ref,
+    );
+  }
+
+  /// What was not looked at yet.
+  Future<List<InboxEntry>> unread() async => [
+    for (final row in await (_db.select(
+      _db.inbox,
+    )..where((i) => i.readAt.isNull())).get())
+      ?_entry(row),
+  ];
 
   Future<void> markRead() =>
       (_db.update(_db.inbox)..where((i) => i.readAt.isNull())).write(

@@ -55,6 +55,7 @@ enum AppIcon {
   warning('M12 4l9 16H3zM12 10v4M12 17h.01'),
   heart('M12 20S4 15 4 9a4 4 0 0 1 8-1.5A4 4 0 0 1 20 9c0 6-8 11-8 11z'),
   pause('M8 5v14M16 5v14'),
+  play('M8 5l11 7-11 7z'),
   signOut('M10 4H5v16h5M14 8l4 4-4 4M18 12H9'),
   tick('M4.5 12.8l5.1 5.1L19.5 7.2'),
   minus('M3.7 12h16.6'),

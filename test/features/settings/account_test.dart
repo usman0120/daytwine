@@ -174,6 +174,9 @@ void main() {
       account: _sara,
     );
     await _settle(tester);
+    // A plan one only helps with stays, and this cloud does not know it.
+    await db.customStatement("DELETE FROM spaces WHERE id = 'someone'");
+    cloud.docs.remove('spaces/someone');
     await _open(tester, '/settings/del1');
     await tester.tap(find.text('Continue'));
     await _settle(tester);

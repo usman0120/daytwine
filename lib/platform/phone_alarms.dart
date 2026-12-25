@@ -52,6 +52,9 @@ class PhoneAlarms implements Alarms {
   Future<void> sendWhenOnline() => background.sendWhenOnline();
 
   @override
+  Future<void> setUpdateJob(DateTime? at) => background.setUpdateJob(at);
+
+  @override
   Future<void> set(
     int id,
     DateTime at,

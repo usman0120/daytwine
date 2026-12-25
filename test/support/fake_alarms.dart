@@ -92,4 +92,10 @@ class FakeAlarms implements Alarms {
 
   @override
   Future<void> sendWhenOnline() async => asked.add('send');
+
+  /// When the app will be woken to send the daily update.
+  DateTime? updateJob;
+
+  @override
+  Future<void> setUpdateJob(DateTime? at) async => updateJob = at;
 }

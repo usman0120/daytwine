@@ -151,7 +151,7 @@ class RowText {
     if (prayer == null || day == null || now == null) return null;
     final minutes = minutesInto(row.key.day, now, zone);
     return minutes >= day.of(prayer) && minutes < day.endOf(prayer)
-        ? _text.quietToTime(_minutes(day.endOf(prayer) % (24 * 60)))
+        ? _text.quietToTime(clock(day.endOf(prayer) % (24 * 60)))
         : null;
   }
 
@@ -163,7 +163,7 @@ class RowText {
         _progress(row) ?? _text.countMinutes(row.version.target.round()),
       TrackingKind.steps =>
         _progress(row) ?? _text.countSteps(row.version.steps.length),
-      TrackingKind.clock => _text.byTime(_minutes(row.version.target.round())),
+      TrackingKind.clock => _text.byTime(clock(row.version.target.round())),
       TrackingKind.tick || TrackingKind.rating => null,
     };
     final time = switch (row.time) {
@@ -172,7 +172,7 @@ class RowText {
       PartOfDay(part: DayPart.noon) => _text.noon,
       PartOfDay(part: DayPart.afternoon) => _text.afternoon,
       PartOfDay(part: DayPart.evening) => _text.evening,
-      ExactTime() || PrayerTied() => _minutes(row.minutes % (24 * 60)),
+      ExactTime() || PrayerTied() => clock(row.minutes % (24 * 60)),
     };
     if (goal == null) return time ?? _text.anyTimeToday;
     return time == null || row.kind == TrackingKind.clock
@@ -200,12 +200,16 @@ class RowText {
   String number(double value) =>
       NumberFormat.decimalPattern(_text.localeName).format(value);
 
+  /// The time of a moment on the clock of its zone.
+  String clockAt(DateTime utc) => _clock(utc)!;
+
   String? _clock(DateTime? utc) {
     if (utc == null) return null;
     final wall = utc.add(zone.offsetAt(utc));
-    return _minutes(wall.hour * 60 + wall.minute);
+    return clock(wall.hour * 60 + wall.minute);
   }
 
-  String _minutes(int minutes) =>
+  /// The time so many minutes after midnight.
+  String clock(int minutes) =>
       clockText(_material, minutes, use24Hours: use24Hours);
 }

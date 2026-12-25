@@ -71,6 +71,7 @@ class MainActivity : FlutterActivity() {
                 )
             }
             "sharePicture" -> result.success(sharePicture(call.arguments as ByteArray))
+            "shareText" -> result.success(shareText(call.arguments as String))
             "roughPlace" -> askForPlace(result)
             "openFile" -> pick(Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*"), OPEN, result)
             else -> result.notImplemented()
@@ -146,6 +147,16 @@ class MainActivity : FlutterActivity() {
         true
     } catch (_: IOException) {
         false
+    } catch (_: ActivityNotFoundException) {
+        false
+    }
+
+    private fun shareText(text: String): Boolean = try {
+        val send = Intent(Intent.ACTION_SEND)
+            .setType("text/plain")
+            .putExtra(Intent.EXTRA_TEXT, text)
+        startActivity(Intent.createChooser(send, null))
+        true
     } catch (_: ActivityNotFoundException) {
         false
     }

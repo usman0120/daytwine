@@ -120,18 +120,19 @@ class DailyCard {
       items: [
         for (final source in counted)
           if (source.isDone ? choices.finished : choices.missed)
-            source.isDone
-                ? CardItem(colour: source.colour, fill: 1)
-                : CardItem(
-                    colour: source.colour,
-                    fill: source.fill,
-                    title: source.title,
-                    reason:
-                        choices.reasons &&
-                            source.reason?.kind != ReasonKind.notRequired
-                        ? source.reason
-                        : null,
-                  ),
+            if (source.isDone)
+              CardItem(colour: source.colour, fill: 1)
+            else
+              CardItem(
+                colour: source.colour,
+                fill: source.fill,
+                title: source.title,
+                reason:
+                    choices.reasons &&
+                        source.reason?.kind != ReasonKind.notRequired
+                    ? source.reason
+                    : null,
+              ),
       ].take(maxItems).toList(),
       mood: choices.mood ? mood : null,
       note: choices.mood ? note.trim() : '',

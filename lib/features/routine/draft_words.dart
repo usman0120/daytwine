@@ -68,6 +68,18 @@ class DraftWords {
       )
       .join(_text.listComma);
 
+  /// One line for a list, such as "20 minutes, on weekdays, at 7:00 PM".
+  String summary(RoutineDraft draft) {
+    final said = [
+      // "Once" says little beside "every day".
+      if (draft.kind != TrackingKind.tick) amount(draft),
+      if (draft.kind == TrackingKind.tick || draft.repeat is! Daily)
+        repeat(draft.repeat),
+      times(draft.timesInOrder),
+    ].join(_text.listComma);
+    return '${said[0].toUpperCase()}${said.substring(1)}';
+  }
+
   String clock(int minutes) =>
       clockText(_material, minutes, use24Hours: _use24Hours);
 

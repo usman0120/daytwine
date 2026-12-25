@@ -23,7 +23,7 @@ class MissedPattern {
   static const leastMisses = 3;
 
   /// The time that is looked at. An older habit may be gone.
-  static const _lookBack = 56;
+  static const lookBack = 56;
 
   /// Null until there is enough to say something true. Without [since] it
   /// looks at the last eight weeks.
@@ -36,7 +36,7 @@ class MissedPattern {
     if (today.daysSince(start) < leastDays) return null;
     final counts = List.filled(8, 0);
     var all = 0;
-    final from = since ?? today.addDays(-_lookBack);
+    final from = since ?? today.addDays(-lookBack);
     for (
       var day = from < start ? start : from;
       day < today;

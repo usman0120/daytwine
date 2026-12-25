@@ -232,7 +232,7 @@ void main() {
       DayNoteStore(b.db, clock: clock),
     );
     Future<void> rename(TestPhone phone, String name) async =>
-        phone.routines.save(
+        await phone.routines.save(
           id,
           (await phone.routines.read(
             id,

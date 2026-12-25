@@ -127,7 +127,11 @@ class _QuickAddState extends ConsumerState<_QuickAdd> {
             detail: text.typeColourDates,
             onTap: _more,
           ),
-          RowEntry(icon: AppIcon.people, title: text.planForSomeoneElse),
+          RowEntry(
+            icon: AppIcon.people,
+            title: text.planForSomeoneElse,
+            onTap: () => Navigator.of(context).pop('/people/planwho'),
+          ),
         ]),
       ],
     );

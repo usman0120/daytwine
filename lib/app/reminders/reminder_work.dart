@@ -36,7 +36,15 @@ class ReminderWork {
   /// Where a tap on the reminder leads.
   Future<String> pageOf(ReminderTarget target) async {
     final today = _ref.read(todayProvider);
+    final space = target.owner.split('/').last;
+    if (target.owner.startsWith(newsOwner)) {
+      return '/updates/card?space=$space&day=${target.day}';
+    }
+    if (target.owner.startsWith(summaryOwner)) {
+      return '/people/person?id=$space';
+    }
     if (target.day != today) return '/today';
+    if (target.owner == updateOwner) return '/updates/preview';
     if (target.owner == finishOwner) return '/updates/review';
     final routine = (await readRoutineDays(
       _ref.read(databaseProvider),

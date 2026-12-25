@@ -5,11 +5,13 @@ import 'package:daytwine/app/providers.dart';
 import 'package:daytwine/app/theme/tokens.dart';
 import 'package:daytwine/app/widgets/app_icon.dart';
 import 'package:daytwine/app/widgets/app_page.dart';
+import 'package:daytwine/app/widgets/app_sheet.dart';
 import 'package:daytwine/app/widgets/form_parts.dart';
 import 'package:daytwine/app/widgets/note_box.dart';
 import 'package:daytwine/app/widgets/notice.dart';
 import 'package:daytwine/app/widgets/stats_row.dart';
 import 'package:daytwine/app/words.dart';
+import 'package:daytwine/data/database/app_database.dart' show RoutineRow;
 import 'package:daytwine/data/goal_store.dart';
 import 'package:daytwine/data/routine_days.dart';
 import 'package:daytwine/domain/day.dart';
@@ -25,11 +27,25 @@ import 'package:daytwine/features/history/month_grid.dart';
 import 'package:daytwine/features/history/pause_sheet.dart';
 import 'package:daytwine/features/history/week_grid.dart';
 import 'package:daytwine/features/history/year_grid.dart';
+import 'package:daytwine/features/people/people_providers.dart';
+import 'package:daytwine/features/people/widgets.dart';
 import 'package:daytwine/features/today/log_sheet.dart';
 import 'package:daytwine/features/today/today_view.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+
+// The type of a family is long and says nothing new.
+// ignore: specify_nonobvious_property_types
+final _rowProvider = StreamProvider.autoDispose.family<RoutineRow?, String>(
+  (ref, id) => ref.watch(routineStoreProvider).watchRow(id),
+);
+
+// The type of a family is long and says nothing new.
+// ignore: specify_nonobvious_property_types
+final _canUndoProvider = StreamProvider.autoDispose.family<bool, String>(
+  (ref, id) => ref.watch(routineStoreProvider).watchCanUndo(id),
+);
 
 /// One routine with all of its days.
 // The type of a family is long and says nothing new.
@@ -93,6 +109,14 @@ class _RoutineScreenState extends ConsumerState<RoutineScreen> {
       today: today,
       resultOn: judge.resultOn,
     );
+    final changer = ref.watch(_rowProvider(routine.id)).value?.changedBy;
+    final changedBy = changer == null
+        ? null
+        : nameOf(
+            ref.watch(plansProvider).value ?? const [],
+            routine.spaceId,
+            changer,
+          );
     return AppPage(
       title: routine.title,
       actions: [
@@ -135,6 +159,7 @@ class _RoutineScreenState extends ConsumerState<RoutineScreen> {
                 fullWeekdayText(text, Day(2027, 1, 3 + pattern.weekday)),
               ),
             ),
+          if (changedBy != null) _changed(routine, changedBy),
           _rows(routine, today),
         ],
       ),
@@ -188,8 +213,86 @@ class _RoutineScreenState extends ConsumerState<RoutineScreen> {
     ];
   }
 
+  /// With someone who is there already, or with someone new.
+  Future<void> _share(RoutineDays routine) async {
+    final text = AppText.of(context);
+    final plans = [...?ref.read(plansProvider).value?.readers];
+    final chosen = plans.isEmpty
+        ? ''
+        : await showAppSheet<String>(
+            context,
+            title: text.shareWithSomeone,
+            builder: (context) => Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: Sizes.gap,
+              children: [
+                RowGroup([
+                  for (final plan in plans)
+                    RowEntry(
+                      icon: AppIcon.person,
+                      title: helpersOf(text, plan),
+                      onTap: () => Navigator.of(context).pop(plan.id),
+                    ),
+                  RowEntry(
+                    icon: AppIcon.link,
+                    title: text.letSomeoneSeeMyDay,
+                    onTap: () => Navigator.of(context).pop(''),
+                  ),
+                ]),
+                Quiet(text.sharedFromTodayOn),
+              ],
+            ),
+          );
+    if (chosen == null || !mounted) return;
+    if (chosen.isEmpty) {
+      await context.push('/people/share?routine=${routine.id}');
+      return;
+    }
+    await ref
+        .read(routineStoreProvider)
+        .moveTo(routine.id, chosen, today: ref.read(todayProvider));
+    if (!mounted) return;
+    showNotice(
+      context,
+      text.sharedWith(helpersOf(text, plans.firstWhere((p) => p.id == chosen))),
+    );
+  }
+
+  /// "Changed by Usman", with a way back (S4).
+  Widget _changed(RoutineDays routine, String name) {
+    final text = AppText.of(context);
+    final store = ref.read(routineStoreProvider);
+    return RowGroup([
+      RowEntry(
+        icon: AppIcon.info,
+        title: text.changedByName(name),
+        isInfo: true,
+      ),
+      if (ref.watch(_canUndoProvider(routine.id)).value ?? false)
+        RowEntry(
+          icon: AppIcon.back,
+          title: text.changeItBack,
+          onTap: () async {
+            await store.changeBack(routine.id);
+            if (mounted) showNotice(context, text.changedBack);
+          },
+        ),
+      RowEntry(
+        icon: AppIcon.tick,
+        title: text.keepTheChange,
+        onTap: () => store.keepChange(routine.id),
+      ),
+    ]);
+  }
+
   Widget _rows(RoutineDays routine, Day today) {
     final text = AppText.of(context);
+    final plan = ref
+        .watch(plansProvider)
+        .value
+        ?.readers
+        .where((p) => p.id == routine.spaceId)
+        .firstOrNull;
     final usual = _usual(routine, today);
     final goal = [
       for (final goal
@@ -228,8 +331,12 @@ class _RoutineScreenState extends ConsumerState<RoutineScreen> {
         ),
         RowEntry(
           icon: AppIcon.people,
-          title: text.shareWithSomeone,
-          detail: text.theySeeOnlyThisRoutine,
+          title: plan == null
+              ? text.shareWithSomeone
+              : text.sharedWith(helpersOf(text, plan)),
+          detail: plan == null ? text.theySeeOnlyThisRoutine : null,
+          onTap: () =>
+              plan == null ? _share(routine) : context.push('/people/safe'),
         ),
         RowEntry(
           icon: AppIcon.archive,

@@ -40,6 +40,7 @@ class _SyncKeeperState extends ConsumerState<SyncKeeper> {
       ..listenManual(accountProvider, (_, next) {
         if (next.hasValue) unawaited(_setOn(next.value));
       }, fireImmediately: true)
+      ..listenManual(zoneNameProvider, (_, _) => unawaited(_keepZone()))
       ..listenManual(
         syncStateProvider.select((s) => s.value?.isWaiting ?? false),
         (_, isWaiting) {
@@ -62,7 +63,16 @@ class _SyncKeeperState extends ConsumerState<SyncKeeper> {
     _isOn = isOn;
     if (!isOn) _send?.cancel();
     await _alarms.setSyncJob(isOn: isOn);
-    if (isOn) await _look();
+    if (!isOn) return;
+    await _keepZone();
+    await _look();
+  }
+
+  /// Others see the clock where this person is (S5).
+  Future<void> _keepZone() async {
+    final zone = ref.read(zoneNameProvider).value;
+    if (!_isOn || zone == null) return;
+    await ref.read(peopleStoreProvider).keepZone(zone);
   }
 
   void _sendSoon(Duration wait) {

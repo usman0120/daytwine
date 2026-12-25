@@ -519,9 +519,6 @@ class AppTextUr extends AppText {
   String get newLabel => 'نیا';
 
   @override
-  String get aRoseAndAShortLine => 'ایک گلاب اور ایک مختصر سطر';
-
-  @override
   String get earlier => 'پہلے';
 
   @override
@@ -589,12 +586,6 @@ class AppTextUr extends AppText {
   String get walk => 'چہل قدمی';
 
   @override
-  String get itWasRaining => 'بارش ہو رہی تھی';
-
-  @override
-  String get kneeFeelsBetterToday => 'آج گھٹنے کا درد کم ہے۔';
-
-  @override
   String get putAStampOnIt => 'اس پر مہر لگائیں';
 
   @override
@@ -604,7 +595,7 @@ class AppTextUr extends AppText {
   String get clap => 'تالی';
 
   @override
-  String get prayer => 'دعا';
+  String get prayer => 'نماز';
 
   @override
   String get smile => 'مسکراہٹ';
@@ -719,9 +710,6 @@ class AppTextUr extends AppText {
   }
 
   @override
-  String get youSoGladToHearIt => 'آپ: سن کر بہت خوشی ہوئی!';
-
-  @override
   String get changeMyReply => 'میرا جواب بدلیں';
 
   @override
@@ -731,17 +719,10 @@ class AppTextUr extends AppText {
   String get myDay => 'میرا دن';
 
   @override
-  String get aGoodDayISleptBetterToo => 'اچھا دن تھا۔ نیند بھی بہتر آئی۔';
-
-  @override
   String get changeMyUpdate => 'میری اپ ڈیٹ بدلیں';
 
   @override
   String get takeItBack => 'واپس لے لیں';
-
-  @override
-  String get everyEveningItHelpedMyBackA =>
-      'ہر شام۔ \"اس سے میری کمر کو بہت آرام ملا!\"';
 
   @override
   String get time => 'وقت';
@@ -1327,7 +1308,7 @@ class AppTextUr extends AppText {
   String get hijriDate => 'ہجری تاریخ';
 
   @override
-  String get peopleIHelp => 'جن کی میں مدد کرتا ہوں';
+  String get peopleIHelp => 'میری مدد پانے والے';
 
   @override
   String get justNow => 'ابھی ابھی';
@@ -1339,10 +1320,7 @@ class AppTextUr extends AppText {
   String get peopleWhoCareForMe => 'جو میرا خیال رکھتے ہیں';
 
   @override
-  String get getsMyDailyUpdate => 'میری روزانہ اپ ڈیٹ پاتی ہیں';
-
-  @override
-  String get weReadTogether => 'ہم ساتھ مطالعہ کرتے ہیں';
+  String get getsMyDailyUpdate => 'میری روزانہ اپ ڈیٹ ملتی ہے';
 
   @override
   String get makeAPlanForSomeone => 'کسی کے لیے منصوبہ بنائیں';
@@ -1408,7 +1386,7 @@ class AppTextUr extends AppText {
   String get onThisPhone => 'اس فون پر';
 
   @override
-  String get sees => 'دیکھتی ہیں';
+  String get sees => 'کیا نظر آتا ہے';
 
   @override
   String get dailyUpdateOnly => 'صرف روزانہ اپ ڈیٹ';
@@ -1417,16 +1395,10 @@ class AppTextUr extends AppText {
   String get since => 'کب سے';
 
   @override
-  String get changeWhatSheSees => 'وہ کیا دیکھیں، بدلیں';
-
-  @override
   String get pauseSharing => 'شیئر کرنا روکیں';
 
   @override
   String get nothingNewIsSent => 'کچھ نیا نہیں بھیجا جائے گا';
-
-  @override
-  String get sheLosesAccessAtOnceWhenOnline => 'آن لائن ہوتے ہی رسائی ختم';
 
   @override
   String get safety => 'حفاظت';
@@ -1451,18 +1423,8 @@ class AppTextUr extends AppText {
   String get fromMe => 'میری طرف سے';
 
   @override
-  String get examWentWell => 'امتحان اچھا ہوا!';
-
-  @override
-  String get youSoProudOfYou => 'آپ: تم پر بہت فخر ہے!';
-
-  @override
   String get oneUpdateADayAndOneReply =>
       'روز ایک اپ ڈیٹ اور ہر ایک کا ایک جواب۔ یہ چیٹ نہیں ہے۔';
-
-  @override
-  String get walksAreMissedMostlyOnRainyDays =>
-      'ان کے نوٹس کے مطابق چہل قدمی زیادہ تر بارش کے دن رہ جاتی ہے۔';
 
   @override
   String get seeAllUpdates => 'سب اپ ڈیٹس دیکھیں';
@@ -1493,9 +1455,6 @@ class AppTextUr extends AppText {
 
   @override
   String get suggestAnother => 'ایک اور تجویز کریں';
-
-  @override
-  String get tellMeWhenHisUpdateArrives => 'ان کی اپ ڈیٹ آنے پر بتائیں';
 
   @override
   String get myEveningSummary => 'میرا شام کا خلاصہ';
@@ -1714,9 +1673,6 @@ class AppTextUr extends AppText {
   String get noThanks => 'نہیں، شکریہ';
 
   @override
-  String get busyAtWork => 'کام میں مصروف۔';
-
-  @override
   String get whatIsWrong => 'کیا مسئلہ ہے؟';
 
   @override
@@ -1726,7 +1682,7 @@ class AppTextUr extends AppText {
   String get pressureToShareOrLogThings => 'شیئر یا درج کرنے کا دباؤ';
 
   @override
-  String get iDoNotKnowThisPerson => 'میں اس شخص کو نہیں جانتا';
+  String get iDoNotKnowThisPerson => 'یہ شخص میرے لیے اجنبی ہے';
 
   @override
   String get somethingElse => 'کچھ اور';
@@ -3846,4 +3802,495 @@ class AppTextUr extends AppText {
   String usageOfDay(int reads, int writes) {
     return '50 میں سے $reads پڑھے، 16 میں سے $writes لکھے';
   }
+
+  @override
+  String placeAndTime(String place, String time) {
+    return '$place، $time';
+  }
+
+  @override
+  String get nobodyHereYet => 'ابھی یہاں کوئی نہیں';
+
+  @override
+  String get nobodyHereYetWhy =>
+      'کسی اپنے کے لیے منصوبہ بنائیں، یا ان کا بھیجا ہوا کوڈ درج کریں۔';
+
+  @override
+  String get letSomeoneSeeMyDay => 'کسی کو اپنا دن دکھائیں';
+
+  @override
+  String get suggestedForYou => 'آپ کے لیے تجویز';
+
+  @override
+  String get nothingArrivedYet => 'ابھی کچھ نہیں پہنچا';
+
+  @override
+  String updatedAgo(String ago) {
+    return '$ago تازہ ہوا';
+  }
+
+  @override
+  String timeForYou(String theirs, String yours) {
+    return '$theirs، آپ کے $yours';
+  }
+
+  @override
+  String theyPausedSharing(String name) {
+    return '$name نے فی الحال شیئرنگ روک رکھی ہے۔';
+  }
+
+  @override
+  String youBoth(String routine) {
+    return 'آپ دونوں: $routine';
+  }
+
+  @override
+  String daysTogether(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دن ساتھ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String yourTurn(String name) {
+    return '$name کا آج مکمل۔ اب آپ کی باری۔';
+  }
+
+  @override
+  String theirTurn(String name) {
+    return 'آپ کا آج مکمل۔ $name کے پاس ابھی وقت ہے۔';
+  }
+
+  @override
+  String get bothDoneToday => 'آج دونوں کا مکمل۔';
+
+  @override
+  String get noneDoneToday => 'آج دونوں کا ابھی باقی ہے۔';
+
+  @override
+  String get noUpdatesYet => 'ابھی کوئی اپ ڈیٹ نہیں';
+
+  @override
+  String kindWordFor(String name) {
+    return '$name کے لیے اچھا سا پیغام';
+  }
+
+  @override
+  String kindWordSent(String name) {
+    return 'بھیج دیا۔ فون جڑنے پر $name کو نظر آئے گا۔';
+  }
+
+  @override
+  String nameAcceptsFirst(String name) {
+    return 'پہلے $name کی منظوری';
+  }
+
+  @override
+  String get tellMeWhenUpdateArrives => 'اپ ڈیٹ آنے پر بتائیں';
+
+  @override
+  String onlyNameCanDoThis(String name) {
+    return 'یہ صرف $name کے اختیار میں ہے';
+  }
+
+  @override
+  String nameCanInviteHelpers(String name) {
+    return '$name اپنے فون سے مددگار بلا سکتے ہیں۔';
+  }
+
+  @override
+  String nameKeepsTheHistory(String name) {
+    return 'تاریخ $name کے پاس رہتی ہے';
+  }
+
+  @override
+  String myTimeAt(String time) {
+    return 'میرے وقت سے $time';
+  }
+
+  @override
+  String get eveningSummaryWhy =>
+      'ایک یاد دہانی کہ دن کیسا گزرا، جتنا اس وقت تک اس فون کو معلوم ہو۔';
+
+  @override
+  String helperChangeNote(String name) {
+    return '$name کو نظر آئے گا کہ آپ نے بدلا، اور وہ واپس بدل سکتے ہیں۔ یہ ان کے اگلے دن سے شمار ہو گا۔';
+  }
+
+  @override
+  String get takeOutOfThePlan => 'منصوبے سے نکالیں';
+
+  @override
+  String get takenOutOfThePlan => 'منصوبے سے نکال دیا گیا';
+
+  @override
+  String get planEnded => 'ختم ہو گیا';
+
+  @override
+  String get planIsGone => 'یہ منصوبہ ختم ہو چکا ہے۔';
+
+  @override
+  String inviteName(String name) {
+    return '$name کو دعوت دیں';
+  }
+
+  @override
+  String worksOnceEndsIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ایک بار چلتا ہے۔ $count دن میں ختم۔',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String endsInDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دن میں ختم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get theInviteEnded => 'پچھلی دعوت ختم ہو چکی ہے';
+
+  @override
+  String get makeANewInvite => 'نئی دعوت بنائیں';
+
+  @override
+  String inviteWithCode(String link, String code) {
+    return '$link\nکوڈ: $code';
+  }
+
+  @override
+  String get suggestedLabel => 'تجویز';
+
+  @override
+  String get whatShouldPeopleCallYou => 'لوگ آپ کو کس نام سے جانیں؟';
+
+  @override
+  String get shareOffline =>
+      'اس کے لیے انٹرنیٹ چاہیے۔ جڑنے پر دوبارہ کوشش کریں۔';
+
+  @override
+  String get shareNeedsSignIn => 'پہلے دوبارہ سائن اِن کریں، پھر کوشش کریں۔';
+
+  @override
+  String get shareNeedsSync =>
+      'شیئرنگ کے لیے سنک ضروری ہے۔ ڈیٹا اور بیک اپ میں چالو کریں۔';
+
+  @override
+  String get shareUnknownCode =>
+      'یہ کوڈ ہمیں معلوم نہیں۔ دوبارہ دیکھیں، یا نیا منگوائیں۔';
+
+  @override
+  String get shareUsedCode =>
+      'یہ دعوت استعمال ہو چکی یا ختم ہو گئی ہے۔ نئی منگوائیں۔';
+
+  @override
+  String get shareOwnCode => 'یہ آپ کی اپنی دعوت ہے۔ کسی اور کو بھیجیں۔';
+
+  @override
+  String shareTooMany(int count) {
+    return 'آپ کے $count منصوبے پہلے سے ہیں۔ پہلے ایک ختم کریں۔';
+  }
+
+  @override
+  String get shareRefused => 'یہ نہیں ہو سکا۔ بعد میں دوبارہ کوشش کریں۔';
+
+  @override
+  String madeAPlanForYou(String name) {
+    return '$name نے آپ کے لیے منصوبہ بنایا';
+  }
+
+  @override
+  String wantsToShareWithYou(String name) {
+    return '$name آپ کے ساتھ شیئر کرنا چاہتے ہیں';
+  }
+
+  @override
+  String nameWillSee(String name) {
+    return '$name کو نظر آئے گا';
+  }
+
+  @override
+  String nameWillNotSee(String name) {
+    return '$name کو نظر نہیں آئے گا';
+  }
+
+  @override
+  String bothSeeEachOther(String name) {
+    return '$name بھی یہی معمولات کریں گے، اور آپ ایک دوسرے کو دیکھیں گے۔';
+  }
+
+  @override
+  String addedNameCanSee(String name) {
+    return 'آپ کے دن میں شامل۔ اب $name کو یہ معمولات نظر آئیں گے۔';
+  }
+
+  @override
+  String joinedName(String name) {
+    return 'ہو گیا۔ $name اب لوگوں میں ہیں۔';
+  }
+
+  @override
+  String get theirUpdateIfSent => 'ان کی روزانہ اپ ڈیٹ، اگر وہ بھیجیں';
+
+  @override
+  String get accept => 'قبول کریں';
+
+  @override
+  String nameDecides(String name) {
+    return 'فیصلہ $name کا';
+  }
+
+  @override
+  String suggestionSent(String name) {
+    return 'بھیج دیا۔ $name کی منظوری پر شروع ہو گا۔';
+  }
+
+  @override
+  String nameSuggested(String name) {
+    return '$name کی تجویز';
+  }
+
+  @override
+  String onlyYouAndName(String name) {
+    return 'صرف آپ اور $name';
+  }
+
+  @override
+  String get suggestionIsGone => 'یہ تجویز اب موجود نہیں۔';
+
+  @override
+  String quoted(String words) {
+    return '“$words”';
+  }
+
+  @override
+  String get changeWhatTheySee => 'وہ کیا دیکھیں، بدلیں';
+
+  @override
+  String get heldUntilYouShareAgain =>
+      'کچھ نیا نہیں بھیجا جاتا۔ اس دوران کا اندراج دوبارہ شیئر کرنے پر جائے گا۔';
+
+  @override
+  String get shareAgain => 'دوبارہ شیئر کریں';
+
+  @override
+  String get sharingIsOnAgain => 'شیئرنگ دوبارہ چالو ہے';
+
+  @override
+  String get theyLoseAccess => 'آن لائن ہوتے ہی رسائی ختم';
+
+  @override
+  String get nobodySeesMyDay => 'آپ کا دن کوئی نہیں دیکھ سکتا۔';
+
+  @override
+  String get blockedPeople => 'بلاک کیے گئے لوگ';
+
+  @override
+  String get unblock => 'بلاک ختم کریں';
+
+  @override
+  String get unblocked => 'بلاک ختم۔ شیئرنگ خود دوبارہ شروع نہیں ہوتی۔';
+
+  @override
+  String get whoIsItAbout => 'یہ کس کے بارے میں ہے؟';
+
+  @override
+  String get nobodyToReport => 'ابھی آپ کسی کے ساتھ شیئر نہیں کر رہے۔';
+
+  @override
+  String get whatShouldTheySee => 'انہیں کیا نظر آئے؟';
+
+  @override
+  String get dailyUpdateWhenYouSend => 'آپ کی روزانہ اپ ڈیٹ، جب آپ بھیجیں';
+
+  @override
+  String get alsoTheseRoutines => 'یہ معمولات بھی';
+
+  @override
+  String get sharedFromTodayOn =>
+      'معمول آج سے نظر آئے گا۔ پہلے کے دن آپ ہی کے پاس رہیں گے۔';
+
+  @override
+  String sharedWith(String name) {
+    return '$name کے ساتھ شیئر';
+  }
+
+  @override
+  String countPeople(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count لوگ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get nobody => 'کوئی نہیں';
+
+  @override
+  String changedByName(String name) {
+    return '$name نے بدلا';
+  }
+
+  @override
+  String get changeItBack => 'واپس بدلیں';
+
+  @override
+  String get keepTheChange => 'تبدیلی رکھیں';
+
+  @override
+  String get changedBack => 'واپس بدل دیا گیا';
+
+  @override
+  String onlyWhatNamesSee(String name) {
+    return '$name کو بالکل یہی نظر آئے گا';
+  }
+
+  @override
+  String sendToName(String name) {
+    return '$name کو بھیجیں';
+  }
+
+  @override
+  String get updateSent => 'بھیج دیا۔ ان کا فون جڑتے ہی پہنچ جائے گا۔';
+
+  @override
+  String sentToName(String name) {
+    return '$name کو بھیج دیا';
+  }
+
+  @override
+  String seenByName(String name) {
+    return '$name نے دیکھ لیا';
+  }
+
+  @override
+  String dayOfName(String name) {
+    return '$name کا دن';
+  }
+
+  @override
+  String theySeeYourStamp(String name) {
+    return 'فون جڑتے ہی $name کو آپ کی مہر نظر آئے گی۔';
+  }
+
+  @override
+  String get youCanCorrectFor24Hours =>
+      'آپ 24 گھنٹے تک اپ ڈیٹ درست یا واپس کر سکتے ہیں۔';
+
+  @override
+  String get the24HoursAreOver =>
+      'اپ ڈیٹ 24 گھنٹے تک درست ہو سکتی ہے۔ آپ اسے اب بھی واپس لے سکتے ہیں۔';
+
+  @override
+  String get goesWhenOnline => 'فون آن لائن ہوتے ہی جائے گی';
+
+  @override
+  String sentByItselfAt(String time) {
+    return 'خود بھیجی گئی، $time';
+  }
+
+  @override
+  String replyLine(String name, String words) {
+    return '$name: $words';
+  }
+
+  @override
+  String atTimeFromThisPhone(String time) {
+    return '$time پر، اس فون سے';
+  }
+
+  @override
+  String get nobodyGetsUpdatesYet => 'ابھی کسی کو آپ کی اپ ڈیٹ نہیں مل سکتی۔';
+
+  @override
+  String get nothingToSendYet => 'ابھی بھیجنے کو کچھ نہیں۔';
+
+  @override
+  String get chooseWhoGetsIt => 'چنیں کہ کسے ملے۔';
+
+  @override
+  String get updateGoesLater => 'اپ ڈیٹ یاد دہانی کے 30 منٹ بعد جاتی ہے۔';
+
+  @override
+  String get updateIsGone => 'یہ اپ ڈیٹ واپس لے لی گئی ہے۔';
+
+  @override
+  String sentTheirDay(String name) {
+    return '$name کا دن آ گیا';
+  }
+
+  @override
+  String get withANote => 'ایک نوٹ کے ساتھ';
+
+  @override
+  String nameReplied(String name) {
+    return 'آپ کی اپ ڈیٹ پر $name کا جواب';
+  }
+
+  @override
+  String suggestedARoutine(String name) {
+    return '$name کی طرف سے ایک معمول کی تجویز';
+  }
+
+  @override
+  String nameChangedRoutine(String name, String routine) {
+    return '$name نے “$routine” بدلا';
+  }
+
+  @override
+  String get seeOrChangeBack => 'دیکھیں، یا واپس بدلیں';
+
+  @override
+  String nameAccepted(String name) {
+    return '$name نے قبول کر لیا';
+  }
+
+  @override
+  String get youAreConnected => 'اب آپ جڑ گئے ہیں';
+
+  @override
+  String kindWordFrom(String name) {
+    return '$name کی طرف سے اچھا سا پیغام';
+  }
+
+  @override
+  String get seeTheUpdateYouSent => 'اپنی بھیجی ہوئی اپ ڈیٹ دیکھیں';
+
+  @override
+  String updateGoesAt(String name, String time) {
+    return 'آپ کی اپ ڈیٹ $time پر $name کو جائے گی';
+  }
+
+  @override
+  String ofDoneAddAStamp(int done, int total) {
+    return '$total میں سے $done مکمل۔ مہر لگانے کے لیے دبائیں۔';
+  }
+
+  @override
+  String summaryAsOf(String time) {
+    return '$time تک';
+  }
+
+  @override
+  String nameToday(String name) {
+    return '$name، آج';
+  }
+
+  @override
+  String get together => 'ساتھ';
+
+  @override
+  String get prayerStamp => 'دعا';
 }

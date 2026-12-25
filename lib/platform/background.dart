@@ -2,6 +2,8 @@ import 'dart:ui';
 
 import 'package:daytwine/app/providers.dart';
 import 'package:daytwine/app/reminders/reminder_work.dart';
+import 'package:daytwine/app/update_work.dart';
+import 'package:daytwine/core/clock.dart';
 import 'package:daytwine/platform/phone_alarms.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -27,7 +29,16 @@ void backgroundJob() => Workmanager().executeTask((task, _) async {
     switch (task) {
       case _sendJob:
         await app.read(syncProvider).run(pull: false, force: true);
+      case _updateJob:
+        if (await app.read(updateWorkProvider).run()) {
+          await app.read(syncProvider).run(pull: false, force: true);
+          // Without a connection it goes as soon as there is one.
+          if ((await app.read(syncStateProvider.future)).isWaiting) {
+            await sendWhenOnline();
+          }
+        }
       case _syncJob:
+        await app.read(updateWorkProvider).run();
         await app.read(syncProvider).run();
         // A change from another phone may move a reminder.
         await app.read(reminderSyncProvider).run();
@@ -40,6 +51,7 @@ void backgroundJob() => Workmanager().executeTask((task, _) async {
 
 const _syncJob = 'sync';
 const _sendJob = 'send';
+const _updateJob = 'update';
 final _online = Constraints(networkType: NetworkType.connected);
 
 /// Every six hours, when there is a connection.
@@ -65,6 +77,22 @@ Future<void> sendWhenOnline() async {
     _sendJob,
     _sendJob,
     constraints: _online,
+    existingWorkPolicy: ExistingWorkPolicy.replace,
+  );
+}
+
+/// Android may run it some minutes later, to save the battery.
+Future<void> setUpdateJob(DateTime? at) async {
+  await Workmanager().initialize(backgroundJob);
+  if (at == null) {
+    await Workmanager().cancelByUniqueName(_updateJob);
+    return;
+  }
+  final wait = at.difference(const SystemClock().nowUtc());
+  await Workmanager().registerOneOffTask(
+    _updateJob,
+    _updateJob,
+    initialDelay: wait.isNegative ? Duration.zero : wait,
     existingWorkPolicy: ExistingWorkPolicy.replace,
   );
 }

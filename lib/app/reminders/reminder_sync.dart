@@ -4,13 +4,17 @@ import 'dart:convert';
 import 'package:daytwine/app/l10n/app_localizations.dart';
 import 'package:daytwine/app/words.dart';
 import 'package:daytwine/core/clock.dart';
+import 'package:daytwine/core/named_zone.dart';
 import 'package:daytwine/data/database/app_database.dart' hide Alarms;
 import 'package:daytwine/data/day_note_store.dart';
+import 'package:daytwine/data/inbox_store.dart';
+import 'package:daytwine/data/people_store.dart';
 import 'package:daytwine/data/prayer_store.dart';
 import 'package:daytwine/data/reminder_store.dart';
 import 'package:daytwine/data/routine_days.dart';
 import 'package:daytwine/data/settings_store.dart';
 import 'package:daytwine/data/timer_store.dart';
+import 'package:daytwine/data/update_store.dart';
 import 'package:daytwine/domain/app_settings.dart';
 import 'package:daytwine/domain/day.dart';
 import 'package:daytwine/domain/day_judge.dart';
@@ -28,6 +32,15 @@ import 'package:material_ui/material_ui.dart'
 typedef ReminderTarget = ({String owner, Day day, int slot});
 
 const finishOwner = 'finish';
+
+/// The own daily update, before it goes by itself.
+const updateOwner = 'update';
+
+/// How someone's day went, with the ID of their plan (S5).
+const summaryOwner = 'summary/';
+
+/// A daily update that arrived, with the ID of the plan.
+const newsOwner = 'news/';
 const _group = 'group';
 const _later = 'later/';
 const _timer = 'timer/';
@@ -97,7 +110,9 @@ class ReminderSync {
     final rules = await _store.rules();
     final set = await _store.alarms();
     final timers = await _timers.read();
+    final people = await _ofPeople(settings, now: now, today: today, set: set);
     if (rules.isEmpty &&
+        people.isEmpty &&
         set.isEmpty &&
         timers.isEmpty &&
         !settings.finishReminder) {
@@ -140,6 +155,8 @@ class ReminderSync {
     );
     final words = await _words(settings);
     final wanted = <ReminderTarget, (DateTime, AlarmContent)>{
+      for (final MapEntry(:key, value: (at, content)) in people.entries)
+        key: (at, content(words)),
       for (final reminder in plan)
         _targetOf(reminder): (reminder.at, words.of(reminder, routines)),
       for (final MapEntry(:key, value: timer) in timers.entries)
@@ -158,7 +175,13 @@ class ReminderSync {
 
     /// Whether a reminder that already came may stay on the screen.
     bool mayStay(SetAlarm alarm) => switch (alarm.owner) {
-      finishOwner || _group => alarm.day == today,
+      finishOwner || updateOwner || _group => alarm.day == today,
+      final owner when owner.startsWith(summaryOwner) => alarm.day == today,
+      final owner when owner.startsWith(newsOwner) => people.containsKey((
+        owner: owner,
+        day: alarm.day,
+        slot: alarm.slot,
+      )),
       final owner when owner.startsWith(_timer) => timers.containsKey((
         routineId: owner.substring(_timer.length),
         slot: alarm.slot,
@@ -185,10 +208,11 @@ class ReminderSync {
                 before['${alarm.id}'] == _print(next.$2, style);
       if (stays) {
         texts['${alarm.id}'] = before['${alarm.id}'];
-        // The same reminder at a new time today is a new alarm.
-        if (!isPast) {
+        // The same reminder at a new time today is a new alarm. News is told
+        // once.
+        if (!isPast || alarm.owner.startsWith(newsOwner)) {
           wanted.remove(key);
-          if (fresh && next != null) {
+          if (fresh && next != null && !isPast) {
             await _alarms.set(alarm.id, next.$1, next.$2, style);
           }
         }
@@ -208,6 +232,123 @@ class ReminderSync {
       texts['$id'] = _print(content, style);
     }
     if ('$texts' != '$before') await _write(_textsKey, texts);
+  }
+
+  /// What other people have to do with: the own update before it goes, the
+  /// evening summaries, and updates that arrived.
+  Future<
+    Map<ReminderTarget, (DateTime, AlarmContent Function(ReminderWords words))>
+  >
+  _ofPeople(
+    AppSettings settings, {
+    required DateTime now,
+    required Day today,
+    required List<SetAlarm> set,
+  }) async {
+    final plans = await PeopleStore(_db, clock: _clock).read();
+    if (plans.isEmpty) return const {};
+    final wanted =
+        <
+          ReminderTarget,
+          (DateTime, AlarmContent Function(ReminderWords words))
+        >{};
+    bool quiet(int minute) => isQuiet(settings.quietHours, minute);
+    final updates = UpdateStore(_db, clock: _clock);
+    final choices = await updates.choices();
+    const days = 7;
+    if (choices.isAuto && choices.showFirst && choices.to.isNotEmpty) {
+      final minute = choices.remindsAt(settings.bedtime);
+      for (var i = 0; i < days; i++) {
+        final day = today.addDays(i);
+        final at = momentOf(day, minute, _zone);
+        if (!at.isAfter(now)) continue;
+        final open = await updates.openSpaces(day, choices.to);
+        if (open.isEmpty) continue;
+        final target = (owner: updateOwner, day: day, slot: 0);
+        wanted[target] = (
+          at,
+          (words) => words.ofUpdate(
+            target,
+            [
+              for (final plan in plans)
+                if (open.contains(plan.id)) ...plan.helpers.map((h) => h.name),
+            ],
+            choices.sendsAt(settings.bedtime),
+            isSilent: quiet(minute),
+          ),
+        );
+      }
+    }
+    for (final plan in plans) {
+      if (plan.role == PlanRole.doer || plan.isWaiting) continue;
+      final minute = plan.summaryAt;
+      if (minute == null) continue;
+      for (var i = 0; i < days; i++) {
+        final day = today.addDays(i);
+        final at = momentOf(day, minute, _zone);
+        if (!at.isAfter(now)) continue;
+        final said = i == 0 ? await _dayOf(plan, at, now) : null;
+        final target = (owner: '$summaryOwner${plan.id}', day: day, slot: 0);
+        wanted[target] = (
+          at,
+          (words) =>
+              words.ofSummary(target, plan.name, said, isSilent: quiet(minute)),
+        );
+      }
+    }
+    final telling = {
+      for (final plan in plans)
+        if (plan.tellsUpdates) plan.id: plan.name,
+    };
+    if (telling.isEmpty) return wanted;
+    final since = now.subtract(const Duration(days: 1));
+    for (final entry in await InboxStore(_db, clock: _clock).unread()) {
+      final name = telling[entry.spaceId];
+      final day = Day.tryParse(entry.ref);
+      if (entry.kind != InboxKind.update || name == null || day == null) {
+        continue;
+      }
+      if (entry.at.isBefore(since)) continue;
+      final target = (owner: '$newsOwner${entry.spaceId}', day: day, slot: 0);
+      final told = set
+          .where((a) => a.owner == target.owner && a.day == day)
+          .firstOrNull;
+      final minute = minutesInto(today, now, _zone);
+      wanted[target] = (
+        told?.at ?? now.add(const Duration(seconds: 1)),
+        (words) => words.ofNews(target, name, isSilent: quiet(minute)),
+      );
+    }
+    return wanted;
+  }
+
+  /// How far someone is on their day, as this phone knows it.
+  Future<({int done, int total, DateTime? asOf})> _dayOf(
+    Plan plan,
+    DateTime at,
+    DateTime now,
+  ) async {
+    final zone = plan.zone == null ? _zone : NamedZone(plan.zone!);
+    final day = dayAt(at, zone);
+    final count = countOf(
+      rowsOn(
+        day,
+        await readRoutineDays(
+          _db,
+          space: plan.id,
+          from: day,
+          to: day,
+          today: dayAt(now, zone),
+        ),
+      ),
+    );
+    final arrived = plan.syncedAt;
+    return (
+      done: count.done,
+      total: count.total,
+      // What arrived on an earlier day says nothing about this one.
+      asOf: arrived != null && dayAt(arrived, zone) == day ? arrived : null,
+    );
   }
 
   /// "Later" brings the same reminder back in a quarter of an hour.
@@ -431,6 +572,59 @@ class ReminderWords {
       ].nonNulls.toList(),
     );
   }
+
+  AlarmContent _plain(
+    ReminderTarget target,
+    String title,
+    String body, {
+    required bool isSilent,
+  }) => AlarmContent(
+    title: _hides ? text.reminder : title,
+    body: _hides ? text.youHaveAReminder : body,
+    payload: _payload(target),
+    isSilent: isSilent,
+    hidesText: _hides,
+  );
+
+  /// "Your update goes to Ammi at 9:30 PM".
+  AlarmContent ofUpdate(
+    ReminderTarget target,
+    List<String> names,
+    int sendsAt, {
+    required bool isSilent,
+  }) => _plain(
+    target,
+    text.updateGoesAt(names.join(text.listComma), _rows.clock(sendsAt)),
+    text.tapToCheckItFirst,
+    isSilent: isSilent,
+  );
+
+  AlarmContent ofSummary(
+    ReminderTarget target,
+    String name,
+    ({int done, int total, DateTime? asOf})? day, {
+    required bool isSilent,
+  }) => _plain(target, text.nameToday(name), switch (day) {
+    // It is written again when that day comes.
+    null => text.seeHowItWent,
+    (done: _, total: 0, asOf: _) => text.nothingPlanned,
+    (done: _, total: _, asOf: null) => text.nothingArrivedYet,
+    (:final done, :final total, :final asOf?) => text.twoDetails(
+      text.ofDone(done, total),
+      text.summaryAsOf(_rows.clockAt(asOf)),
+    ),
+  }, isSilent: isSilent);
+
+  AlarmContent ofNews(
+    ReminderTarget target,
+    String name, {
+    required bool isSilent,
+  }) => _plain(
+    target,
+    text.sentTheirDay(name),
+    text.tapToReadAndReply,
+    isSilent: isSilent,
+  );
 
   AlarmContent ofTimer(RoutineDays routine, int minutes) => AlarmContent(
     title: _hides ? text.reminder : text.timeIsUp(routine.title),

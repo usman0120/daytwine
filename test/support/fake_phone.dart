@@ -34,6 +34,14 @@ class FakePhone implements Phone {
     return canOpenLinks;
   }
 
+  final texts = <String>[];
+
+  @override
+  Future<bool> shareText(String text) async {
+    texts.add(text);
+    return canOpenLinks;
+  }
+
   RoughPlace? place;
 
   @override

@@ -197,6 +197,20 @@ void main() {
     expect(paused(await plans()), isFalse);
   });
 
+  testWidgets('no empty heading stays after the last reader left (S7)', (
+    tester,
+  ) async {
+    await open(tester, '/people');
+    expect(find.text('People who care for me'), findsOneWidget);
+    for (final plan in (await plans()).where((p) => p.role == PlanRole.doer)) {
+      for (final helper in plan.helpers) {
+        await PeopleStore(db, clock: SampleClock()).remove(plan.id, helper.uid);
+      }
+    }
+    await settle(tester);
+    expect(find.text('People who care for me'), findsNothing);
+  });
+
   testWidgets('blocking asks, tells nobody, and can be undone (X4)', (
     tester,
   ) async {

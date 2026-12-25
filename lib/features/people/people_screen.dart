@@ -40,7 +40,10 @@ class PeopleScreen extends ConsumerWidget {
       ...?plans?.helped.where((p) => !p.isWaiting),
       ...?plans?.helped.where((p) => p.isWaiting),
     ];
-    final mine = [...?plans?.ofMine];
+    // A plan stays after its last reader left, because its routines are mine.
+    final mine = [
+      ...?plans?.ofMine.where((p) => p.helpers.isNotEmpty || p.invite != null),
+    ];
     void open(String page) => unawaited(context.push(page));
     return TabPage(
       title: text.people,
@@ -110,7 +113,7 @@ class PeopleScreen extends ConsumerWidget {
             ],
           ]),
         ],
-        if (plans != null && plans.isEmpty) ...[
+        if (plans != null && helped.isEmpty && mine.isEmpty) ...[
           BigSentence(text.nobodyHereYet),
           Quiet(text.nobodyHereYetWhy),
         ],

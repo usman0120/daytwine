@@ -2,6 +2,10 @@
 
 Shared daily routines: keep your own day, and help someone keep theirs. Offline-first Flutter app for Android.
 
+## Where it stands
+
+The whole app of `docs/blueprint.md` is written. What is left needs its owner: `docs/release.md`.
+
 ## Start here
 
 1. Double-click `prototype/index.html` and tap through the whole app.
@@ -15,7 +19,10 @@ Shared daily routines: keep your own day, and help someone keep theirs. Offline-
 | `prototype/index.html` | The complete app to tap: 68 screens, 18 sheets, English and Urdu, light and dark |
 | `docs/blueprint.md` | Requirements, design rules, technical spec, build plan |
 | `docs/screens.md`, `docs/screens/` | Every screen with its ID and links, and pictures of them |
-| `docs/legal/` | Draft legal texts. Fill in the brackets and have them checked |
+| `docs/legal/` | Draft legal texts. Have them checked, then fill in `lib/app/app_facts.dart` |
+| `docs/release.md`, `docs/store/` | How to publish, store texts, answers for the Google Play forms |
+| `lib/`, `test/`, `android/`, `packages/phone_widget/` | The app, its tests, and its Android parts |
+| `firebase/site/`, `tool/build_site.py` | The web pages: invites, account deletion, legal |
 | `design/tokens.json` | Colours, sizes, motion |
 | `l10n/` | English and Urdu text. A native speaker should review the Urdu |
 | `database/schema.sql` | 20 local tables |

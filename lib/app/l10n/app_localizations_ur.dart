@@ -18,9 +18,6 @@ class AppTextUr extends AppText {
   }
 
   @override
-  String get morningRoutine => 'صبح کا معمول';
-
-  @override
   String get dhuhr => 'ظہر';
 
   @override
@@ -62,28 +59,7 @@ class AppTextUr extends AppText {
   String get sun => 'اتوار';
 
   @override
-  String get mon => 'پیر';
-
-  @override
-  String get tue => 'منگل';
-
-  @override
-  String get wed => 'بدھ';
-
-  @override
-  String get thu => 'جمعرات';
-
-  @override
-  String get fri => 'جمعہ';
-
-  @override
-  String get sat => 'ہفتہ';
-
-  @override
   String get friday => 'جمعہ';
-
-  @override
-  String get january => 'جنوری';
 
   @override
   String get saturday => 'ہفتہ';
@@ -95,79 +71,7 @@ class AppTextUr extends AppText {
   String get monday => 'پیر';
 
   @override
-  String get tuesday => 'منگل';
-
-  @override
-  String get wednesday => 'بدھ';
-
-  @override
-  String get thursday => 'جمعرات';
-
-  @override
-  String get jan => 'جنوری';
-
-  @override
-  String get feb => 'فروری';
-
-  @override
-  String get february => 'فروری';
-
-  @override
-  String get mar => 'مارچ';
-
-  @override
-  String get march => 'مارچ';
-
-  @override
-  String get apr => 'اپریل';
-
-  @override
-  String get april => 'اپریل';
-
-  @override
   String get may => 'مئی';
-
-  @override
-  String get jun => 'جون';
-
-  @override
-  String get june => 'جون';
-
-  @override
-  String get jul => 'جولائی';
-
-  @override
-  String get july => 'جولائی';
-
-  @override
-  String get aug => 'اگست';
-
-  @override
-  String get august => 'اگست';
-
-  @override
-  String get sep => 'ستمبر';
-
-  @override
-  String get september => 'ستمبر';
-
-  @override
-  String get oct => 'اکتوبر';
-
-  @override
-  String get october => 'اکتوبر';
-
-  @override
-  String get nov => 'نومبر';
-
-  @override
-  String get november => 'نومبر';
-
-  @override
-  String get dec => 'دسمبر';
-
-  @override
-  String get december => 'دسمبر';
 
   @override
   String get done2 => 'مکمل';
@@ -387,9 +291,6 @@ class AppTextUr extends AppText {
       'صرف بیک اپ اور شیئر کرنے کے لیے ضروری';
 
   @override
-  String get chooseABackupFileOnYourPhone => 'اپنے فون سے بیک اپ فائل چنیں';
-
-  @override
   String get city => 'شہر';
 
   @override
@@ -439,9 +340,6 @@ class AppTextUr extends AppText {
   String get daytwineNow => 'Daytwine، ابھی';
 
   @override
-  String get asrHasStarted => 'عصر کا وقت شروع ہو گیا';
-
-  @override
   String get later => 'بعد میں';
 
   @override
@@ -467,9 +365,6 @@ class AppTextUr extends AppText {
 
   @override
   String get day => 'دن';
-
-  @override
-  String get previewAnotherTimeOfDay => 'دن کا دوسرا وقت دیکھیں';
 
   @override
   String get tapToReadAndReply => 'پڑھنے اور جواب دینے کے لیے دبائیں';
@@ -516,9 +411,6 @@ class AppTextUr extends AppText {
   String get dusk => 'شام';
 
   @override
-  String get newLabel => 'نیا';
-
-  @override
   String get earlier => 'پہلے';
 
   @override
@@ -560,9 +452,6 @@ class AppTextUr extends AppText {
 
   @override
   String get edit => 'تبدیل کریں';
-
-  @override
-  String get brushTeeth => 'دانت صاف کرنا';
 
   @override
   String stepOf(Object v0, Object v1) {
@@ -740,9 +629,6 @@ class AppTextUr extends AppText {
   String get notForMe => 'میرے لیے نہیں';
 
   @override
-  String get getDressed => 'کپڑے پہننا';
-
-  @override
   String get confirmAll => 'سب کی تصدیق کریں';
 
   @override
@@ -762,9 +648,6 @@ class AppTextUr extends AppText {
 
   @override
   String get oneSmallThingForNextWeek => 'اگلے ہفتے کے لیے ایک چھوٹی بات';
-
-  @override
-  String get alarmForSundayFajr => 'اتوار کی فجر کا الارم';
 
   @override
   String get nothingIAmFine => 'کچھ نہیں، سب ٹھیک ہے';
@@ -812,16 +695,10 @@ class AppTextUr extends AppText {
   String get addOneWithATap => 'ایک بار دبا کر شامل کریں';
 
   @override
-  String get morningAndNight => 'صبح اور رات';
-
-  @override
   String get bath => 'غسل';
 
   @override
   String get everyDay2 => 'ہر روز';
-
-  @override
-  String get drinkWater => 'پانی پینا';
 
   @override
   String get tidyUp => 'صفائی';
@@ -834,12 +711,6 @@ class AppTextUr extends AppText {
   String get stretch => 'اسٹریچ';
 
   @override
-  String get everyNight => 'ہر رات';
-
-  @override
-  String get revision => 'دہرائی';
-
-  @override
   String get read => 'مطالعہ';
 
   @override
@@ -850,9 +721,6 @@ class AppTextUr extends AppText {
 
   @override
   String get fasts => 'روزے';
-
-  @override
-  String get todaysFast => 'آج کا روزہ';
 
   @override
   String get logAtSunset => 'غروب پر درج کریں';
@@ -880,9 +748,6 @@ class AppTextUr extends AppText {
 
   @override
   String get addedToYourDay => 'آپ کے دن میں شامل ہو گیا';
-
-  @override
-  String get daysDone => 'دن مکمل';
 
   @override
   String get dayStreak => 'دن مسلسل';
@@ -1069,12 +934,6 @@ class AppTextUr extends AppText {
   String get chooseADate => 'تاریخ چنیں';
 
   @override
-  String get followMeWhenITravel => 'سفر میں میرے ساتھ بدلے';
-
-  @override
-  String get goodForCallsHome => 'گھر فون کرنے کے لیے اچھا';
-
-  @override
   String get saved => 'محفوظ ہو گیا';
 
   @override
@@ -1165,9 +1024,6 @@ class AppTextUr extends AppText {
       'آپ کا فون بھیجتا ہے۔ فون بند یا آف لائن ہو تو دوبارہ جڑنے پر جائے گی۔';
 
   @override
-  String get opensYourPhonesShareMenu => 'آپ کے فون کا شیئر مینو کھلتا ہے';
-
-  @override
   String get insights => 'جائزہ';
 
   @override
@@ -1203,12 +1059,6 @@ class AppTextUr extends AppText {
   String get whatWeNoticed => 'ہم نے کیا دیکھا';
 
   @override
-  String get fajrSlipsOnSundays => 'اتوار کو فجر رہ جاتی ہے';
-
-  @override
-  String get waterIsImproving => 'پانی بہتر ہو رہا ہے';
-
-  @override
   String get milestones => 'سنگِ میل';
 
   @override
@@ -1238,11 +1088,6 @@ class AppTextUr extends AppText {
 
   @override
   String get stillToCome => 'ابھی آنا باقی';
-
-  @override
-  String done4(Object v0, Object v1) {
-    return '$v0: $v1% مکمل';
-  }
 
   @override
   String get firstFullDay => 'پہلا مکمل دن';
@@ -1338,15 +1183,6 @@ class AppTextUr extends AppText {
   String get updates => 'اپ ڈیٹس';
 
   @override
-  String get breakfast => 'ناشتہ';
-
-  @override
-  String get medicine => 'دوا';
-
-  @override
-  String get dinner => 'رات کا کھانا';
-
-  @override
   String get sendAKindWord => 'اچھا سا پیغام بھیجیں';
 
   @override
@@ -1372,9 +1208,6 @@ class AppTextUr extends AppText {
 
   @override
   String get editSteps => 'قدم بدلیں';
-
-  @override
-  String get morningBedtime => 'صبح، سونے کا وقت';
 
   @override
   String get addAnotherParent => 'دوسرے والدین کو شامل کریں';
@@ -1443,9 +1276,6 @@ class AppTextUr extends AppText {
 
   @override
   String get whyOptional => 'کیوں؟ (اختیاری)';
-
-  @override
-  String get itMayHelpYourKnee => 'شاید آپ کے گھٹنے کو آرام ملے';
 
   @override
   String get sendSuggestion => 'تجویز بھیجیں';
@@ -1523,9 +1353,6 @@ class AppTextUr extends AppText {
   String whatWouldHelp(Object v0) {
     return '$v0 کے لیے کیا مددگار ہو گا؟';
   }
-
-  @override
-  String get howAreYouToday => 'آج آپ کیسے ہیں؟';
 
   @override
   String get readTogether => 'ساتھ مطالعہ';
@@ -1899,12 +1726,6 @@ class AppTextUr extends AppText {
       'صرف \"آپ کی ایک یاد دہانی ہے\" دکھاتا ہے';
 
   @override
-  String get shareUsageStatistics => 'استعمال کے اعداد شیئر کریں';
-
-  @override
-  String get countsOnlyNeverNamesOrNotes => 'صرف گنتی۔ نام یا نوٹ کبھی نہیں۔';
-
-  @override
   String get daytwineNeverAsksForYourLocationIn =>
       'Daytwine پس منظر میں مقام، رابطے، کیمرا یا پیغامات کبھی نہیں مانگتا۔';
 
@@ -2151,9 +1972,6 @@ class AppTextUr extends AppText {
   String get send => 'بھیجیں';
 
   @override
-  String get opensYourEmailApp => 'آپ کی ای میل ایپ کھلتی ہے';
-
-  @override
   String get sendYourDayAndGetAStamp => 'اپنا دن بھیجیں اور جواب میں مہر پائیں';
 
   @override
@@ -2170,24 +1988,7 @@ class AppTextUr extends AppText {
       'ہر اہم کام، انٹرنیٹ کے بغیر';
 
   @override
-  String get opensInYourBrowser => 'آپ کے براؤزر میں کھلتا ہے';
-
-  @override
-  String get opensGooglePlay => 'Google Play کھلتا ہے';
-
-  @override
   String get notAMedicalDevice => 'یہ طبی آلہ نہیں ہے';
-
-  @override
-  String get daytwineDoesNotDiagnoseTreatCureOr =>
-      'Daytwine کسی بیماری کی تشخیص، علاج یا روک تھام نہیں کرتی۔ دوا کی یاد دہانی صرف یاد دہانی ہے۔ یہ خوراک یا دواؤں کے آپسی اثر کی جانچ نہیں کرتی۔';
-
-  @override
-  String get alwaysFollowYourDoctorOrPharmacistIn =>
-      'ہمیشہ اپنے ڈاکٹر یا فارماسسٹ کی ہدایت پر عمل کریں۔ ہنگامی صورت میں مقامی ہنگامی سروس سے رابطہ کریں۔';
-
-  @override
-  String get readexProFont => 'Readex Pro فونٹ';
 
   @override
   String get silOpenFontLicense => 'SIL اوپن فونٹ لائسنس';
@@ -2196,22 +1997,13 @@ class AppTextUr extends AppText {
   String get cityList => 'شہروں کی فہرست';
 
   @override
-  String get dailyUpdateArrives => 'روزانہ اپ ڈیٹ آتی ہے';
-
-  @override
   String get open => 'کھولیں';
-
-  @override
-  String get beforeYourUpdateGoes => 'آپ کی اپ ڈیٹ جانے سے پہلے';
 
   @override
   String get tapToCheckItFirst => 'پہلے دیکھنے کے لیے دبائیں';
 
   @override
   String get check => 'دیکھیں';
-
-  @override
-  String get sendNow => 'ابھی بھیجیں';
 
   @override
   String get homeScreenWidget => 'ہوم اسکرین ویجٹ';
@@ -2257,10 +2049,6 @@ class AppTextUr extends AppText {
   String get excusedYourStreakIsSafe => 'عذر درج ہو گیا۔ آپ کا تسلسل محفوظ ہے۔';
 
   @override
-  String get everyRoutineIsFinishedWouldYouLike =>
-      'تمام معمولات مکمل ہیں۔ کیا آپ کسی کو بتانا چاہیں گے؟';
-
-  @override
   String get allDoneToday => 'آج سب مکمل';
 
   @override
@@ -2269,9 +2057,6 @@ class AppTextUr extends AppText {
 
   @override
   String get goalSaved => 'ہدف محفوظ ہو گیا';
-
-  @override
-  String get addedToThePlan => 'منصوبے میں شامل ہو گیا';
 
   @override
   String get ended => 'ختم ہو گیا';
@@ -2825,16 +2610,6 @@ class AppTextUr extends AppText {
   }
 
   @override
-  String countWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count ہفتے',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get oneWeek => '1 ہفتہ';
 
   @override
@@ -3030,10 +2805,6 @@ class AppTextUr extends AppText {
   }
 
   @override
-  String get soundsDuringQuietHoursOff =>
-      'یاد دہانیاں آتی رہیں گی، مگر بغیر آواز۔';
-
-  @override
   String get aReminderEveryTwoHours => 'ہر 2 گھنٹے بعد یاد دہانی';
 
   @override
@@ -3143,9 +2914,6 @@ class AppTextUr extends AppText {
 
   @override
   String get couldNotOpenLink => 'یہ نہیں کھل سکا';
-
-  @override
-  String get yourProfile => 'آپ';
 
   @override
   String mailSubject(String topic) {
@@ -3785,9 +3553,6 @@ class AppTextUr extends AppText {
   String get deletingAccount => 'حذف ہو رہا ہے۔ ایپ کھلی رکھیں۔';
 
   @override
-  String get deleteWordHint => 'DELETE';
-
-  @override
   String get chooseACity => 'منتخب نہیں';
 
   @override
@@ -4381,4 +4146,9 @@ class AppTextUr extends AppText {
   @override
   String get widgetByHand =>
       'ہوم اسکرین پر خالی جگہ دبا کر رکھیں، پھر وجیٹس اور ڈے ٹوائن چنیں۔';
+
+  @override
+  String lastUpdated(String date) {
+    return 'آخری تبدیلی: $date';
+  }
 }

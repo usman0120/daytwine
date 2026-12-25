@@ -73,6 +73,8 @@ jobs:
       # The three packages are pinned to exact versions in package.json.
       - run: npm install --no-audit --no-fund
       - run: npm test
+      - run: npm run site
+      - run: python3 ../tool/build_site.py
       # What the app really sends, against the same rules.
       - uses: subosito/flutter-action@v2
         with:

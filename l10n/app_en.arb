@@ -9,7 +9,6 @@
       }
     }
   },
-  "morningRoutine": "Morning routine",
   "dhuhr": "Dhuhr",
   "water": "Water",
   "markAsDone": "{name}, mark as done",
@@ -47,42 +46,11 @@
   "study": "Study",
   "start": "Start",
   "sun": "Sun",
-  "mon": "Mon",
-  "tue": "Tue",
-  "wed": "Wed",
-  "thu": "Thu",
-  "fri": "Fri",
-  "sat": "Sat",
   "friday": "Friday",
-  "january": "January",
   "saturday": "Saturday",
   "sunday": "Sunday",
   "monday": "Monday",
-  "tuesday": "Tuesday",
-  "wednesday": "Wednesday",
-  "thursday": "Thursday",
-  "jan": "Jan",
-  "feb": "Feb",
-  "february": "February",
-  "mar": "Mar",
-  "march": "March",
-  "apr": "Apr",
-  "april": "April",
   "may": "May",
-  "jun": "Jun",
-  "june": "June",
-  "jul": "Jul",
-  "july": "July",
-  "aug": "Aug",
-  "august": "August",
-  "sep": "Sep",
-  "september": "September",
-  "oct": "Oct",
-  "october": "October",
-  "nov": "Nov",
-  "november": "November",
-  "dec": "Dec",
-  "december": "December",
   "done2": "Done",
   "stillOpen": "Still open",
   "missed": "Missed",
@@ -152,7 +120,6 @@
   "iForgotMyPassword": "I forgot my password",
   "signIn": "Sign in",
   "neededOnlyForBackupAndSharing": "Needed only for backup and sharing",
-  "chooseABackupFileOnYourPhone": "Choose a backup file on your phone",
   "city": "City",
   "useMyApproximateLocation": "Use my approximate location",
   "calculationMethod": "Calculation method",
@@ -169,7 +136,6 @@
   "prayerTimes": "Prayer times",
   "calculatedOnYourPhone": "Calculated on your phone",
   "daytwineNow": "Daytwine, now",
-  "asrHasStarted": "Asr has started",
   "later": "Later",
   "remindersComeFromYourOwnPhoneEven": "Reminders come from your own phone, even with no internet. You choose which routines get one.",
   "eveningFinishYourDay": "Evening: finish your day",
@@ -188,7 +154,6 @@
     }
   },
   "day": "Day",
-  "previewAnotherTimeOfDay": "Preview another time of day",
   "tapToReadAndReply": "Tap to read and reply",
   "finishMyDay": "Finish my day",
   "name": "Name",
@@ -203,7 +168,6 @@
   "profile": "Profile",
   "weSentAResetLinkToYour": "We sent a reset link to your email",
   "dusk": "Dusk",
-  "newLabel": "New",
   "earlier": "Earlier",
   "yesterday": "Yesterday",
   "yourWeekIsReady": "Your week is ready",
@@ -218,7 +182,6 @@
   "itWillNotCountAsMissed": "It will not count as missed",
   "detailsAndHistory": "Details and history",
   "edit": "Edit",
-  "brushTeeth": "Brush teeth",
   "stepOf": "Step {v0} of {v1}",
   "@stepOf": {
     "placeholders": {
@@ -292,7 +255,6 @@
   "addToMyDay": "Add to my day",
   "changeItFirst": "Change it first",
   "notForMe": "Not for me",
-  "getDressed": "Get dressed",
   "confirmAll": "Confirm all",
   "confirmSteps": "Confirm steps",
   "dayByDay": "Day by day",
@@ -300,7 +262,6 @@
   "worthALook": "Worth a look",
   "bestDay": "Best day",
   "oneSmallThingForNextWeek": "One small thing for next week",
-  "alarmForSundayFajr": "Alarm for Sunday Fajr",
   "nothingIAmFine": "Nothing, I am fine",
   "shareAsAPicture": "Share as a picture",
   "yourWeek": "Your week",
@@ -316,20 +277,15 @@
   "revisionBlocksSleepBreaks": "Revision blocks, sleep, breaks",
   "readyRoutines": "Ready routines",
   "addOneWithATap": "Add one with a tap",
-  "morningAndNight": "Morning and night",
   "bath": "Bath",
   "everyDay2": "Every day",
-  "drinkWater": "Drink water",
   "tidyUp": "Tidy up",
   "youCanChangeEveryTargetAndTime": "You can change every target and time later.",
   "stretch": "Stretch",
-  "everyNight": "Every night",
-  "revision": "Revision",
   "read": "Read",
   "suhoorEnds": "suhoor ends",
   "iftar": "iftar",
   "fasts": "fasts",
-  "todaysFast": "Today's fast",
   "logAtSunset": "Log at sunset",
   "taraweeh": "Taraweeh",
   "afterIsha": "After Isha",
@@ -339,7 +295,6 @@
   "startDate": "Start date",
   "followYourLocalMoonSighting": "Follow your local moon sighting",
   "addedToYourDay": "Added to your day",
-  "daysDone": "days done",
   "dayStreak": "day streak",
   "bestStreak": "best streak",
   "week": "Week",
@@ -399,8 +354,6 @@
   "aQuickAnswerLikeHowYouFeel": "A quick answer, like how you feel.",
   "onWeekdays": "on weekdays",
   "chooseADate": "Choose a date",
-  "followMeWhenITravel": "Follow me when I travel",
-  "goodForCallsHome": "Good for calls home",
   "saved": "Saved",
   "whatIsIt": "What is it?",
   "paySchoolFees": "Pay school fees",
@@ -430,7 +383,6 @@
   "yourDayIsSaved": "Your day is saved",
   "bedtime": "Bedtime",
   "yourPhoneSendsItIfThePhone": "Your phone sends it. If the phone is off or offline, it goes when it connects again.",
-  "opensYourPhonesShareMenu": "Opens your phone’s share menu",
   "insights": "Insights",
   "tapASquareToChangeItDone": "Tap a square to change it: done, missed or excused.",
   "missed2": "missed",
@@ -442,8 +394,6 @@
   "fullDays": "full days",
   "whichDaysGoBest": "Which days go best?",
   "whatWeNoticed": "What we noticed",
-  "fajrSlipsOnSundays": "Fajr slips on Sundays",
-  "waterIsImproving": "Water is improving",
   "milestones": "Milestones",
   "weekRecap": "Week recap",
   "makeUpPrayers": "Make-up prayers",
@@ -454,17 +404,6 @@
   "theseEntriesAreMarkedAddedLaterWith": "These entries are marked \"Added later\" with today’s time.",
   "tapSquaresToChangeThem": "Tap squares to change them",
   "stillToCome": "Still to come",
-  "done4": "{v0}: {v1}% done",
-  "@done4": {
-    "placeholders": {
-      "v0": {
-        "type": "Object"
-      },
-      "v1": {
-        "type": "Object"
-      }
-    }
-  },
   "firstFullDay": "First full day",
   "backAgain": "Back again",
   "returnedAfterAWeekAway": "Returned after a week away",
@@ -501,9 +440,6 @@
   "enterACode": "Enter a code",
   "you2": "You",
   "updates": "Updates",
-  "breakfast": "Breakfast",
-  "medicine": "Medicine",
-  "dinner": "Dinner",
   "sendAKindWord": "Send a kind word",
   "suggestARoutine": "Suggest a routine",
   "planSettings": "Plan settings",
@@ -513,7 +449,6 @@
   "startChildMode": "Start child mode",
   "bigPicturesNothingElseToTap": "Big pictures, nothing else to tap",
   "editSteps": "Edit steps",
-  "morningBedtime": "Morning, bedtime",
   "addAnotherParent": "Add another parent",
   "theyUseTheirOwnPhone": "They use their own phone",
   "onThisPhone": "On this phone",
@@ -536,7 +471,6 @@
   "fruit": "Fruit",
   "callAFriend": "Call a friend",
   "whyOptional": "Why? (optional)",
-  "itMayHelpYourKnee": "It may help your knee",
   "sendSuggestion": "Send suggestion",
   "routines": "Routines",
   "suggestAnother": "Suggest another",
@@ -568,7 +502,6 @@
       }
     }
   },
-  "howAreYouToday": "How are you today?",
   "readTogether": "Read together",
   "callHome": "Call home",
   "writeMyOwn": "Write my own",
@@ -703,8 +636,6 @@
   "fingerprintFaceOrPin": "Fingerprint, face or PIN",
   "hideWordsInReminders": "Hide words in reminders",
   "showsOnlyYouHaveAReminder": "Shows only \"You have a reminder\"",
-  "shareUsageStatistics": "Share usage statistics",
-  "countsOnlyNeverNamesOrNotes": "Counts only. Never names or notes.",
   "daytwineNeverAsksForYourLocationIn": "Daytwine never asks for your location in the background, contacts, camera or messages.",
   "syncAndBackup": "Sync and backup",
   "syncNow": "Sync now",
@@ -782,26 +713,17 @@
   "phoneModelAndAppVersionOnly": "Phone model and app version only",
   "doNotSendPasswordsOrPrivateNotes": "Do not send passwords or private notes.",
   "send": "Send",
-  "opensYourEmailApp": "Opens your email app",
   "sendYourDayAndGetAStamp": "Send your day and get a stamp back",
   "plansForPeopleYouLove": "Plans for people you love",
   "theyAcceptTheyStayInControl": "They accept, they stay in control",
   "worksOffline": "Works offline",
   "everythingImportantWithoutInternet": "Everything important, without internet",
-  "opensInYourBrowser": "Opens in your browser",
-  "opensGooglePlay": "Opens Google Play",
   "notAMedicalDevice": "Not a medical device",
-  "daytwineDoesNotDiagnoseTreatCureOr": "Daytwine does not diagnose, treat, cure or prevent any condition. Medicine reminders are plain reminders. They do not check doses or interactions.",
-  "alwaysFollowYourDoctorOrPharmacistIn": "Always follow your doctor or pharmacist. In an emergency, contact local emergency services.",
-  "readexProFont": "Readex Pro font",
   "silOpenFontLicense": "SIL Open Font License",
   "cityList": "City list",
-  "dailyUpdateArrives": "Daily update arrives",
   "open": "Open",
-  "beforeYourUpdateGoes": "Before your update goes",
   "tapToCheckItFirst": "Tap to check it first",
   "check": "Check",
-  "sendNow": "Send now",
   "homeScreenWidget": "Home screen widget",
   "walkAfterDinner": "Walk after dinner",
   "sevenPacks": "Seven packs",
@@ -816,11 +738,9 @@
   "aFewWordsOptional": "A few words (optional)",
   "whyNotToday": "Why not today?",
   "excusedYourStreakIsSafe": "Excused. Your streak is safe.",
-  "everyRoutineIsFinishedWouldYouLike": "Every routine is finished. Would you like to tell someone?",
   "allDoneToday": "All done today",
   "pausedComeBackWhenYouAreReady": "Paused. Come back when you are ready.",
   "goalSaved": "Goal saved",
-  "addedToThePlan": "Added to the plan",
   "ended": "Ended",
   "backupSavedToYourPhone": "Backup saved to your phone",
   "thisPhoneIsCleared": "This phone is cleared",
@@ -1564,14 +1484,6 @@
       }
     }
   },
-  "countWeeks": "{count, plural, one{{count} week} other{{count} weeks}}",
-  "@countWeeks": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "oneWeek": "1 week",
   "countMonths": "{count, plural, one{{count} month} other{{count} months}}",
   "@countMonths": {
@@ -1747,7 +1659,6 @@
       }
     }
   },
-  "soundsDuringQuietHoursOff": "Reminders still arrive, without a sound.",
   "aReminderEveryTwoHours": "a reminder every 2 hours",
   "everyTwoHours": "Every 2 hours",
   "languageEnglish": "English",
@@ -1796,7 +1707,6 @@
   "couldNotOpenFile": "The file could not be opened",
   "noEmailApp": "No email app was found on this phone",
   "couldNotOpenLink": "This could not be opened",
-  "yourProfile": "You",
   "mailSubject": "Daytwine: {topic}",
   "@mailSubject": {
     "placeholders": {
@@ -2480,7 +2390,6 @@
   "gettingYourRoutines": "Getting your routines",
   "unsentChanges": "Some changes on this phone were not sent yet. They will be lost.",
   "deletingAccount": "Deleting. Keep the app open.",
-  "deleteWordHint": "DELETE",
   "chooseACity": "Not chosen",
   "sayYourAgeFirst": "First tick that you are {age} or older.",
   "@sayYourAgeFirst": {
@@ -3111,5 +3020,13 @@
   "daytwineIsLocked": "Daytwine is locked",
   "setAScreenLockFirst": "Set a screen lock on this phone first",
   "widgetWhat": "Your day and the next three routines",
-  "widgetByHand": "Hold an empty place on your home screen, then choose Widgets and Daytwine."
+  "widgetByHand": "Hold an empty place on your home screen, then choose Widgets and Daytwine.",
+  "lastUpdated": "Last updated: {date}",
+  "@lastUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  }
 }

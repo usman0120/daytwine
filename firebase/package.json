@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "test": "firebase emulators:exec --only firestore --project demo-daytwine \"node rules.test.mjs\"",
+    "site": "node --test site.test.mjs",
     "sync": "firebase emulators:exec --only firestore --project demo-daytwine \"cd .. && flutter test -j 1 test/data/sync_rules_test.dart test/data/sharing_test.dart\""
   },
   "devDependencies": {

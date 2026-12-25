@@ -60,3 +60,5 @@ node_modules/
 firebase-debug.log
 firestore-debug.log
 .firebase/
+# Built by tool/build_site.py
+firebase/public/

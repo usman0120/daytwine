@@ -1,3 +1,4 @@
+import 'package:daytwine/app/app_facts.dart';
 import 'package:daytwine/app/l10n/app_localizations.dart';
 import 'package:daytwine/app/theme/theme.dart';
 import 'package:daytwine/app/theme/tokens.dart';
@@ -49,7 +50,11 @@ List<LegalPart> readLegal(String markdown) {
 final legalProvider = FutureProvider<Map<LegalText, List<LegalPart>>>(
   (ref) async => {
     for (final which in LegalText.values)
-      which: readLegal(await rootBundle.loadString(which.asset)),
+      which: readLegal(
+        ref
+            .watch(appFactsProvider)
+            .fill(await rootBundle.loadString(which.asset)),
+      ),
   },
 );
 
@@ -64,6 +69,7 @@ class LegalScreen extends ConsumerWidget {
     final text = AppText.of(context);
     final palette = context.palette;
     final parts = ref.watch(legalProvider).value?[which] ?? const [];
+    final legalDate = ref.watch(appFactsProvider).legalDate;
     final isHealth = which == LegalText.health;
     return AppPage(
       title: switch (which) {
@@ -71,7 +77,11 @@ class LegalScreen extends ConsumerWidget {
         LegalText.terms => text.termsOfUse,
         LegalText.health => text.healthNotice,
       },
-      subtitle: isHealth ? null : text.draftVersion,
+      subtitle: isHealth
+          ? null
+          : legalDate.isEmpty
+          ? text.draftVersion
+          : text.lastUpdated(legalDate),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: Sizes.gap,

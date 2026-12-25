@@ -30,7 +30,7 @@ Accounts are for people aged 16 and over. A child profile is created and control
 
 ## Statistics and crashes
 
-Usage statistics are off until you turn them on. Crash reports contain technical details, not your routines or notes.
+Daytwine collects no usage statistics and sends no crash reports of its own. If you allowed it on your phone, Google Play may show us technical details of a crash. They hold no routines or notes.
 
 ## Your choices
 
@@ -43,9 +43,9 @@ You can export, correct or delete your data in Settings. You can also ask for de
 ## Details the website version should add
 
 - **Operator:** [LEGAL NAME], [ADDRESS], [YOUR SUPPORT EMAIL].
-- **Service used:** Google Firebase (Authentication, Firestore, Hosting, App Check, Crashlytics). Data region: [FIREBASE REGION].
-- **Why data is used:** to run your account, sync your routines, and show what you choose to the people you choose. Statistics are used only with your consent.
-- **How long it is kept:** until you delete it or your account. System backups may keep copies for a limited time: [CHECK FIREBASE TERMS].
+- **Service used:** Google Firebase (Authentication, Firestore, Hosting, App Check). Data region: Doha, Qatar (me-central1).
+- **Why data is used:** to run your account, sync your routines, and show what you choose to the people you choose.
+- **How long it is kept:** until you delete it or your account. System backups at Google may keep copies for a limited time after that.
 - **Reports:** if you report someone, we receive your user ID, theirs, the reason and what you write. Kept for [PERIOD].
 - **Your rights:** access, correction, export and deletion, plus any rights your local law gives you. Write to [YOUR SUPPORT EMAIL].
 - **Other countries:** your data may be processed outside your country under Google's terms.

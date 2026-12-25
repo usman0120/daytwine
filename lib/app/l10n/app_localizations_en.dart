@@ -18,9 +18,6 @@ class AppTextEn extends AppText {
   }
 
   @override
-  String get morningRoutine => 'Morning routine';
-
-  @override
   String get dhuhr => 'Dhuhr';
 
   @override
@@ -63,28 +60,7 @@ class AppTextEn extends AppText {
   String get sun => 'Sun';
 
   @override
-  String get mon => 'Mon';
-
-  @override
-  String get tue => 'Tue';
-
-  @override
-  String get wed => 'Wed';
-
-  @override
-  String get thu => 'Thu';
-
-  @override
-  String get fri => 'Fri';
-
-  @override
-  String get sat => 'Sat';
-
-  @override
   String get friday => 'Friday';
-
-  @override
-  String get january => 'January';
 
   @override
   String get saturday => 'Saturday';
@@ -96,79 +72,7 @@ class AppTextEn extends AppText {
   String get monday => 'Monday';
 
   @override
-  String get tuesday => 'Tuesday';
-
-  @override
-  String get wednesday => 'Wednesday';
-
-  @override
-  String get thursday => 'Thursday';
-
-  @override
-  String get jan => 'Jan';
-
-  @override
-  String get feb => 'Feb';
-
-  @override
-  String get february => 'February';
-
-  @override
-  String get mar => 'Mar';
-
-  @override
-  String get march => 'March';
-
-  @override
-  String get apr => 'Apr';
-
-  @override
-  String get april => 'April';
-
-  @override
   String get may => 'May';
-
-  @override
-  String get jun => 'Jun';
-
-  @override
-  String get june => 'June';
-
-  @override
-  String get jul => 'Jul';
-
-  @override
-  String get july => 'July';
-
-  @override
-  String get aug => 'Aug';
-
-  @override
-  String get august => 'August';
-
-  @override
-  String get sep => 'Sep';
-
-  @override
-  String get september => 'September';
-
-  @override
-  String get oct => 'Oct';
-
-  @override
-  String get october => 'October';
-
-  @override
-  String get nov => 'Nov';
-
-  @override
-  String get november => 'November';
-
-  @override
-  String get dec => 'Dec';
-
-  @override
-  String get december => 'December';
 
   @override
   String get done2 => 'Done';
@@ -389,10 +293,6 @@ class AppTextEn extends AppText {
       'Needed only for backup and sharing';
 
   @override
-  String get chooseABackupFileOnYourPhone =>
-      'Choose a backup file on your phone';
-
-  @override
   String get city => 'City';
 
   @override
@@ -442,9 +342,6 @@ class AppTextEn extends AppText {
   String get daytwineNow => 'Daytwine, now';
 
   @override
-  String get asrHasStarted => 'Asr has started';
-
-  @override
   String get later => 'Later';
 
   @override
@@ -470,9 +367,6 @@ class AppTextEn extends AppText {
 
   @override
   String get day => 'Day';
-
-  @override
-  String get previewAnotherTimeOfDay => 'Preview another time of day';
 
   @override
   String get tapToReadAndReply => 'Tap to read and reply';
@@ -519,9 +413,6 @@ class AppTextEn extends AppText {
   String get dusk => 'Dusk';
 
   @override
-  String get newLabel => 'New';
-
-  @override
   String get earlier => 'Earlier';
 
   @override
@@ -563,9 +454,6 @@ class AppTextEn extends AppText {
 
   @override
   String get edit => 'Edit';
-
-  @override
-  String get brushTeeth => 'Brush teeth';
 
   @override
   String stepOf(Object v0, Object v1) {
@@ -743,9 +631,6 @@ class AppTextEn extends AppText {
   String get notForMe => 'Not for me';
 
   @override
-  String get getDressed => 'Get dressed';
-
-  @override
   String get confirmAll => 'Confirm all';
 
   @override
@@ -765,9 +650,6 @@ class AppTextEn extends AppText {
 
   @override
   String get oneSmallThingForNextWeek => 'One small thing for next week';
-
-  @override
-  String get alarmForSundayFajr => 'Alarm for Sunday Fajr';
 
   @override
   String get nothingIAmFine => 'Nothing, I am fine';
@@ -815,16 +697,10 @@ class AppTextEn extends AppText {
   String get addOneWithATap => 'Add one with a tap';
 
   @override
-  String get morningAndNight => 'Morning and night';
-
-  @override
   String get bath => 'Bath';
 
   @override
   String get everyDay2 => 'Every day';
-
-  @override
-  String get drinkWater => 'Drink water';
 
   @override
   String get tidyUp => 'Tidy up';
@@ -837,12 +713,6 @@ class AppTextEn extends AppText {
   String get stretch => 'Stretch';
 
   @override
-  String get everyNight => 'Every night';
-
-  @override
-  String get revision => 'Revision';
-
-  @override
   String get read => 'Read';
 
   @override
@@ -853,9 +723,6 @@ class AppTextEn extends AppText {
 
   @override
   String get fasts => 'fasts';
-
-  @override
-  String get todaysFast => 'Today\'s fast';
 
   @override
   String get logAtSunset => 'Log at sunset';
@@ -883,9 +750,6 @@ class AppTextEn extends AppText {
 
   @override
   String get addedToYourDay => 'Added to your day';
-
-  @override
-  String get daysDone => 'days done';
 
   @override
   String get dayStreak => 'day streak';
@@ -1070,12 +934,6 @@ class AppTextEn extends AppText {
   String get chooseADate => 'Choose a date';
 
   @override
-  String get followMeWhenITravel => 'Follow me when I travel';
-
-  @override
-  String get goodForCallsHome => 'Good for calls home';
-
-  @override
   String get saved => 'Saved';
 
   @override
@@ -1166,9 +1024,6 @@ class AppTextEn extends AppText {
       'Your phone sends it. If the phone is off or offline, it goes when it connects again.';
 
   @override
-  String get opensYourPhonesShareMenu => 'Opens your phone’s share menu';
-
-  @override
   String get insights => 'Insights';
 
   @override
@@ -1204,12 +1059,6 @@ class AppTextEn extends AppText {
   String get whatWeNoticed => 'What we noticed';
 
   @override
-  String get fajrSlipsOnSundays => 'Fajr slips on Sundays';
-
-  @override
-  String get waterIsImproving => 'Water is improving';
-
-  @override
   String get milestones => 'Milestones';
 
   @override
@@ -1239,11 +1088,6 @@ class AppTextEn extends AppText {
 
   @override
   String get stillToCome => 'Still to come';
-
-  @override
-  String done4(Object v0, Object v1) {
-    return '$v0: $v1% done';
-  }
 
   @override
   String get firstFullDay => 'First full day';
@@ -1340,15 +1184,6 @@ class AppTextEn extends AppText {
   String get updates => 'Updates';
 
   @override
-  String get breakfast => 'Breakfast';
-
-  @override
-  String get medicine => 'Medicine';
-
-  @override
-  String get dinner => 'Dinner';
-
-  @override
   String get sendAKindWord => 'Send a kind word';
 
   @override
@@ -1374,9 +1209,6 @@ class AppTextEn extends AppText {
 
   @override
   String get editSteps => 'Edit steps';
-
-  @override
-  String get morningBedtime => 'Morning, bedtime';
 
   @override
   String get addAnotherParent => 'Add another parent';
@@ -1445,9 +1277,6 @@ class AppTextEn extends AppText {
 
   @override
   String get whyOptional => 'Why? (optional)';
-
-  @override
-  String get itMayHelpYourKnee => 'It may help your knee';
 
   @override
   String get sendSuggestion => 'Send suggestion';
@@ -1525,9 +1354,6 @@ class AppTextEn extends AppText {
   String whatWouldHelp(Object v0) {
     return 'What would help $v0?';
   }
-
-  @override
-  String get howAreYouToday => 'How are you today?';
 
   @override
   String get readTogether => 'Read together';
@@ -1899,13 +1725,6 @@ class AppTextEn extends AppText {
   String get showsOnlyYouHaveAReminder => 'Shows only \"You have a reminder\"';
 
   @override
-  String get shareUsageStatistics => 'Share usage statistics';
-
-  @override
-  String get countsOnlyNeverNamesOrNotes =>
-      'Counts only. Never names or notes.';
-
-  @override
   String get daytwineNeverAsksForYourLocationIn =>
       'Daytwine never asks for your location in the background, contacts, camera or messages.';
 
@@ -2153,9 +1972,6 @@ class AppTextEn extends AppText {
   String get send => 'Send';
 
   @override
-  String get opensYourEmailApp => 'Opens your email app';
-
-  @override
   String get sendYourDayAndGetAStamp => 'Send your day and get a stamp back';
 
   @override
@@ -2172,24 +1988,7 @@ class AppTextEn extends AppText {
       'Everything important, without internet';
 
   @override
-  String get opensInYourBrowser => 'Opens in your browser';
-
-  @override
-  String get opensGooglePlay => 'Opens Google Play';
-
-  @override
   String get notAMedicalDevice => 'Not a medical device';
-
-  @override
-  String get daytwineDoesNotDiagnoseTreatCureOr =>
-      'Daytwine does not diagnose, treat, cure or prevent any condition. Medicine reminders are plain reminders. They do not check doses or interactions.';
-
-  @override
-  String get alwaysFollowYourDoctorOrPharmacistIn =>
-      'Always follow your doctor or pharmacist. In an emergency, contact local emergency services.';
-
-  @override
-  String get readexProFont => 'Readex Pro font';
 
   @override
   String get silOpenFontLicense => 'SIL Open Font License';
@@ -2198,22 +1997,13 @@ class AppTextEn extends AppText {
   String get cityList => 'City list';
 
   @override
-  String get dailyUpdateArrives => 'Daily update arrives';
-
-  @override
   String get open => 'Open';
-
-  @override
-  String get beforeYourUpdateGoes => 'Before your update goes';
 
   @override
   String get tapToCheckItFirst => 'Tap to check it first';
 
   @override
   String get check => 'Check';
-
-  @override
-  String get sendNow => 'Send now';
 
   @override
   String get homeScreenWidget => 'Home screen widget';
@@ -2259,10 +2049,6 @@ class AppTextEn extends AppText {
   String get excusedYourStreakIsSafe => 'Excused. Your streak is safe.';
 
   @override
-  String get everyRoutineIsFinishedWouldYouLike =>
-      'Every routine is finished. Would you like to tell someone?';
-
-  @override
   String get allDoneToday => 'All done today';
 
   @override
@@ -2271,9 +2057,6 @@ class AppTextEn extends AppText {
 
   @override
   String get goalSaved => 'Goal saved';
-
-  @override
-  String get addedToThePlan => 'Added to the plan';
 
   @override
   String get ended => 'Ended';
@@ -2838,17 +2621,6 @@ class AppTextEn extends AppText {
   }
 
   @override
-  String countWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count weeks',
-      one: '$count week',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get oneWeek => '1 week';
 
   @override
@@ -3050,10 +2822,6 @@ class AppTextEn extends AppText {
   }
 
   @override
-  String get soundsDuringQuietHoursOff =>
-      'Reminders still arrive, without a sound.';
-
-  @override
   String get aReminderEveryTwoHours => 'a reminder every 2 hours';
 
   @override
@@ -3164,9 +2932,6 @@ class AppTextEn extends AppText {
 
   @override
   String get couldNotOpenLink => 'This could not be opened';
-
-  @override
-  String get yourProfile => 'You';
 
   @override
   String mailSubject(String topic) {
@@ -3809,9 +3574,6 @@ class AppTextEn extends AppText {
   String get deletingAccount => 'Deleting. Keep the app open.';
 
   @override
-  String get deleteWordHint => 'DELETE';
-
-  @override
   String get chooseACity => 'Not chosen';
 
   @override
@@ -4410,4 +4172,9 @@ class AppTextEn extends AppText {
   @override
   String get widgetByHand =>
       'Hold an empty place on your home screen, then choose Widgets and Daytwine.';
+
+  @override
+  String lastUpdated(String date) {
+    return 'Last updated: $date';
+  }
 }

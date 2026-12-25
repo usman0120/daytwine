@@ -1,0 +1,83 @@
+@font-face {
+  font-family: Readex;
+  src: url(/ReadexPro.ttf);
+  font-weight: 160 700;
+}
+@font-face {
+  font-family: Naskh;
+  src: url(/NotoSansArabic.ttf);
+  font-weight: 100 900;
+}
+:root {
+  color-scheme: light dark;
+  --page: #eff4f7;
+  --surface: #fff;
+  --text: #14283a;
+  --quiet: #4c6072;
+  --edge: #6c8292;
+  --primary: #0b5d6b;
+  --on-primary: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0f1b26;
+    --surface: #1a2a38;
+    --text: #eaf1f5;
+    --quiet: #a9bac7;
+    --edge: #5e7689;
+    --primary: #79cbd8;
+    --on-primary: #0a1f28;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 1rem/1.6 Readex, Naskh, sans-serif;
+}
+:lang(ur) { line-height: 1.9; }
+main { max-width: 36rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+h1 { font-size: 1.75rem; line-height: 1.3; font-weight: 600; margin: 0 0 .75rem; }
+h2 { font-size: 1.125rem; font-weight: 600; margin: 2rem 0 .25rem; }
+p { margin: .5rem 0; }
+a { color: var(--primary); }
+.quiet, footer { color: var(--quiet); }
+.name { color: var(--primary); font-weight: 600; margin: 0 0 1.5rem; }
+.card { background: var(--surface); border-radius: 20px; padding: 1.25rem; margin: 1.25rem 0; }
+.code { font-size: 1.6rem; font-weight: 600; letter-spacing: .06em; direction: ltr; text-align: center; }
+.button, button {
+  display: block;
+  width: 100%;
+  min-height: 3.25rem;
+  padding: .75rem 1rem;
+  margin: .75rem 0;
+  border: 0;
+  border-radius: 16px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.second { background: transparent; color: var(--primary); border: 1.5px solid var(--edge); }
+button:disabled { opacity: .55; cursor: default; }
+label { display: block; margin: .75rem 0; }
+input {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  padding: .5rem .85rem;
+  margin-top: .25rem;
+  border: 1.5px solid var(--edge);
+  border-radius: 14px;
+  background: var(--page);
+  color: var(--text);
+  font: inherit;
+}
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+footer { margin-top: 3rem; font-size: .9rem; }
+footer a { margin-inline-end: 1rem; }

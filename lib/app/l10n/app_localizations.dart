@@ -106,12 +106,6 @@ abstract class AppText {
   /// **'{name}, done'**
   String done(String name);
 
-  /// No description provided for @morningRoutine.
-  ///
-  /// In en, this message translates to:
-  /// **'Morning routine'**
-  String get morningRoutine;
-
   /// No description provided for @dhuhr.
   ///
   /// In en, this message translates to:
@@ -172,53 +166,11 @@ abstract class AppText {
   /// **'Sun'**
   String get sun;
 
-  /// No description provided for @mon.
-  ///
-  /// In en, this message translates to:
-  /// **'Mon'**
-  String get mon;
-
-  /// No description provided for @tue.
-  ///
-  /// In en, this message translates to:
-  /// **'Tue'**
-  String get tue;
-
-  /// No description provided for @wed.
-  ///
-  /// In en, this message translates to:
-  /// **'Wed'**
-  String get wed;
-
-  /// No description provided for @thu.
-  ///
-  /// In en, this message translates to:
-  /// **'Thu'**
-  String get thu;
-
-  /// No description provided for @fri.
-  ///
-  /// In en, this message translates to:
-  /// **'Fri'**
-  String get fri;
-
-  /// No description provided for @sat.
-  ///
-  /// In en, this message translates to:
-  /// **'Sat'**
-  String get sat;
-
   /// No description provided for @friday.
   ///
   /// In en, this message translates to:
   /// **'Friday'**
   String get friday;
-
-  /// No description provided for @january.
-  ///
-  /// In en, this message translates to:
-  /// **'January'**
-  String get january;
 
   /// No description provided for @saturday.
   ///
@@ -238,155 +190,11 @@ abstract class AppText {
   /// **'Monday'**
   String get monday;
 
-  /// No description provided for @tuesday.
-  ///
-  /// In en, this message translates to:
-  /// **'Tuesday'**
-  String get tuesday;
-
-  /// No description provided for @wednesday.
-  ///
-  /// In en, this message translates to:
-  /// **'Wednesday'**
-  String get wednesday;
-
-  /// No description provided for @thursday.
-  ///
-  /// In en, this message translates to:
-  /// **'Thursday'**
-  String get thursday;
-
-  /// No description provided for @jan.
-  ///
-  /// In en, this message translates to:
-  /// **'Jan'**
-  String get jan;
-
-  /// No description provided for @feb.
-  ///
-  /// In en, this message translates to:
-  /// **'Feb'**
-  String get feb;
-
-  /// No description provided for @february.
-  ///
-  /// In en, this message translates to:
-  /// **'February'**
-  String get february;
-
-  /// No description provided for @mar.
-  ///
-  /// In en, this message translates to:
-  /// **'Mar'**
-  String get mar;
-
-  /// No description provided for @march.
-  ///
-  /// In en, this message translates to:
-  /// **'March'**
-  String get march;
-
-  /// No description provided for @apr.
-  ///
-  /// In en, this message translates to:
-  /// **'Apr'**
-  String get apr;
-
-  /// No description provided for @april.
-  ///
-  /// In en, this message translates to:
-  /// **'April'**
-  String get april;
-
   /// No description provided for @may.
   ///
   /// In en, this message translates to:
   /// **'May'**
   String get may;
-
-  /// No description provided for @jun.
-  ///
-  /// In en, this message translates to:
-  /// **'Jun'**
-  String get jun;
-
-  /// No description provided for @june.
-  ///
-  /// In en, this message translates to:
-  /// **'June'**
-  String get june;
-
-  /// No description provided for @jul.
-  ///
-  /// In en, this message translates to:
-  /// **'Jul'**
-  String get jul;
-
-  /// No description provided for @july.
-  ///
-  /// In en, this message translates to:
-  /// **'July'**
-  String get july;
-
-  /// No description provided for @aug.
-  ///
-  /// In en, this message translates to:
-  /// **'Aug'**
-  String get aug;
-
-  /// No description provided for @august.
-  ///
-  /// In en, this message translates to:
-  /// **'August'**
-  String get august;
-
-  /// No description provided for @sep.
-  ///
-  /// In en, this message translates to:
-  /// **'Sep'**
-  String get sep;
-
-  /// No description provided for @september.
-  ///
-  /// In en, this message translates to:
-  /// **'September'**
-  String get september;
-
-  /// No description provided for @oct.
-  ///
-  /// In en, this message translates to:
-  /// **'Oct'**
-  String get oct;
-
-  /// No description provided for @october.
-  ///
-  /// In en, this message translates to:
-  /// **'October'**
-  String get october;
-
-  /// No description provided for @nov.
-  ///
-  /// In en, this message translates to:
-  /// **'Nov'**
-  String get nov;
-
-  /// No description provided for @november.
-  ///
-  /// In en, this message translates to:
-  /// **'November'**
-  String get november;
-
-  /// No description provided for @dec.
-  ///
-  /// In en, this message translates to:
-  /// **'Dec'**
-  String get dec;
-
-  /// No description provided for @december.
-  ///
-  /// In en, this message translates to:
-  /// **'December'**
-  String get december;
 
   /// No description provided for @done2.
   ///
@@ -802,12 +610,6 @@ abstract class AppText {
   /// **'Needed only for backup and sharing'**
   String get neededOnlyForBackupAndSharing;
 
-  /// No description provided for @chooseABackupFileOnYourPhone.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose a backup file on your phone'**
-  String get chooseABackupFileOnYourPhone;
-
   /// No description provided for @city.
   ///
   /// In en, this message translates to:
@@ -904,12 +706,6 @@ abstract class AppText {
   /// **'Daytwine, now'**
   String get daytwineNow;
 
-  /// No description provided for @asrHasStarted.
-  ///
-  /// In en, this message translates to:
-  /// **'Asr has started'**
-  String get asrHasStarted;
-
   /// No description provided for @later.
   ///
   /// In en, this message translates to:
@@ -957,12 +753,6 @@ abstract class AppText {
   /// In en, this message translates to:
   /// **'Day'**
   String get day;
-
-  /// No description provided for @previewAnotherTimeOfDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Preview another time of day'**
-  String get previewAnotherTimeOfDay;
 
   /// No description provided for @tapToReadAndReply.
   ///
@@ -1048,12 +838,6 @@ abstract class AppText {
   /// **'Dusk'**
   String get dusk;
 
-  /// No description provided for @newLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'New'**
-  String get newLabel;
-
   /// No description provided for @earlier.
   ///
   /// In en, this message translates to:
@@ -1137,12 +921,6 @@ abstract class AppText {
   /// In en, this message translates to:
   /// **'Edit'**
   String get edit;
-
-  /// No description provided for @brushTeeth.
-  ///
-  /// In en, this message translates to:
-  /// **'Brush teeth'**
-  String get brushTeeth;
 
   /// No description provided for @stepOf.
   ///
@@ -1480,12 +1258,6 @@ abstract class AppText {
   /// **'Not for me'**
   String get notForMe;
 
-  /// No description provided for @getDressed.
-  ///
-  /// In en, this message translates to:
-  /// **'Get dressed'**
-  String get getDressed;
-
   /// No description provided for @confirmAll.
   ///
   /// In en, this message translates to:
@@ -1527,12 +1299,6 @@ abstract class AppText {
   /// In en, this message translates to:
   /// **'One small thing for next week'**
   String get oneSmallThingForNextWeek;
-
-  /// No description provided for @alarmForSundayFajr.
-  ///
-  /// In en, this message translates to:
-  /// **'Alarm for Sunday Fajr'**
-  String get alarmForSundayFajr;
 
   /// No description provided for @nothingIAmFine.
   ///
@@ -1624,12 +1390,6 @@ abstract class AppText {
   /// **'Add one with a tap'**
   String get addOneWithATap;
 
-  /// No description provided for @morningAndNight.
-  ///
-  /// In en, this message translates to:
-  /// **'Morning and night'**
-  String get morningAndNight;
-
   /// No description provided for @bath.
   ///
   /// In en, this message translates to:
@@ -1641,12 +1401,6 @@ abstract class AppText {
   /// In en, this message translates to:
   /// **'Every day'**
   String get everyDay2;
-
-  /// No description provided for @drinkWater.
-  ///
-  /// In en, this message translates to:
-  /// **'Drink water'**
-  String get drinkWater;
 
   /// No description provided for @tidyUp.
   ///
@@ -1665,18 +1419,6 @@ abstract class AppText {
   /// In en, this message translates to:
   /// **'Stretch'**
   String get stretch;
-
-  /// No description provided for @everyNight.
-  ///
-  /// In en, this message translates to:
-  /// **'Every night'**
-  String get everyNight;
-
-  /// No description provided for @revision.
-  ///
-  /// In en, this message translates to:
-  /// **'Revision'**
-  String get revision;
 
   /// No description provided for @read.
   ///
@@ -1701,12 +1443,6 @@ abstract class AppText {
   /// In en, this message translates to:
   /// **'fasts'**
   String get fasts;
-
-  /// No description provided for @todaysFast.
-  ///
-  /// In en, this message translates to:
-  /// **'Today\'s fast'**
-  String get todaysFast;
 
   /// No description provided for @logAtSunset.
   ///
@@ -1761,12 +1497,6 @@ abstract class AppText {
   /// In en, this message translates to:
   /// **'Added to your day'**
   String get addedToYourDay;
-
-  /// No description provided for @daysDone.
-  ///
-  /// In en, this message translates to:
-  /// **'days done'**
-  String get daysDone;
 
   /// No description provided for @dayStreak.
   ///
@@ -2122,18 +1852,6 @@ abstract class AppText {
   /// **'Choose a date'**
   String get chooseADate;
 
-  /// No description provided for @followMeWhenITravel.
-  ///
-  /// In en, this message translates to:
-  /// **'Follow me when I travel'**
-  String get followMeWhenITravel;
-
-  /// No description provided for @goodForCallsHome.
-  ///
-  /// In en, this message translates to:
-  /// **'Good for calls home'**
-  String get goodForCallsHome;
-
   /// No description provided for @saved.
   ///
   /// In en, this message translates to:
@@ -2308,12 +2026,6 @@ abstract class AppText {
   /// **'Your phone sends it. If the phone is off or offline, it goes when it connects again.'**
   String get yourPhoneSendsItIfThePhone;
 
-  /// No description provided for @opensYourPhonesShareMenu.
-  ///
-  /// In en, this message translates to:
-  /// **'Opens your phone’s share menu'**
-  String get opensYourPhonesShareMenu;
-
   /// No description provided for @insights.
   ///
   /// In en, this message translates to:
@@ -2380,18 +2092,6 @@ abstract class AppText {
   /// **'What we noticed'**
   String get whatWeNoticed;
 
-  /// No description provided for @fajrSlipsOnSundays.
-  ///
-  /// In en, this message translates to:
-  /// **'Fajr slips on Sundays'**
-  String get fajrSlipsOnSundays;
-
-  /// No description provided for @waterIsImproving.
-  ///
-  /// In en, this message translates to:
-  /// **'Water is improving'**
-  String get waterIsImproving;
-
   /// No description provided for @milestones.
   ///
   /// In en, this message translates to:
@@ -2451,12 +2151,6 @@ abstract class AppText {
   /// In en, this message translates to:
   /// **'Still to come'**
   String get stillToCome;
-
-  /// No description provided for @done4.
-  ///
-  /// In en, this message translates to:
-  /// **'{v0}: {v1}% done'**
-  String done4(Object v0, Object v1);
 
   /// No description provided for @firstFullDay.
   ///
@@ -2632,24 +2326,6 @@ abstract class AppText {
   /// **'Updates'**
   String get updates;
 
-  /// No description provided for @breakfast.
-  ///
-  /// In en, this message translates to:
-  /// **'Breakfast'**
-  String get breakfast;
-
-  /// No description provided for @medicine.
-  ///
-  /// In en, this message translates to:
-  /// **'Medicine'**
-  String get medicine;
-
-  /// No description provided for @dinner.
-  ///
-  /// In en, this message translates to:
-  /// **'Dinner'**
-  String get dinner;
-
   /// No description provided for @sendAKindWord.
   ///
   /// In en, this message translates to:
@@ -2703,12 +2379,6 @@ abstract class AppText {
   /// In en, this message translates to:
   /// **'Edit steps'**
   String get editSteps;
-
-  /// No description provided for @morningBedtime.
-  ///
-  /// In en, this message translates to:
-  /// **'Morning, bedtime'**
-  String get morningBedtime;
 
   /// No description provided for @addAnotherParent.
   ///
@@ -2841,12 +2511,6 @@ abstract class AppText {
   /// In en, this message translates to:
   /// **'Why? (optional)'**
   String get whyOptional;
-
-  /// No description provided for @itMayHelpYourKnee.
-  ///
-  /// In en, this message translates to:
-  /// **'It may help your knee'**
-  String get itMayHelpYourKnee;
 
   /// No description provided for @sendSuggestion.
   ///
@@ -2991,12 +2655,6 @@ abstract class AppText {
   /// In en, this message translates to:
   /// **'What would help {v0}?'**
   String whatWouldHelp(Object v0);
-
-  /// No description provided for @howAreYouToday.
-  ///
-  /// In en, this message translates to:
-  /// **'How are you today?'**
-  String get howAreYouToday;
 
   /// No description provided for @readTogether.
   ///
@@ -3718,18 +3376,6 @@ abstract class AppText {
   /// **'Shows only \"You have a reminder\"'**
   String get showsOnlyYouHaveAReminder;
 
-  /// No description provided for @shareUsageStatistics.
-  ///
-  /// In en, this message translates to:
-  /// **'Share usage statistics'**
-  String get shareUsageStatistics;
-
-  /// No description provided for @countsOnlyNeverNamesOrNotes.
-  ///
-  /// In en, this message translates to:
-  /// **'Counts only. Never names or notes.'**
-  String get countsOnlyNeverNamesOrNotes;
-
   /// No description provided for @daytwineNeverAsksForYourLocationIn.
   ///
   /// In en, this message translates to:
@@ -4192,12 +3838,6 @@ abstract class AppText {
   /// **'Send'**
   String get send;
 
-  /// No description provided for @opensYourEmailApp.
-  ///
-  /// In en, this message translates to:
-  /// **'Opens your email app'**
-  String get opensYourEmailApp;
-
   /// No description provided for @sendYourDayAndGetAStamp.
   ///
   /// In en, this message translates to:
@@ -4228,41 +3868,11 @@ abstract class AppText {
   /// **'Everything important, without internet'**
   String get everythingImportantWithoutInternet;
 
-  /// No description provided for @opensInYourBrowser.
-  ///
-  /// In en, this message translates to:
-  /// **'Opens in your browser'**
-  String get opensInYourBrowser;
-
-  /// No description provided for @opensGooglePlay.
-  ///
-  /// In en, this message translates to:
-  /// **'Opens Google Play'**
-  String get opensGooglePlay;
-
   /// No description provided for @notAMedicalDevice.
   ///
   /// In en, this message translates to:
   /// **'Not a medical device'**
   String get notAMedicalDevice;
-
-  /// No description provided for @daytwineDoesNotDiagnoseTreatCureOr.
-  ///
-  /// In en, this message translates to:
-  /// **'Daytwine does not diagnose, treat, cure or prevent any condition. Medicine reminders are plain reminders. They do not check doses or interactions.'**
-  String get daytwineDoesNotDiagnoseTreatCureOr;
-
-  /// No description provided for @alwaysFollowYourDoctorOrPharmacistIn.
-  ///
-  /// In en, this message translates to:
-  /// **'Always follow your doctor or pharmacist. In an emergency, contact local emergency services.'**
-  String get alwaysFollowYourDoctorOrPharmacistIn;
-
-  /// No description provided for @readexProFont.
-  ///
-  /// In en, this message translates to:
-  /// **'Readex Pro font'**
-  String get readexProFont;
 
   /// No description provided for @silOpenFontLicense.
   ///
@@ -4276,23 +3886,11 @@ abstract class AppText {
   /// **'City list'**
   String get cityList;
 
-  /// No description provided for @dailyUpdateArrives.
-  ///
-  /// In en, this message translates to:
-  /// **'Daily update arrives'**
-  String get dailyUpdateArrives;
-
   /// No description provided for @open.
   ///
   /// In en, this message translates to:
   /// **'Open'**
   String get open;
-
-  /// No description provided for @beforeYourUpdateGoes.
-  ///
-  /// In en, this message translates to:
-  /// **'Before your update goes'**
-  String get beforeYourUpdateGoes;
 
   /// No description provided for @tapToCheckItFirst.
   ///
@@ -4305,12 +3903,6 @@ abstract class AppText {
   /// In en, this message translates to:
   /// **'Check'**
   String get check;
-
-  /// No description provided for @sendNow.
-  ///
-  /// In en, this message translates to:
-  /// **'Send now'**
-  String get sendNow;
 
   /// No description provided for @homeScreenWidget.
   ///
@@ -4396,12 +3988,6 @@ abstract class AppText {
   /// **'Excused. Your streak is safe.'**
   String get excusedYourStreakIsSafe;
 
-  /// No description provided for @everyRoutineIsFinishedWouldYouLike.
-  ///
-  /// In en, this message translates to:
-  /// **'Every routine is finished. Would you like to tell someone?'**
-  String get everyRoutineIsFinishedWouldYouLike;
-
   /// No description provided for @allDoneToday.
   ///
   /// In en, this message translates to:
@@ -4419,12 +4005,6 @@ abstract class AppText {
   /// In en, this message translates to:
   /// **'Goal saved'**
   String get goalSaved;
-
-  /// No description provided for @addedToThePlan.
-  ///
-  /// In en, this message translates to:
-  /// **'Added to the plan'**
-  String get addedToThePlan;
 
   /// No description provided for @ended.
   ///
@@ -5170,12 +4750,6 @@ abstract class AppText {
   /// **'{count, plural, one{{count} day} other{{count} days}}'**
   String countDays(int count);
 
-  /// No description provided for @countWeeks.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, one{{count} week} other{{count} weeks}}'**
-  String countWeeks(int count);
-
   /// No description provided for @oneWeek.
   ///
   /// In en, this message translates to:
@@ -5446,12 +5020,6 @@ abstract class AppText {
   /// **'Until {time}'**
   String quietToTime(String time);
 
-  /// No description provided for @soundsDuringQuietHoursOff.
-  ///
-  /// In en, this message translates to:
-  /// **'Reminders still arrive, without a sound.'**
-  String get soundsDuringQuietHoursOff;
-
   /// No description provided for @aReminderEveryTwoHours.
   ///
   /// In en, this message translates to:
@@ -5655,12 +5223,6 @@ abstract class AppText {
   /// In en, this message translates to:
   /// **'This could not be opened'**
   String get couldNotOpenLink;
-
-  /// No description provided for @yourProfile.
-  ///
-  /// In en, this message translates to:
-  /// **'You'**
-  String get yourProfile;
 
   /// No description provided for @mailSubject.
   ///
@@ -6574,12 +6136,6 @@ abstract class AppText {
   /// **'Deleting. Keep the app open.'**
   String get deletingAccount;
 
-  /// No description provided for @deleteWordHint.
-  ///
-  /// In en, this message translates to:
-  /// **'DELETE'**
-  String get deleteWordHint;
-
   /// No description provided for @chooseACity.
   ///
   /// In en, this message translates to:
@@ -7437,6 +6993,12 @@ abstract class AppText {
   /// In en, this message translates to:
   /// **'Hold an empty place on your home screen, then choose Widgets and Daytwine.'**
   String get widgetByHand;
+
+  /// No description provided for @lastUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Last updated: {date}'**
+  String lastUpdated(String date);
 }
 
 class _AppTextDelegate extends LocalizationsDelegate<AppText> {

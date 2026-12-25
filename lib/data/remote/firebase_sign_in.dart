@@ -45,11 +45,18 @@ class FirebaseSignIn implements SignIn {
     _ => SignInProblem.other,
   };
 
-  /// Null when the person closed Google's window.
+  /// Null when the person closed Google's window. It has no time limit:
+  /// choosing an account or typing its password can take a while.
   Future<AuthCredential?> _askGoogle() async {
-    await (_google ??= GoogleSignIn.instance.initialize(
-      serverClientId: _googleId,
-    ));
+    try {
+      await (_google ??= GoogleSignIn.instance.initialize(
+        serverClientId: _googleId,
+      ));
+    } on Object {
+      // The next tap may try again.
+      _google = null;
+      throw const SignInException(SignInProblem.other);
+    }
     try {
       final person = await GoogleSignIn.instance.authenticate();
       return GoogleAuthProvider.credential(
@@ -76,7 +83,7 @@ class FirebaseSignIn implements SignIn {
 
   @override
   Future<SignedIn?> withGoogle() async {
-    final google = await _ask(_askGoogle);
+    final google = await _askGoogle();
     return google == null
         ? null
         : await _ask(
@@ -110,19 +117,22 @@ class FirebaseSignIn implements SignIn {
       _ask(() => _auth.sendPasswordResetEmail(email: email));
 
   @override
-  Future<bool> again({String? password}) => _ask(() async {
-    final user = _auth.currentUser;
-    if (user == null) throw const SignInException(SignInProblem.other);
-    final proof = password == null
-        ? await _askGoogle()
-        : EmailAuthProvider.credential(
-            email: user.email ?? '',
-            password: password,
-          );
-    if (proof == null) return false;
-    await user.reauthenticateWithCredential(proof);
-    return true;
-  });
+  Future<bool> again({String? password}) async {
+    final google = password == null ? await _askGoogle() : null;
+    if (password == null && google == null) return false;
+    return await _ask(() async {
+      final user = _auth.currentUser;
+      if (user == null) throw const SignInException(SignInProblem.other);
+      await user.reauthenticateWithCredential(
+        google ??
+            EmailAuthProvider.credential(
+              email: user.email ?? '',
+              password: password!,
+            ),
+      );
+      return true;
+    });
+  }
 
   @override
   Future<void> signOut() => _ask(() async {

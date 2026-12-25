@@ -13,7 +13,8 @@ class AppFacts {
     this.supportEmail = '',
     this.website = '',
     this.store = '',
-    this.googleClientId = '',
+    // Not a secret: every copy of the app carries it.
+    this.googleClientId = '500792675926-eb4j40bll5sdns0h7va0ga5h5nr6dtqq.apps.googleusercontent.com',
     this.operator = '',
     this.address = '',
     this.country = '',

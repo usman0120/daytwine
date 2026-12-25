@@ -1,5 +1,6 @@
 package com.daytwine.app
 
+import android.app.AlarmManager
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
@@ -22,7 +23,6 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import dev.fluttercommunity.workmanager.BackgroundWorker
 import org.json.JSONObject
-import java.util.concurrent.TimeUnit
 
 /**
  * The day bar and the next three routines. The app prepares every word and colour, so this only
@@ -34,8 +34,11 @@ class DayWidget : AppWidgetProvider() {
         for (id in ids) manager.updateAppWidget(id, draw(context, manager, id, content))
         if (ids.isEmpty()) return
         // Tomorrow has other rows, also when nobody opens the app.
-        val wait = (content?.getLong("until") ?: 0) - System.currentTimeMillis()
-        work(context, "", if (content == null) 0 else wait.coerceAtLeast(MINUTE))
+        // An alarm, because a new job would stop the one that is drawing now.
+        if (content == null) return work(context, "")
+        val soon = System.currentTimeMillis() + MINUTE
+        context.getSystemService(AlarmManager::class.java)
+            .set(AlarmManager.RTC, content.getLong("until").coerceAtLeast(soon), redraw(context))
     }
 
     override fun onAppWidgetOptionsChanged(
@@ -46,7 +49,7 @@ class DayWidget : AppWidgetProvider() {
     ) = manager.updateAppWidget(id, draw(context, manager, id, read(context)))
 
     override fun onDisabled(context: Context) {
-        WorkManager.getInstance(context).cancelUniqueWork(REFRESH)
+        context.getSystemService(AlarmManager::class.java).cancel(redraw(context))
         context.getSharedPreferences(STORE, Context.MODE_PRIVATE).edit().clear().apply()
     }
 
@@ -109,6 +112,14 @@ class DayWidget : AppWidgetProvider() {
         views.setTextColor(R.id.empty, colour("quiet"))
         return views
     }
+
+    private fun redraw(context: Context): PendingIntent =
+        PendingIntent.getBroadcast(
+            context,
+            REDRAW,
+            Intent(context, DayWidgetTap::class.java).putExtra(KEY, ""),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
 
     private fun isDark(context: Context, content: JSONObject) = when (content.getString("theme")) {
         "dark" -> true
@@ -201,6 +212,9 @@ class DayWidget : AppWidgetProvider() {
         private const val LOG = "day_widget_log"
         private const val MINUTE = 60_000L
 
+        /** Apart from the numbers of the rows. */
+        private const val REDRAW = 100
+
         // In dp.
         private const val SIDE = 16
         private const val HEADER = 68
@@ -226,27 +240,26 @@ class DayWidget : AppWidgetProvider() {
         }
 
         /** Runs the app's own code without opening it. An empty [key] only draws again. */
-        fun work(context: Context, key: String, delay: Long = 0) {
+        fun work(context: Context, key: String) {
             val task = Data.Builder()
                 .putString(BackgroundWorker.DART_TASK_KEY, "widget|$key")
                 .build()
             WorkManager.getInstance(context).enqueueUniqueWork(
                 if (key.isEmpty()) REFRESH else LOG,
-                if (key.isEmpty()) ExistingWorkPolicy.REPLACE else ExistingWorkPolicy.APPEND_OR_REPLACE,
+                if (key.isEmpty()) ExistingWorkPolicy.KEEP else ExistingWorkPolicy.APPEND_OR_REPLACE,
                 OneTimeWorkRequestBuilder<BackgroundWorker>()
                     .setInputData(task)
-                    .setInitialDelay(delay, TimeUnit.MILLISECONDS)
                     .build(),
             )
         }
     }
 }
 
-/** A tap on a circle of the widget. */
+/** A tap on a circle of the widget, or the time to draw it again when nothing was tapped. */
 class DayWidgetTap : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val key = intent.getStringExtra(DayWidget.KEY) ?: return
-        DayWidget.tick(context, key)
+        if (key.isNotEmpty()) DayWidget.tick(context, key)
         DayWidget.work(context, key)
     }
 }

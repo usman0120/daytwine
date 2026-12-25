@@ -15,6 +15,20 @@ class NoValue {
   const NoValue();
 }
 
+/// Put in place of a list: only [value] joins it.
+class AddToList {
+  const AddToList(this.value);
+
+  final String value;
+}
+
+/// Put in place of a list: only [value] leaves it.
+class TakeFromList {
+  const TakeFromList(this.value);
+
+  final String value;
+}
+
 sealed class CloudWrite {
   const CloudWrite(this.path);
 

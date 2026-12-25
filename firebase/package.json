@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "test": "firebase emulators:exec --only firestore --project demo-daytwine \"node rules.test.mjs\"",
-    "sync": "firebase emulators:exec --only firestore --project demo-daytwine \"cd .. && flutter test test/data/sync_rules_test.dart\""
+    "sync": "firebase emulators:exec --only firestore --project demo-daytwine \"cd .. && flutter test -j 1 test/data/sync_rules_test.dart test/data/sharing_test.dart\""
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "5.0.2",

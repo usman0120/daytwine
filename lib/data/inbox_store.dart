@@ -8,7 +8,16 @@ import 'package:drift/drift.dart';
 import 'package:meta/meta.dart';
 
 /// What the Notifications page can show.
-enum InboxKind { recap, update, reply, suggestion, confirm, changed, joined }
+enum InboxKind {
+  recap,
+  update,
+  reply,
+  suggestion,
+  confirm,
+  changed,
+  joined,
+  cheer,
+}
 
 @immutable
 class InboxEntry {
@@ -62,6 +71,21 @@ class InboxStore {
         ),
         mode: InsertMode.insertOrIgnore,
       );
+
+  /// Adds one that takes the place of the last one with the same [id], such
+  /// as a new kind word.
+  Future<void> renew(
+    String id,
+    InboxKind kind, {
+    String? spaceId,
+    String? ref,
+  }) => _db.transaction(() async {
+    await remove(id);
+    await add(id, kind, spaceId: spaceId, ref: ref);
+  });
+
+  Future<void> remove(String id) =>
+      (_db.delete(_db.inbox)..where((i) => i.id.equals(id))).go();
 
   /// The newest first.
   Stream<List<InboxEntry>> watch() =>

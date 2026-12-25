@@ -120,6 +120,8 @@ class FirestoreCloud implements Cloud {
   static Object? _out(Object? value) => switch (value) {
     ServerTime() => FieldValue.serverTimestamp(),
     NoValue() => FieldValue.delete(),
+    AddToList(:final value) => FieldValue.arrayUnion([value]),
+    TakeFromList(:final value) => FieldValue.arrayRemove([value]),
     final DateTime at => Timestamp.fromDate(at),
     final Map<String, Object?> map => <String, dynamic>{
       for (final MapEntry(:key, :value) in map.entries) key: _out(value),

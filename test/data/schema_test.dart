@@ -55,7 +55,7 @@ void main() {
     await db.customSelect('SELECT 1').get();
 
     final expected = shapeOf(selectFrom(spec));
-    expect(expected, hasLength(21));
+    expect(expected, hasLength(22));
     expect(shapeOf(selectFrom(raw)), expected);
   });
 

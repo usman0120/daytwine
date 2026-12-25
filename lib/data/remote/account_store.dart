@@ -111,14 +111,18 @@ class AccountStore {
   Stream<SyncState> watchState() => _db
       .customSelect(
         'SELECT (SELECT value FROM kv WHERE key = ?1) AS at, '
-        '(SELECT count(*) FROM outbox) AS waiting, '
+        // What rests with its plan does not count as waiting.
+        '(SELECT count(*) FROM outbox o WHERE NOT EXISTS '
+        "(SELECT 1 FROM spaces s WHERE s.paused = 1 AND s.my_role = 'doer' "
+        "AND (o.path LIKE 'spaces/' || s.id || '/days/%' "
+        "OR o.path LIKE 'spaces/' || s.id || '/updates/%'))) AS waiting, "
         "(SELECT count(*) FROM outbox WHERE last_error = 'refused') AS refused, "
         '(SELECT count(*) FROM kv WHERE key = ?2) AS signed_out',
         variables: [
           Variable.withString(syncedKey),
           Variable.withString(signedOutKey),
         ],
-        readsFrom: {_db.kv, _db.outbox},
+        readsFrom: {_db.kv, _db.outbox, _db.spaces},
       )
       .watchSingle()
       .map(

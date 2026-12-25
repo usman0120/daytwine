@@ -20,13 +20,16 @@ class RoutineHistory {
   final List<Pause> pauses;
 
   /// [openFrom] is yesterday while its Isha can still be prayed.
-  DayJudge judge({required Day today, Day? openFrom}) => DayJudge(
-    schedule: schedule,
-    entries: entries,
-    pauses: pauses,
-    today: today,
-    openFrom: openFrom,
-  );
+  /// [knownBefore] is for a helper's phone, which may not have every day yet.
+  DayJudge judge({required Day today, Day? openFrom, Day? knownBefore}) =>
+      DayJudge(
+        schedule: schedule,
+        entries: entries,
+        pauses: pauses,
+        today: today,
+        openFrom: openFrom,
+        knownBefore: knownBefore,
+      );
 }
 
 Future<RoutineHistory> readRoutineHistory(AppDatabase db, String routineId) =>

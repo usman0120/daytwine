@@ -172,6 +172,7 @@ class EmulatorCloud implements Cloud {
   Map<String, Object?> _put(PutDoc write) {
     final mask = <String>[];
     final times = <String>[];
+    final lists = <Map<String, Object?>>[];
     Map<String, Object?> fields(Map<String, Object?> data, String at) {
       final result = <String, Object?>{};
       for (final MapEntry(:key, :value) in data.entries) {
@@ -179,6 +180,20 @@ class EmulatorCloud implements Cloud {
         switch (value) {
           case ServerTime():
             times.add(path);
+          case AddToList(value: final item):
+            lists.add({
+              'fieldPath': path,
+              'appendMissingElements': {
+                'values': [_value(item)],
+              },
+            });
+          case TakeFromList(value: final item):
+            lists.add({
+              'fieldPath': path,
+              'removeAllFromArray': {
+                'values': [_value(item)],
+              },
+            });
           case NoValue():
             mask.add(path);
           case final Map<String, Object?> map when map.isNotEmpty:
@@ -198,6 +213,7 @@ class EmulatorCloud implements Cloud {
       'update': {'name': '$_root/${write.path}', 'fields': content},
       if (write.merge) 'updateMask': {'fieldPaths': mask},
       'updateTransforms': [
+        ...lists,
         for (final path in times)
           {'fieldPath': path, 'setToServerValue': 'REQUEST_TIME'},
       ],

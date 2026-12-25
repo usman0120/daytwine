@@ -15,6 +15,8 @@ class RoutineDays {
     required this.title,
     required this.colour,
     required this.judge,
+    this.spaceId = '',
+    this.pack,
     this.unit,
     this.faith,
     this.prayers,
@@ -35,12 +37,22 @@ class RoutineDays {
   final DayJudge judge;
   final String? unit;
 
+  /// The plan it is in.
+  final String spaceId;
+
+  /// Which pack routine it came from, such as `care/water`.
+  final String? pack;
+
   /// One of the [Prayer]s or a [FaithItem]. Such a routine stays out of
   /// updates unless the person includes prayers.
   final String? faith;
 
   /// Null until the prayer part is known.
   final PrayerClock? prayers;
+
+  /// A prayer or another part of a person's faith, which stays private until
+  /// they choose to share it (S8, U5).
+  bool get isFaith => faith != null || (pack?.startsWith('reflect/') ?? false);
 
   /// Which of the five prayers this is.
   Prayer? get prayer => Prayer.values.asNameMap()[faith];
@@ -72,12 +84,16 @@ Stream<List<RoutineDays>> watchRoutineDays(
   required Day to,
   required Day today,
   PrayerClock? prayers,
+  String? space,
+  Day? knownBefore,
 }) => db
     .customSelect('SELECT 1', readsFrom: db.routineTables)
     .watch()
     .asyncMap(
       (_) => readRoutineDays(
         db,
+        space: space,
+        knownBefore: knownBefore,
         from: from,
         to: to,
         today: today,
@@ -116,13 +132,16 @@ extension RoutineTables on AppDatabase {
 }
 
 /// The same once. Without [from] it holds every day since the start, and
-/// with [only] a single routine.
+/// with [only] a single routine. With a [space] it is that plan, also when
+/// someone else does it. Then days from [knownBefore] on may not have arrived.
 Future<List<RoutineDays>> readRoutineDays(
   AppDatabase db, {
   required Day to,
   required Day today,
   Day? from,
   String? only,
+  String? space,
+  Day? knownBefore,
   PrayerClock? prayers,
 }) => db.transaction(() async {
   final mine =
@@ -136,7 +155,9 @@ Future<List<RoutineDays>> readRoutineDays(
               (only == null
                   ? const Constant(true)
                   : db.routines.id.equals(only)) &
-              db.spaces.myRole.equals('doer') &
+              (space == null
+                  ? db.spaces.myRole.equals('doer')
+                  : db.spaces.id.equals(space)) &
               db.spaces.endedAt.isNull(),
         )
         ..orderBy([
@@ -156,8 +177,11 @@ Future<List<RoutineDays>> readRoutineDays(
           id: routine.id,
           title: routine.title,
           colour: routine.colour,
+          spaceId: routine.spaceId,
+          pack: routine.pack,
           judge: history.judge(
             today: today,
+            knownBefore: knownBefore,
             openFrom:
                 routine.prayer == Prayer.isha.name &&
                     (prayers?.isBeforeFajr ?? false)

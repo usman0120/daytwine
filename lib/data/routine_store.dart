@@ -6,6 +6,8 @@ import 'package:daytwine/data/day_log.dart';
 import 'package:daytwine/data/day_reasons.dart';
 import 'package:daytwine/data/own_space.dart';
 import 'package:daytwine/data/reminder_store.dart';
+import 'package:daytwine/data/remote/account_store.dart' show readKey, writeKey;
+import 'package:daytwine/data/remote/outbox.dart';
 import 'package:daytwine/data/timer_store.dart';
 import 'package:daytwine/domain/day.dart';
 import 'package:daytwine/domain/pack.dart';
@@ -38,38 +40,50 @@ class RoutineStore {
   /// Adds a routine to the person's own day. It never creates a reminder (R13).
   ///
   /// [faith] is as in `RoutineDays.faith`.
-  Future<String> add(RoutineDraft draft, {String? pack, String? faith}) =>
-      _db.transaction(() async {
-        final id = newId();
-        final space = await ownSpace(_db);
-        final last = _db.routines.sortOrder.max();
-        final order = await (_db.selectOnly(
-          _db.routines,
-        )..addColumns([last])).map((row) => row.read(last)).getSingle();
-        await _db
-            .into(_db.routines)
-            .insert(
-              RoutinesCompanion.insert(
-                id: id,
-                spaceId: space,
-                title: draft.name.trim(),
-                icon: draft.kind.name,
-                kind: draft.kind.name,
-                unit: Value(draft.unit),
-                colour: Value(draft.colour),
-                pack: Value(pack),
-                prayer: Value(faith),
-                status: 'active',
-                sortOrder: Value((order ?? -1) + 1),
-                createdAt: _now,
-                updatedAt: _now,
-              ),
-            );
-        await _addVersion(id, draft, draft.start);
-        if (draft.reminder != null) await writeReminder(_db, id, draft);
-        await _queue(space, id);
-        return id;
-      });
+  ///
+  /// In a [space] of someone else it is only [isProposed]: nothing starts
+  /// before that person accepts it (S2, S3).
+  Future<String> add(
+    RoutineDraft draft, {
+    String? pack,
+    String? faith,
+    String? space,
+    bool isProposed = false,
+    String? why,
+  }) => _db.transaction(() async {
+    final id = newId();
+    space ??= await ownSpace(_db);
+    final last = _db.routines.sortOrder.max();
+    final order = await (_db.selectOnly(
+      _db.routines,
+    )..addColumns([last])).map((row) => row.read(last)).getSingle();
+    await _db
+        .into(_db.routines)
+        .insert(
+          RoutinesCompanion.insert(
+            id: id,
+            spaceId: space!,
+            title: draft.name.trim(),
+            icon: draft.kind.name,
+            kind: draft.kind.name,
+            unit: Value(draft.unit),
+            colour: Value(draft.colour),
+            pack: Value(pack),
+            prayer: Value(faith),
+            status: isProposed ? 'proposed' : 'active',
+            why: Value((why?.trim().isEmpty ?? true) ? null : why!.trim()),
+            sortOrder: Value((order ?? -1) + 1),
+            createdAt: _now,
+            updatedAt: _now,
+          ),
+        );
+    await _addVersion(id, draft, draft.start);
+    if (draft.reminder != null && !isProposed) {
+      await writeReminder(_db, id, draft);
+    }
+    await _queue(space!, id);
+    return id;
+  });
 
   /// Adds what was chosen from a pack, all or nothing (R1). A reminder comes
   /// only with one of [reminders], which the person switched on.
@@ -161,8 +175,10 @@ class RoutineStore {
             kind: Value(draft.kind.name),
             unit: keepsKind ? const Value.absent() : Value(draft.unit),
             updatedAt: Value(_now),
+            changedBy: const Value(null),
           ),
         );
+        await writeKey(_db, beforeKey(id), null);
         if (!before.hasStarted || _changesPlan(before.draft, draft)) {
           await (_db.delete(_db.routineVersions)..where(
                 (v) =>
@@ -189,6 +205,174 @@ class RoutineStore {
         }
         await _queue(routine.spaceId, id);
       });
+
+  /// Changes a routine in someone else's plan. It counts from their next day,
+  /// so nothing they logged today has to move, and they may change it back.
+  Future<void> saveForOther(
+    String id,
+    RoutineDraft draft, {
+    required Day theirToday,
+  }) => _db.transaction(() async {
+    final routine = await _routine(id);
+    final before = await read(id, today: theirToday);
+    await (_db.update(_db.routines)..where((r) => r.id.equals(id))).write(
+      RoutinesCompanion(
+        title: Value(draft.name.trim()),
+        colour: Value(draft.colour),
+        updatedAt: Value(_now),
+      ),
+    );
+    if (_changesPlan(before.draft, draft)) {
+      final from = routine.status == 'proposed'
+          ? draft.start
+          : theirToday.addDays(1);
+      await (_db.delete(_db.routineVersions)..where(
+            (v) =>
+                v.routineId.equals(id) &
+                (routine.status == 'proposed'
+                    ? const Constant(true)
+                    : v.fromDay.isBiggerOrEqualValue('$from')),
+          ))
+          .go();
+      await _addVersion(id, draft, from);
+    }
+    await _queue(routine.spaceId, id);
+  });
+
+  // ---- Shared plans ----
+
+  /// What someone suggested, until it is accepted or not (S2, S3).
+  Stream<List<RoutineRow>> watchSuggested() => _db
+      .customSelect(
+        'SELECT r.* FROM routines r JOIN spaces s ON s.id = r.space_id '
+        "WHERE r.status = 'proposed' AND s.my_role = 'doer' "
+        'AND s.ended_at IS NULL ORDER BY r.created_at, r.id',
+        readsFrom: {_db.routines, _db.spaces},
+      )
+      .watch()
+      .asyncMap(
+        (rows) => Future.wait(rows.map((row) => _db.routines.mapFromRow(row))),
+      );
+
+  /// The routine counts from [today]. With a [draft] the person changed it
+  /// first.
+  Future<void> accept(String id, {required Day today, RoutineDraft? draft}) =>
+      _db.transaction(() async {
+        final routine = await _routine(id);
+        if (routine.status != 'proposed') return;
+        final now = draft ?? (await read(id, today: today)).draft;
+        await (_db.delete(
+          _db.routineVersions,
+        )..where((v) => v.routineId.equals(id))).go();
+        final start = now.start < today ? today : now.start;
+        await _addVersion(
+          id,
+          now.copyWith(
+            start: start,
+            // An end that has passed meanwhile would leave nothing to do.
+            until: () => switch (now.until) {
+              final until? when until >= start => until,
+              _ => null,
+            },
+          ),
+          start,
+        );
+        await (_db.update(_db.routines)..where((r) => r.id.equals(id))).write(
+          RoutinesCompanion(
+            title: Value(now.name.trim()),
+            colour: Value(now.colour),
+            kind: Value(now.kind.name),
+            unit: Value(now.unit),
+          ),
+        );
+        if (now.reminder != null) await writeReminder(_db, id, now);
+        await _setStatus(routine, 'active');
+      });
+
+  /// It goes away quietly. The other person is not told why.
+  Future<void> decline(String id) => _db.transaction(() async {
+    final routine = await _routine(id);
+    if (routine.status == 'proposed') await _setStatus(routine, 'archived');
+  });
+
+  /// Takes a routine out of someone's plan, also one that is only suggested.
+  Future<void> withdraw(String id) => _db.transaction(
+    () async => await _setStatus(await _routine(id), 'archived'),
+  );
+
+  /// Lets the people of [space] see a routine from [today] on, or keeps it
+  /// for the person alone again when [space] is their own. Its history stays
+  /// where it was logged.
+  Future<void> moveTo(String id, String space, {required Day today}) =>
+      _db.transaction(() async {
+        final routine = await _routine(id);
+        if (routine.spaceId == space) return;
+        final own = await ownSpace(_db);
+        await (_db.update(_db.routines)..where((r) => r.id.equals(id))).write(
+          RoutinesCompanion(
+            spaceId: Value(space),
+            sharedFrom: Value(space == own ? null : '$today'),
+            updatedAt: Value(_now),
+          ),
+        );
+        // A pause of this one routine belongs to its space.
+        final pauses = _db.select(_db.pauses)
+          ..where((p) => p.routineId.equals(id));
+        for (final pause in await pauses.get()) {
+          await _db.update(_db.pauses).replace(pause.copyWith(spaceId: space));
+          await enqueue(_db, 'spaces/$space/pauses/${pause.id}');
+          if (routine.spaceId != own) {
+            await enqueue(_db, 'spaces/${routine.spaceId}/about', {
+              'pause': pause.id,
+            });
+          }
+        }
+        await _queue(routine.spaceId, id);
+        await _queue(space, id);
+        if (space != own) await enqueue(_db, 'spaces/$space/about');
+      });
+
+  static String beforeKey(String id) => 'before/$id';
+
+  /// Whether what someone else changed can be changed back.
+  Stream<bool> watchCanUndo(String id) =>
+      (_db.select(_db.kv)..where((k) => k.key.equals(beforeKey(id))))
+          .watchSingleOrNull()
+          .map((row) => row != null);
+
+  /// Brings back what the routine was before someone else changed it.
+  Future<void> changeBack(String id) => _db.transaction(() async {
+    final saved = await readKey(_db, beforeKey(id));
+    if (saved == null) return;
+    final json = jsonDecode(saved) as Map<String, Object?>;
+    final before = RoutineRow.fromJson(
+      json['routine']! as Map<String, Object?>,
+    );
+    await (_db.update(_db.routines)..where((r) => r.id.equals(id))).write(
+      RoutinesCompanion(
+        title: Value(before.title),
+        colour: Value(before.colour),
+        unit: Value(before.unit),
+        status: Value(before.status),
+        changedBy: const Value(null),
+        updatedAt: Value(_now),
+      ),
+    );
+    await _putVersions(id, [
+      for (final version in json['versions']! as List)
+        RoutineVersionRow.fromJson(version as Map<String, Object?>),
+    ]);
+    await writeKey(_db, beforeKey(id), null);
+    await _queue(before.spaceId, id);
+  });
+
+  /// The change is fine. It is not mentioned again.
+  Future<void> keepChange(String id) => _db.transaction(() async {
+    await writeKey(_db, beforeKey(id), null);
+    await (_db.update(_db.routines)..where((r) => r.id.equals(id))).write(
+      const RoutinesCompanion(changedBy: Value(null)),
+    );
+  });
 
   /// Ends a routine and keeps all its history (R1). Today still counts when
   /// something was logged for it. Returns what brings it back.
@@ -347,6 +531,31 @@ class RoutineStore {
     }
   }
 }
+
+/// A routine from its rows, also one that is not on this phone yet.
+RoutineDraft draftOf(
+  RoutinesCompanion routine,
+  RoutineVersionsCompanion version,
+) => RoutineDraft(
+  name: routine.title.value,
+  kind: TrackingKind.values.byName(routine.kind.value),
+  target: version.target.value,
+  unit: routine.unit.value,
+  colour: routine.colour.value,
+  start: Day.parse(version.fromDay.value),
+  until: Day.tryParse(version.untilDay.value),
+  repeat: RepeatRule.decode(version.repeat.value),
+  slots: [
+    for (final slot in jsonDecode(version.slots.value) as List)
+      SlotTime.decode(slot as String),
+  ],
+  steps: [
+    if (version.steps.value case final steps?)
+      for (final step
+          in (jsonDecode(steps) as List).cast<Map<String, Object?>>())
+        (id: step['id']! as String, title: step['title']! as String),
+  ],
+);
 
 List<SlotTime> _slotsOf(RoutineVersionRow row) => [
   for (final slot in jsonDecode(row.slots) as List)

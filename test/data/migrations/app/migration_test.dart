@@ -155,4 +155,10 @@ void main() {
     addTearDown(db.close);
     await verifier.migrateAndValidate(db, 3);
   });
+
+  test('version 3 becomes version 4', () async {
+    final db = AppDatabase(await verifier.startAt(3));
+    addTearDown(db.close);
+    await verifier.migrateAndValidate(db, 4);
+  });
 }

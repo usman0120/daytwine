@@ -121,6 +121,8 @@ Map<String, Object?> routineToCloud(
   'createdBy': row.createdBy ?? uid,
   'createdAt': row.createdAt,
   'changedBy': uid,
+  'why': ?row.why,
+  'since': ?row.sharedFrom,
   'versions': [
     for (final version in versions)
       {
@@ -135,12 +137,31 @@ Map<String, Object?> routineToCloud(
   ],
 };
 
+/// What stays in a plan when a routine moved to another one. Nothing of the
+/// routine is told.
+Map<String, Object?> movedRoutineToCloud(
+  RoutineRow row, {
+  required String uid,
+}) => {
+  'title': '-',
+  'kind': row.kind,
+  'status': 'archived',
+  'versions': <Object?>[],
+  'createdBy': row.createdBy ?? uid,
+  'createdAt': row.createdAt,
+  'changedBy': uid,
+  'moved': true,
+};
+
 /// Null when it cannot be used, such as one from a newer version of the app.
+///
+/// For a helper with [clips] on, the days before it was shared are left out.
 RoutineAndVersions? routineFromCloud(
   String id,
   Map<String, Object?> data, {
   required String spaceId,
   required int updatedAt,
+  bool clips = false,
 }) {
   if (data
       case {
@@ -158,6 +179,11 @@ RoutineAndVersions? routineFromCloud(
       if (row != null) rows[row.fromDay.value] = row;
     }
     if (rows.isEmpty) return null;
+    final since = Day.tryParse(_words(data['since'], 10));
+    final own = clips && since != null
+        ? _from(since, rows.values)
+        : rows.values.toList();
+    if (own.isEmpty || !_isSound(kind, own)) return null;
     return (
       routine: RoutinesCompanion.insert(
         id: id,
@@ -177,11 +203,63 @@ RoutineAndVersions? routineFromCloud(
         updatedAt: updatedAt,
         colour: Value(_words(data['colour'], 20) ?? 'indigo'),
         timeZone: Value(_words(data['zone'], 64)),
+        changedBy: Value(_words(data['changedBy'], 128)),
+        why: Value(_words(data['why'], 140)),
+        sharedFrom: Value(since?.toString()),
       ),
-      versions: rows.values.toList(),
+      versions: own,
     );
   }
   return null;
+}
+
+/// The versions that apply on [since] or later. Older days were not shared.
+List<RoutineVersionsCompanion> _from(
+  Day since,
+  Iterable<RoutineVersionsCompanion> versions,
+) {
+  final sorted = versions.toList()
+    ..sort((a, b) => a.fromDay.value.compareTo(b.fromDay.value));
+  final first = sorted.lastIndexWhere(
+    (v) => v.fromDay.value.compareTo('$since') <= 0,
+  );
+  return [
+    for (final (i, version) in sorted.indexed)
+      if (i > first)
+        version
+      else if (i == first &&
+          (version.untilDay.value?.compareTo('$since') ?? 0) >= 0)
+        version.copyWith(fromDay: Value('$since')),
+  ];
+}
+
+/// Whether the app can work with it. A routine of steps without a step, for
+/// example, would break every page that shows it.
+bool _isSound(String kind, List<RoutineVersionsCompanion> versions) {
+  try {
+    RoutineSchedule(TrackingKind.values.byName(kind), [
+      for (final v in versions)
+        RoutineVersion(
+          from: Day.parse(v.fromDay.value),
+          until: Day.tryParse(v.untilDay.value),
+          repeat: RepeatRule.decode(v.repeat.value),
+          target: v.target.value,
+          slots: [
+            for (final slot in jsonDecode(v.slots.value) as List)
+              SlotTime.decode(slot as String),
+          ],
+          steps: [
+            if (v.steps.value case final steps?)
+              for (final step in jsonDecode(steps) as List)
+                (step as Map<String, Object?>)['id']! as String,
+          ],
+        ),
+    ]);
+    return true;
+    // ignore: avoid_catches_without_on_clauses
+  } catch (_) {
+    return false;
+  }
 }
 
 RoutineVersionsCompanion? _version(String id, Object? version) {

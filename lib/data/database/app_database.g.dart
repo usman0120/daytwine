@@ -581,6 +581,39 @@ class Spaces extends Table with TableInfo<Spaces, SpaceRow> {
     requiredDuringInsert: false,
     $customConstraints: '',
   );
+  static const VerificationMeta _pausedMeta = const VerificationMeta('paused');
+  late final GeneratedColumn<int> paused = GeneratedColumn<int>(
+    'paused',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    $customConstraints: 'NOT NULL DEFAULT 0',
+    defaultValue: const CustomExpression('0'),
+  );
+  static const VerificationMeta _tellUpdatesMeta = const VerificationMeta(
+    'tellUpdates',
+  );
+  late final GeneratedColumn<int> tellUpdates = GeneratedColumn<int>(
+    'tell_updates',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    $customConstraints: 'NOT NULL DEFAULT 0',
+    defaultValue: const CustomExpression('0'),
+  );
+  static const VerificationMeta _summaryAtMeta = const VerificationMeta(
+    'summaryAt',
+  );
+  late final GeneratedColumn<int> summaryAt = GeneratedColumn<int>(
+    'summary_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    $customConstraints: '',
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -593,6 +626,9 @@ class Spaces extends Table with TableInfo<Spaces, SpaceRow> {
     parentConfirms,
     syncedAt,
     endedAt,
+    paused,
+    tellUpdates,
+    summaryAt,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -677,6 +713,27 @@ class Spaces extends Table with TableInfo<Spaces, SpaceRow> {
         endedAt.isAcceptableOrUnknown(data['ended_at']!, _endedAtMeta),
       );
     }
+    if (data.containsKey('paused')) {
+      context.handle(
+        _pausedMeta,
+        paused.isAcceptableOrUnknown(data['paused']!, _pausedMeta),
+      );
+    }
+    if (data.containsKey('tell_updates')) {
+      context.handle(
+        _tellUpdatesMeta,
+        tellUpdates.isAcceptableOrUnknown(
+          data['tell_updates']!,
+          _tellUpdatesMeta,
+        ),
+      );
+    }
+    if (data.containsKey('summary_at')) {
+      context.handle(
+        _summaryAtMeta,
+        summaryAt.isAcceptableOrUnknown(data['summary_at']!, _summaryAtMeta),
+      );
+    }
     return context;
   }
 
@@ -726,6 +783,18 @@ class Spaces extends Table with TableInfo<Spaces, SpaceRow> {
         DriftSqlType.int,
         data['${effectivePrefix}ended_at'],
       ),
+      paused: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}paused'],
+      )!,
+      tellUpdates: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}tell_updates'],
+      )!,
+      summaryAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}summary_at'],
+      ),
     );
   }
 
@@ -749,6 +818,11 @@ class SpaceRow extends DataClass implements Insertable<SpaceRow> {
   final int parentConfirms;
   final int? syncedAt;
   final int? endedAt;
+
+  /// Sharing rests. The last two are choices of this phone only.
+  final int paused;
+  final int tellUpdates;
+  final int? summaryAt;
   const SpaceRow({
     required this.id,
     required this.type,
@@ -760,6 +834,9 @@ class SpaceRow extends DataClass implements Insertable<SpaceRow> {
     required this.parentConfirms,
     this.syncedAt,
     this.endedAt,
+    required this.paused,
+    required this.tellUpdates,
+    this.summaryAt,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -783,6 +860,11 @@ class SpaceRow extends DataClass implements Insertable<SpaceRow> {
     }
     if (!nullToAbsent || endedAt != null) {
       map['ended_at'] = Variable<int>(endedAt);
+    }
+    map['paused'] = Variable<int>(paused);
+    map['tell_updates'] = Variable<int>(tellUpdates);
+    if (!nullToAbsent || summaryAt != null) {
+      map['summary_at'] = Variable<int>(summaryAt);
     }
     return map;
   }
@@ -809,6 +891,11 @@ class SpaceRow extends DataClass implements Insertable<SpaceRow> {
       endedAt: endedAt == null && nullToAbsent
           ? const Value.absent()
           : Value(endedAt),
+      paused: Value(paused),
+      tellUpdates: Value(tellUpdates),
+      summaryAt: summaryAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(summaryAt),
     );
   }
 
@@ -828,6 +915,9 @@ class SpaceRow extends DataClass implements Insertable<SpaceRow> {
       parentConfirms: serializer.fromJson<int>(json['parent_confirms']),
       syncedAt: serializer.fromJson<int?>(json['synced_at']),
       endedAt: serializer.fromJson<int?>(json['ended_at']),
+      paused: serializer.fromJson<int>(json['paused']),
+      tellUpdates: serializer.fromJson<int>(json['tell_updates']),
+      summaryAt: serializer.fromJson<int?>(json['summary_at']),
     );
   }
   @override
@@ -844,6 +934,9 @@ class SpaceRow extends DataClass implements Insertable<SpaceRow> {
       'parent_confirms': serializer.toJson<int>(parentConfirms),
       'synced_at': serializer.toJson<int?>(syncedAt),
       'ended_at': serializer.toJson<int?>(endedAt),
+      'paused': serializer.toJson<int>(paused),
+      'tell_updates': serializer.toJson<int>(tellUpdates),
+      'summary_at': serializer.toJson<int?>(summaryAt),
     };
   }
 
@@ -858,6 +951,9 @@ class SpaceRow extends DataClass implements Insertable<SpaceRow> {
     int? parentConfirms,
     Value<int?> syncedAt = const Value.absent(),
     Value<int?> endedAt = const Value.absent(),
+    int? paused,
+    int? tellUpdates,
+    Value<int?> summaryAt = const Value.absent(),
   }) => SpaceRow(
     id: id ?? this.id,
     type: type ?? this.type,
@@ -871,6 +967,9 @@ class SpaceRow extends DataClass implements Insertable<SpaceRow> {
     parentConfirms: parentConfirms ?? this.parentConfirms,
     syncedAt: syncedAt.present ? syncedAt.value : this.syncedAt,
     endedAt: endedAt.present ? endedAt.value : this.endedAt,
+    paused: paused ?? this.paused,
+    tellUpdates: tellUpdates ?? this.tellUpdates,
+    summaryAt: summaryAt.present ? summaryAt.value : this.summaryAt,
   );
   SpaceRow copyWithCompanion(SpacesCompanion data) {
     return SpaceRow(
@@ -888,6 +987,11 @@ class SpaceRow extends DataClass implements Insertable<SpaceRow> {
           : this.parentConfirms,
       syncedAt: data.syncedAt.present ? data.syncedAt.value : this.syncedAt,
       endedAt: data.endedAt.present ? data.endedAt.value : this.endedAt,
+      paused: data.paused.present ? data.paused.value : this.paused,
+      tellUpdates: data.tellUpdates.present
+          ? data.tellUpdates.value
+          : this.tellUpdates,
+      summaryAt: data.summaryAt.present ? data.summaryAt.value : this.summaryAt,
     );
   }
 
@@ -903,7 +1007,10 @@ class SpaceRow extends DataClass implements Insertable<SpaceRow> {
           ..write('pairId: $pairId, ')
           ..write('parentConfirms: $parentConfirms, ')
           ..write('syncedAt: $syncedAt, ')
-          ..write('endedAt: $endedAt')
+          ..write('endedAt: $endedAt, ')
+          ..write('paused: $paused, ')
+          ..write('tellUpdates: $tellUpdates, ')
+          ..write('summaryAt: $summaryAt')
           ..write(')'))
         .toString();
   }
@@ -920,6 +1027,9 @@ class SpaceRow extends DataClass implements Insertable<SpaceRow> {
     parentConfirms,
     syncedAt,
     endedAt,
+    paused,
+    tellUpdates,
+    summaryAt,
   );
   @override
   bool operator ==(Object other) =>
@@ -934,7 +1044,10 @@ class SpaceRow extends DataClass implements Insertable<SpaceRow> {
           other.pairId == this.pairId &&
           other.parentConfirms == this.parentConfirms &&
           other.syncedAt == this.syncedAt &&
-          other.endedAt == this.endedAt);
+          other.endedAt == this.endedAt &&
+          other.paused == this.paused &&
+          other.tellUpdates == this.tellUpdates &&
+          other.summaryAt == this.summaryAt);
 }
 
 class SpacesCompanion extends UpdateCompanion<SpaceRow> {
@@ -948,6 +1061,9 @@ class SpacesCompanion extends UpdateCompanion<SpaceRow> {
   final Value<int> parentConfirms;
   final Value<int?> syncedAt;
   final Value<int?> endedAt;
+  final Value<int> paused;
+  final Value<int> tellUpdates;
+  final Value<int?> summaryAt;
   final Value<int> rowid;
   const SpacesCompanion({
     this.id = const Value.absent(),
@@ -960,6 +1076,9 @@ class SpacesCompanion extends UpdateCompanion<SpaceRow> {
     this.parentConfirms = const Value.absent(),
     this.syncedAt = const Value.absent(),
     this.endedAt = const Value.absent(),
+    this.paused = const Value.absent(),
+    this.tellUpdates = const Value.absent(),
+    this.summaryAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   SpacesCompanion.insert({
@@ -973,6 +1092,9 @@ class SpacesCompanion extends UpdateCompanion<SpaceRow> {
     this.parentConfirms = const Value.absent(),
     this.syncedAt = const Value.absent(),
     this.endedAt = const Value.absent(),
+    this.paused = const Value.absent(),
+    this.tellUpdates = const Value.absent(),
+    this.summaryAt = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        type = Value(type),
@@ -989,6 +1111,9 @@ class SpacesCompanion extends UpdateCompanion<SpaceRow> {
     Expression<int>? parentConfirms,
     Expression<int>? syncedAt,
     Expression<int>? endedAt,
+    Expression<int>? paused,
+    Expression<int>? tellUpdates,
+    Expression<int>? summaryAt,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1002,6 +1127,9 @@ class SpacesCompanion extends UpdateCompanion<SpaceRow> {
       if (parentConfirms != null) 'parent_confirms': parentConfirms,
       if (syncedAt != null) 'synced_at': syncedAt,
       if (endedAt != null) 'ended_at': endedAt,
+      if (paused != null) 'paused': paused,
+      if (tellUpdates != null) 'tell_updates': tellUpdates,
+      if (summaryAt != null) 'summary_at': summaryAt,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1017,6 +1145,9 @@ class SpacesCompanion extends UpdateCompanion<SpaceRow> {
     Value<int>? parentConfirms,
     Value<int?>? syncedAt,
     Value<int?>? endedAt,
+    Value<int>? paused,
+    Value<int>? tellUpdates,
+    Value<int?>? summaryAt,
     Value<int>? rowid,
   }) {
     return SpacesCompanion(
@@ -1030,6 +1161,9 @@ class SpacesCompanion extends UpdateCompanion<SpaceRow> {
       parentConfirms: parentConfirms ?? this.parentConfirms,
       syncedAt: syncedAt ?? this.syncedAt,
       endedAt: endedAt ?? this.endedAt,
+      paused: paused ?? this.paused,
+      tellUpdates: tellUpdates ?? this.tellUpdates,
+      summaryAt: summaryAt ?? this.summaryAt,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1067,6 +1201,15 @@ class SpacesCompanion extends UpdateCompanion<SpaceRow> {
     if (endedAt.present) {
       map['ended_at'] = Variable<int>(endedAt.value);
     }
+    if (paused.present) {
+      map['paused'] = Variable<int>(paused.value);
+    }
+    if (tellUpdates.present) {
+      map['tell_updates'] = Variable<int>(tellUpdates.value);
+    }
+    if (summaryAt.present) {
+      map['summary_at'] = Variable<int>(summaryAt.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1086,6 +1229,9 @@ class SpacesCompanion extends UpdateCompanion<SpaceRow> {
           ..write('parentConfirms: $parentConfirms, ')
           ..write('syncedAt: $syncedAt, ')
           ..write('endedAt: $endedAt, ')
+          ..write('paused: $paused, ')
+          ..write('tellUpdates: $tellUpdates, ')
+          ..write('summaryAt: $summaryAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -1144,8 +1290,24 @@ class SpaceMembers extends Table with TableInfo<SpaceMembers, SpaceMemberRow> {
     requiredDuringInsert: false,
     $customConstraints: '',
   );
+  static const VerificationMeta _sinceMeta = const VerificationMeta('since');
+  late final GeneratedColumn<int> since = GeneratedColumn<int>(
+    'since',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    $customConstraints: '',
+  );
   @override
-  List<GeneratedColumn> get $columns => [spaceId, uid, role, name, cheer];
+  List<GeneratedColumn> get $columns => [
+    spaceId,
+    uid,
+    role,
+    name,
+    cheer,
+    since,
+  ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -1196,6 +1358,12 @@ class SpaceMembers extends Table with TableInfo<SpaceMembers, SpaceMemberRow> {
         cheer.isAcceptableOrUnknown(data['cheer']!, _cheerMeta),
       );
     }
+    if (data.containsKey('since')) {
+      context.handle(
+        _sinceMeta,
+        since.isAcceptableOrUnknown(data['since']!, _sinceMeta),
+      );
+    }
     return context;
   }
 
@@ -1225,6 +1393,10 @@ class SpaceMembers extends Table with TableInfo<SpaceMembers, SpaceMemberRow> {
         DriftSqlType.string,
         data['${effectivePrefix}cheer'],
       ),
+      since: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}since'],
+      ),
     );
   }
 
@@ -1245,12 +1417,14 @@ class SpaceMemberRow extends DataClass implements Insertable<SpaceMemberRow> {
   final String role;
   final String name;
   final String? cheer;
+  final int? since;
   const SpaceMemberRow({
     required this.spaceId,
     required this.uid,
     required this.role,
     required this.name,
     this.cheer,
+    this.since,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1261,6 +1435,9 @@ class SpaceMemberRow extends DataClass implements Insertable<SpaceMemberRow> {
     map['name'] = Variable<String>(name);
     if (!nullToAbsent || cheer != null) {
       map['cheer'] = Variable<String>(cheer);
+    }
+    if (!nullToAbsent || since != null) {
+      map['since'] = Variable<int>(since);
     }
     return map;
   }
@@ -1274,6 +1451,9 @@ class SpaceMemberRow extends DataClass implements Insertable<SpaceMemberRow> {
       cheer: cheer == null && nullToAbsent
           ? const Value.absent()
           : Value(cheer),
+      since: since == null && nullToAbsent
+          ? const Value.absent()
+          : Value(since),
     );
   }
 
@@ -1288,6 +1468,7 @@ class SpaceMemberRow extends DataClass implements Insertable<SpaceMemberRow> {
       role: serializer.fromJson<String>(json['role']),
       name: serializer.fromJson<String>(json['name']),
       cheer: serializer.fromJson<String?>(json['cheer']),
+      since: serializer.fromJson<int?>(json['since']),
     );
   }
   @override
@@ -1299,6 +1480,7 @@ class SpaceMemberRow extends DataClass implements Insertable<SpaceMemberRow> {
       'role': serializer.toJson<String>(role),
       'name': serializer.toJson<String>(name),
       'cheer': serializer.toJson<String?>(cheer),
+      'since': serializer.toJson<int?>(since),
     };
   }
 
@@ -1308,12 +1490,14 @@ class SpaceMemberRow extends DataClass implements Insertable<SpaceMemberRow> {
     String? role,
     String? name,
     Value<String?> cheer = const Value.absent(),
+    Value<int?> since = const Value.absent(),
   }) => SpaceMemberRow(
     spaceId: spaceId ?? this.spaceId,
     uid: uid ?? this.uid,
     role: role ?? this.role,
     name: name ?? this.name,
     cheer: cheer.present ? cheer.value : this.cheer,
+    since: since.present ? since.value : this.since,
   );
   SpaceMemberRow copyWithCompanion(SpaceMembersCompanion data) {
     return SpaceMemberRow(
@@ -1322,6 +1506,7 @@ class SpaceMemberRow extends DataClass implements Insertable<SpaceMemberRow> {
       role: data.role.present ? data.role.value : this.role,
       name: data.name.present ? data.name.value : this.name,
       cheer: data.cheer.present ? data.cheer.value : this.cheer,
+      since: data.since.present ? data.since.value : this.since,
     );
   }
 
@@ -1332,13 +1517,14 @@ class SpaceMemberRow extends DataClass implements Insertable<SpaceMemberRow> {
           ..write('uid: $uid, ')
           ..write('role: $role, ')
           ..write('name: $name, ')
-          ..write('cheer: $cheer')
+          ..write('cheer: $cheer, ')
+          ..write('since: $since')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(spaceId, uid, role, name, cheer);
+  int get hashCode => Object.hash(spaceId, uid, role, name, cheer, since);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1347,7 +1533,8 @@ class SpaceMemberRow extends DataClass implements Insertable<SpaceMemberRow> {
           other.uid == this.uid &&
           other.role == this.role &&
           other.name == this.name &&
-          other.cheer == this.cheer);
+          other.cheer == this.cheer &&
+          other.since == this.since);
 }
 
 class SpaceMembersCompanion extends UpdateCompanion<SpaceMemberRow> {
@@ -1356,6 +1543,7 @@ class SpaceMembersCompanion extends UpdateCompanion<SpaceMemberRow> {
   final Value<String> role;
   final Value<String> name;
   final Value<String?> cheer;
+  final Value<int?> since;
   final Value<int> rowid;
   const SpaceMembersCompanion({
     this.spaceId = const Value.absent(),
@@ -1363,6 +1551,7 @@ class SpaceMembersCompanion extends UpdateCompanion<SpaceMemberRow> {
     this.role = const Value.absent(),
     this.name = const Value.absent(),
     this.cheer = const Value.absent(),
+    this.since = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   SpaceMembersCompanion.insert({
@@ -1371,6 +1560,7 @@ class SpaceMembersCompanion extends UpdateCompanion<SpaceMemberRow> {
     required String role,
     required String name,
     this.cheer = const Value.absent(),
+    this.since = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : spaceId = Value(spaceId),
        uid = Value(uid),
@@ -1382,6 +1572,7 @@ class SpaceMembersCompanion extends UpdateCompanion<SpaceMemberRow> {
     Expression<String>? role,
     Expression<String>? name,
     Expression<String>? cheer,
+    Expression<int>? since,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1390,6 +1581,7 @@ class SpaceMembersCompanion extends UpdateCompanion<SpaceMemberRow> {
       if (role != null) 'role': role,
       if (name != null) 'name': name,
       if (cheer != null) 'cheer': cheer,
+      if (since != null) 'since': since,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1400,6 +1592,7 @@ class SpaceMembersCompanion extends UpdateCompanion<SpaceMemberRow> {
     Value<String>? role,
     Value<String>? name,
     Value<String?>? cheer,
+    Value<int?>? since,
     Value<int>? rowid,
   }) {
     return SpaceMembersCompanion(
@@ -1408,6 +1601,7 @@ class SpaceMembersCompanion extends UpdateCompanion<SpaceMemberRow> {
       role: role ?? this.role,
       name: name ?? this.name,
       cheer: cheer ?? this.cheer,
+      since: since ?? this.since,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1430,6 +1624,9 @@ class SpaceMembersCompanion extends UpdateCompanion<SpaceMemberRow> {
     if (cheer.present) {
       map['cheer'] = Variable<String>(cheer.value);
     }
+    if (since.present) {
+      map['since'] = Variable<int>(since.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1444,6 +1641,418 @@ class SpaceMembersCompanion extends UpdateCompanion<SpaceMemberRow> {
           ..write('role: $role, ')
           ..write('name: $name, ')
           ..write('cheer: $cheer, ')
+          ..write('since: $since, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class Invites extends Table with TableInfo<Invites, InviteRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  Invites(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _codeMeta = const VerificationMeta('code');
+  late final GeneratedColumn<String> code = GeneratedColumn<String>(
+    'code',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    $customConstraints: 'NOT NULL PRIMARY KEY',
+  );
+  static const VerificationMeta _spaceIdMeta = const VerificationMeta(
+    'spaceId',
+  );
+  late final GeneratedColumn<String> spaceId = GeneratedColumn<String>(
+    'space_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    $customConstraints: 'NOT NULL REFERENCES spaces(id) ON DELETE CASCADE',
+  );
+  static const VerificationMeta _roleMeta = const VerificationMeta('role');
+  late final GeneratedColumn<String> role = GeneratedColumn<String>(
+    'role',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    $customConstraints: 'NOT NULL',
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    $customConstraints: '',
+  );
+  static const VerificationMeta _pairCodeMeta = const VerificationMeta(
+    'pairCode',
+  );
+  late final GeneratedColumn<String> pairCode = GeneratedColumn<String>(
+    'pair_code',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    $customConstraints: '',
+  );
+  static const VerificationMeta _expiresAtMeta = const VerificationMeta(
+    'expiresAt',
+  );
+  late final GeneratedColumn<int> expiresAt = GeneratedColumn<int>(
+    'expires_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    $customConstraints: 'NOT NULL',
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    code,
+    spaceId,
+    role,
+    note,
+    pairCode,
+    expiresAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'invites';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<InviteRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('code')) {
+      context.handle(
+        _codeMeta,
+        code.isAcceptableOrUnknown(data['code']!, _codeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_codeMeta);
+    }
+    if (data.containsKey('space_id')) {
+      context.handle(
+        _spaceIdMeta,
+        spaceId.isAcceptableOrUnknown(data['space_id']!, _spaceIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_spaceIdMeta);
+    }
+    if (data.containsKey('role')) {
+      context.handle(
+        _roleMeta,
+        role.isAcceptableOrUnknown(data['role']!, _roleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_roleMeta);
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    if (data.containsKey('pair_code')) {
+      context.handle(
+        _pairCodeMeta,
+        pairCode.isAcceptableOrUnknown(data['pair_code']!, _pairCodeMeta),
+      );
+    }
+    if (data.containsKey('expires_at')) {
+      context.handle(
+        _expiresAtMeta,
+        expiresAt.isAcceptableOrUnknown(data['expires_at']!, _expiresAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_expiresAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {code};
+  @override
+  InviteRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return InviteRow(
+      code: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}code'],
+      )!,
+      spaceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}space_id'],
+      )!,
+      role: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}role'],
+      )!,
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      ),
+      pairCode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}pair_code'],
+      ),
+      expiresAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}expires_at'],
+      )!,
+    );
+  }
+
+  @override
+  Invites createAlias(String alias) {
+    return Invites(attachedDatabase, alias);
+  }
+
+  @override
+  bool get dontWriteConstraints => true;
+}
+
+class InviteRow extends DataClass implements Insertable<InviteRow> {
+  final String code;
+  final String spaceId;
+  final String role;
+  final String? note;
+  final String? pairCode;
+  final int expiresAt;
+  const InviteRow({
+    required this.code,
+    required this.spaceId,
+    required this.role,
+    this.note,
+    this.pairCode,
+    required this.expiresAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['code'] = Variable<String>(code);
+    map['space_id'] = Variable<String>(spaceId);
+    map['role'] = Variable<String>(role);
+    if (!nullToAbsent || note != null) {
+      map['note'] = Variable<String>(note);
+    }
+    if (!nullToAbsent || pairCode != null) {
+      map['pair_code'] = Variable<String>(pairCode);
+    }
+    map['expires_at'] = Variable<int>(expiresAt);
+    return map;
+  }
+
+  InvitesCompanion toCompanion(bool nullToAbsent) {
+    return InvitesCompanion(
+      code: Value(code),
+      spaceId: Value(spaceId),
+      role: Value(role),
+      note: note == null && nullToAbsent ? const Value.absent() : Value(note),
+      pairCode: pairCode == null && nullToAbsent
+          ? const Value.absent()
+          : Value(pairCode),
+      expiresAt: Value(expiresAt),
+    );
+  }
+
+  factory InviteRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return InviteRow(
+      code: serializer.fromJson<String>(json['code']),
+      spaceId: serializer.fromJson<String>(json['space_id']),
+      role: serializer.fromJson<String>(json['role']),
+      note: serializer.fromJson<String?>(json['note']),
+      pairCode: serializer.fromJson<String?>(json['pair_code']),
+      expiresAt: serializer.fromJson<int>(json['expires_at']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'code': serializer.toJson<String>(code),
+      'space_id': serializer.toJson<String>(spaceId),
+      'role': serializer.toJson<String>(role),
+      'note': serializer.toJson<String?>(note),
+      'pair_code': serializer.toJson<String?>(pairCode),
+      'expires_at': serializer.toJson<int>(expiresAt),
+    };
+  }
+
+  InviteRow copyWith({
+    String? code,
+    String? spaceId,
+    String? role,
+    Value<String?> note = const Value.absent(),
+    Value<String?> pairCode = const Value.absent(),
+    int? expiresAt,
+  }) => InviteRow(
+    code: code ?? this.code,
+    spaceId: spaceId ?? this.spaceId,
+    role: role ?? this.role,
+    note: note.present ? note.value : this.note,
+    pairCode: pairCode.present ? pairCode.value : this.pairCode,
+    expiresAt: expiresAt ?? this.expiresAt,
+  );
+  InviteRow copyWithCompanion(InvitesCompanion data) {
+    return InviteRow(
+      code: data.code.present ? data.code.value : this.code,
+      spaceId: data.spaceId.present ? data.spaceId.value : this.spaceId,
+      role: data.role.present ? data.role.value : this.role,
+      note: data.note.present ? data.note.value : this.note,
+      pairCode: data.pairCode.present ? data.pairCode.value : this.pairCode,
+      expiresAt: data.expiresAt.present ? data.expiresAt.value : this.expiresAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('InviteRow(')
+          ..write('code: $code, ')
+          ..write('spaceId: $spaceId, ')
+          ..write('role: $role, ')
+          ..write('note: $note, ')
+          ..write('pairCode: $pairCode, ')
+          ..write('expiresAt: $expiresAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(code, spaceId, role, note, pairCode, expiresAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is InviteRow &&
+          other.code == this.code &&
+          other.spaceId == this.spaceId &&
+          other.role == this.role &&
+          other.note == this.note &&
+          other.pairCode == this.pairCode &&
+          other.expiresAt == this.expiresAt);
+}
+
+class InvitesCompanion extends UpdateCompanion<InviteRow> {
+  final Value<String> code;
+  final Value<String> spaceId;
+  final Value<String> role;
+  final Value<String?> note;
+  final Value<String?> pairCode;
+  final Value<int> expiresAt;
+  final Value<int> rowid;
+  const InvitesCompanion({
+    this.code = const Value.absent(),
+    this.spaceId = const Value.absent(),
+    this.role = const Value.absent(),
+    this.note = const Value.absent(),
+    this.pairCode = const Value.absent(),
+    this.expiresAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  InvitesCompanion.insert({
+    required String code,
+    required String spaceId,
+    required String role,
+    this.note = const Value.absent(),
+    this.pairCode = const Value.absent(),
+    required int expiresAt,
+    this.rowid = const Value.absent(),
+  }) : code = Value(code),
+       spaceId = Value(spaceId),
+       role = Value(role),
+       expiresAt = Value(expiresAt);
+  static Insertable<InviteRow> custom({
+    Expression<String>? code,
+    Expression<String>? spaceId,
+    Expression<String>? role,
+    Expression<String>? note,
+    Expression<String>? pairCode,
+    Expression<int>? expiresAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (code != null) 'code': code,
+      if (spaceId != null) 'space_id': spaceId,
+      if (role != null) 'role': role,
+      if (note != null) 'note': note,
+      if (pairCode != null) 'pair_code': pairCode,
+      if (expiresAt != null) 'expires_at': expiresAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  InvitesCompanion copyWith({
+    Value<String>? code,
+    Value<String>? spaceId,
+    Value<String>? role,
+    Value<String?>? note,
+    Value<String?>? pairCode,
+    Value<int>? expiresAt,
+    Value<int>? rowid,
+  }) {
+    return InvitesCompanion(
+      code: code ?? this.code,
+      spaceId: spaceId ?? this.spaceId,
+      role: role ?? this.role,
+      note: note ?? this.note,
+      pairCode: pairCode ?? this.pairCode,
+      expiresAt: expiresAt ?? this.expiresAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (code.present) {
+      map['code'] = Variable<String>(code.value);
+    }
+    if (spaceId.present) {
+      map['space_id'] = Variable<String>(spaceId.value);
+    }
+    if (role.present) {
+      map['role'] = Variable<String>(role.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (pairCode.present) {
+      map['pair_code'] = Variable<String>(pairCode.value);
+    }
+    if (expiresAt.present) {
+      map['expires_at'] = Variable<int>(expiresAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('InvitesCompanion(')
+          ..write('code: $code, ')
+          ..write('spaceId: $spaceId, ')
+          ..write('role: $role, ')
+          ..write('note: $note, ')
+          ..write('pairCode: $pairCode, ')
+          ..write('expiresAt: $expiresAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -1605,6 +2214,37 @@ class Routines extends Table with TableInfo<Routines, RoutineRow> {
     requiredDuringInsert: false,
     $customConstraints: '',
   );
+  static const VerificationMeta _changedByMeta = const VerificationMeta(
+    'changedBy',
+  );
+  late final GeneratedColumn<String> changedBy = GeneratedColumn<String>(
+    'changed_by',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    $customConstraints: '',
+  );
+  static const VerificationMeta _whyMeta = const VerificationMeta('why');
+  late final GeneratedColumn<String> why = GeneratedColumn<String>(
+    'why',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    $customConstraints: 'CHECK (length(why) <= 140)',
+  );
+  static const VerificationMeta _sharedFromMeta = const VerificationMeta(
+    'sharedFrom',
+  );
+  late final GeneratedColumn<String> sharedFrom = GeneratedColumn<String>(
+    'shared_from',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    $customConstraints: '',
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -1622,6 +2262,9 @@ class Routines extends Table with TableInfo<Routines, RoutineRow> {
     updatedAt,
     colour,
     timeZone,
+    changedBy,
+    why,
+    sharedFrom,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1738,6 +2381,24 @@ class Routines extends Table with TableInfo<Routines, RoutineRow> {
         timeZone.isAcceptableOrUnknown(data['time_zone']!, _timeZoneMeta),
       );
     }
+    if (data.containsKey('changed_by')) {
+      context.handle(
+        _changedByMeta,
+        changedBy.isAcceptableOrUnknown(data['changed_by']!, _changedByMeta),
+      );
+    }
+    if (data.containsKey('why')) {
+      context.handle(
+        _whyMeta,
+        why.isAcceptableOrUnknown(data['why']!, _whyMeta),
+      );
+    }
+    if (data.containsKey('shared_from')) {
+      context.handle(
+        _sharedFromMeta,
+        sharedFrom.isAcceptableOrUnknown(data['shared_from']!, _sharedFromMeta),
+      );
+    }
     return context;
   }
 
@@ -1807,6 +2468,18 @@ class Routines extends Table with TableInfo<Routines, RoutineRow> {
         DriftSqlType.string,
         data['${effectivePrefix}time_zone'],
       ),
+      changedBy: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}changed_by'],
+      ),
+      why: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}why'],
+      ),
+      sharedFrom: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}shared_from'],
+      ),
     );
   }
 
@@ -1837,6 +2510,11 @@ class RoutineRow extends DataClass implements Insertable<RoutineRow> {
   /// A name from design/tokens.json. The zone is null when it follows the doer.
   final String colour;
   final String? timeZone;
+
+  /// Who changed it last, why it was suggested, and since when others see it.
+  final String? changedBy;
+  final String? why;
+  final String? sharedFrom;
   const RoutineRow({
     required this.id,
     required this.spaceId,
@@ -1853,6 +2531,9 @@ class RoutineRow extends DataClass implements Insertable<RoutineRow> {
     required this.updatedAt,
     required this.colour,
     this.timeZone,
+    this.changedBy,
+    this.why,
+    this.sharedFrom,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1882,6 +2563,15 @@ class RoutineRow extends DataClass implements Insertable<RoutineRow> {
     if (!nullToAbsent || timeZone != null) {
       map['time_zone'] = Variable<String>(timeZone);
     }
+    if (!nullToAbsent || changedBy != null) {
+      map['changed_by'] = Variable<String>(changedBy);
+    }
+    if (!nullToAbsent || why != null) {
+      map['why'] = Variable<String>(why);
+    }
+    if (!nullToAbsent || sharedFrom != null) {
+      map['shared_from'] = Variable<String>(sharedFrom);
+    }
     return map;
   }
 
@@ -1908,6 +2598,13 @@ class RoutineRow extends DataClass implements Insertable<RoutineRow> {
       timeZone: timeZone == null && nullToAbsent
           ? const Value.absent()
           : Value(timeZone),
+      changedBy: changedBy == null && nullToAbsent
+          ? const Value.absent()
+          : Value(changedBy),
+      why: why == null && nullToAbsent ? const Value.absent() : Value(why),
+      sharedFrom: sharedFrom == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sharedFrom),
     );
   }
 
@@ -1932,6 +2629,9 @@ class RoutineRow extends DataClass implements Insertable<RoutineRow> {
       updatedAt: serializer.fromJson<int>(json['updated_at']),
       colour: serializer.fromJson<String>(json['colour']),
       timeZone: serializer.fromJson<String?>(json['time_zone']),
+      changedBy: serializer.fromJson<String?>(json['changed_by']),
+      why: serializer.fromJson<String?>(json['why']),
+      sharedFrom: serializer.fromJson<String?>(json['shared_from']),
     );
   }
   @override
@@ -1953,6 +2653,9 @@ class RoutineRow extends DataClass implements Insertable<RoutineRow> {
       'updated_at': serializer.toJson<int>(updatedAt),
       'colour': serializer.toJson<String>(colour),
       'time_zone': serializer.toJson<String?>(timeZone),
+      'changed_by': serializer.toJson<String?>(changedBy),
+      'why': serializer.toJson<String?>(why),
+      'shared_from': serializer.toJson<String?>(sharedFrom),
     };
   }
 
@@ -1972,6 +2675,9 @@ class RoutineRow extends DataClass implements Insertable<RoutineRow> {
     int? updatedAt,
     String? colour,
     Value<String?> timeZone = const Value.absent(),
+    Value<String?> changedBy = const Value.absent(),
+    Value<String?> why = const Value.absent(),
+    Value<String?> sharedFrom = const Value.absent(),
   }) => RoutineRow(
     id: id ?? this.id,
     spaceId: spaceId ?? this.spaceId,
@@ -1988,6 +2694,9 @@ class RoutineRow extends DataClass implements Insertable<RoutineRow> {
     updatedAt: updatedAt ?? this.updatedAt,
     colour: colour ?? this.colour,
     timeZone: timeZone.present ? timeZone.value : this.timeZone,
+    changedBy: changedBy.present ? changedBy.value : this.changedBy,
+    why: why.present ? why.value : this.why,
+    sharedFrom: sharedFrom.present ? sharedFrom.value : this.sharedFrom,
   );
   RoutineRow copyWithCompanion(RoutinesCompanion data) {
     return RoutineRow(
@@ -2006,6 +2715,11 @@ class RoutineRow extends DataClass implements Insertable<RoutineRow> {
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
       colour: data.colour.present ? data.colour.value : this.colour,
       timeZone: data.timeZone.present ? data.timeZone.value : this.timeZone,
+      changedBy: data.changedBy.present ? data.changedBy.value : this.changedBy,
+      why: data.why.present ? data.why.value : this.why,
+      sharedFrom: data.sharedFrom.present
+          ? data.sharedFrom.value
+          : this.sharedFrom,
     );
   }
 
@@ -2026,7 +2740,10 @@ class RoutineRow extends DataClass implements Insertable<RoutineRow> {
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('colour: $colour, ')
-          ..write('timeZone: $timeZone')
+          ..write('timeZone: $timeZone, ')
+          ..write('changedBy: $changedBy, ')
+          ..write('why: $why, ')
+          ..write('sharedFrom: $sharedFrom')
           ..write(')'))
         .toString();
   }
@@ -2048,6 +2765,9 @@ class RoutineRow extends DataClass implements Insertable<RoutineRow> {
     updatedAt,
     colour,
     timeZone,
+    changedBy,
+    why,
+    sharedFrom,
   );
   @override
   bool operator ==(Object other) =>
@@ -2067,7 +2787,10 @@ class RoutineRow extends DataClass implements Insertable<RoutineRow> {
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt &&
           other.colour == this.colour &&
-          other.timeZone == this.timeZone);
+          other.timeZone == this.timeZone &&
+          other.changedBy == this.changedBy &&
+          other.why == this.why &&
+          other.sharedFrom == this.sharedFrom);
 }
 
 class RoutinesCompanion extends UpdateCompanion<RoutineRow> {
@@ -2086,6 +2809,9 @@ class RoutinesCompanion extends UpdateCompanion<RoutineRow> {
   final Value<int> updatedAt;
   final Value<String> colour;
   final Value<String?> timeZone;
+  final Value<String?> changedBy;
+  final Value<String?> why;
+  final Value<String?> sharedFrom;
   final Value<int> rowid;
   const RoutinesCompanion({
     this.id = const Value.absent(),
@@ -2103,6 +2829,9 @@ class RoutinesCompanion extends UpdateCompanion<RoutineRow> {
     this.updatedAt = const Value.absent(),
     this.colour = const Value.absent(),
     this.timeZone = const Value.absent(),
+    this.changedBy = const Value.absent(),
+    this.why = const Value.absent(),
+    this.sharedFrom = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   RoutinesCompanion.insert({
@@ -2121,6 +2850,9 @@ class RoutinesCompanion extends UpdateCompanion<RoutineRow> {
     required int updatedAt,
     this.colour = const Value.absent(),
     this.timeZone = const Value.absent(),
+    this.changedBy = const Value.absent(),
+    this.why = const Value.absent(),
+    this.sharedFrom = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        spaceId = Value(spaceId),
@@ -2146,6 +2878,9 @@ class RoutinesCompanion extends UpdateCompanion<RoutineRow> {
     Expression<int>? updatedAt,
     Expression<String>? colour,
     Expression<String>? timeZone,
+    Expression<String>? changedBy,
+    Expression<String>? why,
+    Expression<String>? sharedFrom,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -2164,6 +2899,9 @@ class RoutinesCompanion extends UpdateCompanion<RoutineRow> {
       if (updatedAt != null) 'updated_at': updatedAt,
       if (colour != null) 'colour': colour,
       if (timeZone != null) 'time_zone': timeZone,
+      if (changedBy != null) 'changed_by': changedBy,
+      if (why != null) 'why': why,
+      if (sharedFrom != null) 'shared_from': sharedFrom,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -2184,6 +2922,9 @@ class RoutinesCompanion extends UpdateCompanion<RoutineRow> {
     Value<int>? updatedAt,
     Value<String>? colour,
     Value<String?>? timeZone,
+    Value<String?>? changedBy,
+    Value<String?>? why,
+    Value<String?>? sharedFrom,
     Value<int>? rowid,
   }) {
     return RoutinesCompanion(
@@ -2202,6 +2943,9 @@ class RoutinesCompanion extends UpdateCompanion<RoutineRow> {
       updatedAt: updatedAt ?? this.updatedAt,
       colour: colour ?? this.colour,
       timeZone: timeZone ?? this.timeZone,
+      changedBy: changedBy ?? this.changedBy,
+      why: why ?? this.why,
+      sharedFrom: sharedFrom ?? this.sharedFrom,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -2254,6 +2998,15 @@ class RoutinesCompanion extends UpdateCompanion<RoutineRow> {
     if (timeZone.present) {
       map['time_zone'] = Variable<String>(timeZone.value);
     }
+    if (changedBy.present) {
+      map['changed_by'] = Variable<String>(changedBy.value);
+    }
+    if (why.present) {
+      map['why'] = Variable<String>(why.value);
+    }
+    if (sharedFrom.present) {
+      map['shared_from'] = Variable<String>(sharedFrom.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -2278,6 +3031,9 @@ class RoutinesCompanion extends UpdateCompanion<RoutineRow> {
           ..write('updatedAt: $updatedAt, ')
           ..write('colour: $colour, ')
           ..write('timeZone: $timeZone, ')
+          ..write('changedBy: $changedBy, ')
+          ..write('why: $why, ')
+          ..write('sharedFrom: $sharedFrom, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -8784,6 +9540,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final Profiles profiles = Profiles(this);
   late final Spaces spaces = Spaces(this);
   late final SpaceMembers spaceMembers = SpaceMembers(this);
+  late final Invites invites = Invites(this);
   late final Routines routines = Routines(this);
   late final RoutineVersions routineVersions = RoutineVersions(this);
   late final Events events = Events(this);
@@ -8817,6 +9574,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     profiles,
     spaces,
     spaceMembers,
+    invites,
     routines,
     routineVersions,
     events,
@@ -8845,6 +9603,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('space_members', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'spaces',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('invites', kind: UpdateKind.delete)],
     ),
     WritePropagation(
       on: TableUpdateQuery.onTableName(
@@ -9270,6 +10035,9 @@ typedef $SpacesCreateCompanionBuilder = SpacesCompanion Function({
   Value<int> parentConfirms,
   Value<int?> syncedAt,
   Value<int?> endedAt,
+  Value<int> paused,
+  Value<int> tellUpdates,
+  Value<int?> summaryAt,
   Value<int> rowid,
 });
 typedef $SpacesUpdateCompanionBuilder = SpacesCompanion Function({
@@ -9283,6 +10051,9 @@ typedef $SpacesUpdateCompanionBuilder = SpacesCompanion Function({
   Value<int> parentConfirms,
   Value<int?> syncedAt,
   Value<int?> endedAt,
+  Value<int> paused,
+  Value<int> tellUpdates,
+  Value<int?> summaryAt,
   Value<int> rowid,
 });
 
@@ -9320,6 +10091,25 @@ final class $SpacesReferences
     ).filter((f) => f.spaceId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_spaceMembersRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<Invites, List<InviteRow>> _invitesRefsTable(
+    _$AppDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.invites,
+    aliasName: 'spaces__id__invites__space_id',
+  );
+
+  $InvitesProcessedTableManager get invitesRefs {
+    final manager = $InvitesTableManager(
+      $_db,
+      $_db.invites,
+    ).filter((f) => f.spaceId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_invitesRefsTable($_db));
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -9454,6 +10244,21 @@ class $SpacesFilterComposer extends Composer<_$AppDatabase, Spaces> {
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<int> get paused => $composableBuilder(
+    column: $table.paused,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get tellUpdates => $composableBuilder(
+    column: $table.tellUpdates,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get summaryAt => $composableBuilder(
+    column: $table.summaryAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
   $ProfilesFilterComposer get doerProfileId {
     final $ProfilesFilterComposer composer = $composerBuilder(
       composer: this,
@@ -9493,6 +10298,31 @@ class $SpacesFilterComposer extends Composer<_$AppDatabase, Spaces> {
           }) => $SpaceMembersFilterComposer(
             $db: $db,
             $table: $db.spaceMembers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> invitesRefs(
+    Expression<bool> Function($InvitesFilterComposer f) f,
+  ) {
+    final $InvitesFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.invites,
+      getReferencedColumn: (t) => t.spaceId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $InvitesFilterComposer(
+            $db: $db,
+            $table: $db.invites,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -9656,6 +10486,21 @@ class $SpacesOrderingComposer extends Composer<_$AppDatabase, Spaces> {
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get paused => $composableBuilder(
+    column: $table.paused,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get tellUpdates => $composableBuilder(
+    column: $table.tellUpdates,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get summaryAt => $composableBuilder(
+    column: $table.summaryAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $ProfilesOrderingComposer get doerProfileId {
     final $ProfilesOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -9717,6 +10562,17 @@ class $SpacesAnnotationComposer extends Composer<_$AppDatabase, Spaces> {
   GeneratedColumn<int> get endedAt =>
       $composableBuilder(column: $table.endedAt, builder: (column) => column);
 
+  GeneratedColumn<int> get paused =>
+      $composableBuilder(column: $table.paused, builder: (column) => column);
+
+  GeneratedColumn<int> get tellUpdates => $composableBuilder(
+    column: $table.tellUpdates,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get summaryAt =>
+      $composableBuilder(column: $table.summaryAt, builder: (column) => column);
+
   $ProfilesAnnotationComposer get doerProfileId {
     final $ProfilesAnnotationComposer composer = $composerBuilder(
       composer: this,
@@ -9756,6 +10612,31 @@ class $SpacesAnnotationComposer extends Composer<_$AppDatabase, Spaces> {
           }) => $SpaceMembersAnnotationComposer(
             $db: $db,
             $table: $db.spaceMembers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> invitesRefs<T extends Object>(
+    Expression<T> Function($InvitesAnnotationComposer a) f,
+  ) {
+    final $InvitesAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.invites,
+      getReferencedColumn: (t) => t.spaceId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $InvitesAnnotationComposer(
+            $db: $db,
+            $table: $db.invites,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -9882,6 +10763,7 @@ class $SpacesTableManager
           PrefetchHooks Function({
             bool doerProfileId,
             bool spaceMembersRefs,
+            bool invitesRefs,
             bool routinesRefs,
             bool eventsRefs,
             bool pausesRefs,
@@ -9911,6 +10793,9 @@ class $SpacesTableManager
                 Value<int> parentConfirms = const Value.absent(),
                 Value<int?> syncedAt = const Value.absent(),
                 Value<int?> endedAt = const Value.absent(),
+                Value<int> paused = const Value.absent(),
+                Value<int> tellUpdates = const Value.absent(),
+                Value<int?> summaryAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => SpacesCompanion(
                 id: id,
@@ -9923,6 +10808,9 @@ class $SpacesTableManager
                 parentConfirms: parentConfirms,
                 syncedAt: syncedAt,
                 endedAt: endedAt,
+                paused: paused,
+                tellUpdates: tellUpdates,
+                summaryAt: summaryAt,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -9937,6 +10825,9 @@ class $SpacesTableManager
                 Value<int> parentConfirms = const Value.absent(),
                 Value<int?> syncedAt = const Value.absent(),
                 Value<int?> endedAt = const Value.absent(),
+                Value<int> paused = const Value.absent(),
+                Value<int> tellUpdates = const Value.absent(),
+                Value<int?> summaryAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => SpacesCompanion.insert(
                 id: id,
@@ -9949,6 +10840,9 @@ class $SpacesTableManager
                 parentConfirms: parentConfirms,
                 syncedAt: syncedAt,
                 endedAt: endedAt,
+                paused: paused,
+                tellUpdates: tellUpdates,
+                summaryAt: summaryAt,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -9963,6 +10857,7 @@ class $SpacesTableManager
               ({
                 doerProfileId = false,
                 spaceMembersRefs = false,
+                invitesRefs = false,
                 routinesRefs = false,
                 eventsRefs = false,
                 pausesRefs = false,
@@ -9972,6 +10867,7 @@ class $SpacesTableManager
                   db: db,
                   explicitlyWatchedTables: [
                     if (spaceMembersRefs) db.spaceMembers,
+                    if (invitesRefs) db.invites,
                     if (routinesRefs) db.routines,
                     if (eventsRefs) db.events,
                     if (pausesRefs) db.pauses,
@@ -10021,6 +10917,23 @@ class $SpacesTableManager
                               ._spaceMembersRefsTable(db),
                           managerFromTypedResult: (p0) =>
                               $SpacesReferences(db, table, p0).spaceMembersRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'space_id',
+                          typedResults: items,
+                        ),
+                      if (invitesRefs)
+                        await $_getPrefetchedDataByColumns<
+                          SpaceRow,
+                          Spaces,
+                          InviteRow,
+                          Invites
+                        >(
+                          currentTable: table,
+                          referencedTable: $SpacesReferences._invitesRefsTable(
+                            db,
+                          ),
+                          managerFromTypedResult: (p0) =>
+                              $SpacesReferences(db, table, p0).invitesRefs,
                           currentColumn: 'id',
                           referencedColumn: 'space_id',
                           typedResults: items,
@@ -10115,6 +11028,7 @@ typedef $SpacesProcessedTableManager =
       PrefetchHooks Function({
         bool doerProfileId,
         bool spaceMembersRefs,
+        bool invitesRefs,
         bool routinesRefs,
         bool eventsRefs,
         bool pausesRefs,
@@ -10127,6 +11041,7 @@ typedef $SpaceMembersCreateCompanionBuilder = SpaceMembersCompanion Function({
   required String role,
   required String name,
   Value<String?> cheer,
+  Value<int?> since,
   Value<int> rowid,
 });
 typedef $SpaceMembersUpdateCompanionBuilder = SpaceMembersCompanion Function({
@@ -10135,6 +11050,7 @@ typedef $SpaceMembersUpdateCompanionBuilder = SpaceMembersCompanion Function({
   Value<String> role,
   Value<String> name,
   Value<String?> cheer,
+  Value<int?> since,
   Value<int> rowid,
 });
 
@@ -10186,6 +11102,11 @@ class $SpaceMembersFilterComposer
 
   ColumnFilters<String> get cheer => $composableBuilder(
     column: $table.cheer,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get since => $composableBuilder(
+    column: $table.since,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -10242,6 +11163,11 @@ class $SpaceMembersOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get since => $composableBuilder(
+    column: $table.since,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $SpacesOrderingComposer get spaceId {
     final $SpacesOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -10286,6 +11212,9 @@ class $SpaceMembersAnnotationComposer
 
   GeneratedColumn<String> get cheer =>
       $composableBuilder(column: $table.cheer, builder: (column) => column);
+
+  GeneratedColumn<int> get since =>
+      $composableBuilder(column: $table.since, builder: (column) => column);
 
   $SpacesAnnotationComposer get spaceId {
     final $SpacesAnnotationComposer composer = $composerBuilder(
@@ -10344,6 +11273,7 @@ class $SpaceMembersTableManager
                 Value<String> role = const Value.absent(),
                 Value<String> name = const Value.absent(),
                 Value<String?> cheer = const Value.absent(),
+                Value<int?> since = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => SpaceMembersCompanion(
                 spaceId: spaceId,
@@ -10351,6 +11281,7 @@ class $SpaceMembersTableManager
                 role: role,
                 name: name,
                 cheer: cheer,
+                since: since,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -10360,6 +11291,7 @@ class $SpaceMembersTableManager
                 required String role,
                 required String name,
                 Value<String?> cheer = const Value.absent(),
+                Value<int?> since = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => SpaceMembersCompanion.insert(
                 spaceId: spaceId,
@@ -10367,6 +11299,7 @@ class $SpaceMembersTableManager
                 role: role,
                 name: name,
                 cheer: cheer,
+                since: since,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -10435,6 +11368,334 @@ typedef $SpaceMembersProcessedTableManager =
       SpaceMemberRow,
       PrefetchHooks Function({bool spaceId})
     >;
+typedef $InvitesCreateCompanionBuilder = InvitesCompanion Function({
+  required String code,
+  required String spaceId,
+  required String role,
+  Value<String?> note,
+  Value<String?> pairCode,
+  required int expiresAt,
+  Value<int> rowid,
+});
+typedef $InvitesUpdateCompanionBuilder = InvitesCompanion Function({
+  Value<String> code,
+  Value<String> spaceId,
+  Value<String> role,
+  Value<String?> note,
+  Value<String?> pairCode,
+  Value<int> expiresAt,
+  Value<int> rowid,
+});
+
+final class $InvitesReferences
+    extends BaseReferences<_$AppDatabase, Invites, InviteRow> {
+  $InvitesReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static Spaces _spaceIdTable(_$AppDatabase db) =>
+      db.spaces.createAlias('invites__space_id__spaces__id');
+
+  $SpacesProcessedTableManager get spaceId {
+    final $_column = $_itemColumn<String>('space_id')!;
+
+    final manager = $SpacesTableManager(
+      $_db,
+      $_db.spaces,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_spaceIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $InvitesFilterComposer extends Composer<_$AppDatabase, Invites> {
+  $InvitesFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get code => $composableBuilder(
+    column: $table.code,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get role => $composableBuilder(
+    column: $table.role,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get pairCode => $composableBuilder(
+    column: $table.pairCode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get expiresAt => $composableBuilder(
+    column: $table.expiresAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $SpacesFilterComposer get spaceId {
+    final $SpacesFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.spaceId,
+      referencedTable: $db.spaces,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $SpacesFilterComposer(
+            $db: $db,
+            $table: $db.spaces,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $InvitesOrderingComposer extends Composer<_$AppDatabase, Invites> {
+  $InvitesOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get code => $composableBuilder(
+    column: $table.code,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get role => $composableBuilder(
+    column: $table.role,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get pairCode => $composableBuilder(
+    column: $table.pairCode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get expiresAt => $composableBuilder(
+    column: $table.expiresAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $SpacesOrderingComposer get spaceId {
+    final $SpacesOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.spaceId,
+      referencedTable: $db.spaces,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $SpacesOrderingComposer(
+            $db: $db,
+            $table: $db.spaces,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $InvitesAnnotationComposer extends Composer<_$AppDatabase, Invites> {
+  $InvitesAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get code =>
+      $composableBuilder(column: $table.code, builder: (column) => column);
+
+  GeneratedColumn<String> get role =>
+      $composableBuilder(column: $table.role, builder: (column) => column);
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<String> get pairCode =>
+      $composableBuilder(column: $table.pairCode, builder: (column) => column);
+
+  GeneratedColumn<int> get expiresAt =>
+      $composableBuilder(column: $table.expiresAt, builder: (column) => column);
+
+  $SpacesAnnotationComposer get spaceId {
+    final $SpacesAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.spaceId,
+      referencedTable: $db.spaces,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $SpacesAnnotationComposer(
+            $db: $db,
+            $table: $db.spaces,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $InvitesTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          Invites,
+          InviteRow,
+          $InvitesFilterComposer,
+          $InvitesOrderingComposer,
+          $InvitesAnnotationComposer,
+          $InvitesCreateCompanionBuilder,
+          $InvitesUpdateCompanionBuilder,
+          (InviteRow, $InvitesReferences),
+          InviteRow,
+          PrefetchHooks Function({bool spaceId})
+        > {
+  $InvitesTableManager(_$AppDatabase db, Invites table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $InvitesFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $InvitesOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $InvitesAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> code = const Value.absent(),
+                Value<String> spaceId = const Value.absent(),
+                Value<String> role = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<String?> pairCode = const Value.absent(),
+                Value<int> expiresAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => InvitesCompanion(
+                code: code,
+                spaceId: spaceId,
+                role: role,
+                note: note,
+                pairCode: pairCode,
+                expiresAt: expiresAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String code,
+                required String spaceId,
+                required String role,
+                Value<String?> note = const Value.absent(),
+                Value<String?> pairCode = const Value.absent(),
+                required int expiresAt,
+                Value<int> rowid = const Value.absent(),
+              }) => InvitesCompanion.insert(
+                code: code,
+                spaceId: spaceId,
+                role: role,
+                note: note,
+                pairCode: pairCode,
+                expiresAt: expiresAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<Invites, InviteRow>(table),
+                  $InvitesReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({spaceId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (spaceId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.spaceId,
+                        referencedTable: $InvitesReferences._spaceIdTable(db),
+                        referencedColumn: $InvitesReferences
+                            ._spaceIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $InvitesProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      Invites,
+      InviteRow,
+      $InvitesFilterComposer,
+      $InvitesOrderingComposer,
+      $InvitesAnnotationComposer,
+      $InvitesCreateCompanionBuilder,
+      $InvitesUpdateCompanionBuilder,
+      (InviteRow, $InvitesReferences),
+      InviteRow,
+      PrefetchHooks Function({bool spaceId})
+    >;
 typedef $RoutinesCreateCompanionBuilder = RoutinesCompanion Function({
   required String id,
   required String spaceId,
@@ -10451,6 +11712,9 @@ typedef $RoutinesCreateCompanionBuilder = RoutinesCompanion Function({
   required int updatedAt,
   Value<String> colour,
   Value<String?> timeZone,
+  Value<String?> changedBy,
+  Value<String?> why,
+  Value<String?> sharedFrom,
   Value<int> rowid,
 });
 typedef $RoutinesUpdateCompanionBuilder = RoutinesCompanion Function({
@@ -10469,6 +11733,9 @@ typedef $RoutinesUpdateCompanionBuilder = RoutinesCompanion Function({
   Value<int> updatedAt,
   Value<String> colour,
   Value<String?> timeZone,
+  Value<String?> changedBy,
+  Value<String?> why,
+  Value<String?> sharedFrom,
   Value<int> rowid,
 });
 
@@ -10683,6 +11950,21 @@ class $RoutinesFilterComposer extends Composer<_$AppDatabase, Routines> {
 
   ColumnFilters<String> get timeZone => $composableBuilder(
     column: $table.timeZone,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get changedBy => $composableBuilder(
+    column: $table.changedBy,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get why => $composableBuilder(
+    column: $table.why,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sharedFrom => $composableBuilder(
+    column: $table.sharedFrom,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -10938,6 +12220,21 @@ class $RoutinesOrderingComposer extends Composer<_$AppDatabase, Routines> {
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get changedBy => $composableBuilder(
+    column: $table.changedBy,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get why => $composableBuilder(
+    column: $table.why,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sharedFrom => $composableBuilder(
+    column: $table.sharedFrom,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $SpacesOrderingComposer get spaceId {
     final $SpacesOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -11011,6 +12308,17 @@ class $RoutinesAnnotationComposer extends Composer<_$AppDatabase, Routines> {
 
   GeneratedColumn<String> get timeZone =>
       $composableBuilder(column: $table.timeZone, builder: (column) => column);
+
+  GeneratedColumn<String> get changedBy =>
+      $composableBuilder(column: $table.changedBy, builder: (column) => column);
+
+  GeneratedColumn<String> get why =>
+      $composableBuilder(column: $table.why, builder: (column) => column);
+
+  GeneratedColumn<String> get sharedFrom => $composableBuilder(
+    column: $table.sharedFrom,
+    builder: (column) => column,
+  );
 
   $SpacesAnnotationComposer get spaceId {
     final $SpacesAnnotationComposer composer = $composerBuilder(
@@ -11237,6 +12545,9 @@ class $RoutinesTableManager
                 Value<int> updatedAt = const Value.absent(),
                 Value<String> colour = const Value.absent(),
                 Value<String?> timeZone = const Value.absent(),
+                Value<String?> changedBy = const Value.absent(),
+                Value<String?> why = const Value.absent(),
+                Value<String?> sharedFrom = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => RoutinesCompanion(
                 id: id,
@@ -11254,6 +12565,9 @@ class $RoutinesTableManager
                 updatedAt: updatedAt,
                 colour: colour,
                 timeZone: timeZone,
+                changedBy: changedBy,
+                why: why,
+                sharedFrom: sharedFrom,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -11273,6 +12587,9 @@ class $RoutinesTableManager
                 required int updatedAt,
                 Value<String> colour = const Value.absent(),
                 Value<String?> timeZone = const Value.absent(),
+                Value<String?> changedBy = const Value.absent(),
+                Value<String?> why = const Value.absent(),
+                Value<String?> sharedFrom = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => RoutinesCompanion.insert(
                 id: id,
@@ -11290,6 +12607,9 @@ class $RoutinesTableManager
                 updatedAt: updatedAt,
                 colour: colour,
                 timeZone: timeZone,
+                changedBy: changedBy,
+                why: why,
+                sharedFrom: sharedFrom,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -15907,6 +17227,7 @@ class $AppDatabaseManager {
   $SpacesTableManager get spaces => $SpacesTableManager(_db, _db.spaces);
   $SpaceMembersTableManager get spaceMembers =>
       $SpaceMembersTableManager(_db, _db.spaceMembers);
+  $InvitesTableManager get invites => $InvitesTableManager(_db, _db.invites);
   $RoutinesTableManager get routines =>
       $RoutinesTableManager(_db, _db.routines);
   $RoutineVersionsTableManager get routineVersions =>

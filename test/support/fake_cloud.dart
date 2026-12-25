@@ -89,6 +89,10 @@ class FakeCloud implements Cloud {
       switch (value) {
         case NoValue():
           result.remove(key);
+        case AddToList(value: final item):
+          result[key] = {...?old[key] as List?, item}.toList();
+        case TakeFromList(value: final item):
+          result[key] = [...?old[key] as List?]..remove(item);
         case ServerTime():
           result[key] = _time;
         case final Map<String, Object?> map:

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:daytwine/data/database/app_database.dart';
+import 'package:daytwine/data/people_store.dart';
 import 'package:daytwine/data/remote/account_store.dart';
 import 'package:daytwine/data/remote/accounts.dart';
 import 'package:daytwine/data/remote/cloud.dart';
@@ -45,6 +46,7 @@ class AccountWork {
     if (!await isWaiting(_db, 'private/name')) {
       await enqueue(_db, 'private/name');
     }
+    await enqueueAbout(_db);
   });
 
   Future<void> setSync({required bool isOn}) =>

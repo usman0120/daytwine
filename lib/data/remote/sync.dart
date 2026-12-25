@@ -3,11 +3,15 @@ import 'dart:convert';
 
 import 'package:daytwine/core/clock.dart';
 import 'package:daytwine/data/database/app_database.dart';
+import 'package:daytwine/data/inbox_store.dart';
 import 'package:daytwine/data/own_space.dart';
+import 'package:daytwine/data/people_store.dart';
 import 'package:daytwine/data/remote/account_store.dart';
 import 'package:daytwine/data/remote/cloud.dart';
 import 'package:daytwine/data/remote/doc_codec.dart';
 import 'package:daytwine/data/remote/outbox.dart';
+import 'package:daytwine/data/remote/plan_rows.dart';
+import 'package:daytwine/data/routine_store.dart';
 import 'package:daytwine/domain/day.dart';
 import 'package:drift/drift.dart';
 
@@ -29,6 +33,8 @@ class Sync {
   final AppDatabase _db;
   final Cloud _cloud;
   final Clock _clock;
+  late final _plans = PlanRows(_db, clock: _clock);
+  late final _inbox = InboxStore(_db, clock: _clock);
   Future<void> _last = Future.value();
 
   int get _now => _clock.nowUtc().millisecondsSinceEpoch ~/ 1000;
@@ -78,21 +84,56 @@ class Sync {
     return result;
   }
 
-  /// Deletes everything of the person from the cloud.
+  /// Deletes everything of the person from the cloud. People they help keep
+  /// their own plan and its history (X3).
   Future<void> deleteAll(String uid) async {
-    final own = 'spaces/p_$uid';
-    // Parts first: without the space nobody could reach them any more.
-    for (final part in const ['days', 'routines', 'updates']) {
-      final docs = await _cloud.changed('$own/$part');
-      for (var i = 0; i < docs.length; i += _together) {
-        await _cloud.write([
-          for (final doc in docs.skip(i).take(_together)) DeleteDoc(doc.path),
-        ]);
+    final codes = {
+      for (final invite in await _db.select(_db.invites).get()) ...[
+        invite.code,
+        ?invite.pairCode,
+      ],
+    };
+    await _write([for (final code in codes) DeleteDoc('invites/$code')]);
+    for (final space in await _cloud.spacesOf(uid)) {
+      final roles = space.data['members'];
+      final role = roles is Map<String, Object?> ? roles[uid] : null;
+      final isAlone = (space.data['memberIds'] as List?)?.length == 1;
+      if (space.path == 'spaces/p_$uid') continue;
+      if (role == 'doer' || (isAlone && space.data['ownerUid'] == uid)) {
+        await deleteSpace(space.path);
+      } else {
+        await _cloud.write([_removal(space.path, uid)]);
       }
     }
     await _cloud.write([DeleteDoc('users/$uid')]);
-    if (await _cloud.read(own) != null) await _cloud.write([DeleteDoc(own)]);
+    final own = 'spaces/p_$uid';
+    if (await _cloud.read(own) != null) await deleteSpace(own);
   }
+
+  /// Deletes a plan with everything in it.
+  Future<void> deleteSpace(String path) async {
+    // Parts first: without the space nobody could reach them any more.
+    for (final part in const ['days', 'routines', 'updates']) {
+      final docs = await _cloud.changed('$path/$part');
+      await _write([for (final doc in docs) DeleteDoc(doc.path)]);
+    }
+    await _cloud.write([DeleteDoc(path)]);
+  }
+
+  Future<void> _write(List<CloudWrite> writes) async {
+    for (var i = 0; i < writes.length; i += _together) {
+      await _cloud.write(writes.skip(i).take(_together).toList());
+    }
+  }
+
+  static PutDoc _removal(String space, String uid, {bool isDoer = false}) =>
+      PutDoc(space, {
+        'members': {uid: const NoValue()},
+        'names': {uid: const NoValue()},
+        'memberIds': TakeFromList(uid),
+        if (isDoer) 'doerUid': null,
+        'updatedAt': const ServerTime(),
+      }, merge: true);
 
   // ---- Where each part stands ----
 
@@ -159,13 +200,26 @@ class Sync {
               )
               ..orderBy([(o) => OrderingTerm(expression: o.seq)]))
             .get();
+    final resting = {
+      for (final space in await _plans.open())
+        if (space.paused == 1 && space.myRole == 'doer') space.id,
+    };
+    // Nothing new goes out of a plan whose sharing rests (S7).
+    rows.removeWhere(
+      (row) => switch (row.path.split('/')) {
+        ['spaces', final space, 'days' || 'updates', _] => resting.contains(
+          space,
+        ),
+        _ => false,
+      },
+    );
     if (rows.isEmpty) return;
-    final parcel = _Parcel(_db, account);
+    final parcel = _Parcel(_db, account, _plans);
     for (final row in rows) {
       await parcel.add(row);
     }
     // What the days name must be there first.
-    final (first, days) = await parcel.pack();
+    final (first, days, last) = await parcel.pack();
     for (var i = 0; i < first.length; i += _together) {
       final part = first.skip(i).take(_together).toList();
       if (!await _send(part) && part.length > 1) {
@@ -179,6 +233,9 @@ class Sync {
       await Future.wait([
         for (final item in days.skip(i).take(10)) _send([item]),
       ]);
+    }
+    for (final item in last) {
+      await _send([item]);
     }
   }
 
@@ -223,6 +280,9 @@ class Sync {
     await (_db.delete(
       _db.outbox,
     )..where((o) => o.seq.isIn([for (final row in rows) row.seq]))).go();
+    for (final item in items) {
+      await item.onSent?.call();
+    }
     return true;
   }
 
@@ -250,55 +310,181 @@ class Sync {
     }
     if (_latest(spaces) case final latest?) await _setCursor('spaces', latest);
     await _pullDays(uid, personalSpace);
+    for (final plan in await _plans.open()) {
+      await _unlessEnded(plan.id, () => _pullDays(uid, plan.id));
+    }
+  }
+
+  /// The cloud says no when the person is not in the plan any more. Then it
+  /// closes here, without a reason (S7).
+  Future<void> _unlessEnded(String space, Future<void> Function() read) async {
+    try {
+      await read();
+    } on CloudException catch (error) {
+      if (error.problem != CloudProblem.refused) rethrow;
+      final plan = await _plans.space(space);
+      // One's own routines stay, whatever happens in the cloud.
+      if (plan == null || plan.myRole == 'doer') return;
+      await _db.transaction(() => closePlan(_db, space, now: _now));
+    }
   }
 
   Future<void> _pullSpace(String uid, CloudDoc space) async {
-    if (space.path != 'spaces/p_$uid') return;
-    await _db.transaction(() => ownSpace(_db));
-    await _pullRoutines(uid, personalSpace);
-    final own = await _cloud.read('users/$uid');
-    if (own != null) await _applyOwn(own.data);
+    if (space.path == 'spaces/p_$uid') {
+      await _db.transaction(() => ownSpace(_db));
+      await _pullRoutines(uid, personalSpace);
+      final own = await _cloud.read('users/$uid');
+      if (own != null) await _applyOwn(own.data);
+      return;
+    }
+    if (!await _plans.applySpace(uid, space)) return;
+    final id = space.path.split('/').last;
+    await _unlessEnded(id, () async {
+      await _pullRoutines(uid, id);
+      await _pullUpdates(uid, id);
+    });
   }
+
+  /// Reads one plan at once, after the person joined it or made it.
+  Future<void> open(String uid, String id) async {
+    final space = await _cloud.read('spaces/$id');
+    if (space == null) throw const CloudException(CloudProblem.refused);
+    await _plans.applySpace(uid, space, isQuiet: true);
+    await _pullRoutines(uid, id, isQuiet: true);
+  }
+
+  Future<void> _pullUpdates(String uid, String space) async {
+    final name = 'spaces/$space/updates';
+    final after = await _cursor(name);
+    final docs = await _cloud.changed(name, after: _after(after));
+    for (final doc in docs) {
+      // A new phone does not tell of old ones.
+      await _plans.applyUpdate(uid, space, doc, isNew: after != null);
+    }
+    await _setCursor(
+      name,
+      _latest(docs) ?? DateTime.fromMicrosecondsSinceEpoch(1, isUtc: true),
+    );
+  }
+
+  /// Follows one day of a plan while its page is open.
+  Stream<void> follow(String uid, String space, Day day) =>
+      _cloud.watch('spaces/$space/days/$day').asyncMap((doc) async {
+        if (doc != null) await _applyDay(uid, space, doc);
+      });
 
   static String cloudId(String uid, String space) =>
       space == personalSpace ? 'p_$uid' : space;
 
-  Future<void> _pullRoutines(String uid, String space) async {
+  Future<void> _pullRoutines(
+    String uid,
+    String space, {
+    bool isQuiet = false,
+  }) async {
     final name = 'spaces/${cloudId(uid, space)}/routines';
-    final docs = await _cloud.changed(name, after: _after(await _cursor(name)));
+    final after = await _cursor(name);
+    final docs = await _cloud.changed(name, after: _after(after));
     for (final doc in docs) {
-      await _applyRoutine(space, doc);
+      await _applyRoutine(uid, space, doc, isNew: after != null && !isQuiet);
     }
-    if (_latest(docs) case final latest?) await _setCursor(name, latest);
+    await _setCursor(
+      name,
+      _latest(docs) ?? DateTime.fromMicrosecondsSinceEpoch(1, isUtc: true),
+    );
   }
 
-  Future<void> _applyRoutine(String space, CloudDoc doc) =>
-      _db.transaction(() async {
-        final id = doc.path.split('/').last;
-        // This phone's own change is newer and goes out next.
-        if (await isWaiting(_db, 'spaces/$space/routines/$id')) return;
-        final read = routineFromCloud(
-          id,
-          doc.data,
+  Future<void> _applyRoutine(
+    String uid,
+    String space,
+    CloudDoc doc, {
+    bool isNew = false,
+  }) => _db.transaction(() async {
+    final id = doc.path.split('/').last;
+    // This phone's own change is newer and goes out next.
+    if (await isWaiting(_db, 'spaces/$space/routines/$id')) return;
+    final plan = await _plans.space(space);
+    final isDoer = plan?.myRole == 'doer';
+    final byMe = doc.data['changedBy'] == uid;
+    final known = await (_db.select(
+      _db.routines,
+    )..where((r) => r.id.equals(id))).getSingleOrNull();
+    if (doc.data['moved'] == true) {
+      // The doer took it out of the plan. On their own phones it is somewhere
+      // else now.
+      if (known != null && known.spaceId == space && !isDoer) {
+        await (_db.delete(_db.routines)..where((r) => r.id.equals(id))).go();
+      }
+      return;
+    }
+    final read = routineFromCloud(
+      id,
+      doc.data,
+      spaceId: space,
+      updatedAt: _seconds(doc.updatedAt),
+      clips: !isDoer,
+    );
+    if (read == null) return;
+    // An ID of another space is not theirs to change. Only the doer's own
+    // phones move a routine from one plan to another.
+    if (known != null &&
+        known.spaceId != space &&
+        !(isDoer &&
+            byMe &&
+            (await _plans.space(known.spaceId))?.myRole == 'doer')) {
+      return;
+    }
+    final author = doc.data['changedBy'];
+    var row = read.routine;
+    if (isDoer) {
+      if (byMe || known?.status != 'active') {
+        row = row.copyWith(changedBy: const Value(null));
+      } else if (known != null && isNew) {
+        await _keepBefore(known, '$author');
+      }
+      if (isNew && known == null && read.routine.status.value == 'proposed') {
+        await _inbox.add(
+          'suggestion/$id',
+          InboxKind.suggestion,
           spaceId: space,
-          updatedAt: doc.updatedAt.millisecondsSinceEpoch ~/ 1000,
+          ref: id,
         );
-        if (read == null) return;
-        final known = await (_db.select(
-          _db.routines,
-        )..where((r) => r.id.equals(id))).getSingleOrNull();
-        // An ID of another space is not theirs to change.
-        if (known != null && known.spaceId != space) return;
-        await _db
-            .into(_db.routines)
-            .insert(read.routine, onConflict: DoUpdate((_) => read.routine));
-        await (_db.delete(
-          _db.routineVersions,
-        )..where((v) => v.routineId.equals(id))).go();
-        for (final version in read.versions) {
-          await _db.into(_db.routineVersions).insert(version);
-        }
-      });
+      }
+      if (byMe) await writeKey(_db, RoutineStore.beforeKey(id), null);
+    }
+    await _db.into(_db.routines).insert(row, onConflict: DoUpdate((_) => row));
+    await (_db.delete(
+      _db.routineVersions,
+    )..where((v) => v.routineId.equals(id))).go();
+    for (final version in read.versions) {
+      await _db.into(_db.routineVersions).insert(version);
+    }
+  });
+
+  /// What the routine was, so the doer can change it back.
+  Future<void> _keepBefore(RoutineRow known, String author) async {
+    final key = RoutineStore.beforeKey(known.id);
+    if (await readKey(_db, key) == null) {
+      final versions = await (_db.select(
+        _db.routineVersions,
+      )..where((v) => v.routineId.equals(known.id))).get();
+      await writeKey(
+        _db,
+        key,
+        jsonEncode({
+          'routine': known.toJson(),
+          'versions': [for (final version in versions) version.toJson()],
+        }),
+      );
+    }
+    await _inbox.renew(
+      'changed/${known.id}',
+      InboxKind.changed,
+      spaceId: known.spaceId,
+      ref: known.id,
+    );
+  }
+
+  static int _seconds(DateTime at) => at.millisecondsSinceEpoch ~/ 1000;
 
   Future<void> _pullDays(String uid, String space) async {
     final name = 'spaces/${cloudId(uid, space)}/days';
@@ -324,7 +510,7 @@ class Sync {
       final routine = await _cloud.read(
         'spaces/${cloudId(uid, space)}/routines/$id',
       );
-      if (routine != null) await _applyRoutine(space, routine);
+      if (routine != null) await _applyRoutine(uid, space, routine);
     }
     await _db.transaction(() async {
       for (final event in events) {
@@ -333,13 +519,36 @@ class Sync {
             .into(_db.events)
             .insert(event, mode: InsertMode.insertOrIgnore);
       }
-      if (space == personalSpace) await _applyNote(day, doc.data['n']);
+      if (space == personalSpace) {
+        await _applyNote(day, doc.data['n']);
+      } else {
+        await _db.customUpdate(
+          'UPDATE spaces SET synced_at = max(coalesce(synced_at, 0), ?) '
+          "WHERE id = ? AND my_role <> 'doer'",
+          variables: [
+            Variable.withInt(_seconds(doc.updatedAt)),
+            Variable.withString(space),
+          ],
+          updates: {_db.spaces},
+        );
+      }
     });
   }
 
+  /// Whether an entry of [space] may name [routine]. A routine the person
+  /// does themself may have moved to another plan since.
   Future<bool> _knows(String space, String routine) async =>
-      await (_db.select(_db.routines)
-            ..where((r) => r.id.equals(routine) & r.spaceId.equals(space)))
+      await _db
+          .customSelect(
+            'SELECT 1 FROM routines r JOIN spaces s ON s.id = r.space_id '
+            "WHERE r.id = ?1 AND (r.space_id = ?2 OR (s.my_role = 'doer' "
+            'AND EXISTS (SELECT 1 FROM spaces o WHERE o.id = ?2 '
+            "AND o.my_role = 'doer')))",
+            variables: [
+              Variable.withString(routine),
+              Variable.withString(space),
+            ],
+          )
           .getSingleOrNull() !=
       null;
 
@@ -501,21 +710,25 @@ class Sync {
 
 /// Something that goes out together, and the rows it settles.
 class _Item {
-  _Item(this.rows, this.writes, {this.touches = const {}});
+  _Item(this.rows, this.writes, {this.touches = const {}, this.onSent});
 
   final List<OutboxRow> rows;
   final List<CloudWrite> writes;
 
   /// Spaces whose other phones should look for the change.
   final Set<String> touches;
+
+  /// Runs once the cloud has it.
+  final Future<void> Function()? onSent;
 }
 
 /// Joins what waits into as few writes as possible.
 class _Parcel {
-  _Parcel(this._db, this._account);
+  _Parcel(this._db, this._account, this._plans);
 
   final AppDatabase _db;
   final Account _account;
+  final PlanRows _plans;
   final Map<String, List<OutboxRow>> _byPath = {};
 
   String get _uid => _account.uid;
@@ -523,9 +736,12 @@ class _Parcel {
   Future<void> add(OutboxRow row) async =>
       _byPath.putIfAbsent(row.path, () => []).add(row);
 
-  /// First what days depend on, then the days.
-  Future<(List<_Item>, List<_Item>)> pack() async {
+  /// First what days depend on, then the days, and last what ends something.
+  /// Those go one by one, because the rules look at them alone.
+  Future<(List<_Item>, List<_Item>, List<_Item>)> pack() async {
     final first = <_Item>[];
+    final last = <_Item>[];
+    final abouts = <String, List<OutboxRow>>{};
     final days = <(String, Day), _Item>{};
     final own = <String, Object?>{};
     final ownRows = <OutboxRow>[];
@@ -551,6 +767,22 @@ class _Parcel {
               .putIfAbsent((personalSpace, Day.parse(day)), () => _Item([], []))
               .rows
               .addAll(rows);
+        case ['spaces', final space, 'about' || 'cheer']:
+          abouts.putIfAbsent(space, () => []).addAll(rows);
+        case ['spaces', final space, 'updates', final day]:
+          first.add(await _update(space, Day.parse(day), rows));
+        case ['spaces', final space, 'remove', final uid]:
+          last.add(_Item(rows, [Sync._removal('spaces/$space', uid)]));
+        case ['reports', _]:
+          first.add(
+            _Item(rows, [
+              PutDoc(path, {
+                ...jsonDecode(rows.first.payload) as Map<String, Object?>,
+                'by': _uid,
+                'at': const ServerTime(),
+              }),
+            ]),
+          );
         case ['spaces', final space, 'pauses', final id]:
           mine(rows, 'pauses', {id: await _pause(space, id)});
         case ['private', 'goals', final id]:
@@ -568,6 +800,9 @@ class _Parcel {
           ownRows.addAll(rows);
           own['name'] = _account.name;
       }
+    }
+    for (final MapEntry(key: space, value: rows) in abouts.entries) {
+      first.add(await _about(space, rows));
     }
     if (ownRows.isNotEmpty) {
       first.add(
@@ -588,7 +823,56 @@ class _Parcel {
         item.writes.add(write);
       }
     }
-    return (first, days.values.toList());
+    return (first, days.values.toList(), last);
+  }
+
+  /// The names, the clock, the pauses and the kind word of one plan.
+  Future<_Item> _about(String space, List<OutboxRow> rows) async {
+    if (await _plans.space(space) == null) return _Item(rows, []);
+    final word =
+        await (_db.select(_db.spaceMembers)
+              ..where((m) => m.spaceId.equals(space) & m.uid.equals(_uid)))
+            .getSingleOrNull();
+    final cheer = switch (word?.cheer) {
+      final saved? when rows.any((r) => r.path.endsWith('/cheer')) =>
+        (jsonDecode(saved) as Map<String, Object?>)['k'],
+      _ => null,
+    };
+    return _Item(rows, [
+      PutDoc('spaces/$space', {
+        if (rows.any((r) => r.path.endsWith('/about')))
+          ...await _plans.about(
+            space,
+            uid: _uid,
+            name: _account.name,
+            touched: {
+              for (final row in rows)
+                if (jsonDecode(row.payload) case {'pause': final String id}) id,
+            },
+          ),
+        if (cheer != null)
+          'cheer': {
+            _uid: {'k': cheer, 'at': const ServerTime()},
+          },
+        'updatedAt': const ServerTime(),
+      }, merge: true),
+    ]);
+  }
+
+  Future<_Item> _update(String space, Day day, List<OutboxRow> rows) async {
+    final data = await _plans.updateToCloud(_uid, space, day);
+    if (data == null) return _Item(rows, []);
+    return _Item(
+      rows,
+      [
+        PutDoc('spaces/$space/updates/$day', {
+          ...data,
+          'updatedAt': const ServerTime(),
+        }, merge: true),
+      ],
+      touches: {'spaces/$space'},
+      onSent: () => _plans.updateSent(space, day),
+    );
   }
 
   Future<_Item> _routine(String space, String id, List<OutboxRow> rows) async {
@@ -606,7 +890,9 @@ class _Parcel {
       rows,
       [
         PutDoc('$cloud/routines/$id', {
-          ...routineToCloud(row, versions, uid: _uid),
+          ...row.spaceId == space
+              ? routineToCloud(row, versions, uid: _uid)
+              : movedRoutineToCloud(row, uid: _uid),
           'updatedAt': const ServerTime(),
         }),
       ],

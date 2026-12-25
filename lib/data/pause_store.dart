@@ -1,8 +1,7 @@
-import 'dart:convert';
-
 import 'package:daytwine/data/database/app_database.dart';
 import 'package:daytwine/data/day_log.dart';
 import 'package:daytwine/data/own_space.dart';
+import 'package:daytwine/data/remote/outbox.dart';
 import 'package:daytwine/domain/day.dart';
 import 'package:drift/drift.dart';
 import 'package:meta/meta.dart';
@@ -127,12 +126,11 @@ class PauseStore {
     return [for (final space in mine) space.id];
   }
 
-  Future<void> _queue(String space, String id) => _db
-      .into(_db.outbox)
-      .insert(
-        OutboxCompanion.insert(
-          path: 'spaces/$space/pauses/$id',
-          payload: jsonEncode({'pause': id}),
-        ),
-      );
+  Future<void> _queue(String space, String id) async {
+    await enqueue(_db, 'spaces/$space/pauses/$id', {'pause': id});
+    // The others in a plan learn the dates, and never the reason.
+    if (space != personalSpace) {
+      await enqueue(_db, 'spaces/$space/about', {'pause': id});
+    }
+  }
 }

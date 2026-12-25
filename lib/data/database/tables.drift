@@ -8,11 +8,17 @@ CREATE TABLE spaces (
   doer_profile_id TEXT REFERENCES profiles(id), owner_uid TEXT,
   my_role TEXT NOT NULL CHECK (my_role IN ('doer','helper','parent')),
   title TEXT NOT NULL, pair_id TEXT, parent_confirms INTEGER NOT NULL DEFAULT 0,
-  synced_at INTEGER, ended_at INTEGER) AS SpaceRow;
+  synced_at INTEGER, ended_at INTEGER,
+  -- Sharing rests. The last two are choices of this phone only.
+  paused INTEGER NOT NULL DEFAULT 0, tell_updates INTEGER NOT NULL DEFAULT 0, summary_at INTEGER) AS SpaceRow;
 CREATE TABLE space_members (
   space_id TEXT NOT NULL REFERENCES spaces(id) ON DELETE CASCADE,
-  uid TEXT NOT NULL, role TEXT NOT NULL, name TEXT NOT NULL, cheer TEXT,
+  uid TEXT NOT NULL, role TEXT NOT NULL, name TEXT NOT NULL, cheer TEXT, since INTEGER,
   PRIMARY KEY (space_id, uid)) AS SpaceMemberRow;
+-- Invites this phone made. They are in the cloud too.
+CREATE TABLE invites (
+  code TEXT NOT NULL PRIMARY KEY, space_id TEXT NOT NULL REFERENCES spaces(id) ON DELETE CASCADE,
+  role TEXT NOT NULL, note TEXT, pair_code TEXT, expires_at INTEGER NOT NULL) AS InviteRow;
 CREATE TABLE routines (
   id TEXT NOT NULL PRIMARY KEY, space_id TEXT NOT NULL REFERENCES spaces(id) ON DELETE CASCADE,
   title TEXT NOT NULL, icon TEXT NOT NULL, pack TEXT, prayer TEXT,
@@ -21,7 +27,9 @@ CREATE TABLE routines (
   sort_order INTEGER NOT NULL DEFAULT 0, created_by TEXT,
   created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL,
   -- A name from design/tokens.json. The zone is null when it follows the doer.
-  colour TEXT NOT NULL DEFAULT 'indigo', time_zone TEXT) AS RoutineRow;
+  colour TEXT NOT NULL DEFAULT 'indigo', time_zone TEXT,
+  -- Who changed it last, why it was suggested, and since when others see it.
+  changed_by TEXT, why TEXT CHECK (length(why) <= 140), shared_from TEXT) AS RoutineRow;
 CREATE TABLE routine_versions (
   routine_id TEXT NOT NULL REFERENCES routines(id) ON DELETE CASCADE,
   from_day TEXT NOT NULL, repeat TEXT NOT NULL, target REAL NOT NULL DEFAULT 1,

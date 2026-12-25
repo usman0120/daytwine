@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:daytwine/app/day_widget_work.dart';
 import 'package:daytwine/app/providers.dart';
 import 'package:daytwine/app/reminders/reminder_sync.dart';
 import 'package:daytwine/app/reminders/reminder_work.dart';
@@ -64,6 +65,8 @@ class _ReminderKeeperState extends ConsumerState<ReminderKeeper> {
     if (!mounted) return;
     // After "Force stop" Android has forgotten every alarm.
     await sync.run(fresh: !_opened);
+    if (!mounted) return;
+    await ref.read(dayWidgetWorkProvider).run();
     if (!mounted || _opened) return;
     _opened = true;
     await ref.read(alarmsProvider).startDailyJob();
@@ -78,7 +81,9 @@ class _ReminderKeeperState extends ConsumerState<ReminderKeeper> {
   void _planSoon() {
     _soon?.cancel();
     _soon = Timer(const Duration(milliseconds: 500), () {
-      if (mounted) unawaited(ref.read(reminderSyncProvider).run());
+      if (!mounted) return;
+      unawaited(ref.read(reminderSyncProvider).run());
+      unawaited(ref.read(dayWidgetWorkProvider).run());
     });
   }
 

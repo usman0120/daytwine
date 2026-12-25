@@ -14,6 +14,7 @@ import 'package:daytwine/data/people_store.dart';
 import 'package:daytwine/data/update_store.dart';
 import 'package:daytwine/domain/kind_word.dart';
 import 'package:daytwine/domain/local_time.dart';
+import 'package:daytwine/features/child/child_day.dart';
 import 'package:daytwine/features/people/kind_sheet.dart';
 import 'package:daytwine/features/people/people_providers.dart';
 import 'package:daytwine/features/people/people_screen.dart';
@@ -108,7 +109,6 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
       value: _when(text, entry.at),
       onTap: () => context.push('/calendar/recap?from=${entry.ref}'),
     ),
-    InboxKind.confirm => null,
     _ => _fromPeople(text, entry),
   };
 
@@ -192,7 +192,16 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
           value: value,
           isInfo: true,
         );
-      case InboxKind.recap || InboxKind.confirm:
+      case InboxKind.confirm:
+        final waiting = ref.watch(childDayProvider(plan.id))?.waiting ?? 0;
+        if (waiting == 0) return null;
+        return row(
+          AppIcon.star,
+          text.nameNeedsConfirm(plan.name),
+          text.nToConfirm(numberText(text, waiting.toDouble())),
+          '/people/confirm?id=${plan.id}',
+        );
+      case InboxKind.recap:
         return null;
     }
   }

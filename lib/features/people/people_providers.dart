@@ -61,7 +61,10 @@ final planRoutinesProvider = StreamProvider.autoDispose
         from: range.from,
         to: range.to,
         today: range.today,
-        knownBefore: arrived == null
+        // A child's own phone is this one.
+        knownBefore: plan != null && plan.isChild && plan.zone == null
+            ? null
+            : arrived == null
             ? range.from
             : dayAt(arrived, ref.watch(theirClockProvider(range.space)).zone),
       );

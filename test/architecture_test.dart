@@ -36,7 +36,7 @@ void main() {
 
   test('only lib/platform imports phone packages', () {
     final banned = RegExp(
-      "import 'package:(flutter_local_notifications|home_widget|workmanager|permission_handler)",
+      "import 'package:(flutter_local_notifications|phone_widget|workmanager|permission_handler)",
     );
     expect(offenders(banned, (p) => !p.startsWith('lib/platform/')), isEmpty);
   });

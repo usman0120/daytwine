@@ -7305,6 +7305,138 @@ abstract class AppText {
   /// In en, this message translates to:
   /// **'Prayer'**
   String get prayerStamp;
+
+  /// No description provided for @nToConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} to confirm'**
+  String nToConfirm(String count);
+
+  /// No description provided for @nWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} waiting'**
+  String nWaiting(String count);
+
+  /// No description provided for @nothingToConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to confirm right now'**
+  String get nothingToConfirm;
+
+  /// No description provided for @markedByAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked by {name} at {time}'**
+  String markedByAt(String name, String time);
+
+  /// No description provided for @nameAndDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {day}'**
+  String nameAndDay(String name, String day);
+
+  /// No description provided for @greatJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Great job, {name}!'**
+  String greatJob(String name);
+
+  /// No description provided for @keepHolding.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep holding the button'**
+  String get keepHolding;
+
+  /// No description provided for @showYouAreAGrownUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this phone\'s lock to leave child mode'**
+  String get showYouAreAGrownUp;
+
+  /// No description provided for @leavingChildMode.
+  ///
+  /// In en, this message translates to:
+  /// **'To leave child mode, hold the button at the bottom. Then this phone asks for its lock, if it has one.'**
+  String get leavingChildMode;
+
+  /// No description provided for @childIsGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This profile is not on this phone any more.'**
+  String get childIsGone;
+
+  /// No description provided for @addRoutineForName.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a routine for {name}'**
+  String addRoutineForName(String name);
+
+  /// No description provided for @removesChildHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Deletes the steps and their history. This cannot be undone.'**
+  String get removesChildHere;
+
+  /// No description provided for @removesChildShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Takes the profile off your phone. The other parent keeps it.'**
+  String get removesChildShared;
+
+  /// No description provided for @otherParentWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'The name, the steps and what was done go online, so both phones can show them.'**
+  String get otherParentWhy;
+
+  /// No description provided for @parentOfName.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} asks you to help with {child}'**
+  String parentOfName(String name, String child);
+
+  /// No description provided for @nameNeedsConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} finished some steps'**
+  String nameNeedsConfirm(String name);
+
+  /// No description provided for @unlockDaytwine.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock Daytwine'**
+  String get unlockDaytwine;
+
+  /// No description provided for @unlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock'**
+  String get unlock;
+
+  /// No description provided for @daytwineIsLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Daytwine is locked'**
+  String get daytwineIsLocked;
+
+  /// No description provided for @setAScreenLockFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a screen lock on this phone first'**
+  String get setAScreenLockFirst;
+
+  /// No description provided for @widgetWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'Your day and the next three routines'**
+  String get widgetWhat;
+
+  /// No description provided for @widgetByHand.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold an empty place on your home screen, then choose Widgets and Daytwine.'**
+  String get widgetByHand;
 }
 
 class _AppTextDelegate extends LocalizationsDelegate<AppText> {

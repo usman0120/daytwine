@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Daytwine</string>
+    <string name="widget_description">آپ کا دن اور اگلے تین معمول</string>
+    <string name="widget_walk">چہل قدمی</string>
+    <string name="widget_water">پانی</string>
+    <string name="widget_read">مطالعہ</string>
+</resources>

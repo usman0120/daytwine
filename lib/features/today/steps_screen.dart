@@ -1,11 +1,9 @@
 import 'package:daytwine/app/l10n/app_localizations.dart';
 import 'package:daytwine/app/providers.dart';
 import 'package:daytwine/app/theme/theme.dart';
-import 'package:daytwine/app/theme/tokens.dart';
-import 'package:daytwine/app/widgets/app_icon.dart';
 import 'package:daytwine/app/widgets/app_page.dart';
+import 'package:daytwine/app/widgets/step_picture.dart';
 import 'package:daytwine/app/widgets/wide_button.dart';
-import 'package:daytwine/app/words.dart';
 import 'package:daytwine/domain/day.dart';
 import 'package:daytwine/features/today/today_actions.dart';
 import 'package:daytwine/features/today/today_providers.dart';
@@ -88,27 +86,15 @@ class _StepsScreenState extends ConsumerState<StepsScreen> {
         child: Column(
           spacing: 22,
           children: [
-            Row(
-              spacing: 6,
-              children: [
-                for (final step in steps)
-                  Expanded(
-                    child: Container(
-                      height: 12,
-                      decoration: BoxDecoration(
-                        color: finished.contains(step)
-                            ? context.palette.primary
-                            : context.palette.empty,
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                    ),
-                  ),
-              ],
-            ),
+            StepBars([for (final step in steps) finished.contains(step)]),
             if (at == null)
-              const _Star()
+              const StepPicture.star()
             else
-              _Number(at + 1, colour: colourOf(row.routine)),
+              StepPicture(
+                steps[at],
+                number: at + 1,
+                colour: colourOf(row.routine),
+              ),
             Semantics(
               liveRegion: true,
               child: Text(
@@ -136,78 +122,4 @@ class _StepsScreenState extends ConsumerState<StepsScreen> {
       ),
     );
   }
-}
-
-const double _pictureSize = 220;
-
-/// A step the person wrote has no picture, so it shows its number.
-class _Number extends StatelessWidget {
-  const _Number(this.number, {required this.colour});
-
-  final int number;
-  final RoutineColour colour;
-
-  @override
-  Widget build(BuildContext context) => ExcludeSemantics(
-    child: Container(
-      width: _pictureSize,
-      height: _pictureSize,
-      alignment: Alignment.center,
-      padding: const EdgeInsets.all(40),
-      decoration: BoxDecoration(color: colour.fill, shape: BoxShape.circle),
-      child: FittedBox(
-        child: Text(
-          numberText(AppText.of(context), number.toDouble()),
-          style: context.sizes.dial.copyWith(
-            fontSize: 96,
-            color: colour.onFill,
-          ),
-        ),
-      ),
-    ),
-  );
-}
-
-/// The picture for the end of the list.
-class _Star extends StatelessWidget {
-  const _Star();
-
-  @override
-  Widget build(BuildContext context) => const ExcludeSemantics(
-    child: CustomPaint(
-      size: Size.square(_pictureSize),
-      painter: _StarPainter(),
-    ),
-  );
-}
-
-class _StarPainter extends CustomPainter {
-  const _StarPainter();
-
-  static final Path _star = parsePath(
-    'M60 26l9 20 22 2-16 15 4 22-19-11-19 11 4-22-16-15 22-2Z',
-  );
-  static final Path _tick = parsePath('M50 60l8 8 14-15');
-
-  @override
-  void paint(Canvas canvas, Size size) => canvas
-    ..scale(size.width / 120)
-    ..drawCircle(
-      const Offset(60, 60),
-      58,
-      Paint()..color = const Color(0xFFD8CDF0),
-    )
-    ..drawPath(_star, Paint()..color = const Color(0xFF7A5A9E))
-    ..drawPath(
-      _tick,
-      Paint()
-        ..color = const Color(0xFF14283A)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 4
-        ..strokeCap = StrokeCap.round
-        ..strokeJoin = StrokeJoin.round,
-    );
-
-  @override
-  bool shouldRepaint(_StarPainter old) => false;
 }

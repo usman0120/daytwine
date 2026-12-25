@@ -191,6 +191,7 @@ class Sync {
   // ---- Sending ----
 
   Future<void> _push(Account account, {required bool force}) async {
+    await _plans.forgetLocal();
     final rows =
         await (_db.select(_db.outbox)
               ..where(

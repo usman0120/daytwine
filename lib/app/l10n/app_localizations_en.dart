@@ -4323,4 +4323,91 @@ class AppTextEn extends AppText {
 
   @override
   String get prayerStamp => 'Prayer';
+
+  @override
+  String nToConfirm(String count) {
+    return '$count to confirm';
+  }
+
+  @override
+  String nWaiting(String count) {
+    return '$count waiting';
+  }
+
+  @override
+  String get nothingToConfirm => 'Nothing to confirm right now';
+
+  @override
+  String markedByAt(String name, String time) {
+    return 'Marked by $name at $time';
+  }
+
+  @override
+  String nameAndDay(String name, String day) {
+    return '$name, $day';
+  }
+
+  @override
+  String greatJob(String name) {
+    return 'Great job, $name!';
+  }
+
+  @override
+  String get keepHolding => 'Keep holding the button';
+
+  @override
+  String get showYouAreAGrownUp => 'Use this phone\'s lock to leave child mode';
+
+  @override
+  String get leavingChildMode =>
+      'To leave child mode, hold the button at the bottom. Then this phone asks for its lock, if it has one.';
+
+  @override
+  String get childIsGone => 'This profile is not on this phone any more.';
+
+  @override
+  String addRoutineForName(String name) {
+    return 'Add a routine for $name';
+  }
+
+  @override
+  String get removesChildHere =>
+      'Deletes the steps and their history. This cannot be undone.';
+
+  @override
+  String get removesChildShared =>
+      'Takes the profile off your phone. The other parent keeps it.';
+
+  @override
+  String get otherParentWhy =>
+      'The name, the steps and what was done go online, so both phones can show them.';
+
+  @override
+  String parentOfName(String name, String child) {
+    return '$name asks you to help with $child';
+  }
+
+  @override
+  String nameNeedsConfirm(String name) {
+    return '$name finished some steps';
+  }
+
+  @override
+  String get unlockDaytwine => 'Unlock Daytwine';
+
+  @override
+  String get unlock => 'Unlock';
+
+  @override
+  String get daytwineIsLocked => 'Daytwine is locked';
+
+  @override
+  String get setAScreenLockFirst => 'Set a screen lock on this phone first';
+
+  @override
+  String get widgetWhat => 'Your day and the next three routines';
+
+  @override
+  String get widgetByHand =>
+      'Hold an empty place on your home screen, then choose Widgets and Daytwine.';
 }

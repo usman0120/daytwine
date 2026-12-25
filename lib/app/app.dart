@@ -1,6 +1,7 @@
 import 'package:daytwine/app/appearance.dart';
 import 'package:daytwine/app/day_keeper.dart';
 import 'package:daytwine/app/l10n/app_localizations.dart';
+import 'package:daytwine/app/lock_keeper.dart';
 import 'package:daytwine/app/reminders/reminder_keeper.dart';
 import 'package:daytwine/app/router.dart';
 import 'package:daytwine/app/sync_keeper.dart';
@@ -44,7 +45,9 @@ class DaytwineApp extends ConsumerWidget {
               : SystemUiOverlayStyle.dark,
           child: _OwnMedia(
             child: ReminderKeeper(
-              child: SyncKeeper(child: DayKeeper(child: child!)),
+              child: SyncKeeper(
+                child: DayKeeper(child: LockKeeper(child: child!)),
+              ),
             ),
           ),
         ),

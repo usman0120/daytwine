@@ -18,6 +18,7 @@ class NewLog {
     this.step,
     this.at,
     this.inCongregation = false,
+    this.waitsForParent = false,
   });
 
   final double amount;
@@ -30,6 +31,9 @@ class NewLog {
 
   /// A prayer prayed together with others (P3).
   final bool inCongregation;
+
+  /// A child marked it, and it counts once a parent confirmed it (S13).
+  final bool waitsForParent;
 }
 
 /// Saves what the person did (R5, R6, R7).
@@ -37,7 +41,12 @@ class NewLog {
 /// Every event is saved together with its outbox row, or not at all. Nothing
 /// is ever changed or deleted: taking something back adds a `void` event.
 class DayLog {
-  DayLog(this._db, {required this._clock, required this._zoneName});
+  DayLog(
+    this._db, {
+    required this._clock,
+    required this._zoneName,
+    this._source = 'app',
+  });
 
   /// An entry made longer than this after it was done is "Added later".
   static const late = Duration(minutes: 15);
@@ -45,12 +54,18 @@ class DayLog {
   /// Make-up prayers are kept here, beside the times of a day (H5).
   static const int makeupSlot = -1;
 
+  /// Who logged an event that waits for a parent. A child has no account.
+  static const child = 'child';
+
   /// What the detail of an event says about a prayer.
   static const congregation = 'congregation';
 
   final AppDatabase _db;
   final Clock _clock;
   final Future<String> Function() _zoneName;
+
+  /// Where it is logged: `app`, `reminder` or `widget`.
+  final String _source;
 
   /// Adds to what was already logged. Doing it ends an excuse.
   ///
@@ -132,7 +147,15 @@ class DayLog {
         _db.routines,
       )..where((r) => r.id.equals(slot.routineId))).getSingle();
       await change(
-        _Writer(_db, slot, routine.spaceId, now, zone, later: later),
+        _Writer(
+          _db,
+          slot,
+          routine.spaceId,
+          now,
+          zone,
+          later: later,
+          source: _source,
+        ),
       );
     });
   }
@@ -147,9 +170,11 @@ class _Writer {
     this._now,
     this._zone, {
     required this.later,
+    required this._source,
   });
 
   final AppDatabase _db;
+  final String _source;
   final DaySlot _slot;
   final String _space;
   final DateTime _now;
@@ -178,6 +203,7 @@ class _Writer {
       amount: log.amount,
       detail: log.step ?? (log.inCongregation ? DayLog.congregation : null),
       at: at,
+      actor: log.waitsForParent ? DayLog.child : null,
     );
   }
 
@@ -201,6 +227,7 @@ class _Writer {
     String? detail,
     String? target,
     DateTime? at,
+    String? actor,
   }) => addEvent(
     _db,
     EventsCompanion.insert(
@@ -213,12 +240,13 @@ class _Writer {
       amount: Value(amount),
       detail: Value(detail),
       targetEvent: Value(target),
+      actorUid: Value(actor),
       doneAt: (at ?? _now).millisecondsSinceEpoch ~/ 1000,
       loggedAt: _now.millisecondsSinceEpoch ~/ 1000,
       zone: _zone,
       source: later || (at != null && _now.difference(at) > DayLog.late)
           ? 'later'
-          : 'app',
+          : _source,
     ),
   );
 }
@@ -254,7 +282,10 @@ Future<List<EventRow>> liveEvents(
               (e) => OrderingTerm(expression: e.id),
             ]))
           .get();
-  final undone = {for (final e in events) e.targetEvent};
+  final undone = {
+    for (final e in events)
+      if (e.action == 'void') e.targetEvent,
+  };
   return [
     for (final e in events)
       if (const {'done', 'skip', 'excuse'}.contains(e.action) &&

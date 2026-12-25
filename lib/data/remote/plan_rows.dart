@@ -35,10 +35,28 @@ class PlanRows {
   Future<SpaceRow?> space(String id) =>
       (_db.select(_db.spaces)..where((s) => s.id.equals(id))).getSingleOrNull();
 
-  /// The plans this phone knows and that have not ended.
-  Future<List<SpaceRow>> open() => (_db.select(
-    _db.spaces,
-  )..where((s) => s.type.isNotValue('personal') & s.endedAt.isNull())).get();
+  /// The plans in the cloud that have not ended.
+  Future<List<SpaceRow>> open() async => [
+    for (final space in await (_db.select(
+      _db.spaces,
+    )..where((s) => s.type.isNotValue('personal') & s.endedAt.isNull())).get())
+      if (!isOnlyHere(space)) space,
+  ];
+
+  /// A child that no other parent helps with never leaves this phone (S10).
+  static bool isOnlyHere(SpaceRow space) =>
+      space.type == 'managed' && space.ownerUid == null;
+
+  /// Drops what waits for the cloud about children that are only here. When
+  /// one is shared later, everything goes up at once.
+  Future<void> forgetLocal() => _db.transaction(() async {
+    for (final space in await _db.select(_db.spaces).get()) {
+      if (!isOnlyHere(space)) continue;
+      await (_db.delete(
+        _db.outbox,
+      )..where((o) => o.path.like('spaces/${space.id}/%'))).go();
+    }
+  });
 
   /// Saves the plan itself: who is in it, their names and kind words. False
   /// when it is not for this phone. With [isQuiet] nothing is told, because
@@ -97,7 +115,9 @@ class PlanRows {
       myRole: Value(role),
       title: Value(title),
       pairId: Value(_words(data['pair'], 64)),
-      parentConfirms: Value(data['confirm'] == true ? 1 : 0),
+      parentConfirms: knowsBetter
+          ? const Value.absent()
+          : Value(data['confirm'] == true ? 1 : 0),
       paused: knowsBetter
           ? const Value.absent()
           : Value(data['paused'] == true ? 1 : 0),
@@ -237,9 +257,11 @@ class PlanRows {
     final gone = touched.difference({for (final p in pauses) p.id});
     return {
       'names': {uid: name},
-      if (isDoer || row.myRole == 'parent') ...{
+      // A child is where the parent who made the profile is.
+      if (isDoer || (row.myRole == 'parent' && row.ownerUid == uid)) ...{
         'tz': await PeopleStore.myZone(_db) ?? 'UTC',
       },
+      if (row.myRole == 'parent') 'confirm': row.parentConfirms == 1,
       if (isDoer) ...{
         'paused': row.paused == 1,
         'pauses': {

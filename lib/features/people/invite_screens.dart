@@ -90,6 +90,8 @@ class _PlanInviteScreenState extends ConsumerState<PlanInviteScreen> {
 
   Future<void> _done() async {
     if (!await _keepNote() || !mounted) return;
+    final plan = ref.read(planProvider(widget.id));
+    if (plan?.isChild ?? false) return context.pop();
     context.pushReplacement('/people/planpending?id=${widget.id}');
   }
 
@@ -106,7 +108,7 @@ class _PlanInviteScreenState extends ConsumerState<PlanInviteScreen> {
     }
     if (_sent == null) _note.text = _sent = invite.note;
     return AppPage(
-      title: text.inviteName(plan.name),
+      title: plan.isChild ? text.addAnotherParent : text.inviteName(plan.name),
       subtitle: plan.role == PlanRole.helper ? text.stepOf(4, 4) : null,
       buttons: [
         OutlineWideButton(

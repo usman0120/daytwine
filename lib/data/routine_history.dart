@@ -72,7 +72,12 @@ Future<Map<String, RoutineHistory>> readHistories(
   )..where((p) => p.spaceId.isIn({for (final r in routines) r.spaceId}))).get();
 
   final versionsOf = _groupBy(versions, (v) => v.routineId);
-  final eventsOf = _groupBy(events, (e) => e.routineId);
+  final confirmed = confirmedEvents(events);
+  final eventsOf = _groupBy([
+    for (final event in events)
+      // What waits for a parent does not count yet (S13).
+      if (event.actorUid != DayLog.child || confirmed.contains(event.id)) event,
+  ], (e) => e.routineId);
   return {
     for (final routine in routines)
       if (versionsOf[routine.id] case final own?)
@@ -88,6 +93,18 @@ Future<Map<String, RoutineHistory>> readHistories(
                 Pause(Day.parse(pause.fromDay), _dayOrNull(pause.toDay)),
           ],
         ),
+  };
+}
+
+/// The entries a parent agreed with and did not take that back.
+Set<String> confirmedEvents(List<EventRow> events) {
+  final undone = {
+    for (final e in events)
+      if (e.action == 'void') e.targetEvent,
+  };
+  return {
+    for (final e in events)
+      if (e.action == 'confirm' && !undone.contains(e.id)) ?e.targetEvent,
   };
 }
 

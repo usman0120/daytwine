@@ -38,10 +38,12 @@ class AppField extends StatelessWidget {
     this.hints,
     this.lines = 1,
     this.enabled = true,
+    this.focusNode,
     super.key,
   });
 
   final String label;
+  final FocusNode? focusNode;
   final TextEditingController controller;
   final ValueChanged<String> onChanged;
   final int maxLength;
@@ -80,6 +82,7 @@ class AppField extends StatelessWidget {
         Semantics(
           label: label,
           child: TextField(
+            focusNode: focusNode,
             controller: controller,
             onChanged: onChanged,
             enabled: enabled,

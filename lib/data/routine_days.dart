@@ -74,7 +74,8 @@ class RoutineDays {
 const _wasEverDone =
     'EXISTS (SELECT 1 FROM events e WHERE e.routine_id = routines.id '
     "AND e.action <> 'void' AND NOT EXISTS "
-    '(SELECT 1 FROM events v WHERE v.target_event = e.id))';
+    '(SELECT 1 FROM events v WHERE v.target_event = e.id '
+    "AND v.action = 'void'))";
 
 /// The routines this person does, again after every change. An archived one is
 /// there only when something was logged for it.

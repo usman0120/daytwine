@@ -153,6 +153,8 @@ class _AcceptScreenState extends ConsumerState<AcceptScreen> {
     return AppPage(
       title: _isMine
           ? text.madeAPlanForYou(from)
+          : _invitation.role == PlanRole.parent
+          ? text.parentOfName(from, _invitation.to)
           : text.wantsToShareWithYou(from),
       banner: TwoSkies([
         (
@@ -240,11 +242,12 @@ class _AcceptScreenState extends ConsumerState<AcceptScreen> {
                   detail: words.summary(routine.draft),
                   isInfo: true,
                 ),
-              RowEntry(
-                icon: AppIcon.heart,
-                title: text.theirUpdateIfSent,
-                isInfo: true,
-              ),
+              if (_invitation.role != PlanRole.parent)
+                RowEntry(
+                  icon: AppIcon.heart,
+                  title: text.theirUpdateIfSent,
+                  isInfo: true,
+                ),
             ]),
           ],
           Quiet(text.youCanPauseOrLeaveAtAny),

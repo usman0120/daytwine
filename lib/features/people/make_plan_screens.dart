@@ -34,6 +34,7 @@ class PlanWhoScreen extends ConsumerStatefulWidget {
 
 class _PlanWhoScreenState extends ConsumerState<PlanWhoScreen> {
   final _name = TextEditingController();
+  final _field = FocusNode();
 
   @override
   void initState() {
@@ -46,6 +47,7 @@ class _PlanWhoScreenState extends ConsumerState<PlanWhoScreen> {
   @override
   void dispose() {
     _name.dispose();
+    _field.dispose();
     super.dispose();
   }
 
@@ -69,8 +71,23 @@ class _PlanWhoScreenState extends ConsumerState<PlanWhoScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: Sizes.gap,
         children: [
+          RowGroup([
+            RowEntry(
+              icon: AppIcon.people,
+              title: text.someoneWithAPhone,
+              detail: text.theyAcceptYourInviteAndStayIn,
+              onTap: _field.requestFocus,
+            ),
+            RowEntry(
+              icon: AppIcon.child,
+              title: text.aChildOnThisPhone,
+              detail: text.noAccountNeeded,
+              onTap: () => context.push('/people/childnew'),
+            ),
+          ]),
           AppField(
             label: text.theirName,
+            focusNode: _field,
             controller: _name,
             maxLength: PeopleStore.maxName,
             onChanged: (typed) => change((d) => d.copyWith(name: typed)),

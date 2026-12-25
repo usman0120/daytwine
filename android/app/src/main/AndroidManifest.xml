@@ -8,6 +8,8 @@
     <uses-permission android:name="android.permission.VIBRATE"/>
     <!-- Finds the nearest city once, when the person taps the button. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <!-- The app lock, and leaving child mode. Android itself asks. -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
     <!-- The daily job is a plain one, so these are not needed. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SHORT_SERVICE" tools:node="remove"/>
@@ -65,6 +67,18 @@
         <receiver
             android:name="com.dexterous.flutterlocalnotifications.ActionBroadcastReceiver"
             android:exported="false"/>
+        <receiver
+            android:name=".DayWidget"
+            android:exported="false"
+            android:label="Daytwine">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/day_widget_info"/>
+        </receiver>
+        <receiver android:name=".DayWidgetTap" android:exported="false"/>
         <!-- "8 PM" is another moment in another time zone. -->
         <receiver android:name=".ZoneReceiver" android:exported="false">
             <intent-filter>

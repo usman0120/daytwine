@@ -3,6 +3,9 @@ import 'package:daytwine/app/widgets/app_tabs.dart';
 import 'package:daytwine/data/remote/sharing.dart';
 import 'package:daytwine/domain/day.dart';
 import 'package:daytwine/domain/routine_draft.dart';
+import 'package:daytwine/features/child/child_mode_screen.dart';
+import 'package:daytwine/features/child/child_new_screen.dart';
+import 'package:daytwine/features/child/child_screens.dart';
 import 'package:daytwine/features/history/calendar_screen.dart';
 import 'package:daytwine/features/history/fill_screen.dart';
 import 'package:daytwine/features/history/goals_screen.dart';
@@ -63,21 +66,38 @@ import 'package:go_router/go_router.dart';
 /// The tabs that are built, in the order of the branches below.
 const List<AppTab> _tabs = AppTab.values;
 
+const _childMode = '/child';
+
 final routerProvider = Provider<GoRouter>((ref) {
   final root = GlobalKey<NavigatorState>();
   // A page covers the tabs, so it belongs to the outer navigator.
   GoRoute page(String path, GoRouterWidgetBuilder builder) =>
       GoRoute(path: path, parentNavigatorKey: root, builder: builder);
 
+  final childMode = ValueNotifier(ref.read(childModeProvider));
+  ref
+    ..listen(childModeProvider, (_, next) => childMode.value = next)
+    ..onDispose(childMode.dispose);
+
   final router = GoRouter(
     navigatorKey: root,
     initialLocation: ref.read(startProvider).isNew
         ? '/start/welcome'
         : '/today',
+    // A reminder or a link does not lead out of child mode.
+    redirect: (context, state) =>
+        ref.read(childModeProvider) != null && state.uri.path != _childMode
+        ? _childMode
+        : null,
+    refreshListenable: childMode,
     routes: [
       GoRoute(
         path: '/start/welcome',
         builder: (context, state) => const WelcomeScreen(),
+      ),
+      GoRoute(
+        path: _childMode,
+        builder: (context, state) => const ChildModeScreen(),
       ),
       page('/start/packs', (context, state) => const ChoosePacksScreen()),
       page(
@@ -259,6 +279,22 @@ final routerProvider = Provider<GoRouter>((ref) {
                       space: state.uri.queryParameters['space'],
                       uid: state.uri.queryParameters['uid'],
                     ),
+                  ),
+                  page('childnew', (context, state) => const ChildNewScreen()),
+                  page(
+                    'childhome',
+                    (context, state) =>
+                        ChildHomeScreen(state.uri.queryParameters['id'] ?? ''),
+                  ),
+                  page(
+                    'childsteps',
+                    (context, state) =>
+                        ChildStepsScreen(state.uri.queryParameters['id'] ?? ''),
+                  ),
+                  page(
+                    'confirm',
+                    (context, state) =>
+                        ConfirmScreen(state.uri.queryParameters['id'] ?? ''),
                   ),
                   page(
                     'share',

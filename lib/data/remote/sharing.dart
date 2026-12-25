@@ -316,6 +316,55 @@ class Sharing {
     return id;
   }
 
+  /// Lets another parent help with a child (S10). Until then nothing about
+  /// the child was in the cloud, so now all of it goes up.
+  Future<String> shareChild(String space) async {
+    final account = await _account();
+    final row = await (_db.select(
+      _db.spaces,
+    )..where((s) => s.id.equals(space))).getSingle();
+    if (row.ownerUid == null) {
+      final child = await (_db.select(
+        _db.profiles,
+      )..where((p) => p.id.equals(row.doerProfileId!))).getSingle();
+      final zone = await PeopleStore.myZone(_db);
+      await _alone(
+        () => _cloud.write([
+          PutDoc('spaces/$space', {
+            'type': 'managed',
+            'ownerUid': account.uid,
+            'doerUid': null,
+            'members': {account.uid: 'parent'},
+            'memberIds': [account.uid],
+            'names': {account.uid: account.name},
+            'title': child.displayName,
+            'tz': zone ?? 'UTC',
+            'confirm': row.parentConfirms == 1,
+            'updatedAt': const ServerTime(),
+          }),
+        ]),
+      );
+      await _db.transaction(() async {
+        await (_db.update(_db.spaces)..where((s) => s.id.equals(space))).write(
+          SpacesCompanion(ownerUid: Value(account.uid)),
+        );
+        for (final (part, payload) in const [
+          ("'routines/' || id AS path FROM routines", '{}'),
+          ("'days/' || day AS path FROM events", '{"all":true}'),
+        ]) {
+          await _db.customStatement(
+            'INSERT INTO outbox (path, payload) '
+            "SELECT DISTINCT 'spaces/' || space_id || '/' || path, ?2 FROM "
+            '(SELECT space_id, $part WHERE space_id = ?1)',
+            [space, payload],
+          );
+        }
+      });
+      await _alone(() => _sync.open(account.uid, space));
+    }
+    return await invite(space);
+  }
+
   /// A new invite for a plan. The one before it stops working.
   Future<String> invite(String space, {String note = ''}) async {
     final account = await _account();

@@ -11,6 +11,7 @@ import 'package:daytwine/data/inbox_store.dart';
 import 'package:daytwine/data/people_store.dart';
 import 'package:daytwine/data/prayer_store.dart';
 import 'package:daytwine/data/reminder_store.dart';
+import 'package:daytwine/data/remote/account_store.dart';
 import 'package:daytwine/data/routine_days.dart';
 import 'package:daytwine/data/settings_store.dart';
 import 'package:daytwine/data/timer_store.dart';
@@ -439,36 +440,53 @@ class ReminderSync {
       .fold(17, (hash, byte) => (hash * 31 + byte) & 0x3fffffffffff);
 
   Future<ReminderWords> _words(AppSettings settings) async {
-    final speech = await _read(_speechKey);
-    final language = speech['language'] == 'ur' ? 'ur' : 'en';
-    final locale = Locale(language);
+    final speech = await readSpeech(_db, zone: _zone);
     return ReminderWords(
-      lookupAppText(locale),
-      RowText(
-        lookupAppText(locale),
-        await GlobalMaterialLocalizations.delegate.load(locale),
-        zone: _zone,
-        use24Hours: speech['use24Hours'] == true,
-      ),
+      speech.text,
+      speech.rows,
       settings,
       isExactAllowed: await _alarms.areExact(),
     );
   }
 
-  Future<Map<String, Object?>> _read(String key) async {
-    final row = await (_db.select(
-      _db.kv,
-    )..where((k) => k.key.equals(key))).getSingleOrNull();
-    return row == null
-        ? const {}
-        : jsonDecode(row.value) as Map<String, Object?>;
-  }
+  Future<Map<String, Object?>> _read(String key) => _readMap(_db, key);
 
   Future<void> _write(String key, Map<String, Object?> value) => _db
       .into(_db.kv)
       .insertOnConflictUpdate(
         KvCompanion.insert(key: key, value: jsonEncode(value)),
       );
+}
+
+Future<Map<String, Object?>> _readMap(AppDatabase db, String key) async =>
+    switch (await readKey(db, key)) {
+      null => const {},
+      final saved => jsonDecode(saved) as Map<String, Object?>,
+    };
+
+/// The language and clock style of the app, also while it is closed.
+Future<({AppText text, RowText rows, String language})> readSpeech(
+  AppDatabase db, {
+  required ZoneRules zone,
+  int dayEndsAt = 0,
+  DateTime? now,
+}) async {
+  final speech = await _readMap(db, ReminderSync._speechKey);
+  final language = speech['language'] == 'ur' ? 'ur' : 'en';
+  final locale = Locale(language);
+  final text = lookupAppText(locale);
+  return (
+    text: text,
+    rows: RowText(
+      text,
+      await GlobalMaterialLocalizations.delegate.load(locale),
+      zone: zone,
+      use24Hours: speech['use24Hours'] == true,
+      dayEndsAt: dayEndsAt,
+      now: now,
+    ),
+    language: language,
+  );
 }
 
 /// Reads what was put in a reminder's payload.

@@ -25,7 +25,7 @@ class ReminderWork {
       case AlarmButton.later:
         await sync.remindLater(target);
       case AlarmButton.done:
-        await _done(target);
+        await markDone(target);
         await sync.run();
       case AlarmButton.start:
         // It opens the app instead.
@@ -61,7 +61,8 @@ class ReminderWork {
     };
   }
 
-  Future<void> _done(ReminderTarget target) async {
+  /// What one tap can log. Anything else needs the app.
+  Future<void> markDone(ReminderTarget target) async {
     final today = _ref.read(todayProvider);
     final routines = await readRoutineDays(
       _ref.read(databaseProvider),

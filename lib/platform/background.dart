@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:daytwine/app/day_widget_work.dart';
 import 'package:daytwine/app/providers.dart';
 import 'package:daytwine/app/reminders/reminder_work.dart';
 import 'package:daytwine/app/update_work.dart';
@@ -16,15 +17,27 @@ import 'package:workmanager/workmanager.dart';
 Future<void> reminderButtonPressed(NotificationResponse response) async {
   final tap = tapOf(response);
   if (tap?.button case final button?) {
-    await _withApp(
-      (app) => app.read(reminderWorkProvider).press(button, tap!.payload),
-    );
+    await _withApp(source: 'reminder', (app) async {
+      await app.read(reminderWorkProvider).press(button, tap!.payload);
+      await app.read(dayWidgetWorkProvider).run();
+    });
   }
 }
 
 /// Android starts this once a day, and when the phone's time zone changes.
 @pragma('vm:entry-point')
 void backgroundJob() => Workmanager().executeTask((task, _) async {
+  // `DayWidget.kt` puts what was tapped behind the name.
+  if (task.startsWith(_widgetJob)) {
+    await _withApp(source: 'widget', (app) async {
+      final widget = app.read(dayWidgetWorkProvider);
+      final key = task.substring(_widgetJob.length);
+      if (key.isEmpty) return await widget.run();
+      await widget.tap(key);
+      await app.read(reminderSyncProvider).run();
+    });
+    return true;
+  }
   await _withApp((app) async {
     switch (task) {
       case _sendJob:
@@ -45,10 +58,12 @@ void backgroundJob() => Workmanager().executeTask((task, _) async {
       case _:
         await app.read(reminderSyncProvider).run(fresh: true);
     }
+    await app.read(dayWidgetWorkProvider).run();
   });
   return true;
 });
 
+const _widgetJob = 'widget|';
 const _syncJob = 'sync';
 const _sendJob = 'send';
 const _updateJob = 'update';
@@ -97,10 +112,15 @@ Future<void> setUpdateJob(DateTime? at) async {
   );
 }
 
-Future<void> _withApp(Future<void> Function(ProviderContainer app) work) async {
+Future<void> _withApp(
+  Future<void> Function(ProviderContainer app) work, {
+  String source = 'app',
+}) async {
   WidgetsFlutterBinding.ensureInitialized();
   DartPluginRegistrant.ensureInitialized();
-  final app = ProviderContainer();
+  final app = ProviderContainer(
+    overrides: [logSourceProvider.overrideWithValue(source)],
+  );
   try {
     await work(app);
   } finally {

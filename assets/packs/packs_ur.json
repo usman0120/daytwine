@@ -213,12 +213,12 @@
         ],
         "steps": [
           {
-            "id": "brush",
-            "title": "دانت صاف کرنا"
+            "id": "wake",
+            "title": "جاگنا"
           },
           {
-            "id": "wash",
-            "title": "منہ دھونا"
+            "id": "brush",
+            "title": "دانت صاف کرنا"
           },
           {
             "id": "dress",
@@ -241,19 +241,42 @@
         "steps": [
           {
             "id": "tidy",
-            "title": "کھلونے سمیٹنا"
+            "title": "چیزیں سمیٹنا"
+          },
+          {
+            "id": "bath",
+            "title": "نہانا"
           },
           {
             "id": "brush",
             "title": "دانت صاف کرنا"
           },
           {
-            "id": "clothes",
-            "title": "رات کے کپڑے پہننا"
-          },
-          {
             "id": "story",
             "title": "کہانی سننا"
+          }
+        ]
+      },
+      {
+        "id": "school",
+        "title": "اسکول کے بعد کے قدم",
+        "detail": "3 قدم",
+        "kind": "steps",
+        "slots": [
+          "afternoon"
+        ],
+        "steps": [
+          {
+            "id": "snack",
+            "title": "ہلکا کھانا"
+          },
+          {
+            "id": "homework",
+            "title": "اسکول کا کام"
+          },
+          {
+            "id": "play",
+            "title": "کھیلنا"
           }
         ]
       }

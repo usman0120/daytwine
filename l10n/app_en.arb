@@ -3024,5 +3024,92 @@
     }
   },
   "together": "Together",
-  "prayerStamp": "Prayer"
+  "prayerStamp": "Prayer",
+  "nToConfirm": "{count} to confirm",
+  "@nToConfirm": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "nWaiting": "{count} waiting",
+  "@nWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingToConfirm": "Nothing to confirm right now",
+  "markedByAt": "Marked by {name} at {time}",
+  "@markedByAt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "nameAndDay": "{name}, {day}",
+  "@nameAndDay": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "greatJob": "Great job, {name}!",
+  "@greatJob": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "keepHolding": "Keep holding the button",
+  "showYouAreAGrownUp": "Use this phone's lock to leave child mode",
+  "leavingChildMode": "To leave child mode, hold the button at the bottom. Then this phone asks for its lock, if it has one.",
+  "childIsGone": "This profile is not on this phone any more.",
+  "addRoutineForName": "Add a routine for {name}",
+  "@addRoutineForName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "removesChildHere": "Deletes the steps and their history. This cannot be undone.",
+  "removesChildShared": "Takes the profile off your phone. The other parent keeps it.",
+  "otherParentWhy": "The name, the steps and what was done go online, so both phones can show them.",
+  "parentOfName": "{name} asks you to help with {child}",
+  "@parentOfName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "child": {
+        "type": "String"
+      }
+    }
+  },
+  "nameNeedsConfirm": "{name} finished some steps",
+  "@nameNeedsConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "unlockDaytwine": "Unlock Daytwine",
+  "unlock": "Unlock",
+  "daytwineIsLocked": "Daytwine is locked",
+  "setAScreenLockFirst": "Set a screen lock on this phone first",
+  "widgetWhat": "Your day and the next three routines",
+  "widgetByHand": "Hold an empty place on your home screen, then choose Widgets and Daytwine."
 }

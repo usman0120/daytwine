@@ -61,6 +61,7 @@ class Plan {
     this.pairId,
     this.isPaused = false,
     this.isMade = false,
+    this.isOnlyHere = false,
     this.confirms = false,
     this.syncedAt,
     this.tellsUpdates = false,
@@ -94,6 +95,9 @@ class Plan {
   /// This person made it.
   final bool isMade;
 
+  /// A child that no other parent helps with. Nothing of it is in the cloud.
+  final bool isOnlyHere;
+
   /// A parent confirms finished steps (S13).
   final bool confirms;
 
@@ -109,6 +113,12 @@ class Plan {
 
   /// Nobody has accepted yet. Nothing is tracked.
   bool get isWaiting => role == PlanRole.helper && doerUid == null;
+
+  /// The other parents of a child.
+  List<Member> get parents => [
+    for (final member in members)
+      if (member.role == PlanRole.parent) member,
+  ];
 
   List<Member> get helpers => [
     for (final member in members)
@@ -203,11 +213,15 @@ class PeopleStore {
       role: PlanRole.values.byName(space.myRole),
       name: space.myRole == 'doer' ? space.title : doer?.displayName ?? '',
       isChild: space.type == 'managed',
-      zone: doer?.timeZone,
+      zone: space.type == 'managed' && (space.ownerUid == null || isMade)
+          // Here, wherever that is.
+          ? null
+          : doer?.timeZone,
       doerUid: space.myRole == 'doer' ? me : doer?.remoteUid,
       pairId: space.pairId,
       isPaused: space.paused == 1,
       isMade: isMade,
+      isOnlyHere: space.type == 'managed' && space.ownerUid == null,
       confirms: space.parentConfirms == 1,
       syncedAt: _time(space.syncedAt),
       tellsUpdates: space.tellUpdates == 1,

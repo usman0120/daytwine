@@ -693,4 +693,63 @@ void _stories({
     await sara.updates.takeBack(space, today);
     expect(await at(23 * 60), isFalse);
   });
+
+  test('a child stays here until another parent helps (S10, S13)', () async {
+    final ali = await phone('ali', 'Ali');
+    final sara = await phone('sara', 'Sara K');
+    final space = await ali.children.add(
+      name: 'Zayd',
+      confirms: true,
+      routines: [draft('Tidy up')],
+    );
+    final routine = (await rows(ali, space)).single.id;
+    final key = (routineId: routine, day: today, slot: 0);
+    await ali.log.add(key, const [NewLog.done(waitsForParent: true)]);
+    await ali.people.keepZone('Asia/Riyadh');
+    await syncAll([ali]);
+    expect(fake()?.docs.keys.where((k) => k.startsWith('spaces/$space')), [
+      if (fake() == null) anything,
+    ]);
+    expect(await planOf(ali), isA<Plan>());
+
+    final code = await ali.sharing.shareChild(space);
+    final invitation = await sara.sharing.look(code);
+    expect(invitation.role, PlanRole.parent);
+    await sara.sharing.join(invitation, chosen: const {}, today: today);
+    await syncAll([ali, sara]);
+    final plan = await planOf(sara);
+    expect((plan.isChild, plan.confirms, plan.name), (true, true, 'Zayd'));
+    expect(plan.parents.single.name, 'Ali');
+
+    // It waits on both phones, and either parent confirms it.
+    Future<DayStatus> status(TestPhone phone) async =>
+        (await theirs(phone, space)).single.judge.resultOn(today).status;
+    expect(
+      (await status(ali), await status(sara)),
+      (DayStatus.open, DayStatus.open),
+    );
+    expect(await news(sara), isNot(contains(InboxKind.changed)));
+    final marks = await sara.children
+        .watchMarks(space, from: today)
+        .firstWhere((marks) => marks.isNotEmpty);
+    expect(marks.single.isWaiting, isTrue);
+    await sara.children.confirm(marks);
+    await syncAll([sara, ali]);
+    expect(
+      (await status(ali), await status(sara)),
+      (DayStatus.done, DayStatus.done),
+    );
+
+    // The second parent changes the rule, and the first one sees it.
+    await sara.children.setConfirms(space, isOn: false);
+    await syncAll([sara, ali]);
+    expect((await planOf(ali)).confirms, isFalse);
+
+    // One leaves, and the other keeps the profile.
+    await sara.children.remove(space);
+    await syncAll([sara, ali]);
+    expect(await sara.people.read(), isEmpty);
+    expect((await planOf(ali)).parents, isEmpty);
+    expect((await rows(ali, space)).single.title, 'Tidy up');
+  });
 }

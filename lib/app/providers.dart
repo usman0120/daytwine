@@ -4,6 +4,7 @@ import 'package:daytwine/app/app_facts.dart';
 import 'package:daytwine/app/reminders/reminder_sync.dart';
 import 'package:daytwine/core/clock.dart';
 import 'package:daytwine/data/backup.dart';
+import 'package:daytwine/data/child_store.dart';
 import 'package:daytwine/data/database/app_database.dart' hide Alarms;
 import 'package:daytwine/data/day_log.dart';
 import 'package:daytwine/data/day_note_store.dart';
@@ -35,8 +36,10 @@ import 'package:daytwine/domain/focus_timer.dart';
 import 'package:daytwine/domain/local_time.dart';
 import 'package:daytwine/domain/prayer.dart';
 import 'package:daytwine/platform/alarms.dart';
+import 'package:daytwine/platform/day_widget.dart';
 import 'package:daytwine/platform/phone.dart';
 import 'package:daytwine/platform/phone_alarms.dart';
+import 'package:daytwine/platform/phone_lock.dart';
 import 'package:daytwine/platform/phone_zone.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -51,11 +54,19 @@ final databaseProvider = Provider<AppDatabase>((ref) {
   return db;
 });
 
+/// Where logs come from: the app, a reminder or the widget.
+final logSourceProvider = Provider<String>((ref) => 'app');
+
+final dayWidgetProvider = Provider<DayWidget>(
+  (ref) => const AndroidDayWidget(),
+);
+
 final dayLogProvider = Provider<DayLog>(
   (ref) => DayLog(
     ref.watch(databaseProvider),
     clock: ref.watch(clockProvider),
     zoneName: ref.watch(phoneZoneProvider).name,
+    source: ref.watch(logSourceProvider),
   ),
 );
 
@@ -111,8 +122,11 @@ final startProvider =
       StartNotifier.new,
     );
 
-Future<void> readStart(ProviderContainer container) =>
-    container.read(startProvider.notifier).read();
+Future<void> readStart(ProviderContainer container) async {
+  await container.read(startProvider.notifier).read();
+  await container.read(childModeProvider.notifier).read();
+  await container.read(appLockProvider.notifier).read();
+}
 
 /// The settings now. It is never empty, not even in the first picture.
 final currentSettingsProvider = Provider<AppSettings>(
@@ -121,6 +135,97 @@ final currentSettingsProvider = Provider<AppSettings>(
 );
 
 final phoneProvider = Provider<Phone>((ref) => const AndroidPhone());
+
+final phoneLockProvider = Provider<PhoneLock>(
+  (ref) => const AndroidPhoneLock(),
+);
+
+final childStoreProvider = Provider<ChildStore>(
+  (ref) => ChildStore(
+    ref.watch(databaseProvider),
+    clock: ref.watch(clockProvider),
+    zoneName: ref.watch(phoneZoneProvider).name,
+  ),
+);
+
+/// The app lock: chosen by the person, and opened by the phone itself.
+typedef AppLock = ({bool isOn, bool isLocked});
+
+class AppLockNotifier extends Notifier<AppLock> {
+  /// Holds something while the lock is on.
+  static const key = 'app_lock';
+
+  /// Android's own question also sends the app to the back for a moment.
+  bool _isAsking = false;
+
+  AppDatabase get _db => ref.read(databaseProvider);
+  PhoneLock get _phone => ref.read(phoneLockProvider);
+
+  @override
+  AppLock build() => (isOn: false, isLocked: false);
+
+  Future<void> read() async {
+    final isOn = await readKey(_db, key) != null;
+    state = (isOn: isOn, isLocked: isOn);
+  }
+
+  Future<bool> hasPhoneLock() => _phone.isSet();
+
+  /// Both ways need the lock, so nobody else switches it off. False when it
+  /// was not opened.
+  Future<bool> change({required String title, required bool isOn}) async {
+    if (!await _ask(title)) return false;
+    await writeKey(_db, key, isOn ? '1' : null);
+    state = (isOn: isOn, isLocked: false);
+    await _phone.hideContent(isOn: isOn);
+    return true;
+  }
+
+  Future<void> unlock(String title) async {
+    if (!state.isLocked || _isAsking) return;
+    // Without a phone lock there is nothing to ask, and nobody is shut out.
+    if (await _ask(title)) state = (isOn: state.isOn, isLocked: false);
+  }
+
+  /// The app was away for some time.
+  void lock() {
+    // A child has the phone. Leaving child mode asks for the lock anyway.
+    if (!state.isOn || _isAsking || ref.read(childModeProvider) != null) return;
+    state = (isOn: true, isLocked: true);
+  }
+
+  Future<bool> _ask(String title) async {
+    _isAsking = true;
+    try {
+      return !await _phone.isSet() || await _phone.ask(title);
+    } finally {
+      _isAsking = false;
+    }
+  }
+}
+
+final appLockProvider = NotifierProvider<AppLockNotifier, AppLock>(
+  AppLockNotifier.new,
+);
+
+/// The child who has the phone now, or null. Nothing else opens meanwhile.
+class ChildModeNotifier extends Notifier<String?> {
+  @override
+  String? build() => null;
+
+  Future<void> read() async {
+    state = await ChildStore.inMode(ref.read(databaseProvider));
+  }
+
+  Future<void> change(String? space) async {
+    await ref.read(childStoreProvider).setMode(space);
+    state = space;
+  }
+}
+
+final childModeProvider = NotifierProvider<ChildModeNotifier, String?>(
+  ChildModeNotifier.new,
+);
 
 final backupProvider = Provider<Backup>(
   (ref) => Backup(ref.watch(databaseProvider)),

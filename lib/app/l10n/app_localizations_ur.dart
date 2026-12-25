@@ -4293,4 +4293,92 @@ class AppTextUr extends AppText {
 
   @override
   String get prayerStamp => 'دعا';
+
+  @override
+  String nToConfirm(String count) {
+    return 'تصدیق باقی: $count';
+  }
+
+  @override
+  String nWaiting(String count) {
+    return 'انتظار میں: $count';
+  }
+
+  @override
+  String get nothingToConfirm => 'ابھی تصدیق کے لیے کچھ نہیں';
+
+  @override
+  String markedByAt(String name, String time) {
+    return '$name نے $time پر نشان لگایا';
+  }
+
+  @override
+  String nameAndDay(String name, String day) {
+    return '$name، $day';
+  }
+
+  @override
+  String greatJob(String name) {
+    return 'شاباش، $name!';
+  }
+
+  @override
+  String get keepHolding => 'بٹن دبائے رکھیں';
+
+  @override
+  String get showYouAreAGrownUp =>
+      'بچے کا موڈ چھوڑنے کے لیے اس فون کا لاک کھولیں';
+
+  @override
+  String get leavingChildMode =>
+      'بچے کا موڈ چھوڑنے کے لیے نیچے والا بٹن دبائے رکھیں۔ پھر فون اپنا لاک مانگے گا، اگر لگا ہو۔';
+
+  @override
+  String get childIsGone => 'یہ پروفائل اب اس فون پر نہیں ہے۔';
+
+  @override
+  String addRoutineForName(String name) {
+    return '$name کے لیے معمول شامل کریں';
+  }
+
+  @override
+  String get removesChildHere =>
+      'قدم اور ان کی تاریخ مٹ جائے گی۔ یہ واپس نہیں ہو سکتا۔';
+
+  @override
+  String get removesChildShared =>
+      'پروفائل آپ کے فون سے ہٹ جائے گی۔ دوسرے سرپرست کے پاس رہے گی۔';
+
+  @override
+  String get otherParentWhy =>
+      'نام، قدم اور جو کیا گیا وہ آن لائن جائے گا تاکہ دونوں فون دکھا سکیں۔';
+
+  @override
+  String parentOfName(String name, String child) {
+    return '$name چاہتے ہیں کہ آپ $child کی مدد کریں';
+  }
+
+  @override
+  String nameNeedsConfirm(String name) {
+    return '$name نے کچھ قدم مکمل کیے';
+  }
+
+  @override
+  String get unlockDaytwine => 'ڈے ٹوائن کھولیں';
+
+  @override
+  String get unlock => 'لاک کھولیں';
+
+  @override
+  String get daytwineIsLocked => 'ڈے ٹوائن لاک ہے';
+
+  @override
+  String get setAScreenLockFirst => 'پہلے اس فون پر اسکرین لاک لگائیں';
+
+  @override
+  String get widgetWhat => 'آپ کا دن اور اگلے تین معمول';
+
+  @override
+  String get widgetByHand =>
+      'ہوم اسکرین پر خالی جگہ دبا کر رکھیں، پھر وجیٹس اور ڈے ٹوائن چنیں۔';
 }

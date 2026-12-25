@@ -3,20 +3,25 @@ package com.daytwine.app
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.app.KeyguardManager
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.hardware.biometrics.BiometricManager
+import android.hardware.biometrics.BiometricPrompt
 import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.CancellationSignal
 import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
 import android.provider.Settings
+import android.view.WindowManager
 import androidx.core.content.FileProvider
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -31,6 +36,7 @@ class MainActivity : FlutterActivity() {
     private var waiting: MethodChannel.Result? = null
     private var toSave: ByteArray? = null
     private var placeWaiting: MethodChannel.Result? = null
+    private var lockWaiting: MethodChannel.Result? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -73,9 +79,57 @@ class MainActivity : FlutterActivity() {
             "sharePicture" -> result.success(sharePicture(call.arguments as ByteArray))
             "shareText" -> result.success(shareText(call.arguments as String))
             "roughPlace" -> askForPlace(result)
+            "hasLock" -> result.success(getSystemService(KeyguardManager::class.java).isDeviceSecure)
+            "askLock" -> askLock(call.arguments as String, result)
+            "hideContent" -> {
+                if (call.arguments == true) {
+                    window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+                } else {
+                    window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+                }
+                result.success(null)
+            }
             "openFile" -> pick(Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*"), OPEN, result)
             else -> result.notImplemented()
         }
+    }
+
+    /** Android asks and answers. The app only learns whether it was opened. */
+    private fun askLock(title: String, result: MethodChannel.Result) {
+        answerLock(false)
+        lockWaiting = result
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+            @Suppress("DEPRECATION")
+            val intent = getSystemService(KeyguardManager::class.java)
+                .createConfirmDeviceCredentialIntent(title, null)
+            // Null when there is no lock.
+            if (intent == null) answerLock(true) else startActivityForResult(intent, LOCK)
+            return
+        }
+        BiometricPrompt.Builder(this)
+            .setTitle(title)
+            .setAllowedAuthenticators(
+                BiometricManager.Authenticators.BIOMETRIC_WEAK or
+                    BiometricManager.Authenticators.DEVICE_CREDENTIAL,
+            )
+            .build()
+            .authenticate(
+                CancellationSignal(),
+                mainExecutor,
+                object : BiometricPrompt.AuthenticationCallback() {
+                    override fun onAuthenticationSucceeded(
+                        answer: BiometricPrompt.AuthenticationResult?,
+                    ) = answerLock(true)
+
+                    override fun onAuthenticationError(code: Int, words: CharSequence?) =
+                        answerLock(false)
+                },
+            )
+    }
+
+    private fun answerLock(isOpen: Boolean) {
+        lockWaiting?.success(isOpen)
+        lockWaiting = null
     }
 
     private fun pick(intent: Intent, code: Int, result: MethodChannel.Result) {
@@ -92,6 +146,7 @@ class MainActivity : FlutterActivity() {
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == LOCK) return answerLock(resultCode == Activity.RESULT_OK)
         if (requestCode != SAVE && requestCode != OPEN) return
         val result = waiting ?: return
         waiting = null
@@ -246,6 +301,7 @@ class MainActivity : FlutterActivity() {
         const val SAVE = 7101
         const val OPEN = 7102
         const val ASK_PLACE = 7103
+        const val LOCK = 7104
         const val PLACE = Manifest.permission.ACCESS_COARSE_LOCATION
         const val MAX_FILE = 64 * 1024 * 1024
     }

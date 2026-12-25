@@ -25,6 +25,8 @@ dependencies:
   intl: any # Flutter decides the version.
   material_ui: 1.14.0
   meta: any # Flutter decides the version.
+  phone_widget:
+    path: packages/phone_widget
   qr: 4.0.1
   sqlite3: 3.9.4
   timezone: 0.11.2

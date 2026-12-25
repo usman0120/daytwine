@@ -19,8 +19,10 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'fake_alarms.dart';
 import 'fake_cloud.dart';
+import 'fake_lock.dart';
 import 'fake_phone.dart';
 import 'fake_sign_in.dart';
+import 'fake_widget.dart';
 import 'sample_day.dart';
 
 class Riyadh implements PhoneZone {
@@ -53,6 +55,8 @@ Future<AppDatabase> openApp(
   SampleClock? clock,
   FakeAlarms? alarms,
   FakePhone? phone,
+  FakeLock? lock,
+  FakeWidget? widget,
   FakeSignIn? signIn,
   FakeCloud? cloud,
   Account? account,
@@ -99,6 +103,8 @@ Future<AppDatabase> openApp(
       phoneZoneProvider.overrideWithValue(Riyadh()),
       alarmsProvider.overrideWithValue(alarms ?? FakeAlarms()),
       phoneProvider.overrideWithValue(phone ?? FakePhone()),
+      dayWidgetProvider.overrideWithValue(widget ?? FakeWidget()),
+      phoneLockProvider.overrideWithValue(lock ?? FakeLock()),
       signInProvider.overrideWithValue(signIn ?? FakeSignIn()),
       cloudProvider.overrideWithValue(cloud ?? FakeCloud()),
       appFactsProvider.overrideWithValue(facts),

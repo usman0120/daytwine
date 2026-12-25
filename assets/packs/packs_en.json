@@ -213,12 +213,12 @@
         ],
         "steps": [
           {
-            "id": "brush",
-            "title": "Brush teeth"
+            "id": "wake",
+            "title": "Wake up"
           },
           {
-            "id": "wash",
-            "title": "Wash your face"
+            "id": "brush",
+            "title": "Brush teeth"
           },
           {
             "id": "dress",
@@ -241,19 +241,42 @@
         "steps": [
           {
             "id": "tidy",
-            "title": "Put toys away"
+            "title": "Tidy up"
+          },
+          {
+            "id": "bath",
+            "title": "Bath"
           },
           {
             "id": "brush",
             "title": "Brush teeth"
           },
           {
-            "id": "clothes",
-            "title": "Put on night clothes"
+            "id": "story",
+            "title": "Story"
+          }
+        ]
+      },
+      {
+        "id": "school",
+        "title": "After-school steps",
+        "detail": "3 steps",
+        "kind": "steps",
+        "slots": [
+          "afternoon"
+        ],
+        "steps": [
+          {
+            "id": "snack",
+            "title": "Snack"
           },
           {
-            "id": "story",
-            "title": "Listen to a story"
+            "id": "homework",
+            "title": "Homework"
+          },
+          {
+            "id": "play",
+            "title": "Play"
           }
         ]
       }

@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:daytwine/core/clock.dart';
+import 'package:daytwine/data/child_store.dart';
 import 'package:daytwine/data/database/app_database.dart';
 import 'package:daytwine/data/day_log.dart';
 import 'package:daytwine/data/people_store.dart';
@@ -28,6 +29,11 @@ class TestPhone {
     log = DayLog(db, clock: clock, zoneName: () async => 'Asia/Riyadh');
     routines = RoutineStore(db, clock: clock);
     people = PeopleStore(db, clock: clock);
+    children = ChildStore(
+      db,
+      clock: clock,
+      zoneName: () async => 'Asia/Riyadh',
+    );
     updates = UpdateStore(db, clock: clock);
     sharing = Sharing(db, cloud: cloud, sync: sync, clock: clock);
   }
@@ -38,6 +44,7 @@ class TestPhone {
   late final DayLog log;
   late final RoutineStore routines;
   late final PeopleStore people;
+  late final ChildStore children;
   late final UpdateStore updates;
   late final Sharing sharing;
 

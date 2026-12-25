@@ -96,6 +96,10 @@ class _EditRoutineScreenState extends ConsumerState<EditRoutineScreen> {
       ? ref.read(todayProvider)
       : ref.read(theirClockProvider(widget.plan!)).today;
 
+  bool get _isChild =>
+      widget.plan != null &&
+      (ref.read(planProvider(widget.plan!))?.isChild ?? false);
+
   void _change(RoutineDraft next) => setState(() => _draft = next);
 
   Future<void> _takeOut() async {
@@ -109,6 +113,16 @@ class _EditRoutineScreenState extends ConsumerState<EditRoutineScreen> {
   Future<void> _save() async {
     setState(() => _saving = true);
     final store = ref.read(routineStoreProvider);
+    if (widget.plan case final plan? when _isChild) {
+      if (widget.id case final id?) {
+        await store.save(id, _draft!, today: _today);
+      } else {
+        await store.add(_draft!, space: plan);
+      }
+      if (!mounted) return;
+      showNotice(context, AppText.of(context).saved);
+      return context.pop();
+    }
     if (widget.plan != null) {
       await store.saveForOther(widget.id!, _draft!, theirToday: _today);
       if (!mounted) return;
@@ -143,7 +157,7 @@ class _EditRoutineScreenState extends ConsumerState<EditRoutineScreen> {
           label: text.save,
           onTap: (draft?.isComplete ?? false) && !_saving ? _save : null,
         ),
-        if (widget.plan != null)
+        if (widget.plan != null && widget.id != null)
           OutlineWideButton(
             label: text.takeOutOfThePlan,
             danger: true,
@@ -164,7 +178,7 @@ class _EditRoutineScreenState extends ConsumerState<EditRoutineScreen> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: Sizes.gap,
       children: [
-        if (plan != null)
+        if (plan != null && !plan.isChild)
           NoteBox(icon: AppIcon.info, text: text.helperChangeNote(plan.name)),
         AppField(
           label: text.name,

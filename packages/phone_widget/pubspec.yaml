@@ -1,0 +1,18 @@
+name: phone_widget
+description: Hands the home screen widget of Daytwine what it shows, from the app and from the background.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.14.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.daytwine.phone_widget
+        pluginClass: PhoneWidgetPlugin

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Daytwine</string>
+    <string name="widget_description">Your day and the next three routines</string>
+    <string name="widget_walk">Walk</string>
+    <string name="widget_water">Water</string>
+    <string name="widget_read">Read</string>
+</resources>

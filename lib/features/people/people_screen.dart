@@ -12,6 +12,7 @@ import 'package:daytwine/app/words.dart';
 import 'package:daytwine/data/database/app_database.dart' show RoutineRow;
 import 'package:daytwine/data/people_store.dart';
 import 'package:daytwine/data/routine_days.dart';
+import 'package:daytwine/features/child/child_day.dart';
 import 'package:daytwine/features/people/people_providers.dart';
 import 'package:daytwine/features/people/widgets.dart';
 import 'package:daytwine/features/today/today_providers.dart';
@@ -180,7 +181,14 @@ class _PersonCard extends ConsumerWidget {
       use24Hours: MediaQuery.alwaysUse24HourFormatOf(context),
     );
     final arrived = plan.syncedAt;
-    final said = plan.isPaused
+    final child = plan.isChild ? ref.watch(childDayProvider(plan.id)) : null;
+    String number(int value) => numberText(text, value.toDouble());
+    final said = child != null && child.steps.isNotEmpty
+        ? [
+            text.nOfTotal(child.done, child.steps.length),
+            if (child.waiting > 0) text.nToConfirm(number(child.waiting)),
+          ].join(text.listComma)
+        : plan.isPaused
         ? text.sharingPaused
         : rows.isEmpty
         ? text.nothingPlanned
@@ -192,7 +200,9 @@ class _PersonCard extends ConsumerWidget {
       child: Semantics(
         button: true,
         child: InkWell(
-          onTap: () => context.push('/people/person?id=${plan.id}'),
+          onTap: () => context.push(
+            '/people/${plan.isChild ? 'childhome' : 'person'}?id=${plan.id}',
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -221,7 +231,9 @@ class _PersonCard extends ConsumerWidget {
                         ),
                         Text(
                           zone == null
-                              ? time
+                              ? plan.isChild
+                                    ? text.placeAndTime(text.onThisPhone, time)
+                                    : time
                               : text.placeAndTime(
                                   placeOfZone(ref, text, zone),
                                   time,
@@ -241,9 +253,16 @@ class _PersonCard extends ConsumerWidget {
                       height: 8,
                       label: said,
                       parts: [
-                        for (final row in rows)
-                          if (!row.result.status.isNeutral)
-                            (colour: colourOf(row.routine), fill: row.fill),
+                        if (child != null)
+                          for (final step in child.steps)
+                            (
+                              colour: colourOf(step.row.routine),
+                              fill: step.isDone ? 1 : 0,
+                            )
+                        else
+                          for (final row in rows)
+                            if (!row.result.status.isNeutral)
+                              (colour: colourOf(row.routine), fill: row.fill),
                       ],
                     ),
                   ),
@@ -264,7 +283,9 @@ class _PersonCard extends ConsumerWidget {
                       ),
                     ),
                     Text(
-                      arrived == null
+                      plan.isChild && plan.zone == null
+                          ? text.here
+                          : arrived == null
                           ? text.nothingArrivedYet
                           : agoText(
                               text,

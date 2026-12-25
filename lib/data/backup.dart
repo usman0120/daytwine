@@ -55,7 +55,12 @@ class Backup {
     'outbox',
     ..._ownKeys,
   };
-  static const _ownKeys = {'alarm_texts', 'alarm_speech'};
+  static const _ownKeys = {
+    'alarm_texts',
+    'alarm_speech',
+    'child_mode',
+    'app_lock',
+  };
 
   bool _staysHere(Object? key) =>
       _left.contains(key) || AccountStore.keys.contains(key);

@@ -6,6 +6,7 @@ import 'package:daytwine/app/theme/tokens.dart';
 import 'package:daytwine/app/widgets/app_icon.dart';
 import 'package:daytwine/app/widgets/app_page.dart';
 import 'package:daytwine/app/widgets/form_parts.dart';
+import 'package:daytwine/app/widgets/notice.dart';
 import 'package:daytwine/app/widgets/reminder_card.dart';
 import 'package:daytwine/app/words.dart';
 import 'package:daytwine/domain/app_settings.dart';
@@ -19,6 +20,12 @@ import 'package:material_ui/material_ui.dart';
 /// How and when reminders come (`rems`).
 class RemindersScreen extends ConsumerWidget {
   const RemindersScreen({super.key});
+
+  Future<void> _offerWidget(BuildContext context, WidgetRef ref) async {
+    final text = AppText.of(context);
+    if (await ref.read(dayWidgetProvider).offer() || !context.mounted) return;
+    showNotice(context, text.widgetByHand);
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -85,6 +92,14 @@ class RemindersScreen extends ConsumerWidget {
               isOn: settings.groupReminders,
               onTap: () =>
                   change((s) => s.copyWith(groupReminders: !s.groupReminders)),
+            ),
+          ]),
+          RowGroup([
+            RowEntry(
+              icon: AppIcon.grid,
+              title: text.homeScreenWidget,
+              detail: text.widgetWhat,
+              onTap: () => unawaited(_offerWidget(context, ref)),
             ),
           ]),
           SectionTitle(text.quietHours),

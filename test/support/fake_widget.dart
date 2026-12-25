@@ -7,6 +7,9 @@ class FakeWidget implements DayWidget {
   bool placed = false;
   bool canOffer = true;
   int offers = 0;
+
+  /// The number of the last tap.
+  int lastTurn = 0;
   Map<String, Object?> shown = const {};
 
   List<Map<String, Object?>> get rows =>
@@ -16,8 +19,10 @@ class FakeWidget implements DayWidget {
   Future<bool> isPlaced() async => placed;
 
   @override
-  Future<void> show(String content) async =>
-      shown = jsonDecode(content) as Map<String, Object?>;
+  Future<void> show(String content, {int? turn}) async {
+    if (turn != null && turn < lastTurn) return;
+    shown = jsonDecode(content) as Map<String, Object?>;
+  }
 
   @override
   Future<bool> offer() async {

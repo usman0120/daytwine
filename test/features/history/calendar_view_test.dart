@@ -1,6 +1,7 @@
 import 'package:daytwine/data/database/app_database.dart';
 import 'package:daytwine/data/routine_days.dart';
 import 'package:daytwine/domain/day.dart';
+import 'package:daytwine/domain/day_tally.dart';
 import 'package:daytwine/features/history/calendar_view.dart';
 import 'package:drift/drift.dart' hide isNull;
 import 'package:drift/native.dart';
@@ -106,6 +107,16 @@ void main() {
       expect(january.fills[30], isNull);
       final february = YearMonth.of(Day(2027, 2, 1), routines, today);
       expect(february.part, isNull);
+      // The same share as Insights: what is open today was not missed.
+      final all = [
+        for (var i = 1; i <= today.day; i++)
+          tallyOn(Day(2027, 1, i), [
+            for (final r in routines)
+              (id: r.id, judge: r.judge, prayer: r.prayer),
+          ]),
+      ].reduce((a, b) => a + b);
+      expect(all.open, greaterThan(0));
+      expect(january.part, all.part);
     });
   });
 

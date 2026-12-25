@@ -161,13 +161,20 @@ class YearMonth {
         fills.add(null);
         continue;
       }
-      final count = countOf(rowsOn(day, routines));
+      final rows = rowsOn(day, routines);
+      final count = countOf(rows);
       done += count.done;
-      total += count.total;
+      // What is still open was not missed, just as in Insights.
+      total += rows.where((row) => _isDecided(row.result.status)).length;
       fills.add(count.total == 0 ? null : count.done / count.total);
     }
     return YearMonth(first, fills, (done: done, total: total));
   }
+
+  static bool _isDecided(DayStatus status) =>
+      !status.isNeutral &&
+      status != DayStatus.open &&
+      status != DayStatus.unknown;
 
   final Day first;
 

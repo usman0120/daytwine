@@ -4151,4 +4151,9 @@ class AppTextUr extends AppText {
   String lastUpdated(String date) {
     return 'آخری تبدیلی: $date';
   }
+
+  @override
+  String markThisAsNotDone(String name) {
+    return '$name، نامکمل کریں';
+  }
 }

@@ -3028,5 +3028,13 @@
         "type": "String"
       }
     }
+  },
+  "markThisAsNotDone": "{name}, mark as not done",
+  "@markThisAsNotDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

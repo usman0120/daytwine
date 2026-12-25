@@ -56,11 +56,18 @@ const arabicFont = 'NotoSansArabic';
 
 const _tallScripts = {'ur', 'ar', 'fa'};
 
+final _built = <(Brightness, Accent, bool), ThemeData>{};
+
+/// Each theme is worked out once, since that takes a slow phone a moment.
 ThemeData buildTheme({
   required Brightness brightness,
   Accent accent = Accent.petrol,
   Locale locale = const Locale('en'),
-}) {
+}) =>
+    _built[(brightness, accent, _tallScripts.contains(locale.languageCode))] ??=
+        _build(brightness, accent, locale);
+
+ThemeData _build(Brightness brightness, Accent accent, Locale locale) {
   final palette = Palette.of(brightness, accent);
   final sizes = TextSizes(
     tallScript: _tallScripts.contains(locale.languageCode),

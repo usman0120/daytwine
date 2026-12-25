@@ -36,12 +36,15 @@ void main() {
     );
   }
 
-  testWidgets('it shows the day and the next three routines', (tester) async {
+  testWidgets('it shows the day and the next routines', (tester) async {
     final app = await open(tester);
     expect(widget.shown['title'], 'Tuesday 26 January');
     expect(widget.shown['theme'], 'light');
     expect(widget.shown['rtl'], isFalse);
-    expect(widget.rows, hasLength(3));
+    expect(widget.rows.length, inInclusiveRange(4, 7));
+    // The last done one stays in reach, and then what is next.
+    expect(widget.rows.take(2).map((row) => row['done']), [true, false]);
+    expect(widget.shown['open'], 1);
     expect(widget.shown['bar'], isNotEmpty);
     // It draws itself again at the next prayer, or tomorrow.
     final until = widget.shown['until']! as int;
@@ -61,10 +64,17 @@ void main() {
     expect(widget.shown['theme'], 'dark');
   });
 
-  testWidgets('a tap logs once, and the next routine moves up', (tester) async {
+  Map<String, Object?> rowOf(String key) =>
+      widget.rows.firstWhere((row) => row['key'] == key);
+
+  testWidgets('a tap logs once, and another takes it back', (tester) async {
     final app = await open(tester);
     final before = widget.rows.firstWhere(
-      (row) => row['page'] == null && row['ticks'] == true,
+      (row) =>
+          row['page'] == null &&
+          row['done'] == false &&
+          (row['after']! as List).length == 1 &&
+          jsonEncode(row['after']).contains('Done'),
     );
     final key = before['key']! as String;
     final work = app.read(dayWidgetWorkProvider);
@@ -73,7 +83,7 @@ void main() {
     // A second tap came before the widget was drawn again.
     await work.tap(key);
     await tester.pumpAndSettle();
-    expect(widget.rows.map((row) => row['key']), isNot(contains(key)));
+    expect(rowOf(key)['done'], isTrue);
     expect(widget.shown['count'], isNot(count));
     final routine = (jsonDecode(key) as Map<String, Object?>)['owner'];
     expect(
@@ -82,6 +92,49 @@ void main() {
       ),
       hasLength(1),
     );
+    await work.tap(key, undo: true);
+    await work.tap(key, undo: true);
+    expect(rowOf(key)['done'], isFalse);
+    expect(rowOf(key)['detail'], before['detail']);
+    expect(widget.shown['count'], count);
+  });
+
+  testWidgets('an amount goes up and shows what comes next', (tester) async {
+    final app = await open(tester);
+    final before = widget.rows.firstWhere(
+      (row) => (row['after']! as List).length > 1,
+    );
+    final key = before['key']! as String;
+    final after = (before['after']! as List).cast<Map<String, Object?>>();
+    final work = app.read(dayWidgetWorkProvider);
+    for (final step in after) {
+      expect(rowOf(key)['done'], isFalse);
+      await work.tap(key);
+      // What the phone showed at once was right.
+      expect(rowOf(key)['detail'], step['detail']);
+      expect(rowOf(key)['done'], step['done']);
+    }
+    // Only the last part is taken back.
+    final undone = rowOf(key)['undo'];
+    await work.tap(key, undo: true);
+    expect(rowOf(key)['detail'], undone);
+    expect(rowOf(key)['done'], isFalse);
+    expect(rowOf(key)['after'], hasLength(1));
+  });
+
+  testWidgets('an early answer does not hide a later tap', (tester) async {
+    final app = await open(tester);
+    final before = widget.shown;
+    widget.lastTurn = 2;
+    final key = before['rows']! as List;
+    final row = key.cast<Map<String, Object?>>().firstWhere(
+      (row) => row['done'] == false && row['page'] == null,
+    );
+    final work = app.read(dayWidgetWorkProvider);
+    await work.tap(row['key']! as String, turn: 1);
+    expect(widget.shown, same(before));
+    await work.tap(row['key']! as String, undo: true, turn: 2);
+    expect(widget.shown, isNot(same(before)));
   });
 
   testWidgets('a damaged or old tap does nothing', (tester) async {

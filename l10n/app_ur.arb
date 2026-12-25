@@ -1150,5 +1150,6 @@
   "setAScreenLockFirst": "پہلے اس فون پر اسکرین لاک لگائیں",
   "widgetWhat": "آپ کا دن اور اگلے تین معمول",
   "widgetByHand": "ہوم اسکرین پر خالی جگہ دبا کر رکھیں، پھر وجیٹس اور ڈے ٹوائن چنیں۔",
-  "lastUpdated": "آخری تبدیلی: {date}"
+  "lastUpdated": "آخری تبدیلی: {date}",
+  "markThisAsNotDone": "{name}، نامکمل کریں"
 }

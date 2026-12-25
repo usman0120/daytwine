@@ -31,9 +31,14 @@ void backgroundJob() => Workmanager().executeTask((task, _) async {
   if (task.startsWith(_widgetJob)) {
     await _withApp(source: 'widget', (app) async {
       final widget = app.read(dayWidgetWorkProvider);
-      final key = task.substring(_widgetJob.length);
-      if (key.isEmpty) return await widget.run();
-      await widget.tap(key);
+      // The number of the tap, what it asks for, and the row.
+      final parts = _tapped.firstMatch(task);
+      if (parts == null) return await widget.run();
+      await widget.tap(
+        parts[3]!,
+        undo: parts[2] == 'undo',
+        turn: int.parse(parts[1]!),
+      );
       await app.read(reminderSyncProvider).run();
     });
     return true;
@@ -64,6 +69,7 @@ void backgroundJob() => Workmanager().executeTask((task, _) async {
 });
 
 const _widgetJob = 'widget|';
+final _tapped = RegExp(r'^widget\|(\d+)\|(done|undo)\|(.+)$', dotAll: true);
 const _syncJob = 'sync';
 const _sendJob = 'send';
 const _updateJob = 'update';

@@ -61,8 +61,7 @@ class ReminderWork {
     };
   }
 
-  /// What one tap can log. Anything else needs the app.
-  Future<void> markDone(ReminderTarget target) async {
+  Future<TodayRow?> _rowOf(ReminderTarget target) async {
     final today = _ref.read(todayProvider);
     final routines = await readRoutineDays(
       _ref.read(databaseProvider),
@@ -81,8 +80,14 @@ class ReminderWork {
       target.day,
       routines,
     ).where((row) => row.key.slot == target.slot).firstOrNull;
+    return row == null || row.routine.isArchived ? null : row;
+  }
+
+  /// What one tap can log. Anything else needs the app.
+  Future<void> markDone(ReminderTarget target) async {
+    final row = await _rowOf(target);
     // It may have been logged, excused or archived since.
-    if (row == null || row.isDone || row.routine.isArchived) return;
+    if (row == null || row.isDone) return;
     if (row.result.status case DayStatus.excused || DayStatus.skipped) return;
     final actions = _ref.read(todayActionsProvider);
     switch (row.kind) {
@@ -90,6 +95,22 @@ class ReminderWork {
         await actions.addQuick(row);
       case TrackingKind.tick || TrackingKind.clock:
         await actions.markDone(row);
+      case TrackingKind.timer || TrackingKind.steps || TrackingKind.rating:
+        break;
+    }
+  }
+
+  /// Takes back what one tap logged. An amount loses its last part, not all.
+  Future<void> takeBack(ReminderTarget target) async {
+    final row = await _rowOf(target);
+    if (row == null || !row.isDone) return;
+    final actions = _ref.read(todayActionsProvider);
+    switch (row.kind) {
+      case TrackingKind.count:
+        final (amount, goal) = (row.result.amount, row.result.target);
+        await actions.takeOff(row, amount - goal + row.routine.quickAmount);
+      case TrackingKind.tick || TrackingKind.clock:
+        await actions.markNotDone(row);
       case TrackingKind.timer || TrackingKind.steps || TrackingKind.rating:
         break;
     }

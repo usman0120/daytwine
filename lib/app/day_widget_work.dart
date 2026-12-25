@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:daytwine/app/providers.dart';
 import 'package:daytwine/app/reminders/reminder_sync.dart';
@@ -11,6 +12,7 @@ import 'package:daytwine/data/routine_days.dart';
 import 'package:daytwine/domain/day.dart';
 import 'package:daytwine/domain/local_time.dart';
 import 'package:daytwine/domain/routine_schedule.dart';
+import 'package:daytwine/features/today/row_text.dart';
 import 'package:daytwine/features/today/today_providers.dart';
 import 'package:daytwine/features/today/today_view.dart';
 import 'package:flutter/widgets.dart' show Brightness;
@@ -23,22 +25,24 @@ final dayWidgetWorkProvider = Provider<DayWidgetWork>(DayWidgetWork.new);
 class DayWidgetWork {
   const DayWidgetWork(this._ref);
 
-  static const _rows = 3;
+  static const _rows = 7;
 
   final Ref _ref;
 
-  /// A tap on a circle.
-  Future<void> tap(String key) async {
+  /// A tap on a row. [turn] counts the taps, so an early answer does not hide
+  /// what a later tap already shows.
+  Future<void> tap(String key, {bool undo = false, int? turn}) async {
     if (targetOfPayload(key) case final target?) {
-      await _ref.read(reminderWorkProvider).markDone(target);
+      final work = _ref.read(reminderWorkProvider);
+      await (undo ? work.takeBack(target) : work.markDone(target));
     }
-    await run();
+    await run(turn: turn);
   }
 
-  Future<void> run() async {
+  Future<void> run({int? turn}) async {
     final widget = _ref.read(dayWidgetProvider);
     if (!await widget.isPlaced()) return;
-    await widget.show(jsonEncode(await _content()));
+    await widget.show(jsonEncode(await _content()), turn: turn);
   }
 
   Future<Map<String, Object?>> _content() async {
@@ -64,10 +68,17 @@ class DayWidgetWork {
         if (!routine.isArchived) routine,
     ]);
     final count = countOf(day);
-    final open = [
+    final due = [
       for (final row in day)
-        if (!row.isDone && !row.result.status.isNeutral) row,
+        if (!row.result.status.isNeutral) row,
     ];
+    final open = [
+      for (final row in due)
+        if (!row.isDone) row,
+    ];
+    // From the last done one on, so a tap can also be taken back.
+    final next = due.indexWhere((row) => !row.isDone);
+    final first = max(0, next < 0 ? due.length - 2 : next - 1);
     // The home screen must not show what the app lock hides.
     final isLocked = await readKey(db, AppLockNotifier.key) != null;
     final accent = Accent.values.asNameMap()[settings.accent] ?? Accent.petrol;
@@ -89,14 +100,17 @@ class DayWidgetWork {
           ? text.daytwineIsLocked
           : count.total == 0
           ? text.nothingPlanned
-          : text.allDoneToday,
+          : open.isEmpty
+          ? text.allDoneToday
+          : '',
+      'open': (next < 0 ? due.length : next) - first,
       'bar': [
-        for (final row in day)
-          if (!row.result.status.isNeutral)
-            {'colour': colourOf(row.routine).fill.toARGB32(), 'fill': row.fill},
+        for (final row in due)
+          {'colour': colourOf(row.routine).fill.toARGB32(), 'fill': row.fill},
       ],
       'rows': [
-        for (final row in isLocked ? const <TodayRow>[] : open.take(_rows))
+        for (final row
+            in isLocked ? const <TodayRow>[] : due.skip(first).take(_rows))
           {
             'key': jsonEncode({
               'owner': row.routine.id,
@@ -105,10 +119,16 @@ class DayWidgetWork {
             }),
             'name': rows.title(row),
             'detail': rows.detail(row, isToday: true),
+            'done': row.isDone,
+            // What the next taps and taking one back will show.
+            'after': _after(row, rows),
+            'undo': rows.detail(
+              row.withAmount(_amountBack(row)),
+              isToday: true,
+            ),
             'say': text.markAsDone(rows.title(row)),
+            'sayUndo': text.markThisAsNotDone(rows.title(row)),
             'page': _pageOf(row),
-            // An amount goes up by one and stays open.
-            'ticks': row.kind != TrackingKind.count,
             'fill': colourOf(row.routine).fill.toARGB32(),
             'onFill': colourOf(row.routine).onFill.toARGB32(),
             'ring': colourOf(row.routine).ring(Brightness.light).toARGB32(),
@@ -117,6 +137,27 @@ class DayWidgetWork {
       ],
     };
   }
+
+  static List<Map<String, Object?>> _after(TodayRow row, RowText rows) {
+    if (row.isDone) return const [];
+    final (amount, target) = (row.result.amount, row.result.target);
+    final quick = row.routine.quickAmount;
+    final steps = row.kind == TrackingKind.count && quick > 0
+        ? [for (var i = 1; i <= 10; i++) amount + i * quick]
+        : [target];
+    final last = steps.indexWhere((step) => step >= target);
+    return [
+      for (final step in last < 0 ? steps : steps.take(last + 1))
+        {
+          'detail': rows.detail(row.withAmount(step), isToday: true),
+          'done': step >= target,
+        },
+    ];
+  }
+
+  static double _amountBack(TodayRow row) => row.kind == TrackingKind.count
+      ? max(0, row.result.target - row.routine.quickAmount)
+      : 0;
 
   static Map<String, int> _colours(Palette palette) => {
     'ground': palette.surface.toARGB32(),

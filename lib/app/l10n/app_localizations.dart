@@ -6999,6 +6999,12 @@ abstract class AppText {
   /// In en, this message translates to:
   /// **'Last updated: {date}'**
   String lastUpdated(String date);
+
+  /// No description provided for @markThisAsNotDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, mark as not done'**
+  String markThisAsNotDone(String name);
 }
 
 class _AppTextDelegate extends LocalizationsDelegate<AppText> {

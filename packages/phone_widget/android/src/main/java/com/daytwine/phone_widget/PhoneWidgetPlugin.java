@@ -4,6 +4,7 @@ import android.appwidget.AppWidgetManager;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import androidx.annotation.NonNull;
 import io.flutter.embedding.engine.plugins.FlutterPlugin;
 import io.flutter.plugin.common.MethodCall;
@@ -37,10 +38,15 @@ public class PhoneWidgetPlugin implements FlutterPlugin, MethodChannel.MethodCal
                 result.success(manager.getAppWidgetIds(widget).length > 0);
                 break;
             case "show":
-                context.getSharedPreferences("day_widget", Context.MODE_PRIVATE)
-                        .edit()
-                        .putString("content", (String) call.arguments)
-                        .commit();
+                SharedPreferences store =
+                        context.getSharedPreferences("day_widget", Context.MODE_PRIVATE);
+                Number turn = call.argument("turn");
+                // Another tap came since, and its own answer follows.
+                if (turn != null && store.getLong("turn", 0) > turn.longValue()) {
+                    result.success(null);
+                    break;
+                }
+                store.edit().putString("content", call.argument("content")).commit();
                 context.sendBroadcast(
                         new Intent(AppWidgetManager.ACTION_APPWIDGET_UPDATE)
                                 .setComponent(widget)

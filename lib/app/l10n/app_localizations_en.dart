@@ -4177,4 +4177,9 @@ class AppTextEn extends AppText {
   String lastUpdated(String date) {
     return 'Last updated: $date';
   }
+
+  @override
+  String markThisAsNotDone(String name) {
+    return '$name, mark as not done';
+  }
 }

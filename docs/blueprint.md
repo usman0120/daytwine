@@ -479,7 +479,7 @@ The legal texts are drafts. Fill in the bracketed parts and have a lawyer check 
 
 ### Home screen widget
 
-One medium widget shows the day bar and the next three routines. A tap on a circle logs it without opening the app.
+One medium widget shows the day bar and the next routines, as many as fit. A tap on a row logs it without opening the app, and a second tap takes it back.
 
 ## Wording, accessibility and right-to-left
 

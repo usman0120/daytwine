@@ -28,24 +28,31 @@ class AppTabs extends StatelessWidget {
   final ValueChanged<AppTab>? onSelect;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    body: Column(
-      children: [
-        Expanded(
-          child: Stack(
-            children: [
-              Positioned.fill(child: child),
-              if (current != AppTab.settings)
-                PositionedDirectional(
-                  start: Sizes.screenEdge,
-                  bottom: Sizes.screenEdge,
-                  child: _AddButton(onTap: onAdd),
-                ),
-            ],
+  Widget build(BuildContext context) => PopScope(
+    // Android's Back leaves the app only from Today.
+    canPop: current == AppTab.today,
+    onPopInvokedWithResult: (didPop, _) {
+      if (!didPop) onSelect?.call(AppTab.today);
+    },
+    child: Scaffold(
+      body: Column(
+        children: [
+          Expanded(
+            child: Stack(
+              children: [
+                Positioned.fill(child: child),
+                if (current != AppTab.settings)
+                  PositionedDirectional(
+                    start: Sizes.screenEdge,
+                    bottom: Sizes.screenEdge,
+                    child: _AddButton(onTap: onAdd),
+                  ),
+              ],
+            ),
           ),
-        ),
-        _TabBar(current: current, onSelect: onSelect, built: built),
-      ],
+          _TabBar(current: current, onSelect: onSelect, built: built),
+        ],
+      ),
     ),
   );
 }

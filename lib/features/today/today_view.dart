@@ -43,6 +43,18 @@ class TodayRow {
 
   bool get isDone => result.status == DayStatus.done;
 
+  /// How it looks with so much logged, before the log is saved.
+  TodayRow withAmount(double amount) => TodayRow(
+    routine: routine,
+    version: version,
+    key: key,
+    result: SlotResult(
+      amount >= result.target ? DayStatus.done : DayStatus.open,
+      amount: amount,
+      target: result.target,
+    ),
+  );
+
   /// From 0 to 1, for its part of the day bar.
   double get fill {
     if (isDone) return 1;

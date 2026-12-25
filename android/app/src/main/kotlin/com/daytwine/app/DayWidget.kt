@@ -22,11 +22,12 @@ import androidx.work.ExistingWorkPolicy
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import dev.fluttercommunity.workmanager.BackgroundWorker
+import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * The day bar and the next three routines. The app prepares every word and colour, so this only
- * draws them.
+ * The day bar and the next routines. A tap on one marks it done, and another tap takes that
+ * back. The app prepares every word and colour, so this only draws them.
  */
 class DayWidget : AppWidgetProvider() {
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
@@ -90,8 +91,10 @@ class DayWidget : AppWidgetProvider() {
 
         val rows = content.getJSONArray("rows")
         val height = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 220)
-        val fit = ((height - HEADER) / ROW).coerceIn(1, 3)
-        for (i in 0 until minOf(rows.length(), fit)) {
+        val fit = ((height - HEADER) / ROW).coerceIn(1, 7)
+        // What is done stays in reach to take it back, if there is room.
+        val first = if (fit < 3) content.optInt("open") else 0
+        for (i in first until minOf(rows.length(), first + fit)) {
             val row = rows.getJSONObject(i)
             val line = RemoteViews(context.packageName, R.layout.day_widget_row)
             line.setTextViewText(R.id.name, row.getString("name"))
@@ -99,16 +102,17 @@ class DayWidget : AppWidgetProvider() {
             line.setTextViewText(R.id.detail, row.getString("detail"))
             line.setTextColor(R.id.detail, colour("quiet"))
             line.setImageViewBitmap(R.id.circle, circle(row, isDark(context, content), density))
-            line.setContentDescription(R.id.circle, row.getString("say"))
+            line.setContentDescription(R.id.row, row.getString(if (row.optBoolean("done")) "sayUndo" else "say"))
             val page = row.optString("page")
             line.setOnClickPendingIntent(
-                R.id.circle,
+                R.id.row,
                 if (page.isEmpty()) log(context, row.getString("key"), i) else open(context, page, i + 1),
             )
             views.addView(R.id.rows, line)
         }
-        views.setViewVisibility(R.id.empty, if (rows.length() == 0) View.VISIBLE else View.GONE)
-        views.setTextViewText(R.id.empty, content.getString("empty"))
+        val note = content.getString("empty")
+        views.setViewVisibility(R.id.empty, if (note.isEmpty()) View.GONE else View.VISIBLE)
+        views.setTextViewText(R.id.empty, note)
         views.setTextColor(R.id.empty, colour("quiet"))
         return views
     }
@@ -157,7 +161,7 @@ class DayWidget : AppWidgetProvider() {
         return image
     }
 
-    /** A ring, or a filled circle with a tick right after a tap. */
+    /** A ring, or a filled circle with a tick. */
     private fun circle(row: JSONObject, isDark: Boolean, density: Float): Bitmap {
         val size = 28 * density
         val image = Bitmap.createBitmap(size.toInt(), size.toInt(), Bitmap.Config.ARGB_8888)
@@ -208,6 +212,7 @@ class DayWidget : AppWidgetProvider() {
         const val KEY = "key"
         private const val STORE = "day_widget"
         private const val CONTENT = "content"
+        private const val TURN = "turn"
         private const val REFRESH = "day_widget_refresh"
         private const val LOG = "day_widget_log"
         private const val MINUTE = 60_000L
@@ -224,29 +229,41 @@ class DayWidget : AppWidgetProvider() {
             context.getSharedPreferences(STORE, Context.MODE_PRIVATE)
                 .getString(CONTENT, null)?.let(::JSONObject)
 
-        /** Shows the tick at once. The log itself follows a moment later. */
-        fun tick(context: Context, key: String) {
+        /** Shows at once what a tap does. The log itself follows a moment later. */
+        fun tap(context: Context, key: String) {
             val content = read(context) ?: return
             val rows = content.getJSONArray("rows")
-            for (i in 0 until rows.length()) {
-                val row = rows.getJSONObject(i)
-                if (row.optString(KEY) == key && row.optBoolean("ticks")) row.put("done", true)
+            val row = (0 until rows.length()).map(rows::getJSONObject)
+                .firstOrNull { it.optString(KEY) == key } ?: return
+            val isDone = row.getBoolean("done")
+            val detail = row.getString("detail")
+            val after = row.getJSONArray("after")
+            if (isDone) {
+                row.put("done", false).put("detail", row.getString("undo"))
+                    .put("after", JSONArray().put(JSONObject().put("detail", detail).put("done", true)))
+            } else if (after.length() > 0) {
+                val next = after.getJSONObject(0)
+                after.remove(0)
+                row.put("done", next.getBoolean("done")).put("detail", next.getString("detail"))
+                    .put("undo", detail)
             }
-            context.getSharedPreferences(STORE, Context.MODE_PRIVATE)
-                .edit().putString(CONTENT, content.toString()).apply()
+            val store = context.getSharedPreferences(STORE, Context.MODE_PRIVATE)
+            val turn = store.getLong(TURN, 0) + 1
+            store.edit().putString(CONTENT, content.toString()).putLong(TURN, turn).apply()
             val manager = AppWidgetManager.getInstance(context)
             val ids = manager.getAppWidgetIds(ComponentName(context, DayWidget::class.java))
             for (id in ids) manager.updateAppWidget(id, DayWidget().draw(context, manager, id, content))
+            work(context, "$turn|${if (isDone) "undo" else "done"}|$key")
         }
 
-        /** Runs the app's own code without opening it. An empty [key] only draws again. */
-        fun work(context: Context, key: String) {
+        /** Runs the app's own code without opening it. An empty [tap] only draws again. */
+        fun work(context: Context, tap: String) {
             val task = Data.Builder()
-                .putString(BackgroundWorker.DART_TASK_KEY, "widget|$key")
+                .putString(BackgroundWorker.DART_TASK_KEY, "widget|$tap")
                 .build()
             WorkManager.getInstance(context).enqueueUniqueWork(
-                if (key.isEmpty()) REFRESH else LOG,
-                if (key.isEmpty()) ExistingWorkPolicy.KEEP else ExistingWorkPolicy.APPEND_OR_REPLACE,
+                if (tap.isEmpty()) REFRESH else LOG,
+                if (tap.isEmpty()) ExistingWorkPolicy.KEEP else ExistingWorkPolicy.APPEND_OR_REPLACE,
                 OneTimeWorkRequestBuilder<BackgroundWorker>()
                     .setInputData(task)
                     .build(),
@@ -255,11 +272,10 @@ class DayWidget : AppWidgetProvider() {
     }
 }
 
-/** A tap on a circle of the widget, or the time to draw it again when nothing was tapped. */
+/** A tap on a row of the widget, or the time to draw it again when nothing was tapped. */
 class DayWidgetTap : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val key = intent.getStringExtra(DayWidget.KEY) ?: return
-        if (key.isNotEmpty()) DayWidget.tick(context, key)
-        DayWidget.work(context, key)
+        if (key.isEmpty()) DayWidget.work(context, "") else DayWidget.tap(context, key)
     }
 }

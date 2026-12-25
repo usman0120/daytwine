@@ -23,6 +23,7 @@ import 'package:daytwine/features/people/people_providers.dart';
 import 'package:daytwine/features/reminders/allow_reminders.dart';
 import 'package:daytwine/features/routine/draft_words.dart';
 import 'package:daytwine/features/today/log_sheet.dart';
+import 'package:daytwine/features/today/news.dart';
 import 'package:daytwine/features/today/row_text.dart';
 import 'package:daytwine/features/today/today_actions.dart';
 import 'package:daytwine/features/today/today_providers.dart';
@@ -111,7 +112,7 @@ class TodayScreen extends ConsumerWidget {
               sky: sky,
               news: [
                 for (final entry
-                    in ref.watch(inboxProvider).value ?? const <InboxEntry>[])
+                    in ref.watch(newsProvider) ?? const <InboxEntry>[])
                   if (entry.isNew) entry,
               ].length,
               onNotifications: () => context.push('/today/inbox'),

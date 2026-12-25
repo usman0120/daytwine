@@ -6985,7 +6985,7 @@ abstract class AppText {
   /// No description provided for @widgetWhat.
   ///
   /// In en, this message translates to:
-  /// **'Your day and the next three routines'**
+  /// **'Your day and the next routines'**
   String get widgetWhat;
 
   /// No description provided for @widgetByHand.

@@ -93,5 +93,5 @@ console, and new documents in `reports`. Act when a free limit reaches 60%.
 
 - [ ] `dart format .`, `flutter analyze`, `flutter test`
 - [ ] In `firebase/`: `npm test`, `npm run sync`, `npm run site`
-- [ ] On a real phone: airplane mode, Urdu, dark, 200% text, a reminder with the app closed, an update from the last release that keeps its data
+- [ ] On a real phone, with the release build and not a debug one: airplane mode, Urdu, dark, 200% text, a reminder with the app closed, an update from the last release that keeps its data
 - [ ] `aapt2 dump permissions` shows only the permissions in `docs/blueprint.md`

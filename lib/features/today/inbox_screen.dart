@@ -8,7 +8,6 @@ import 'package:daytwine/app/widgets/app_icon.dart';
 import 'package:daytwine/app/widgets/app_page.dart';
 import 'package:daytwine/app/widgets/form_parts.dart';
 import 'package:daytwine/app/words.dart';
-import 'package:daytwine/data/database/app_database.dart' show RoutineRow;
 import 'package:daytwine/data/inbox_store.dart';
 import 'package:daytwine/data/people_store.dart';
 import 'package:daytwine/data/update_store.dart';
@@ -18,15 +17,10 @@ import 'package:daytwine/features/child/child_day.dart';
 import 'package:daytwine/features/people/kind_sheet.dart';
 import 'package:daytwine/features/people/people_providers.dart';
 import 'package:daytwine/features/people/people_screen.dart';
+import 'package:daytwine/features/today/news.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-
-// The type of a family is long and says nothing new.
-// ignore: specify_nonobvious_property_types
-final _routineProvider = StreamProvider.autoDispose.family<RoutineRow?, String>(
-  (ref, id) => ref.watch(routineStoreProvider).watchRow(id),
-);
 
 /// Updates, replies, suggestions and the week (`inbox`).
 class InboxScreen extends ConsumerStatefulWidget {
@@ -60,7 +54,7 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
   @override
   Widget build(BuildContext context) {
     final text = AppText.of(context);
-    final entries = ref.watch(inboxProvider).value;
+    final entries = ref.watch(newsProvider);
     final (fresh, earlier) = (<RowEntry>[], <RowEntry>[]);
     for (final entry in entries ?? const <InboxEntry>[]) {
       final row = _row(text, entry);
@@ -163,7 +157,7 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
           '/people/suggested?id=$about',
         );
       case InboxKind.changed:
-        final routine = ref.watch(_routineProvider(about)).value;
+        final routine = ref.watch(newsRoutineProvider(about)).value;
         final by = routine?.changedBy;
         if (routine == null || by == null) return null;
         return row(
@@ -207,9 +201,7 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
   }
 
   DailyUpdate? _update(String space, String day) =>
-      (ref.watch(updatesProvider).value ?? const <DailyUpdate>[])
-          .where((u) => u.space == space && '${u.day}' == day)
-          .firstOrNull;
+      updateIn(ref.watch(updatesProvider).value, space, day);
 
   /// Such as "2 min", "3 hours", "Yesterday", "Sunday" or a date.
   String _when(AppText text, DateTime at) {

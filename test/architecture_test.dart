@@ -50,4 +50,16 @@ void main() {
     final banned = RegExp(r'DateTime\.(now|timestamp)\(');
     expect(offenders(banned, (p) => p != 'lib/core/clock.dart'), isEmpty);
   });
+
+  test('a release build keeps the icon that only Dart names', () {
+    final icon = RegExp(r"AndroidInitializationSettings\('(\w+)'\)")
+        .firstMatch(File('lib/platform/phone_alarms.dart').readAsStringSync())!
+        .group(1);
+    const res = 'android/app/src/main/res';
+    expect(File('$res/drawable/$icon.xml').existsSync(), isTrue);
+    expect(
+      File('$res/raw/keep.xml').readAsStringSync(),
+      contains('@drawable/$icon"'),
+    );
+  });
 }

@@ -71,7 +71,7 @@ void main() {
     final app = await open(tester);
     final before = widget.rows.firstWhere(
       (row) =>
-          row['page'] == null &&
+          row['page'] == '' &&
           row['done'] == false &&
           (row['after']! as List).length == 1 &&
           jsonEncode(row['after']).contains('Done'),
@@ -128,7 +128,7 @@ void main() {
     widget.lastTurn = 2;
     final key = before['rows']! as List;
     final row = key.cast<Map<String, Object?>>().firstWhere(
-      (row) => row['done'] == false && row['page'] == null,
+      (row) => row['done'] == false && row['page'] == '',
     );
     final work = app.read(dayWidgetWorkProvider);
     await work.tap(row['key']! as String, turn: 1);

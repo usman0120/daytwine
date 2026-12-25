@@ -14,7 +14,9 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.util.SizeF
 import android.view.View
 import android.widget.RemoteViews
 import androidx.work.Data
@@ -60,6 +62,27 @@ class DayWidget : AppWidgetProvider() {
         id: Int,
         content: JSONObject?,
     ): RemoteViews {
+        // Newer phones choose by the true size themselves, also while it is being resized.
+        if (content != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            return RemoteViews(
+                (1..MOST).associate {
+                    SizeF(100f, (HEADER + it * ROW).toFloat()) to draw(context, manager, id, content, it)
+                },
+            )
+        }
+        val height = manager.getAppWidgetOptions(id)
+            .getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 220)
+        return draw(context, manager, id, content, ((height - HEADER) / ROW).coerceIn(1, MOST))
+    }
+
+    /** The widget with room for [fit] rows. */
+    private fun draw(
+        context: Context,
+        manager: AppWidgetManager,
+        id: Int,
+        content: JSONObject?,
+        fit: Int,
+    ): RemoteViews {
         val views = RemoteViews(context.packageName, R.layout.day_widget)
         views.setOnClickPendingIntent(R.id.widget, open(context, "/today", 0))
         views.removeAllViews(R.id.rows)
@@ -90,8 +113,6 @@ class DayWidget : AppWidgetProvider() {
         views.setContentDescription(R.id.bar, content.getString("count"))
 
         val rows = content.getJSONArray("rows")
-        val height = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 220)
-        val fit = ((height - HEADER) / ROW).coerceIn(1, 7)
         // What is done stays in reach to take it back, if there is room.
         val first = if (fit < 3) content.optInt("open") else 0
         for (i in first until minOf(rows.length(), first + fit)) {
@@ -103,7 +124,8 @@ class DayWidget : AppWidgetProvider() {
             line.setTextColor(R.id.detail, colour("quiet"))
             line.setImageViewBitmap(R.id.circle, circle(row, isDark(context, content), density))
             line.setContentDescription(R.id.row, row.getString(if (row.optBoolean("done")) "sayUndo" else "say"))
-            val page = row.optString("page")
+            // For null `optString` would answer with the word "null".
+            val page = if (row.isNull("page")) "" else row.getString("page")
             line.setOnClickPendingIntent(
                 R.id.row,
                 if (page.isEmpty()) log(context, row.getString("key"), i) else open(context, page, i + 1),
@@ -224,6 +246,9 @@ class DayWidget : AppWidgetProvider() {
         private const val SIDE = 16
         private const val HEADER = 68
         private const val ROW = 48
+
+        /** The most rows it shows. */
+        private const val MOST = 7
 
         fun read(context: Context): JSONObject? =
             context.getSharedPreferences(STORE, Context.MODE_PRIVATE)

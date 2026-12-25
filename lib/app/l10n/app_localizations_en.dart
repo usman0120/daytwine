@@ -4167,7 +4167,7 @@ class AppTextEn extends AppText {
   String get setAScreenLockFirst => 'Set a screen lock on this phone first';
 
   @override
-  String get widgetWhat => 'Your day and the next three routines';
+  String get widgetWhat => 'Your day and the next routines';
 
   @override
   String get widgetByHand =>

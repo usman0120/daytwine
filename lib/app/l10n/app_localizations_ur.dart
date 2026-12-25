@@ -4141,7 +4141,7 @@ class AppTextUr extends AppText {
   String get setAScreenLockFirst => 'پہلے اس فون پر اسکرین لاک لگائیں';
 
   @override
-  String get widgetWhat => 'آپ کا دن اور اگلے تین معمول';
+  String get widgetWhat => 'آپ کا دن اور اگلے معمول';
 
   @override
   String get widgetByHand =>

@@ -3019,7 +3019,7 @@
   "unlock": "Unlock",
   "daytwineIsLocked": "Daytwine is locked",
   "setAScreenLockFirst": "Set a screen lock on this phone first",
-  "widgetWhat": "Your day and the next three routines",
+  "widgetWhat": "Your day and the next routines",
   "widgetByHand": "Hold an empty place on your home screen, then choose Widgets and Daytwine.",
   "lastUpdated": "Last updated: {date}",
   "@lastUpdated": {

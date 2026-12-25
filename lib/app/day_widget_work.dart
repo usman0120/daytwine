@@ -167,13 +167,13 @@ class DayWidgetWork {
   };
 
   /// What cannot be done with one tap opens the app instead.
-  static String? _pageOf(TodayRow row) {
+  static String _pageOf(TodayRow row) {
     final query = 'id=${row.routine.id}&slot=${row.key.slot}';
     return switch (row.kind) {
       TrackingKind.timer => '/today/timer?$query',
       TrackingKind.steps => '/today/steps?$query',
       TrackingKind.rating => '/today',
-      TrackingKind.tick || TrackingKind.count || TrackingKind.clock => null,
+      TrackingKind.tick || TrackingKind.count || TrackingKind.clock => '',
     };
   }
 

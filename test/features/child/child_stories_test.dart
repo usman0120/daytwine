@@ -1,6 +1,7 @@
 import 'package:daytwine/app/providers.dart';
 import 'package:daytwine/data/child_store.dart';
 import 'package:daytwine/data/database/app_database.dart' hide Alarms;
+import 'package:daytwine/data/inbox_store.dart';
 import 'package:daytwine/data/people_store.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -151,6 +152,23 @@ void main() {
     expect(find.text('Confirmed'), findsOneWidget);
     expect(await confirms(), 3);
     expect(find.text('Nothing to confirm right now'), findsOneWidget);
+  });
+
+  testWidgets('the bell counts only what the page still lists', (tester) async {
+    await open(tester);
+    final id = await addSampleChild(db);
+    await InboxStore(
+      db,
+      clock: SampleClock(),
+    ).add('confirm/$id', InboxKind.confirm, spaceId: id, ref: '2027-01-26');
+    await settle(tester);
+    expect(find.bySemanticsLabel('Notifications, 1 new'), findsOneWidget);
+    await go(tester, '/people/confirm?id=$id');
+    await tap(tester, 'Confirm all');
+    await go(tester, '/today');
+    expect(find.bySemanticsLabel('Notifications'), findsOneWidget);
+    await go(tester, '/today/inbox');
+    expect(find.text('Nothing new'), findsOneWidget);
   });
 
   testWidgets('a parent changes the lists and takes the child away', (

@@ -76,6 +76,9 @@ abstract interface class Cloud {
   /// The spaces of [uid] that changed after [after].
   Future<List<CloudDoc>> spacesOf(String uid, {DateTime? after});
 
+  /// Where the invites that [uid] made are, from any phone.
+  Future<List<String>> invitesOf(String uid);
+
   /// The documents of [collection] that changed after [after].
   Future<List<CloudDoc>> changed(String collection, {DateTime? after});
 

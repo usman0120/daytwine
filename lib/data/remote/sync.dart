@@ -87,13 +87,9 @@ class Sync {
   /// Deletes everything of the person from the cloud. People they help keep
   /// their own plan and its history (X3).
   Future<void> deleteAll(String uid) async {
-    final codes = {
-      for (final invite in await _db.select(_db.invites).get()) ...[
-        invite.code,
-        ?invite.pairCode,
-      ],
-    };
-    await _write([for (final code in codes) DeleteDoc('invites/$code')]);
+    await _write([
+      for (final path in await _cloud.invitesOf(uid)) DeleteDoc(path),
+    ]);
     for (final space in await _cloud.spacesOf(uid)) {
       final roles = space.data['members'];
       final role = roles is Map<String, Object?> ? roles[uid] : null;

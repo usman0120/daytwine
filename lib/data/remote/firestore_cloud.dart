@@ -54,6 +54,15 @@ class FirestoreCloud implements Cloud {
   );
 
   @override
+  Future<List<String>> invitesOf(String uid) => _ask(() async {
+    final found = await _store
+        .collection('invites')
+        .where('createdBy', isEqualTo: uid)
+        .get(_fresh);
+    return [for (final doc in found.docs) doc.reference.path];
+  });
+
+  @override
   Future<List<CloudDoc>> changed(String collection, {DateTime? after}) =>
       _list(() => _store.collection(collection), after);
 

@@ -88,6 +88,9 @@ await t('helper cannot unpause/pause',()=>F(updateDoc(doc(H,'spaces/s1'),{paused
 await t('doer pauses',()=>S(updateDoc(doc(D,'spaces/s1'),{paused:true,updatedAt:T()})));
 await t('list my spaces',()=>S(getDocs(query(collection(D,'spaces'),where('memberIds','array-contains','sara')))));
 await t('cannot list others',()=>F(getDocs(query(collection(X,'spaces'),where('memberIds','array-contains','sara')))));
+await t('invite: its maker lists their own',async()=>{const s=await getDocs(query(collection(H,'invites'),where('createdBy','==','ali')));if(s.size!==1)throw Error('found '+s.size)});
+await t('invite: nobody lists those of another',()=>F(getDocs(query(collection(X,'invites'),where('createdBy','==','ali')))));
+await t('invite: nobody lists all',()=>F(getDocs(collection(H,'invites'))));
 await t('doer invites second helper',()=>S(setDoc(doc(D,'invites/CODECODE04'),inv('sara','helper'))));
 await t('second helper joins',()=>S(join(M,'mum','helper','CODECODE04',['ali','sara'])));
 await t('helper cannot remove doer',()=>F(updateDoc(doc(H,'spaces/s1'),{'members.sara':deleteField(),memberIds:['ali','mum'],doerUid:null,updatedAt:T()})));

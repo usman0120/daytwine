@@ -2,6 +2,8 @@
 // app. `cloud` is made in delete.js, and by the test.
 
 export async function eraseAll(cloud, uid) {
+  const invites = await cloud.invitesOf(uid);
+  if (invites.length) await cloud.remove(invites);
   const own = `spaces/p_${uid}`;
   for (const space of await cloud.spacesOf(uid)) {
     if (space.path === own) continue;

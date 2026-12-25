@@ -38,6 +38,15 @@ class FakeCloud implements Cloud {
   );
 
   @override
+  Future<List<String>> invitesOf(String uid) async => [
+    for (final doc in _some(
+      (doc) => doc.path.startsWith('invites/') && doc.data['createdBy'] == uid,
+      null,
+    ))
+      doc.path,
+  ];
+
+  @override
   Future<List<CloudDoc>> changed(String collection, {DateTime? after}) async =>
       _some(
         (doc) =>

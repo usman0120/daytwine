@@ -18,6 +18,9 @@ const cloud = {
   spacesOf: async (uid) =>
     (await store.collection('spaces').where('memberIds', 'array-contains', uid).get())
       .docs.map((doc) => ({ path: doc.ref.path, data: doc.data() })),
+  invitesOf: async (uid) =>
+    (await store.collection('invites').where('createdBy', '==', uid).get())
+      .docs.map((doc) => doc.ref.path),
   exists: async (path) => (await store.doc(path).get()).exists,
   list: async (path) => (await store.collection(path).get()).docs.map((doc) => doc.ref.path),
   remove: async (paths) => {

@@ -12,6 +12,8 @@ function cloudWith(docs) {
       Object.entries(docs)
         .filter(([path, data]) => /^spaces\/[^/]+$/.test(path) && data.memberIds.includes(uid))
         .map(([path, data]) => ({ path, data })),
+    invitesOf: async (uid) =>
+      Object.keys(docs).filter((p) => p.startsWith('invites/') && docs[p].createdBy === uid),
     exists: async (path) => path in docs,
     list: async (path) => Object.keys(docs).filter((p) => p.startsWith(`${path}/`)),
     remove: async (paths) => {
@@ -35,6 +37,8 @@ test('it deletes what is theirs and leaves the people they helped', async () => 
   const docs = {
     'users/me': {},
     'users/amma': {},
+    'invites/A': { createdBy: 'me' },
+    'invites/B': { createdBy: 'amma' },
     'spaces/p_me': space({ me: 'doer' }, 'me'),
     'spaces/p_me/routines/a': {},
     'spaces/mine': space({ me: 'doer', amma: 'helper' }, 'amma'),
@@ -49,6 +53,7 @@ test('it deletes what is theirs and leaves the people they helped', async () => 
   const cloud = cloudWith(docs);
   await eraseAll(cloud, 'me');
   assert.deepEqual(Object.keys(docs).sort(), [
+    'invites/B',
     'spaces/child',
     'spaces/hers',
     'spaces/hers/days/2027-01-26',

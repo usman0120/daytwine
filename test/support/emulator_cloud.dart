@@ -107,6 +107,28 @@ class EmulatorCloud implements Cloud {
       _query('', 'spaces', after, member: uid);
 
   @override
+  Future<List<String>> invitesOf(String uid) async {
+    final found = await _send(_http, 'POST', '/v1/$_root:runQuery', {
+      'structuredQuery': {
+        'from': [
+          {'collectionId': 'invites'},
+        ],
+        'where': {
+          'fieldFilter': {
+            'field': {'fieldPath': 'createdBy'},
+            'op': 'EQUAL',
+            'value': _value(uid),
+          },
+        },
+      },
+    }, this.uid);
+    return [
+      for (final row in found! as List)
+        ?_doc((row as Map<String, Object?>)['document'])?.path,
+    ];
+  }
+
+  @override
   Future<List<CloudDoc>> changed(String collection, {DateTime? after}) {
     final cut = collection.lastIndexOf('/');
     return _query(

@@ -669,6 +669,21 @@ void _stories({
     expect((await rows(sara, space)).first.status, 'active');
   });
 
+  test('deleting the account takes unused invites along', () async {
+    final ali = await phone('ali', 'Ali');
+    await ali.sharing.makePlan(
+      name: 'Sara',
+      isForBoth: false,
+      routines: [planned('Water')],
+    );
+    final cloud = cloudOf('ali');
+    expect(await cloud.invitesOf('ali'), hasLength(1));
+    // Made on another phone, so this one does not know it.
+    await ali.db.delete(ali.db.invites).go();
+    await ali.sync.alone(() => ali.sync.deleteAll('ali'));
+    expect(await cloud.invitesOf('ali'), isEmpty);
+  });
+
   test('deleting the account of the doer takes the plan along', () async {
     final (ali, sara, _) = await together();
     await sara.sync.alone(() => sara.sync.deleteAll('sara'));
@@ -707,9 +722,13 @@ void _stories({
     await ali.log.add(key, const [NewLog.done(waitsForParent: true)]);
     await ali.people.keepZone('Asia/Riyadh');
     await syncAll([ali]);
-    expect(fake()?.docs.keys.where((k) => k.startsWith('spaces/$space')), [
-      if (fake() == null) anything,
-    ]);
+    final cloud = fake();
+    expect(
+      cloud == null
+          ? await EmulatorCloud.count('spaces/$space/routines')
+          : cloud.docs.keys.where((k) => k.startsWith('spaces/$space')).length,
+      0,
+    );
     expect(await planOf(ali), isA<Plan>());
 
     final code = await ali.sharing.shareChild(space);

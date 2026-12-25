@@ -30,6 +30,9 @@ class PersonCloud implements Cloud {
       all.spacesOf(uid, after: after);
 
   @override
+  Future<List<String>> invitesOf(String uid) => all.invitesOf(uid);
+
+  @override
   Future<List<CloudDoc>> changed(String collection, {DateTime? after}) async {
     _check(collection);
     return await all.changed(collection, after: after);

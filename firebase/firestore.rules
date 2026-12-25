@@ -33,6 +33,8 @@ service cloud.firestore {
 
     match /invites/{code} {
       allow get: if request.auth != null;
+      // One's own only, so that deleting the account finds them all.
+      allow list: if request.auth != null && resource.data.createdBy == uid();
       function previewOk() {
         return request.resource.data.get('preview', {}).size() <= 8
           && short(request.resource.data.get('preview', {}).get('from', ''), 40)

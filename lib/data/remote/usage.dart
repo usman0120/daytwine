@@ -51,6 +51,13 @@ class CountingCloud implements Cloud {
   }
 
   @override
+  Future<List<String>> invitesOf(String uid) async {
+    final found = await _cloud.invitesOf(uid);
+    await _count(reads: found.isEmpty ? 1 : found.length);
+    return found;
+  }
+
+  @override
   Future<List<CloudDoc>> changed(String collection, {DateTime? after}) async {
     final found = await _cloud.changed(collection, after: after);
     await _count(reads: (found.isEmpty ? 1 : found.length) + _rule(collection));
